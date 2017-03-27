@@ -1,0 +1,18 @@
+package menu;
+/**
+ *Interfaccia per la creazione di diversi menu.
+ */
+public interface MenuBuilder {
+
+    /**
+     * Crea il menu da visualizzare all'avvio dell'applicazione.
+     * @return Menu
+     */
+    Menu menuAvvio();
+
+    /**
+     * Crea il menu da visualizzare durante l'esecuzione dell'applicazione.
+     * @return Menu
+     */
+    Menu menuImpostazioni();
+}
