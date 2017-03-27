@@ -1,19 +1,20 @@
-package model;
+package menu.model;
 
 public interface Model {
 
-    /**
-     * @param up indica se spostarsi verso l'alto (up=true), o verso il basso tra le voci del menu
-     */
-    void changeSelected(final boolean up);
+  /**
+   * @param up
+   *    indica se spostarsi verso l'alto (up=true), o verso il basso tra le voci del menu.
+   */
+  void changeSelected(final boolean up);
 
-    /**
-     * Chiude il menu.
-     */
-    void escMenu();
+  /**
+   * Chiude il menu.
+   */
+  void escMenu();
 
-    /**
-     * Esegue uno specifico comando.
-     */
-    void enter();
+  /**
+   * Esegue uno specifico comando.
+   */
+  void enter();
 }

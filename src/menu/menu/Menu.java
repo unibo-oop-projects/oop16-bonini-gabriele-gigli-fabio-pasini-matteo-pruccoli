@@ -1,4 +1,4 @@
-package menu;
+package menu.menu;
 import javax.swing.JLabel;
 
 /**
