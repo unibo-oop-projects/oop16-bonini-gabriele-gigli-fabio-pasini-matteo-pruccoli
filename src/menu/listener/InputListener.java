@@ -1,9 +1,9 @@
 package menu.listener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import menu.Menu;
-import model.Model;
-import model.ModelImpl;
+import menu.menu.Menu;
+import menu.model.Model;
+import menu.model.ModelImpl;
 
 /**
  *
