@@ -2,10 +2,16 @@ import java.awt.Canvas;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
+import java.awt.image.BufferedImage;
 
 import javax.swing.JFrame;
+import java.awt.image.DataBufferInt;
 
 public class Game extends Canvas implements Runnable {
+    /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
     public static int width = 300;
     public static int height = width /16*9;
     public static int scale = 3;
@@ -15,12 +21,20 @@ public class Game extends Canvas implements Runnable {
     
     private JFrame frame;
     
+    //private Screen screen;
+    
+    //immagine finale da mostrare
+    private BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_BGR);
+    
+    private int[] pixels = ((DataBufferInt)image.getRaster().getDataBuffer()).getData();
+    
     public Game() {
        
         Dimension size = new Dimension(width*scale, height*scale);
         setPreferredSize(size);
          
         frame = new JFrame();
+        //screen = new Screen();
     }
     
     public synchronized void start() {
@@ -61,7 +75,7 @@ public class Game extends Canvas implements Runnable {
       //creo link tra graphics e buffer
       Graphics g = bs.getDrawGraphics();
       
-      //g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
+      g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
       
       //rilascio le grafiche vecchie
       g.dispose();
