@@ -61,7 +61,7 @@ public class MouseInputImpl implements MouseInput, MouseListener, MouseMotionLis
   }
 
   public int getX() {
-    return this.getX();
+    return this.mouseX;
   }
 
   public int getClickedButton() {
