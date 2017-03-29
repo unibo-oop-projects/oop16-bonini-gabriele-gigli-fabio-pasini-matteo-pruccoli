@@ -5,6 +5,9 @@ import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 
 import javax.swing.JFrame;
+
+import graphics.Screen;
+
 import java.awt.image.DataBufferInt;
 
 public class Game extends Canvas implements Runnable {
@@ -21,7 +24,7 @@ public class Game extends Canvas implements Runnable {
     
     private JFrame frame;
     
-    //private Screen screen;
+    private Screen screen;
     
     //immagine finale da mostrare
     private BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_BGR);
@@ -53,9 +56,22 @@ public class Game extends Canvas implements Runnable {
       }
     
     public void run() {
+      
+      long lastTime = System.nanoTime();
+      final double ns= 1000000000.0 / 60.0;
+      double delta=0;
+      
       while(running){
         
-        update();
+        long now = System.nanoTime();
+        delta +=(now-lastTime)/ ns;
+        lastTime=now;
+        
+        while(delta >=1){
+          update();
+          delta--;
+        }
+        
         render();
       }
     }
@@ -70,6 +86,12 @@ public class Game extends Canvas implements Runnable {
       if(bs==null){
         createBufferStrategy(3);
         return;
+        
+        //screen.render(xp, yp, sprite, intensity, damaged);
+        
+        /*for (int i = 0; i < pixels.length; i++) {
+          pixels[i] = Screen.getScreen().getPixels()[i];
+                }*/
       }
       
       //creo link tra graphics e buffer
