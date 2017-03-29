@@ -1,4 +1,4 @@
-package menu;
+package menu.menu;
 /**
  *Interfaccia per la creazione di diversi menu.
  */

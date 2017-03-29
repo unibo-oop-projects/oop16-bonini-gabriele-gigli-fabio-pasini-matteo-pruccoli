@@ -1,4 +1,4 @@
-package menu;
+package menu.menu;
 
 
 /**
@@ -6,20 +6,21 @@ package menu;
  */
 public enum Opzioni {
 
-    AVVIO("Avvio"), RIPRISTINA("Ripristina"), SELEZIONATO("-"), COMANDO("Comandi"),
-    DIFFICOLTA("Imposta difficoltà"), STATISTICHE("Statistiche");
+  AVVIO("Avvio"), RIPRISTINA("Ripristina"), SELEZIONATO("-"), COMANDO("Comandi"), DIFFICOLTA(
+      "Imposta difficoltà"), STATISTICHE("Statistiche");
 
-    private final String opzione;
+  private final String opzione;
 
-    /**
-     * @param text Stringa che rappresenta il comando
-     */
-    private Opzioni(final String text) {
-        this.opzione = text;
-    }
+  /**
+   * @param text
+   *          Stringa che rappresenta il comando
+   */
+  private Opzioni(final String text) {
+    this.opzione = text;
+  }
 
-    @Override
-    public String toString() {
-        return this.opzione;
-    }
+  @Override
+  public String toString() {
+    return this.opzione;
+  }
 }

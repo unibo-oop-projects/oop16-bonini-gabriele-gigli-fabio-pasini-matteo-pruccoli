@@ -1,4 +1,4 @@
-package guifactory;
+package menu.guifactory;
 
 import javax.swing.JLabel;
 

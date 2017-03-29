@@ -1,9 +1,9 @@
-package menu;
+package menu.menu;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import guifactory.GUIFactoryMenuImpl;
+import menu.guifactory.GUIFactoryMenuImpl;
 
 /**
  *Implementazione dell'interfaccia Menu, crea un oggetto menu con i comandi speificati per parametro.
