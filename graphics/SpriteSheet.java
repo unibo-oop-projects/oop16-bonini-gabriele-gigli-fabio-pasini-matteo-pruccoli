@@ -1,4 +1,4 @@
-package it.prucco.pprroovvaa.graphics;
+package graphics;
 
 public interface SpriteSheet {
 
