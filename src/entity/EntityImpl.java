@@ -8,7 +8,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 
-public class EntityImpl implements Entity{
+public abstract class EntityImpl implements Entity{
   
   protected Sprite sprite;
   protected Vector2Impl position;
@@ -24,18 +24,6 @@ public class EntityImpl implements Entity{
   
   public EntityImpl(final Vector2Impl position) {
     this.position = new Vector2Impl(position);
-  }
-  
-  @Override
-  public void update() {
-    // TODO Auto-generated method stub
-    
-  }
-  
-  @Override
-  public void render() {
-    // TODO Auto-generated method stub
-    
   }
   
   @Override
