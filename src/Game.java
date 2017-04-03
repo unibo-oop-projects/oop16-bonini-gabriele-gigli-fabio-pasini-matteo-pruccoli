@@ -16,6 +16,7 @@ public class Game extends Canvas implements Runnable {
     public static int height = width /16*9;
     public static int scale = 3;
     
+
     private Thread thread;
     private boolean running = false;
     
