@@ -25,7 +25,7 @@ public interface Entity {
   /*per inizializzare l' entità dentro quel livello*/
   void init(Level level);
 
-  boolean tileCollision(Vector2Impl position);
+  boolean tileCollision(Vector2Impl movement);
   
   //Mob mobCollision(int xa, int ya);
 }
