@@ -33,18 +33,6 @@ public class EntityImpl implements Entity{
   }
   
   @Override
-  public void renderBodies() {
-    // TODO Auto-generated method stub
-    
-  }
-  
-  @Override
-  public void renderHeads() {
-    // TODO Auto-generated method stub
-    
-  }
-  
-  @Override
   public void render() {
     // TODO Auto-generated method stub
     
@@ -79,14 +67,14 @@ public class EntityImpl implements Entity{
   @Override
   public boolean tileCollision(Vector2Impl position) {
     /*se x < 0 direzione ovest*/
-    if (xa < 0) {
+    if (position.getX() < 0) {
       for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
           if (isSolidTile(position.getX() + (int) hitbox.getMinX(), position.getY() + y)) {
               return true;
           }
       }
   } else
-      if (xa > 0) {
+      if (position.getX() > 0) {
           for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
               if (isSolidTile(position.getX() + (int) hitbox.getMaxX(), position.getY() + y)) {
                   return true;
@@ -94,14 +82,14 @@ public class EntityImpl implements Entity{
           }
       }
     /*se y > 0 direzione nord*/
-  if (ya > 0) {
+  if (position.getY() > 0) {
       for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
           if (isSolidTile(position.getX() + x, position.getY() + (int) hitbox.getMaxY())) {
               return true;
           }
       }
   } else
-      if (ya < 0) {
+      if (position.getY() < 0) {
           for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
               if (isSolidTile(position.getX() + x, position.getY() + (int) hitbox.getMinY())) {
                   return true;

@@ -8,10 +8,6 @@ import util.Vector2Impl;
 public interface Entity {
   
   void update();
-
-  void renderBodies();
-
-  void renderHeads();
   
   void render();
 
