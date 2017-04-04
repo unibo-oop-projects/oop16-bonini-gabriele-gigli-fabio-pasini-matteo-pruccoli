@@ -55,40 +55,42 @@ public abstract class EntityImpl implements Entity{
   
   @Override
   public boolean tileCollision(Vector2Impl movement) {
-    /*se x < 0 direzione ovest*/
+    /* se x < 0 direzione ovest */
     if (movement.getX() < 0) {
       for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
-          if (isSolidTile((int)movement.getX() + (int) hitbox.getMinX(),(int) movement.getY() + y)) {
-              return true;
-          }
+        if (isSolidTile((int) movement.getX() + (int) hitbox.getMinX(),
+            (int) movement.getY() + y)) {
+          return true;
+        }
       }
-  } else
-      if (movement.getX() > 0) {
-          for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
-              if (isSolidTile((int)movement.getX() + (int) hitbox.getMaxX(), (int)movement.getY() + y)) {
-                  return true;
-              }
-          }
+    } else if (movement.getX() > 0) {
+      for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
+        if (isSolidTile((int) movement.getX() + (int) hitbox.getMaxX(),
+            (int) movement.getY() + y)) {
+          return true;
+        }
       }
-    /*se y > 0 direzione nord*/
-  if (movement.getY() > 0) {
+    }
+    /* se y > 0 direzione nord */
+    if (movement.getY() > 0) {
       for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
-          if (isSolidTile((int) movement.getX() + x, (int) movement.getY() + (int) hitbox.getMaxY())) {
-              return true;
-          }
+        if (isSolidTile((int) movement.getX() + x,
+            (int) movement.getY() + (int) hitbox.getMaxY())) {
+          return true;
+        }
       }
-  } else
-      if (movement.getY() < 0) {
-          for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
-              if (isSolidTile((int) movement.getX() + x, (int) movement.getY() + (int)hitbox.getMinY())) {
-                  return true;
-              }
-          }
+    } else if (movement.getY() < 0) {
+      for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
+        if (isSolidTile((int) movement.getX() + x,
+            (int) movement.getY() + (int) hitbox.getMinY())) {
+          return true;
+        }
       }
-  return false;
+    }
+    return false;
   }
   
-  /*position è la posizione in cui si sposterà l'entità, la posizione va divisa per la grnadezza della tile per capire
+  /*position è la posizione in cui si sposterà l'entità, la posizione va divisa per la grandezza della tile per capire
     in quale tile si troverà*/
   protected boolean isSolidTile(int positionX, int positionY) {
     Tile newTile = level.getTile(new Vector2Impl(Math.floorDiv(positionX, Tile.TILE_SIZE), Math.floorDiv(positionY, Tile.TILE_SIZE)));
