@@ -12,7 +12,8 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     public final int width, height;
     private int[] pixels;
-
+	private Sprite[] sprites;
+	
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png", 128, 128);
 
 
@@ -36,6 +37,10 @@ public class SpriteSheetImpl implements SpriteSheet {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+	
+	 public Sprite[] getSprites() {
+        return sprites;
     }
 
 }
