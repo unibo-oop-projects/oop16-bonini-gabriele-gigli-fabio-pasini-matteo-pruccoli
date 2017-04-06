@@ -14,7 +14,8 @@ public class ScreenImpl implements Screen {
     private int yOffset;
     
     private static final int BACKCOLOR = 0xFFFF00FF;
-    
+    private static final int WHITECOLOR = 0xFFFFFF;
+	
     private static final ScreenImpl SINGLETON = new ScreenImpl(Game.width, Game.height);
 
     private ScreenImpl(int width, int height) {
@@ -23,13 +24,13 @@ public class ScreenImpl implements Screen {
         pixels = new int[width * height];
     }
 
+	//Lo screen singleton è privato, e si accede solo chiamando getScreen();
     public static ScreenImpl getScreen() {
         return SINGLETON;
     }
 
-    @Override
-	//Render: da aggiungere intensità e danneggiamento(?)
-    public void render(int xp, int yp, SpriteImpl sprite) {  
+	//Render dell'immagine , con intensità e colore bianco(colpito) in caso di danneggiamento Mob
+    public void render(int xp, int yp, SpriteImpl sprite, double intensity, boolean damaged) {  
         xp -= xOffset;
         yp -= yOffset;
         for (int y = 0; y < sprite.height; y++) {
@@ -47,14 +48,31 @@ public class ScreenImpl implements Screen {
                 }
                 int col = sprite.getPixels()[x + y * sprite.width];
                 if (col != BACKCOLOR) {
+					if (!damaged) {
+                        col = Color.alphaBlending(col, Level.brightness, intensity);
+                    } else {
+                        col = WHITECOLOR;
+                    }
                     pixels[xa + ya * width] = col;
                 }
             }
         }
     }
 
-   
-
+   //Render dell'Hud(heads-up display), cioè dell'Health(vita player)
+   public void renderHud(int health, int maxHealth) {
+        for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
+            for (int y = 0; y < Sprite.HEART.height; y++) {
+                for (int x = 0; x < Sprite.HEART.width; x++) {
+                    int col = Sprite.HEART.getPixels()[x + y * Sprite.HEART.width];
+                    if (col != BACKCOLOR)
+                        pixels[x + y * width + (width * 5 + 5 + (10 * i))] = col;
+                }
+            }
+        }
+    }
+	
+	
     @Override
     public void setOffset(int xOffset, int yOffset) {
         this.xOffset = xOffset;
