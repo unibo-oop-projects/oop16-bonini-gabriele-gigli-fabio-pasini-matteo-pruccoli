@@ -12,7 +12,7 @@ public class SpriteImpl implements Sprite {
     protected SpriteSheetImpl sheet;
 	
 	private static final int VOIDCOLOR = 0x000000;
-	private static final int DIMENS = 8; //(Conviene???)
+	private static final int DIMENS = 8; //Dimesione standard di 8pixel  (possibili modifiche future)..
 	
 	
 	//Lista delle sprite:
@@ -21,8 +21,15 @@ public class SpriteImpl implements Sprite {
 	public static final SpriteImpl GRASS2 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 0);
     public static final SpriteImpl GRASS3 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 0);
     public static final SpriteImpl GRASS4 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 0);
+	
+	public static final SpriteImpl WAT1 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 1);
+	public static final SpriteImpl WAT2 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 1);
+    public static final SpriteImpl WAT3 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 1);
+    public static final SpriteImpl WAT4 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 1);
+	
+	
 
-//COSTRUTTORI SpriteImpl: da sistemare con Builder
+//COSTRUTTORI SpriteImpl: da sistemare con Builder BUILDER DA FARE
     public SpriteImpl(SpriteSheetImpl sheet, int width, int height, int x, int y) {
         this.width = width;
         this.height = height;
