@@ -17,12 +17,12 @@ public class SpriteImpl implements Sprite {
 	
 	//Lista delle sprite:
     public static final SpriteImpl VOID = new SpriteImpl(DIMENS, DIMENS, VOIDCOLOR);
-    public static final SpriteImpl GRASS1 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 0);
+    public static final SpriteImpl GRASS = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 0);
 	public static final SpriteImpl GRASS2 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 0);
     public static final SpriteImpl GRASS3 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 0);
     public static final SpriteImpl GRASS4 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 0);
 	
-	public static final SpriteImpl WAT1 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 1);
+	public static final SpriteImpl WAT = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 1);
 	public static final SpriteImpl WAT2 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 1);
     public static final SpriteImpl WAT3 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 1);
     public static final SpriteImpl WAT4 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 1);
