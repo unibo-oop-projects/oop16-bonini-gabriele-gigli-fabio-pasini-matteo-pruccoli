@@ -1,4 +1,5 @@
 package graphics;
+
 /**
  * Implementazione di Screen,e void render
  *
@@ -49,9 +50,9 @@ public class ScreenImpl implements Screen {
                 int col = sprite.getPixels()[x + y * sprite.width];
                 if (col != BACKCOLOR) {
 					if (!damaged) {
-                        col = Color.alphaBlending(col, Level.brightness, intensity);
+                          // DA AGGIUNGERE     ------------- -colore in base a intensità
                     } else {
-                        col = WHITECOLOR;
+                        col = WHITECOLOR;//Caso in cui è danneggiato, bianco.
                     }
                     pixels[xa + ya * width] = col;
                 }
@@ -89,4 +90,5 @@ public class ScreenImpl implements Screen {
         pixels[i] = color;
     }
 
+  
 }

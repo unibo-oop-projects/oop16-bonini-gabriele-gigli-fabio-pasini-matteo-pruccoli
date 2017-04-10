@@ -2,7 +2,7 @@ package graphics;
 
 public interface Screen {
 
-    void render(int xp, int yp, SpriteImpl sprite);
+    void render(int xp, int yp, SpriteImpl sprite ,double intensity, boolean damaged);
 
     void setOffset(int xOffset, int yOffset);
 
