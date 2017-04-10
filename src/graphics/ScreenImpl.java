@@ -59,7 +59,7 @@ public class ScreenImpl implements Screen {
         }
     }
 
-   //Render dell'Hud(heads-up display), cioè dell'Health(vita player)
+   //Render dell'Hud(heads-up display), cioè dell'Health(vita player)   finisciii
    public void renderHud(int health, int maxHealth) {
         for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
             for (int y = 0; y < Sprite.HEART.height; y++) {

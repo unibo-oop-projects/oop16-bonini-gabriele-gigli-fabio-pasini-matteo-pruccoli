@@ -3,7 +3,7 @@ package graphics;
  * Implementazione della classe estesa AnimatedSprite
  *
  */
-public class AnimatedSprite extends SpriteImpl implements Sprite {
+public class AnimatedSprite extends SpriteImpl {
 
     private int frame = 0;
     private Sprite sprite;
@@ -13,8 +13,9 @@ public class AnimatedSprite extends SpriteImpl implements Sprite {
     private int count;
 	
 
-    public AnimatedSprite(SpriteSheet sheet, int width, int height, int length, int rate) {
-        super(sheet, width, height);
+    public AnimatedSprite(SpriteSheetImpl sheet, int width, int height, int length, int rate) {
+      super(width,height);
+      this.sheet=sheet;
         this.length = length;
         this.rate = rate;
         sprite = sheet.getSprites()[0];
