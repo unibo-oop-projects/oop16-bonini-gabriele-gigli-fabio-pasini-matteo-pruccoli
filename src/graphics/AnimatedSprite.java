@@ -6,7 +6,7 @@ package graphics;
 public class AnimatedSprite extends SpriteImpl {
 
     private int frame = 0;
-    private Sprite sprite;
+    private SpriteImpl sprite;
     private int rate;
     private int time = 0;
     private int length;
@@ -34,7 +34,7 @@ public class AnimatedSprite extends SpriteImpl {
         }
     }
 
-    public Sprite getSprite() {
+    public SpriteImpl getSprite() {
         return sprite;
     }
    

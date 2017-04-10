@@ -62,9 +62,9 @@ public class ScreenImpl implements Screen {
    //Render dell'Hud(heads-up display), cioè dell'Health(vita player)   finisciii
    public void renderHud(int health, int maxHealth) {
         for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
-            for (int y = 0; y < Sprite.HEART.height; y++) {
-                for (int x = 0; x < Sprite.HEART.width; x++) {
-                    int col = Sprite.HEART.getPixels()[x + y * Sprite.HEART.width];
+            for (int y = 0; y < SpriteImpl.HEART.height; y++) {
+                for (int x = 0; x < SpriteImpl.HEART.width; x++) {
+                    int col = SpriteImpl.HEART.getPixels()[x + y * SpriteImpl.HEART.width];
                     if (col != BACKCOLOR)
                         pixels[x + y * width + (width * 5 + 5 + (10 * i))] = col;
                 }

@@ -12,21 +12,24 @@ public class SpriteImpl implements Sprite {
   private int[] pixels;
   protected SpriteSheetImpl sheet;
 
+  private static final int HEARTCOLOR = 0xF53F3F;
   private static final int VOIDCOLOR = 0x000000;
   private static final int DIMENS = 8; // Dimesione standard di 8pixel
                                        // (possibili modifiche future)..
 
   // Lista delle sprite:
-  public static final SpriteImpl VOID = SpriteImpl.spriteFromColor(DIMENS, DIMENS, VOIDCOLOR);
+  
+  public static final SpriteImpl VOID = SpriteImpl.spriteFromColor(DIMENS, DIMENS, HEARTCOLOR);
+  public static final SpriteImpl HEART = SpriteImpl.spriteFromColor(DIMENS, DIMENS, VOIDCOLOR);
   public static final SpriteImpl GRASS = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 0);
-  public static final SpriteImpl GRASS2 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 0);
-  public static final SpriteImpl GRASS3 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 0);
-  public static final SpriteImpl GRASS4 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 0);
+  public static final SpriteImpl GRASS2 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 0);
+  public static final SpriteImpl GRASS3 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 0);
+  public static final SpriteImpl GRASS4 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 0);
 
-  public static final SpriteImpl WAT = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 1);
-  public static final SpriteImpl WAT2 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 1);
-  public static final SpriteImpl WAT3 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 1);
-  public static final SpriteImpl WAT4 = new SpriteImpl(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 1);
+  public static final SpriteImpl WAT = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 1);
+  public static final SpriteImpl WAT2 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 1);
+  public static final SpriteImpl WAT3 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 1);
+  public static final SpriteImpl WAT4 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 1);
 
   public SpriteImpl(int width, int height) {
     this.width = width;
