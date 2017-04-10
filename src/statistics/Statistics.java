@@ -11,4 +11,5 @@ public interface Statistics {
   void maxScore(int score);
   
   
+  
 }
