@@ -12,20 +12,35 @@ public class SpriteImpl implements Sprite {
     private int[] pixels;
     protected SpriteSheetImpl sheet;
 
-    private static final int HEARTCOLOR = 0xF53F3F;
     private static final int VOIDCOLOR = 0x000000;
     private static final int DIMENS = 8; // Dimesione standard di 8pixel
                                          // (possibili modifiche future)..
 
     // Lista delle sprite:
-
-    public static final SpriteImpl VOID = SpriteImpl.spriteFromColor(DIMENS, DIMENS, HEARTCOLOR);
-    public static final SpriteImpl HEART = SpriteImpl.spriteFromColor(DIMENS, DIMENS, VOIDCOLOR);
+    public static final SpriteImpl VOID = SpriteImpl.spriteFromColor(DIMENS, DIMENS, VOIDCOLOR);
     public static final SpriteImpl GRASS = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 0);
     public static final SpriteImpl GRASS2 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 0);
     public static final SpriteImpl GRASS3 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 0);
     public static final SpriteImpl GRASS4 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 0);
+	
+	//ROCK, FLOWER e TREE
+	public static final SpriteImpl ROCK = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 4, 0);
+    public static final SpriteImpl FLOWER = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 5, 0);
+	public static final SpriteImpl TREETRUNK = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 2);
+    public static final SpriteImpl TREETOP = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,16, 16, 3, 0);
+	
+    //TORCIA: Da modificare, animata
+	public static final SpriteImpl TORCH =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 2);
+    public static final AnimatedSprite TORCHFLAME1 = AnimatedSprite.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS,DIMENS, 4, 1);
+    public static final AnimatedSprite TORCHFLAME2 = AnimatedSprite.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS,DIMENS, 4, 2);
 
+	
+	//Projectile, heart e potion
+    public static final SpriteImpl PROJECTILE = SpriteImpl.spriteFromColor(4, 4, VOIDCOLOR);
+    public static final SpriteImpl HEART =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,9, DIMENS, 2, 2);
+    public static final SpriteImpl POTION =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,DIMENS,DIMENS, 5, 1);
+	
+	
     public static final SpriteImpl WAT = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 1);
     public static final SpriteImpl WAT2 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 1);
     public static final SpriteImpl WAT3 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 1);

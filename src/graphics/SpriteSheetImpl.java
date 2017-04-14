@@ -15,7 +15,9 @@ public class SpriteSheetImpl implements SpriteSheet {
     private SpriteImpl[] sprites;
 
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png", 128, 128);
-
+	//METTERE O NO? public static final SpriteSheetImpl TORCHFLAME = new SpriteSheetImpl(TILESET, 4, 1, 1, 2, 8, 8);
+	
+	
     public SpriteSheetImpl(String path, int width, int height) {
         this.width = width;
         this.height = height;
