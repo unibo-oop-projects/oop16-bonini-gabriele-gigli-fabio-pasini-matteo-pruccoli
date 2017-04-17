@@ -8,6 +8,7 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import entity.Entity;
+import entity.mob.Mob;
 import graphics.ScreenImpl;
 import level.tile.EmitterTile;
 import level.tile.Tile;
@@ -26,6 +27,7 @@ public class LevelImpl {
 	public List<Entity> entities = new ArrayList<>();
 	public static final int DAY_DURATION = 4;
 	private int maxRadius;
+    private List<Vector2> torchCoordinates = new ArrayList<>();
 
 	public LevelImpl(String path) {
 		BufferedImage image;
@@ -72,6 +74,31 @@ public class LevelImpl {
 		return null;
 
 	}
+	
+	public double getLightIntensity(Vector2 position, Mob m) {
+        double radius, distance, light, lightIntensity = Double.MAX_VALUE;
+
+        for (int i = 0; i < torchCoordinates.size(); i++) {
+            Vector2 l = torchCoordinates.get(i);
+            EmitterTile t = (EmitterTile) getTile(new Vector2Impl(l.getX(), l.getY()));
+            Vector2 v = new Vector2Impl(l.getX() * Tile.TILE_SIZE + Tile.TILE_SIZE / 2, l.getY() * Tile.TILE_SIZE);
+            distance = v.getDistanceFrom(new Vector2Impl(position.getX() + (m.getSprite().width / 2 - m.getRenderXOffset()), position.getY()));
+            radius = t.getLightRadius();
+            if (distance <= (radius * Tile.TILE_SIZE) + (Tile.TILE_SIZE / 2)) {
+                light = distance / ((radius * Tile.TILE_SIZE) + (Tile.TILE_SIZE / 2));
+            } else {
+                light = Double.MAX_VALUE;
+            }
+            if (light < lightIntensity) {
+                lightIntensity = light;
+            }
+        }
+
+        if (lightIntensity == Double.MAX_VALUE) {
+            return -1;
+        }
+        return lightIntensity;
+    }
 
 	public void update() {
 		if (time++ >= Integer.MAX_VALUE - 1) {
@@ -160,6 +187,7 @@ public class LevelImpl {
             for (int x = x0 - maxRadius; x < x1 + maxRadius; x++) {
                 t = getTile(new Vector2Impl(x, y));
                 if (t instanceof EmitterTile) {
+                    torchCoordinates.add(new Vector2Impl(x, y));
                     t.render(new Vector2Impl(x, y));
                 }
             }
@@ -174,5 +202,7 @@ public class LevelImpl {
 		for (int i = 0; i < entities.size(); i++) {
 			entities.get(i).renderHeads();
 		}
+		
+		torchCoordinates.clear();
 	}
 }
