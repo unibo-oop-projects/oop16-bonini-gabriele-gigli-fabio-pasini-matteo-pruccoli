@@ -16,9 +16,14 @@ public interface Vector2 {
 
     Vector2Impl setY(double y);
     
+    int getXInt();
+    
+    int getYInt();
+    
     //Calcola la distanza euclidea dal vettore passato come parametro
     double getDistanceFrom(Vector2Impl v);
 
     boolean equals(Object object);
+
 
 }
