@@ -8,9 +8,10 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import entity.Entity;
-import graphics.Screen;
-import level.tile.TileImpl;
+import graphics.ScreenImpl;
+import level.tile.EmitterTile;
 import level.tile.Tile;
+import level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -24,11 +25,12 @@ public class LevelImpl {
 	private boolean day;
 	public List<Entity> entities = new ArrayList<>();
 	public static final int DAY_DURATION = 4;
+	private int maxRadius;
 
 	public LevelImpl(String path) {
 		BufferedImage image;
 		try {
-			image = ImageIO.read(Levelmpl.class.getResource(path));
+			image = ImageIO.read(LevelImpl.class.getResource(path));
 			width = image.getWidth();
 			height = image.getHeight();
 			tiles = new int[width * height];
@@ -36,6 +38,16 @@ public class LevelImpl {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+		
+		Tile t;
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                t = getTile(new Vector2Impl(x, y));
+                if (t instanceof EmitterTile) {
+                    maxRadius = ((EmitterTile) t).getLightRadius() > maxRadius ? ((EmitterTile) t).getLightRadius() : maxRadius;
+                }
+            }
+        }
 	}
 
 	public int getWidth() {
@@ -143,6 +155,15 @@ public class LevelImpl {
 				t.render(new Vector2Impl(x, y));
 			}
 		}
+		
+		for (int y = y0 - maxRadius; y < y1 + maxRadius; y++) {
+            for (int x = x0 - maxRadius; x < x1 + maxRadius; x++) {
+                t = getTile(new Vector2Impl(x, y));
+                if (t instanceof EmitterTile) {
+                    t.render(new Vector2Impl(x, y));
+                }
+            }
+        }
 
 		for (int i = 0; i < entities.size(); i++) {
 			entities.get(i).renderBodies();
