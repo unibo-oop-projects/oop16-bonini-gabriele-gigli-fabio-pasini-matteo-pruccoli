@@ -3,10 +3,12 @@ package entity;
 import entity.mob.MobImpl;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
+import graphics.SpriteSheet;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
 import util.Vector2;
+import util.Vector2Impl;
 
 public class Player extends MobImpl {
 
@@ -114,6 +116,7 @@ public class Player extends MobImpl {
 
           int xa = 0;
           int ya = 0;
+          Vector2Impl pos = new Vector2Impl(0,0);
 
           if (input.isPressedUp()) {
               animSprite = UP;
@@ -123,7 +126,7 @@ public class Player extends MobImpl {
               if (attacking) {
                   animSprite = ATTACK_MOVING_UP;
               }
-              ya -= speed;
+              pos.setY(pos.getY()-speed);
           } else
               if (input.isPressedDown()) {
                   animSprite = DOWN;
@@ -133,7 +136,7 @@ public class Player extends MobImpl {
                   if (attacking) {
                       animSprite = ATTACK_MOVING_DOWN;
                   }
-                  ya += speed;
+                  pos.setY(pos.getY()+speed);
               }
           if (input.isPressedLeft()) {
               animSprite = LEFT;
@@ -143,7 +146,8 @@ public class Player extends MobImpl {
               if (attacking) {
                   animSprite = ATTACK_MOVING_LEFT;
               }
-              xa -= speed;
+              pos.setX(pos.getX()-speed);
+              
           } else
               if (input.isPressedRight()) {
                   animSprite = RIGHT;
@@ -153,13 +157,13 @@ public class Player extends MobImpl {
                   if (attacking) {
                       animSprite = ATTACK_MOVING_RIGHT;
                   }
-                  xa += speed;
+                  pos.setX(pos.getX()+speed);
               }
           super.update();
           hitbox.setLocation(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset);
 
-          if (xa != 0 || ya != 0) {
-              move(xa, ya, false);
+          if (pos.getX() != 0 || pos.getY() != 0) {
+              move(pos, false);
               walking = true;
           } else {
               walking = false;

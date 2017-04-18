@@ -1,9 +1,12 @@
 package entity.mob;
 
+import java.util.List;
 import java.util.Random;
 
+import entity.Player;
 import graphics.Sprite;
 import level.Level;
+import level.tile.Tile;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -40,31 +43,36 @@ public abstract class MobImpl implements Mob {
     this.canSwim = canSwim;
 }
   
-  public void move(int xa, int ya, boolean knockback) {
-    if (xa != 0 && ya != 0) {
-        move(xa, 0, false);
-        move(0, ya, false);
+  public void move(Vector2Impl pos, boolean knockback) {
+   
+    if (pos.getX() != 0 && pos.getY() != 0) {
+        Vector2Impl pospass =new Vector2Impl (pos.getX(),pos.getY());
+        pospass.setY(0);
+        move(pos, false);
+        pospass.set(0, pos.getY());
+        move(pospass, false);
         return;
     }
 
     if (!knockback) {
-        if (xa > 0) {
+        if (pos.getX() > 0) {
             dir = Direction.RIGHT;
         }
-        if (xa < 0) {
+        if (pos.getX() < 0) {
             dir = Direction.LEFT;
         }
-        if (ya > 0) {
+        if (pos.getY() > 0) {
             dir = Direction.DOWN;
         }
-        if (ya < 0) {
+        if (pos.getY() < 0) {
             dir = Direction.UP;
         }
     }
-
-    if (!tileCollision(xa, ya) && mobCollision(xa, ya, false) == null) {
-        position.setX(position.getX() + xa);
-        position.setY(position.getY() + ya);
+   
+    //se non c'è collisione con oggetti o mob, ti sposti
+    if (!tileCollision(pos) && mobCollision(pos, false) == null) {
+        position.setX(position.getX() + pos.getX());
+        position.setY(position.getY() + pos.getY());
     }
 }
 

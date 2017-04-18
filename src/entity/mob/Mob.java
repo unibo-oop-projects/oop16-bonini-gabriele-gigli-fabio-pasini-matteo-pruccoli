@@ -1,11 +1,12 @@
 package entity.mob;
 
 import entity.Entity;
+import util.Vector2Impl;
 
 
 public interface Mob extends Entity {
   
-  void move(int xa, int ya, boolean knockback);
+  void move(Vector2Impl pos, boolean knockback);
   
   void renderBodies(boolean editor);
   
