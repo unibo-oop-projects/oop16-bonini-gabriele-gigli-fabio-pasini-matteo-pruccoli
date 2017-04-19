@@ -15,10 +15,41 @@ public class SpriteSheetImpl implements SpriteSheet {
     private SpriteImpl[] sprites;
 
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png", 128, 128);
-	//METTERE O NO? public static final SpriteSheetImpl TORCHFLAME = new SpriteSheetImpl(TILESET, 4, 1, 1, 2, 8, 8);
+	//public static final SpriteSheetImpl TORCHFLAME = new SpriteSheetImpl(TILESET, 4, 1, 1, 2, 8, 8);
+	//public static SpriteSheetImpl WATER = new SpriteSheetImpl(TILESET, 0, 1, 4, 1, 8, 8);
 	
 	
-    public SpriteSheetImpl(String path, int width, int height) {
+	
+	
+	
+     public SpriteSheetImpl(SpriteSheetImpl sheet, int xc, int yc, int width, int height, int spriteWidth, int spriteHeight) {
+        this.width = width * spriteWidth;
+        this.height = height * spriteHeight;
+        pixels = new int[this.width * this.height];
+        for (int y = 0; y < this.height; y++) {
+            int yp = yc * spriteHeight + y;
+            for (int x = 0; x < this.width; x++) {
+                int xp = xc * spriteWidth + x;
+                pixels[x + y * this.width] = sheet.pixels[xp + yp * sheet.width];
+            }
+        }
+        int frame = 0;
+        sprites = new SpriteImpl[width * height];
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int[] spritePixels = new int[spriteWidth * spriteHeight];
+                for (int y1 = 0; y1 < spriteHeight; y1++) {
+                    for (int x1 = 0; x1 < spriteWidth; x1++) {
+                        spritePixels[x1 + y1 * spriteWidth] = pixels[(x1 + x * spriteWidth) + (y1 + y * spriteHeight) * this.width];
+                    }
+                }
+                SpriteImpl sprite =  SpriteImpl.spriteFromPixels(spritePixels, spriteWidth, spriteHeight);
+                sprites[frame++] = sprite;
+            }
+        }
+    }
+
+	public SpriteSheetImpl(String path, int width, int height) {
         this.width = width;
         this.height = height;
         pixels = new int[width * height];
