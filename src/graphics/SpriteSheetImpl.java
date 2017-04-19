@@ -20,6 +20,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 	
 	
 	
+    //public static SpriteSheet PLAYER = new SpriteSheet("/spritesheets/player.png", 64, 240);
 	
 	
      public SpriteSheetImpl(SpriteSheetImpl sheet, int xc, int yc, int width, int height, int spriteWidth, int spriteHeight) {

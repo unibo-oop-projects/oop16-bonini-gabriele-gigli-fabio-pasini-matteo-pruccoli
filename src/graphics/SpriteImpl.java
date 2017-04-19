@@ -14,7 +14,8 @@ public class SpriteImpl implements Sprite {
 
     private static final int VOIDCOLOR = 0x000000;
     private static final int DIMENS = 8; // Dimesione standard di 8pixel
-                                         // (possibili modifiche future)..
+	private static final int PARTICLE_DIMENSION= 2;
+	private static final int PROJECTILE_DIMENSION= 4;
 
     // Lista delle sprite:
     public static final SpriteImpl VOID = SpriteImpl.spriteFromColor(DIMENS, DIMENS, VOIDCOLOR);
@@ -80,19 +81,19 @@ public class SpriteImpl implements Sprite {
 	public static final SpriteImpl TORCH =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 2);
     public static final AnimatedSprite TORCHFLAME1 = AnimatedSprite.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS,DIMENS, 4, 1);
     public static final AnimatedSprite TORCHFLAME2 = AnimatedSprite.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS,DIMENS, 4, 2);
-
+		//oppure public static final AnimatedSprite TORCHFLAME = new AnimatedSprite(SpriteSheetImpl.TORCHFLAME, 8, 8, 2, 15);
 	
 	//Projectile, heart e potion
-    public static final SpriteImpl PROJECTILE = SpriteImpl.spriteFromColor(4, 4, VOIDCOLOR);
+    public static final SpriteImpl PROJECTILE = SpriteImpl.spriteFromColor(PROJECTILE_DIMENSION, PROJECTILE_DIMENSION, VOIDCOLOR);
     public static final SpriteImpl HEART =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,9, DIMENS, 2, 2);
     public static final SpriteImpl POTION =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,DIMENS,DIMENS, 5, 1);
+    public static final SpriteImpl PARTICLE = new SpriteImpl(PARTICLE_DIMENSION, PARTICLE_DIMENSION, 0x7F7F7F);
+	
 	
 	//WATER
-    public static final SpriteImpl WAT = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 1);
-    public static final SpriteImpl WAT2 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 1);
-    public static final SpriteImpl WAT3 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 2, 1);
-    public static final SpriteImpl WAT4 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 3, 1);
-
+    public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(SpriteSheetImpl.WATER, 8, 8, 4, 50);
+	
+	
     public SpriteImpl(int width, int height) {
         this.width = width;
         this.height = height;
