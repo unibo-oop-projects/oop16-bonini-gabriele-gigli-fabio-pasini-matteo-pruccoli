@@ -14,13 +14,24 @@ public class SpriteSheetImpl implements SpriteSheet {
     private int[] pixels;
     private SpriteImpl[] sprites;
 
+	 ////  FAI UN COMMIT CON AGGIUNTO PLAYER IN RES e AGGIUNTO QUI
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png", 128, 128);
+	public static SpriteSheet PLAYER = new SpriteSheet("/spritesheets/player.png", 64, 240);
+    public static SpriteSheet PLAYER_DOWN = new SpriteSheet(PLAYER, 0, 0, 1, 4, 16, 16);
+    public static SpriteSheet PLAYER_UP = new SpriteSheet(PLAYER, 1, 0, 1, 4, 16, 16);
+    public static SpriteSheet PLAYER_LEFT = new SpriteSheet(PLAYER, 2, 0, 1, 4, 16, 16);
+    public static SpriteSheet PLAYER_RIGHT = new SpriteSheet(PLAYER, 3, 0, 1, 4, 16, 16);
+    public static SpriteSheet PLAYER_SWIMMING_DOWN = new SpriteSheet(PLAYER, 0, 4, 1, 4, 16, 16);
+    public static SpriteSheet PLAYER_SWIMMING_UP = new SpriteSheet(PLAYER, 1, 4, 1, 4, 16, 16);
+    public static SpriteSheet PLAYER_SWIMMING_LEFT = new SpriteSheet(PLAYER, 2, 4, 1, 4, 16, 16);
+    public static SpriteSheet PLAYER_SWIMMING_RIGHT = new SpriteSheet(PLAYER, 3, 4, 1, 4, 16, 16);
+	
 	//public static final SpriteSheetImpl TORCHFLAME = new SpriteSheetImpl(TILESET, 4, 1, 1, 2, 8, 8);
 	//public static SpriteSheetImpl WATER = new SpriteSheetImpl(TILESET, 0, 1, 4, 1, 8, 8);
 	
 	
 	
-    //public static SpriteSheet PLAYER = new SpriteSheet("/spritesheets/player.png", 64, 240);
+    
 	
 	
      public SpriteSheetImpl(SpriteSheetImpl sheet, int xc, int yc, int width, int height, int spriteWidth, int spriteHeight) {
