@@ -120,8 +120,8 @@ public void renderBodies(boolean editor) {
 }
 
 public void renderHeads(boolean editor) {
-    Sprite animationSprite = getAnimationSprite();
-    sprite = new Sprite(animationSprite, animationSprite.width, animationSprite.height / 2, 0, 0);
+    SpriteImpl animationSprite = getAnimationSprite();
+    sprite = SpriteImpl.spriteFromSprite(animationSprite, animationSprite.width, animationSprite.height/2, 0, 1);
     double light = level.getLightIntensity(position, this);
     if (light != -1) {
         if (damaged) {
@@ -137,6 +137,7 @@ public void renderHeads(boolean editor) {
         }
     }
 }
+
 
 protected boolean isSolidTile(int xa, int ya, int x, int y) {
     Tile newTile = level.getTile(new Vector2Impl(Math.floorDiv(x + xa, Tile.TILE_SIZE), Math.floorDiv(y + ya, Tile.TILE_SIZE)));

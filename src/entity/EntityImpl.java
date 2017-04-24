@@ -3,6 +3,7 @@ package entity;
 import java.awt.Rectangle;
 
 import graphics.Sprite;
+import graphics.SpriteImpl;
 import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
@@ -10,7 +11,7 @@ import util.Vector2Impl;
 
 public abstract class EntityImpl implements Entity{
   
-  protected Sprite sprite;
+  protected SpriteImpl sprite;
   protected Vector2Impl position;
   private boolean removed;
   protected Level level;
