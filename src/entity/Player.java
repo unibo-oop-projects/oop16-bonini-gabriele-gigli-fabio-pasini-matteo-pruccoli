@@ -1,8 +1,11 @@
 package entity;
 
+import java.awt.Rectangle;
+
 import entity.mob.MobImpl;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
+import graphics.SpriteImpl;
 import graphics.SpriteSheet;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
@@ -36,7 +39,7 @@ public class Player extends MobImpl {
   private int speed = 1;
   private int maxHealth;
 
-  public Player(Vector2 position, KeyBoardInput input) {
+  public Player(Vector2Impl position, KeyBoardInput input) {
       super(position, true, -1, null);
       this.input = input;
       hitboxXOffset = -4;
@@ -195,7 +198,7 @@ public class Player extends MobImpl {
       }
   }
 
-  public Sprite getAnimationSprite() {
+  public SpriteImpl getAnimationSprite() {
       return animSprite.getSprite();
   }
 

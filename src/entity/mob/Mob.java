@@ -1,17 +1,22 @@
 package entity.mob;
 
 import entity.Entity;
+import graphics.Sprite;
 import util.Vector2Impl;
 
 
 public interface Mob extends Entity {
   
+
+
   void move(Vector2Impl pos, boolean knockback);
   
   void renderBodies(boolean editor);
   
   void renderHeads(boolean editor);
  
+  Sprite getAnimationSprite();
+  
   int getRenderXOffset();
   
   int getHealth();
@@ -22,5 +27,4 @@ public interface Mob extends Entity {
   
   void setDamagedTimer(int timer);
 
-  boolean attack();
 }

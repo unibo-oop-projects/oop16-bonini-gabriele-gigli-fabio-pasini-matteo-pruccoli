@@ -3,14 +3,18 @@ package entity.mob;
 import java.util.List;
 import java.util.Random;
 
+import entity.EntityImpl;
 import entity.Player;
+import graphics.Screen;
+import graphics.ScreenImpl;
 import graphics.Sprite;
+import graphics.SpriteImpl;
 import level.Level;
 import level.tile.Tile;
 import util.Vector2;
 import util.Vector2Impl;
 
-public abstract class MobImpl implements Mob {
+public abstract class MobImpl extends EntityImpl implements Mob  {
 
   protected boolean walking = false;
   protected boolean swimming = false;
@@ -26,6 +30,7 @@ public abstract class MobImpl implements Mob {
   protected int health = 100;
   public static final Mob[] ENEMIES = new Mob[] { new Player(0xFF00FF7B, "Player"), new Enemy(0xFFFF0000, "Enemy") };
 
+  
   protected int timer;
   private int damagedTimer;
 
@@ -36,12 +41,19 @@ public abstract class MobImpl implements Mob {
   protected Direction dir = Direction.DOWN;
   
   
-  public MobImpl(Vector2 position, boolean canSwim, int levelColor, String name) {
-    super();
+  public MobImpl(Vector2Impl position, boolean canSwim, int levelColor, String name) {
+    super(position);
     this.name = name;
     this.levelColor = levelColor;
     this.canSwim = canSwim;
 }
+  
+  private void damage(final Vector2Impl pos, Mob mob){
+    mob.move(pos, true);
+    mob.setHealth(getHealth()-random.nextInt(3) + 1);
+    mob.setDamaged(true);
+    mob.setDamagedTimer(10);
+  }
   
   public void move(Vector2Impl pos, boolean knockback) {
    
@@ -69,7 +81,7 @@ public abstract class MobImpl implements Mob {
         }
     }
    
-    //se non c'è collisione con oggetti o mob, ti sposti
+    //se non c'ï¿½ collisione con oggetti o mob, ti sposti
     if (!tileCollision(pos) && mobCollision(pos, false) == null) {
         position.setX(position.getX() + pos.getX());
         position.setY(position.getY() + pos.getY());
@@ -89,12 +101,12 @@ public void update() {
 }
 
 public void renderBodies(boolean editor) {
-    Sprite animationSprite = getAnimationSprite();
-    sprite = new Sprite(animationSprite, animationSprite.width, animationSprite.height / 2, 0, 1);
+    SpriteImpl animationSprite = getAnimationSprite();
+    sprite = SpriteImpl.spriteFromSprite(animationSprite, animationSprite.width, animationSprite.height/2, 0, 1);
     double light = level.getLightIntensity(position, this);
     if (light != -1) {
         if (damaged) {
-            Screen.getScreen().render(position.getX() - (editor?renderXOffsetEditor:renderXOffset), position.getY(), sprite, light, true);
+            ScreenImpl.getScreen().render(position.getX() - (editor?renderXOffsetEditor:renderXOffset), position.getY(), sprite, light, true);
         } else {
             Screen.getScreen().render(position.getX() - (editor?renderXOffsetEditor:renderXOffset), position.getY(), sprite, light, false);
         }
@@ -127,7 +139,7 @@ public void renderHeads(boolean editor) {
 }
 
 protected boolean isSolidTile(int xa, int ya, int x, int y) {
-    Tile newTile = level.getTile(new Vector2(Math.floorDiv(x + xa, Tile.TILE_SIZE), Math.floorDiv(y + ya, Tile.TILE_SIZE)));
+    Tile newTile = level.getTile(new Vector2Impl(Math.floorDiv(x + xa, Tile.TILE_SIZE), Math.floorDiv(y + ya, Tile.TILE_SIZE)));
 
     if (newTile.isSolid() || (!canSwim && newTile.isSwimmable())) {
         return true;
@@ -136,38 +148,27 @@ protected boolean isSolidTile(int xa, int ya, int x, int y) {
     return false;
 }
 
-public abstract Sprite getAnimationSprite();
+public abstract SpriteImpl getAnimationSprite();
 
 protected boolean attack() {
     List<Mob> mobs = level.getMobs(this, 20);
 
     for (Mob e : mobs) {
-        if (dir == Direction.UP && e.position.getY() < position.getY() && position.getX() < e.getPosition().getX() + 4 && position.getX() > e.getPosition().getX() - 12) {
-            e.move(0, -3, true);
-            e.health -= random.nextInt(3) + 1;
-            e.damaged = true;
-            e.damagedTimer = 10;
+        if (dir == Direction.UP && e.getPosition().getY() < position.getY() && position.getX() < e.getPosition().getX() + 4 && position.getX() > e.getPosition().getX() - 12) {
+ 
+            damage(new Vector2Impl(0,-3),e);
             return true;
         }
-        if (dir == Direction.DOWN && e.position.getY() > position.getY() && position.getX() < e.getPosition().getX() + 12 && position.getX() > e.getPosition().getX() - 4) {
-            e.move(0, 3, true);
-            e.health -= random.nextInt(3) + 1;
-            e.damaged = true;
-            e.damagedTimer = 10;
+        if (dir == Direction.DOWN && e.getPosition().getY() > position.getY() && position.getX() < e.getPosition().getX() + 12 && position.getX() > e.getPosition().getX() - 4) {
+            damage(new Vector2Impl(0,3),e);  
             return true;
         }
-        if (dir == Direction.LEFT && e.position.getX() < position.getX() && position.getY() < e.getPosition().getY() + 5 && position.getY() > e.getPosition().getY() - 2) {
-            e.move(-3, 0, true);
-            e.health -= random.nextInt(3) + 1;
-            e.damaged = true;
-            e.damagedTimer = 10;
+        if (dir == Direction.LEFT && e.getPosition().getX() < position.getX() && position.getY() < e.getPosition().getY() + 5 && position.getY() > e.getPosition().getY() - 2) {
+            damage(new Vector2Impl(-3,0),e);
             return true;
         }
-        if (dir == Direction.RIGHT && e.position.getX() > position.getX() && position.getY() < e.getPosition().getY() + 2 && position.getY() > e.getPosition().getY() - 5) {
-            e.move(3, 0, true);
-            e.health -= random.nextInt(3) + 1;
-            e.damaged = true;
-            e.damagedTimer = 10;
+        if (dir == Direction.RIGHT && e.getPosition().getX() > position.getX() && position.getY() < e.getPosition().getY() + 2 && position.getY() > e.getPosition().getY() - 5) {
+            damage(new Vector2Impl(3,0),e);
             return true;
         }
     }
