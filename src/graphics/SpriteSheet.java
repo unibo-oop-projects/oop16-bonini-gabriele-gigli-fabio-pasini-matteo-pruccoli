@@ -4,5 +4,4 @@ public interface SpriteSheet {
 
     int[] getPixels();
 
-
 }
