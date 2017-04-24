@@ -29,6 +29,14 @@ public class Vector2Impl implements Vector2 {
     public double getY() {
         return y;
     }
+    
+    public int getXInt() {
+        return (int)x;
+    }
+
+    public int getYInt() {
+        return (int)y;
+    }
 
     public Vector2Impl add(Vector2Impl vector) {
         this.x += vector.x;
