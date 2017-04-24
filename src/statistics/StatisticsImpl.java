@@ -1,8 +1,10 @@
 package statistics;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 
 public class StatisticsImpl implements Statistics {
@@ -21,18 +23,14 @@ public class StatisticsImpl implements Statistics {
   private int second;
   private static final String strMaxScore = "Max score"; 
   private int maxScore;
+  
   private static final String PATH_STATS = "res/statistics/stats.txt";
   
   private StatisticsImpl(){
     File file = new File(PATH_STATS);
     if (file.exists()) {
       try {
-        FileReader x;
-        x = new FileReader(file);
-        BufferedReader y = new BufferedReader(x);
-        readStats(y);
-        y.close();
-        x.close();
+        readStats(file);
       } catch (IOException e) {
         // TODO Auto-generated catch block
         e.printStackTrace();
@@ -44,10 +42,39 @@ public class StatisticsImpl implements Statistics {
   }
 
   private void createFileStats(File file) {
-    
+    try {
+      BufferedWriter write = new BufferedWriter(new FileWriter(file));
+      write.write(strKill);
+      write.newLine();
+      write.write("0");
+      write.newLine();
+      write.write(strSteps);
+      write.newLine();
+      write.write("0");
+      write.newLine();
+      write.write(strProjectile);
+      write.newLine();
+      write.write("0");
+      write.newLine();
+      write.write(strTime);
+      write.newLine();
+      write.write("0");
+      write.newLine();
+      write.write("0");
+      write.newLine();
+      write.write("0");
+      write.newLine();
+      write.write(strMaxScore);
+      write.newLine();
+      write.write("0");
+      write.close();
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
   }
   
-  private void readStats(BufferedReader read) throws IOException {
+  private void readStats(File file) throws IOException {
+    BufferedReader read = new BufferedReader(new FileReader(file));
     String leggi;
     while ((leggi = read.readLine()) != null) {
         switch (leggi) {
@@ -66,6 +93,7 @@ public class StatisticsImpl implements Statistics {
           break;
         }
     }
+    read.close();
   }
   
   @Override
