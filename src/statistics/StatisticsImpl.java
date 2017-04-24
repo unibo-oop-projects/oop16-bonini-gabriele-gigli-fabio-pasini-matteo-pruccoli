@@ -12,17 +12,17 @@ public class StatisticsImpl implements Statistics {
   public static StatisticsImpl x = new StatisticsImpl();
 
   private static final String strKill = "Kills";
-  private int kill;
+  private int kill = 0;
   private static final String strSteps = "Steps";
-  private int steps;
+  private int steps = 0;
   private static final String strProjectile = "Projectile shoots";
-  private int projectile;
+  private int projectile = 0;
   private static final String strTime = "Time played";
-  private int hour;
-  private int minute;
-  private int second;
+  private int hour = 0;
+  private int minute = 0;
+  private int second = 0;
   private static final String strMaxScore = "Max score"; 
-  private int maxScore;
+  private int maxScore = 0;
   
   private static final String PATH_STATS = "res/statistics/stats.txt";
   
@@ -36,37 +36,19 @@ public class StatisticsImpl implements Statistics {
         e.printStackTrace();
       } 
     } else {
-      createFileStats(file);
+      writeFileStats(file);
     }
 
   }
 
-  private void createFileStats(File file) {
+  private  void writeFileStats(File file) {
     try {
       BufferedWriter write = new BufferedWriter(new FileWriter(file));
-      write.write(strKill);
-      write.newLine();
-      write.write("0");
-      write.newLine();
-      write.write(strSteps);
-      write.newLine();
-      write.write("0");
-      write.newLine();
-      write.write(strProjectile);
-      write.newLine();
-      write.write("0");
-      write.newLine();
-      write.write(strTime);
-      write.newLine();
-      write.write("0");
-      write.newLine();
-      write.write("0");
-      write.newLine();
-      write.write("0");
-      write.newLine();
-      write.write(strMaxScore);
-      write.newLine();
-      write.write("0");
+      write.write(strKill + System.getProperty("line.separator") + String.valueOf(kill) +  System.getProperty("line.separator"));
+      write.write(strSteps + System.getProperty("line.separator") + String.valueOf(steps) + System.getProperty("line.separator"));
+      write.write(strProjectile + System.getProperty("line.separator") + String.valueOf(projectile) + System.getProperty("line.separator"));
+      write.write(strTime + System.getProperty("line.separator") + String.valueOf(hour) + System.getProperty("line.separator") + String.valueOf(minute) + System.getProperty("line.separator") + String.valueOf(second) + System.getProperty("line.separator"));
+      write.write(strMaxScore + System.getProperty("line.separator") + String.valueOf(maxScore) + System.getProperty("line.separator"));
       write.close();
     } catch (IOException e) {
       e.printStackTrace();
@@ -157,16 +139,8 @@ public class StatisticsImpl implements Statistics {
     return this.maxScore;
   }
   
-  public void printAll() {
-    System.out.println(strKill + kill + '\n' + strSteps + steps + '\n' + strProjectile + projectile + '\n' + strTime + " " + this.hour + " " + this.minute + " " + this.second);
+  @Override
+  public void save() {
+    writeFileStats(new File(PATH_STATS));
   }
-  
-  public static void main(String[] argv) {
-    StatisticsImpl x = new StatisticsImpl();
-    x.printAll();
-    x.incrementTime(7270);
-    x.printAll();
-  }
-
-
 }

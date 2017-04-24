@@ -2,6 +2,8 @@ package statistics;
 
 public interface Statistics {
   
+  void save();
+  
   void incrementKill(int nKill);
   
   void incrementSteps(int nSteps);
@@ -21,4 +23,6 @@ public interface Statistics {
   int getProjectile();
   
   int getMaxScore();
+  
+
 }
