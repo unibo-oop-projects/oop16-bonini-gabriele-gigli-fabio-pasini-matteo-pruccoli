@@ -71,26 +71,26 @@ public class SpriteImpl implements Sprite {
     public static final SpriteImpl SANDWATERSW1 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 4, 5);
     public static final SpriteImpl SANDWATERSPRITES[] = {SANDWATERN,SANDWATERE,SANDWATERS,SANDWATERW,SANDWATERNE,SANDWATERNW,SANDWATERSE,SANDWATERSW,SANDWATERNE1,SANDWATERNW1,SANDWATERSE1,SANDWATERSW1};
 
-	//ROCK, FLOWER e TREE
-	public static final SpriteImpl ROCK = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 4, 0);
+	//Oggetti ambientali
+    public static final SpriteImpl WALL = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 7);
+    public static final SpriteImpl ROCK = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 4, 0);
     public static final SpriteImpl FLOWER = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 5, 0);
-	public static final SpriteImpl TREETRUNK = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 2);
+    public static final SpriteImpl MELON = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 6);
+    
+    public static final SpriteImpl TREETRUNK = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 2);
     public static final SpriteImpl TREETOP = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,16, 16, 3, 0);
 	
-    //TORCIA: Da modificare, animata
+    //Torcia
 	public static final SpriteImpl TORCH =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 2);
-    public static final AnimatedSprite TORCHFLAME1 = AnimatedSprite.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS,DIMENS, 4, 1);
-    public static final AnimatedSprite TORCHFLAME2 = AnimatedSprite.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS,DIMENS, 4, 2);
-		//oppure public static final AnimatedSprite TORCHFLAME = new AnimatedSprite(SpriteSheetImpl.TORCHFLAME, 8, 8, 2, 15);
+	public static final AnimatedSprite TORCHFLAME = new AnimatedSprite(SpriteSheetImpl.TORCHFLAME, 8, 8, 2, 15);
 	
-	//Projectile, heart e potion
+	//Projectile, hearts e potion
     public static final SpriteImpl PROJECTILE = SpriteImpl.spriteFromColor(PROJECTILE_DIMENSION, PROJECTILE_DIMENSION, VOIDCOLOR);
     public static final SpriteImpl HEART =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,9, DIMENS, 2, 2);
     public static final SpriteImpl POTION =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,DIMENS,DIMENS, 5, 1);
-    public static final SpriteImpl PARTICLE = new SpriteImpl(PARTICLE_DIMENSION, PARTICLE_DIMENSION, 0x7F7F7F);
+    public static final SpriteImpl PARTICLE = SpriteImpl.spriteFromColor(PARTICLE_DIMENSION, PARTICLE_DIMENSION, 0x7F7F7F);
 	
-	
-	//WATER
+	//Water
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(SpriteSheetImpl.WATER, 8, 8, 4, 50);
 	
 	

@@ -27,21 +27,12 @@ public class Game extends Canvas implements Runnable {
     private JFrame frame;
 
     private Screen screen;
-<<<<<<< HEAD
-    
+
     //immagine finale da mostrare
     private BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
     
     private int[] pixels = ((DataBufferInt)image.getRaster().getDataBuffer()).getData();
-    
-=======
 
-    // immagine finale da mostrare
-    private BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-
-    private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-
->>>>>>> featurebonini
     public Game() {
 
         Dimension size = new Dimension(width * scale, height * scale);
