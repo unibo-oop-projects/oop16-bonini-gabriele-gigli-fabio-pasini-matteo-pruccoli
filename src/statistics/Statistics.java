@@ -12,7 +12,7 @@ public interface Statistics {
   
   void incrementProjectile(int projectile);
   
-  void updateMacScore(int score);
+  void updateMaxScore(int score);
   
   int getKill();
   

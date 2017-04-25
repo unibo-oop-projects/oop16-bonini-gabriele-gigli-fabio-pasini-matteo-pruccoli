@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class StatisticsImpl implements Statistics {
 
-  public static StatisticsImpl x = new StatisticsImpl();
+  public static StatisticsImpl statistic = new StatisticsImpl();
 
   private static final String strKill = "Kills";
   private int kill = 0;
@@ -41,7 +41,7 @@ public class StatisticsImpl implements Statistics {
 
   }
 
-  private  void writeFileStats(File file) {
+  private  void writeFileStats(final File file) {
     try {
       BufferedWriter write = new BufferedWriter(new FileWriter(file));
       write.write(strKill + System.getProperty("line.separator") + String.valueOf(kill) +  System.getProperty("line.separator"));
@@ -55,7 +55,7 @@ public class StatisticsImpl implements Statistics {
     }
   }
   
-  private void readStats(File file) throws IOException {
+  private void readStats(final File file) throws IOException {
     BufferedReader read = new BufferedReader(new FileReader(file));
     String leggi;
     while ((leggi = read.readLine()) != null) {
@@ -79,35 +79,32 @@ public class StatisticsImpl implements Statistics {
   }
   
   @Override
-  public void incrementKill(int nKill) {
+  public void incrementKill(final int nKill) {
     this.kill += nKill;    
   }
 
   @Override
-  public void incrementSteps(int nSteps) {
+  public void incrementSteps(final int nSteps) {
     this.steps += nSteps;
   }
 
   @Override
-  public void incrementTime(int second) {
-    this.second += second;
-    for (; this.second > 60; this.second -=60) {
-      this.minute++;
-      if (this.minute >= 60) {
-        this.minute = 0;
-        this.hour++;
-      }
-    }
+  public void incrementTime(final int second) {
+    int min = second / 60;
+    int hour = min / 60;
+    this.second += second % 60;
+    this.minute += min % 60;
+    this.hour += hour;
   }
 
   @Override
-  public void incrementProjectile(int projectile) {
+  public void incrementProjectile(final int projectile) {
     this.projectile += projectile;
   }
 
 
   @Override
-  public void updateMacScore(int score) {
+  public void updateMaxScore(final int score) {
     if (score > this.maxScore) {
       this.maxScore = score;
     }
