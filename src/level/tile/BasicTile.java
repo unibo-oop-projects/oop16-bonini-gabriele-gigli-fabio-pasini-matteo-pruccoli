@@ -1,20 +1,21 @@
 package level.tile;
 
+import graphics.ScreenImpl;
 import graphics.Sprite;
-import util.Vector2;
+import level.Level;
 
 public class BasicTile extends TileImpl {
 
-    public BasicTile(int levelColor, Sprite sprite) {
-        super(false, false, levelColor, sprite);
+    public BasicTile(String name,int levelColor, Sprite sprite) {
+        super(name,false, false, levelColor, sprite);
     }
 
     public void update() {
 
     }
 
-    public void render(Vector2 position) {
-
+    public void render(int x, int y,Level Level) {
+        ScreenImpl.getScreen().render(x * Tile.TILE_SIZE, y * Tile.TILE_SIZE, this.sprite, 1.0,false);
     }
 
 }
