@@ -4,7 +4,6 @@ import graphics.ScreenImpl;
 import graphics.Sprite;
 import level.Level;
 import util.LightTile;
-import util.Vector2;
 import util.Vector2Impl;
 
 public class EmitterTile extends BasicTile {
@@ -12,7 +11,7 @@ public class EmitterTile extends BasicTile {
     private int lightRadius;
 
     public EmitterTile(String name,int levelColor, Sprite sprite, int lightRadius) {
-        super(levelColor, sprite);
+        super(name,levelColor, sprite);
         this.emitter = true;
         this.solid = true;
         this.lightRadius = lightRadius;
@@ -22,7 +21,7 @@ public class EmitterTile extends BasicTile {
         return lightRadius;
     }
     
-    public void render(Vector2 position,Level level){
+    public void render(int x, int y,Level level){
         LightTile l, l1;
         double maxDistance, distance, intensity;       
         maxDistance = lightRadius + (lightRadius / 2);
@@ -30,9 +29,9 @@ public class EmitterTile extends BasicTile {
             for (int i2 = -lightRadius; i2 <= lightRadius; i2++) {
                 distance = Math.abs(i) + Math.abs(i2);
                 if (distance <= maxDistance) {
-                    l = new LightTile(position.getXInt() + i2, position.getYInt() + i, (distance / maxDistance) * 0.9);
+                    l = new LightTile(x + i2, y + i, (distance / maxDistance) * 0.9);
                 } else {
-                    l = new LightTile(position.getXInt() + i2, position.getYInt() + i, 1);
+                    l = new LightTile(x + i2, y + i, 1);
                 }
                 if (LightTile.lightTiles.contains(l)) {
                     l1 = LightTile.lightTiles.get(LightTile.lightTiles.indexOf(l));
@@ -46,9 +45,8 @@ public class EmitterTile extends BasicTile {
             }
         }
         for (LightTile c : LightTile.lightTiles) {
-            ScreenImpl.getScreen().render((c.getXInt() * Tile.TILE_SIZE), (c.getYInt() * Tile.TILE_SIZE), level.getTile(new Vector2Impl(c.getX(), c.getY())).getSprite(), c.getIntensity(), false);
+            ScreenImpl.getScreen().render((c.getX() * Tile.TILE_SIZE), (c.getY() * Tile.TILE_SIZE), level.getTile(new Vector2Impl<Integer>(c.getX(), c.getY())).getSprite(c,level), c.getIntensity(), false);
         }
     }
 
 }
-

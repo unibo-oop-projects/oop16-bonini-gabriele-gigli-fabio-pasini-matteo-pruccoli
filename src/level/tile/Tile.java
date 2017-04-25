@@ -1,24 +1,30 @@
 package level.tile;
 
 import graphics.Sprite;
+import level.Level;
 import util.Vector2;
 
 public interface Tile {
 
-    int TILE_SIZE = 8;
+	int TILE_SIZE = 8;
 
-    void update();
+	void update();
 
-    void render(Vector2 position);
+	void render(int x, int y, Level level);
 
-    boolean isSolid();
+	boolean isSolid();
 
-    boolean isEmitter();
+	boolean isEmitter();
 
-    boolean isSwimmable();
+	boolean isSwimmable();
 
-    Sprite getSprite();
+	Sprite getSprite(Vector2<Integer> position, Level level);
 
-    void setSprite(Sprite sprite);
+	String getName();
 
+	void setSprite(Sprite sprite);
+
+	Sprite getSprite(Vector2<Integer> position, Level level, Tile tile, Sprite[] sprites);
+	
+	int getLevelColor();
 }

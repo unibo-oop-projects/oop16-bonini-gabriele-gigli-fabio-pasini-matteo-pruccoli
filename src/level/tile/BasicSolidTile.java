@@ -4,8 +4,9 @@ import graphics.Sprite;
 
 public class BasicSolidTile extends BasicTile {
 
-    public BasicSolidTile(int levelColor, Sprite sprite) {
-        super(levelColor, sprite);
-        this.solid=true;
+    public BasicSolidTile(String name,int levelColor, Sprite sprite) {
+        super(name,levelColor, sprite);
+        this.solid = true;
     }
+
 }
