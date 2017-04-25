@@ -1,29 +1,19 @@
 package util;
 
-public interface Vector2 {
+public interface Vector2<X extends Number> {
 
-    Vector2Impl set(double x, double y);
+	Vector2Impl<X> set(X x, X y);
 
-    double getX();
+	X getX();
 
-    double getY();
+	X getY();
 
-    Vector2Impl add(Vector2Impl vector);
+	Vector2Impl<X> setX(X x);
 
-    Vector2Impl subtract(Vector2Impl vector);
+	Vector2Impl<X> setY(X y);
 
-    Vector2Impl setX(double x);
+	double getDistanceFrom(Vector2Impl<?> v);
 
-    Vector2Impl setY(double y);
-    
-    int getXInt();
-    
-    int getYInt();
-    
-    //Calcola la distanza euclidea dal vettore passato come parametro
-    double getDistanceFrom(Vector2Impl v);
-
-    boolean equals(Object object);
-
+	boolean equals(Object object);
 
 }

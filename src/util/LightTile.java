@@ -3,7 +3,7 @@ package util;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LightTile extends Vector2Impl{
+public class LightTile extends Vector2Impl<Integer>{
 
     double intensity;
     public static List<LightTile> lightTiles = new ArrayList<>();
