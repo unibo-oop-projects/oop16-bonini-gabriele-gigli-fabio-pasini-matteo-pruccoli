@@ -36,12 +36,6 @@ public class Vector2Impl<X extends Number> implements Vector2<X> {
 		return this;
 	}
 
-	public double getDistanceFrom(Vector2Impl<?> v) {
-		double x = this.getX().doubleValue() - v.getX().doubleValue();
-		double y = this.getY().doubleValue() - v.getY().doubleValue();
-		return Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
-	}
-
 	public boolean equals(Object object) {
 		if (object instanceof Vector2Impl<?>) {
 			if (((Vector2Impl<?>) object).getX() == this.getX() && ((Vector2Impl<?>) object).getY() == this.getY()) {
