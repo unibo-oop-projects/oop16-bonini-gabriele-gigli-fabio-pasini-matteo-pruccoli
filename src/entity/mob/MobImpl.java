@@ -57,6 +57,7 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
   
   public void move(Vector2Impl pos, boolean knockback) {
    
+  //se ti muovi in diagonale, chiami move 2 volte move(x,0), move(0,y)
     if (pos.getX() != 0 && pos.getY() != 0) {
         Vector2Impl pospass =new Vector2Impl (pos.getX(),pos.getY());
         pospass.setY(0);
