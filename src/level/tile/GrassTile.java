@@ -14,8 +14,8 @@ public class GrassTile extends BasicTile {
         super(name,levelColor, sprite);
     }
 
-    public void render(int x, int y, Level level) {
-        ScreenImpl.getScreen().render(x * Tile.TILE_SIZE, y * Tile.TILE_SIZE, getSprite(new Vector2Impl<Integer>(x, y), level), 1.0, false);
+    public void render(Vector2<Integer> position, Level level) {
+        ScreenImpl.getScreen().render(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE, getSprite(new Vector2Impl<Integer>(position.getX(), position.getY()), level), 1.0, false);
     }
 
     public Sprite getSprite(Vector2<Integer> position, Level level) {

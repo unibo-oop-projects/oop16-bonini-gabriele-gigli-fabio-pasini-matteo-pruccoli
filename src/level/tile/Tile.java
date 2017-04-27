@@ -6,11 +6,9 @@ import util.Vector2;
 
 public interface Tile {
 
-	int TILE_SIZE = 8;
-
 	void update();
 
-	void render(int x, int y, Level level);
+	void render(Vector2<Integer> position, Level level);
 
 	boolean isSolid();
 
