@@ -25,6 +25,18 @@ public class SpriteSheetImpl implements SpriteSheet {
   public static SpriteSheetImpl PLAYER_SWIMMING_UP = new SpriteSheetImpl(PLAYER, 1, 4, 1, 4, 16, 16);
   public static SpriteSheetImpl PLAYER_SWIMMING_LEFT = new SpriteSheetImpl(PLAYER, 2, 4, 1, 4, 16, 16);
   public static SpriteSheetImpl PLAYER_SWIMMING_RIGHT = new SpriteSheetImpl(PLAYER, 3, 4, 1, 4, 16, 16);
+//SKIN 2
+  public static SpriteSheetImpl PLAYER2 = new SpriteSheetImpl("/spritesheets/player2.png", 64, 128);
+  public static SpriteSheetImpl PLAYER2_DOWN = new SpriteSheetImpl(PLAYER2, 0, 0, 1, 4, 16, 16);
+  public static SpriteSheetImpl PLAYER2_UP = new SpriteSheetImpl(PLAYER2, 1, 0, 1, 4, 16, 16);
+  public static SpriteSheetImpl PLAYER2_LEFT = new SpriteSheetImpl(PLAYER2, 2, 0, 1, 4, 16, 16);
+  public static SpriteSheetImpl PLAYER2_RIGHT = new SpriteSheetImpl(PLAYER2, 3, 0, 1, 4, 16, 16);
+ //ENEMY
+  public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png", 64, 64);
+  public static SpriteSheetImpl ENEMY_DOWN = new SpriteSheetImpl(ENEMY, 0, 0, 1, 4, 16, 16);
+  public static SpriteSheetImpl ENEMY_UP = new SpriteSheetImpl(ENEMY, 1, 0, 1, 4, 16, 16);
+  public static SpriteSheetImpl ENEMY_LEFT = new SpriteSheetImpl(ENEMY, 2, 0, 1, 4, 16, 16);
+  public static SpriteSheetImpl ENEMY_RIGHT = new SpriteSheetImpl(ENEMY, 3, 0, 1, 4, 16, 16);
   // player ATTACK ?
 
   public static SpriteSheetImpl TORCHFLAME = new SpriteSheetImpl(TILESET, 4, 1, 1, 2, 8, 8);
