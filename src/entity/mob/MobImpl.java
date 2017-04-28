@@ -96,7 +96,7 @@ public void update() {
         damaged = false;
     }
     if (health <= 0) {
-        remove();
+        setRemove();
     }
 }
 

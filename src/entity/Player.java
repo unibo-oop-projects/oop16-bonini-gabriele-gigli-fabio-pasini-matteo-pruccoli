@@ -206,6 +206,10 @@ public class Player extends MobImpl {
       return maxHealth;
   }
   
+  public boolean isSwimming() {
+    return this.swimming;
+  }
+
   public KeyBoardInput getInput(){
       return input;
   }

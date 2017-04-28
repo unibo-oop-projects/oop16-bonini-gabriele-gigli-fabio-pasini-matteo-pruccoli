@@ -13,29 +13,29 @@ import util.Vector2Impl;
 public abstract class EntityImpl implements Entity{
   
   protected SpriteImpl sprite;
-  protected Vector2Impl position;
+  protected Vector2Impl<Integer> position;
   private boolean removed;
   protected Level level;
   protected Rectangle hitbox;
-  /*quanto è spostato il vertce passo del rettangolo di hitbox*/
+  /*quanto è spostato il vertice alto del rettangolo di hitbox*/
   protected int hitboxXOffset;
   protected int hitboxYOffset;
   
   public EntityImpl() {
   }
   
-  public EntityImpl(final Vector2Impl position) {
-    this.position = new Vector2Impl(position);
+  public EntityImpl(final Vector2Impl<Integer> position) {
+    this.position = new Vector2Impl<Integer>(position);
   }
   
   @Override
-  public void setTemove() {
+  public void setRemove() {
     removed = true;
   }
   
   @Override
-  public Vector2 getPosition() {
-    return new Vector2Impl(this.position);
+  public Vector2Impl<Integer> getPosition() {
+    return new Vector2Impl<Integer>(this.position);
   }
  
   @Override
@@ -55,7 +55,7 @@ public abstract class EntityImpl implements Entity{
   }
   
   @Override
-  public boolean tileCollision(Vector2Impl movement) {
+  public boolean tileCollision(Vector2Impl<Integer> movement) {
     /* se x < 0 direzione ovest */
     if (movement.getX() < 0) {
       for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
@@ -94,7 +94,7 @@ public abstract class EntityImpl implements Entity{
   /*position è la posizione in cui si sposterà l'entità, la posizione va divisa per la grandezza della tile per capire
     in quale tile si troverà*/
   protected boolean isSolidTile(int positionX, int positionY) {
-    Tile newTile = level.getTile(new Vector2Impl(Math.floorDiv(positionX, Tile.TILE_SIZE), Math.floorDiv(positionY, Tile.TILE_SIZE)));
+    Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(positionX, Tile.TILE_SIZE), Math.floorDiv(positionY, Tile.TILE_SIZE)));
     return newTile.isSolid();
   }
 }

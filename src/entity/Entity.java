@@ -8,13 +8,11 @@ import util.Vector2Impl;
 public interface Entity {
   
   void update();
-  
-  void render();
 
   /*mette a true se deve essere rimosso*/
-  void setTemove();
+  void setRemove();
 
-  Vector2 getPosition();
+  Vector2Impl<Integer> getPosition();
 
   /*l'immagine da renderizzare*/
   Sprite getSprite();
@@ -25,7 +23,7 @@ public interface Entity {
   /*per inizializzare l' entità dentro quel livello*/
   void init(Level level);
 
-  boolean tileCollision(Vector2Impl movement);
+  boolean tileCollision(Vector2Impl<Integer> movement);
   
   //Mob mobCollision(int xa, int ya);
 }
