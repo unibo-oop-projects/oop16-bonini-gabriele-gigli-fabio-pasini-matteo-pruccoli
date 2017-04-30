@@ -20,7 +20,7 @@ public interface Level {
 
 	Tile getTile(Vector2<Integer> position);
 
-	int getTile2(Vector2<Integer> position, int xa, int ya);
+	int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
 
 	double getLightIntensity(Vector2<Integer> position, Mob m);
 
@@ -30,7 +30,7 @@ public interface Level {
 
 	List<Mob> getMobs(Mob e, int radius);
 
-	void render(int xScroll, int yScroll);
+	void render(Vector2<Integer> scroll);
 
 	Player getPlayer();
 

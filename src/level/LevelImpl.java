@@ -32,7 +32,7 @@ public class LevelImpl implements Level {
 	public static int maxBrightness = 210;
 	private boolean day;
 	private Player player;
-	public List<Entity> entities = new ArrayList<>();
+	public List<Mob> mobs = new ArrayList<>();
 	private List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
 	private List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
 	private int playerXOffset;
@@ -90,10 +90,10 @@ public class LevelImpl implements Level {
 			for (int i2 = 0; i2 < Mob.ENEMIES.length; i2++) {
 				if (mobsItems[i] == Mob.ENEMIES[i2].levelColor) {
 					if (Mob.ENEMIES[i2] instanceof Player) {
-						playerPos = new Vector2Impl<Integer>((i % width) * Tile.TILE_SIZE, (i / width) * Tile.TILE_SIZE);
+						playerPos = new Vector2Impl<Integer>((i % width) * TileImpl.TILE_SIZE, (i / width) * TileImpl.TILE_SIZE);
 					} else {
 						try {
-							this.add(Mob.ENEMIES[i2].getClass().getConstructor(Vector2.class).newInstance(new Vector2Impl<Integer>((i % width) * Tile.TILE_SIZE, (i / width) * Tile.TILE_SIZE)));
+							this.add(Mob.ENEMIES[i2].getClass().getConstructor(Vector2.class).newInstance(new Vector2Impl<Integer>((i % width) * TileImpl.TILE_SIZE, (i / width) * TileImpl.TILE_SIZE)));
 						} catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
 							e.printStackTrace();
 						}
@@ -137,9 +137,9 @@ public class LevelImpl implements Level {
 
 	}
 
-	public int getTile2(Vector2<Integer> position, int xa, int ya) {
-		int x = position.getX() + xa;
-		int y = position.getY() + ya;
+	public int getTile2(Vector2<Integer> position, Vector2<Integer> offset) {
+		int x = position.getX() + offset.getX();
+		int y = position.getY() + offset.getY();
 		if (x < 0 || y < 0 || x >= width || y >= height) {
 			return -1;
 		}
@@ -152,10 +152,10 @@ public class LevelImpl implements Level {
 		for (int i = 0; i < torchCoordinates.size(); i++) {
 			Vector2<Integer> l = torchCoordinates.get(i);
 			EmitterTile t = (EmitterTile) getTile(new Vector2Impl<Integer>(l.getX(), l.getY()));
-			distance = Vector2.getDistance(new Vector2Impl<Integer>(l.getX() * Tile.TILE_SIZE + Tile.TILE_SIZE / 2, l.getY() * Tile.TILE_SIZE), new Vector2Impl<Integer>(position.getX() + (m.getSprite().getWidth() / 2 - m.getRenderXOffset()), position.getY()));
+			distance = Vector2Impl.getDistance(new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2, l.getY() * TileImpl.TILE_SIZE), new Vector2Impl<Integer>(position.getX() + (m.getSprite().getWidth() / 2 - m.getRenderXOffset()), position.getY()));
 			radius = t.getLightRadius();
-			if (distance <= (radius * Tile.TILE_SIZE) + (Tile.TILE_SIZE / 2)) {
-				light = distance / ((radius * Tile.TILE_SIZE) + (Tile.TILE_SIZE / 2));
+			if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
+				light = distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2));
 			} else {
 				light = Double.MAX_VALUE;
 			}
@@ -178,8 +178,8 @@ public class LevelImpl implements Level {
 		if (time % DAY_DURATION == 0) {
 			time(fixedLuminosity);
 		}
-		for (int i = 0; i < entities.size(); i++) {
-			entities.get(i).update();
+		for (int i = 0; i < mobs.size(); i++) {
+			mobs.get(i).update();
 		}
 		
 		for (Tile t : TileImpl.getTiles()) {
@@ -212,28 +212,28 @@ public class LevelImpl implements Level {
 		e.init(this);
 		if (e instanceof Player) {
 			player = (Player) e;
-			entities.add(e);
+			mobs.add((Player)e);
 		} else {
-			entities.add(e);
+			mobs.add((Mob)e);
 		}
 	}
 
 	private void remove() {
-		for (int i = 0; i < entities.size(); i++) {
-			if (entities.get(i).isRemoved()) {
-				entities.remove(i);
+		for (int i = 0; i < mobs.size(); i++) {
+			if (mobs.get(i).isRemoved()) {
+				mobs.remove(i);
 			}
 		}
 	}
 
 	public List<Mob> getMobs(Mob e, int radius) {
 		List<Mob> result = new ArrayList<>();
-		for (int i = 0; i < entities.size(); i++) {
-			Entity entity = entities.get(i);
+		for (int i = 0; i < mobs.size(); i++) {
+			Entity entity = mobs.get(i);
 			if (entity.equals(e)) {
 				continue;
 			}
-			double distance = Vector2.getDistance(entity.getPosition(), e.getPosition());
+			double distance = Vector2Impl.getDistance(entity.getPosition(), e.getPosition());
 			if (distance <= radius && entity instanceof Mob) {
 				result.add((Mob) entity);
 			}
@@ -241,35 +241,35 @@ public class LevelImpl implements Level {
 		return result;
 	}
 
-	public void render(int xScroll, int yScroll) {
-		if (xScroll < 0 || xScroll > ((width * Tile.TILE_SIZE) - ScreenImpl.getScreen().width) || yScroll < 0 || yScroll > ((height * Tile.TILE_SIZE) - ScreenImpl.getScreen().height)) {
-			if (xScroll < 0) {
-				playerXOffset = Game.getWindowWidth() / 2 + xScroll * Game.scale;
-				xScroll = 0;
+	public void render(Vector2<Integer> scroll) {
+		if (scroll.getX() < 0 || scroll.getX() > ((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width) || scroll.getY() < 0 || scroll.getY() > ((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height)) {
+			if (scroll.getX() < 0) {
+				playerXOffset = Game.getWindowWidth() / 2 + scroll.getX() * Game.scale;
+				scroll.setX(0);
 			}
-			if (xScroll > ((width * Tile.TILE_SIZE) - ScreenImpl.getScreen().width)) {
-				playerXOffset = Game.getWindowWidth() / 2 + (xScroll - ((width * Tile.TILE_SIZE) - ScreenImpl.getScreen().width)) * Game.scale;
-				xScroll = ((width * Tile.TILE_SIZE) - ScreenImpl.getScreen().width);
+			if (scroll.getX() > ((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width)) {
+				playerXOffset = Game.getWindowWidth() / 2 + (scroll.getX() - ((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width)) * Game.scale;
+				scroll.setX(((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width));
 			}
-			if (yScroll < 0) {
-				playerYOffset = Game.getWindowHeight() / 2 + yScroll * Game.scale;
-				yScroll = 0;
+			if (scroll.getY() < 0) {
+				playerYOffset = Game.getWindowHeight() / 2 + scroll.getY() * Game.scale;
+				scroll.setY(0);
 			}
-			if (yScroll > ((height * Tile.TILE_SIZE) - ScreenImpl.getScreen().height)) {
-				playerYOffset = Game.getWindowHeight() / 2 + (yScroll - ((height * Tile.TILE_SIZE) - ScreenImpl.getScreen().height)) * Game.scale;
-				yScroll = ((height * Tile.TILE_SIZE) - ScreenImpl.getScreen().height);
+			if (scroll.getY() > ((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height)) {
+				playerYOffset = Game.getWindowHeight() / 2 + (scroll.getY() - ((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height)) * Game.scale;
+				scroll.setY(((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height));
 			}
 		} else {
 			playerXOffset = Game.getWindowWidth() / 2;
 			playerYOffset = Game.getWindowHeight() / 2;
 		}
 
-		ScreenImpl.getScreen().setOffset(xScroll, yScroll);
+		ScreenImpl.getScreen().setOffset(scroll.getX(), scroll.getY());
 
-		int x0 = xScroll / Tile.TILE_SIZE;
-		int x1 = (xScroll + ScreenImpl.getScreen().width + Tile.TILE_SIZE) / Tile.TILE_SIZE;
-		int y0 = yScroll / Tile.TILE_SIZE;
-		int y1 = (yScroll + ScreenImpl.getScreen().height + (Tile.TILE_SIZE * 3)) / Tile.TILE_SIZE;
+		int x0 = scroll.getX() / TileImpl.TILE_SIZE;
+		int x1 = (scroll.getX() + ScreenImpl.getScreen().width + TileImpl.TILE_SIZE) / TileImpl.TILE_SIZE;
+		int y0 = scroll.getY() / TileImpl.TILE_SIZE;
+		int y1 = (scroll.getY() + ScreenImpl.getScreen().height + (TileImpl.TILE_SIZE * 3)) / TileImpl.TILE_SIZE;
 
 		Tile t;
 
@@ -283,7 +283,7 @@ public class LevelImpl implements Level {
 					torchCoordinates.add(new Vector2Impl<Integer>(x, y));
 				}
 				if (!(t instanceof EmitterTile)) {
-					t.render(x, y, this);
+					t.render(new Vector2Impl<Integer>(x, y), this);
 				}
 			}
 		}
@@ -292,26 +292,26 @@ public class LevelImpl implements Level {
 			for (int x = x0 - maxRadius; x < x1 + maxRadius; x++) {
 				t = getTile(new Vector2Impl<Integer>(x, y));
 				if (t instanceof EmitterTile) {
-					t.render(x, y, this);
+					t.render(new Vector2Impl<Integer>(x, y), this);
 				}
 			}
 		}
 
-		for (int i = 0; i < entities.size(); i++) {
-			entities.get(i).renderBodies(editor);
+		for (int i = 0; i < mobs.size(); i++) {
+			mobs.get(i).renderBodies(editor);
 		}
-		for (int i = 0; i < entities.size(); i++) {
+		/*for (int i = 0; i < entities.size(); i++) {
 			entities.get(i).render();
-		}
-		for (int i = 0; i < entities.size(); i++) {
-			entities.get(i).renderHeads(editor);
+		}*/
+		for (int i = 0; i < mobs.size(); i++) {
+			mobs.get(i).renderHeads(editor);
 		}
 	
 		for (Vector2<Integer> c : treeCoordinates) {
-			ScreenImpl.getScreen().render((c.getX() * Tile.TILE_SIZE) - 4, (c.getY() * Tile.TILE_SIZE) - 16, SpriteImpl.TREETOP, 1.0, false);
+			ScreenImpl.getScreen().render((c.getX() * TileImpl.TILE_SIZE) - 4, (c.getY() * TileImpl.TILE_SIZE) - 16, SpriteImpl.TREETOP, 1.0, false);
 		}
 		for (Vector2<Integer> c : torchCoordinates) {
-			ScreenImpl.getScreen().render((c.getX() * Tile.TILE_SIZE), (c.getY() * Tile.TILE_SIZE) - 8, animSprite.getSprite(), 0.0, false);
+			ScreenImpl.getScreen().render((c.getX() * TileImpl.TILE_SIZE), (c.getY() * TileImpl.TILE_SIZE) - 8, animSprite.getSprite(), 0.0, false);
 		}
 		if (player != null && player.getInput() != null) {
 			ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());

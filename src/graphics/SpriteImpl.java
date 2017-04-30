@@ -79,6 +79,7 @@ public class SpriteImpl implements Sprite {
     
     public static final SpriteImpl TREETRUNK = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 0, 2);
     public static final SpriteImpl TREETOP = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,16, 16, 3, 0);
+	public static final SpriteImpl TREETOP2 = SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET,16, 16, 0, 8);
 	
     //Torcia
 	public static final SpriteImpl TORCH =SpriteImpl.spriteFromSpritesheet(SpriteSheetImpl.TILESET, DIMENS, DIMENS, 1, 2);
@@ -122,11 +123,15 @@ public class SpriteImpl implements Sprite {
         return s;
     }
 
-    /*
-     * public static SpriteImpl spriteFromFullSpritesheet(SpriteSheetImpl sheet,
-     * int width, int height) { SpriteImpl s = new SpriteImpl(width, height);
-     * s.setSpritesheet(sheet); return s; }
-     */
+    
+      public static SpriteImpl spriteFromFullSpritesheet(SpriteSheetImpl sheet,int width, int height) 
+	  { 
+	  SpriteImpl s = new SpriteImpl(width, height);
+      s.setSpritesheet(sheet); 
+	  return s; 
+	  
+	  }
+     
 
     public static SpriteImpl spriteFromSprite(SpriteImpl sprite, int width, int height, int x, int y) {
         SpriteImpl s = new SpriteImpl(width, height);
