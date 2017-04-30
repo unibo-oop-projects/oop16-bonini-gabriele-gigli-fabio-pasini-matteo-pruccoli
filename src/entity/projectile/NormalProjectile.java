@@ -11,7 +11,13 @@ import util.Vector2;
 public class NormalProjectile extends Projectile{
 
     public static final int FIRE_RATE = 10;
-
+    
+    
+ // DA CORREGGERE:  Vector2 generico, tile collision, mob collision
+    
+    
+    
+    
     public NormalProjectile(double x, double y, double dir) {
         super(x, y, dir);
         range = 200;

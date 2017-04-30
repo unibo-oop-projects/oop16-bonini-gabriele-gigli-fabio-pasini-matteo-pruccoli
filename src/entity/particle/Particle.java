@@ -19,6 +19,11 @@ public class Particle extends EntityImpl implements Entity {
     protected double x, y, z;
     protected double xa, ya, za;
     private Random random = new Random();
+    
+    /* DA CORREGGERE: Vector2 è generico
+     *                tilecollision
+     *                remove()
+     */
 
     public Particle(Vector2 position, int life) {
         this.position = position;

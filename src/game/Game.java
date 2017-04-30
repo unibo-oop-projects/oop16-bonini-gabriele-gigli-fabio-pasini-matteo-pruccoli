@@ -13,6 +13,7 @@ import graphics.*;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
 import level.Level;
+import level.LevelImpl;
 import menu.menu.MenuImpl;
 import util.Vector2Impl;
 
@@ -55,7 +56,7 @@ public class Game extends Canvas implements Runnable {
 
         frame = new JFrame();
         screen = ScreenImpl.getScreen();
-        level = Level.LEVEL;
+        level = LevelImpl.LEVEL;
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
         player = new Player(playerPos, keyboard);

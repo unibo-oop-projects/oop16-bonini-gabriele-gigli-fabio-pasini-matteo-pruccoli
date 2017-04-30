@@ -6,6 +6,7 @@ import graphics.Sprite;
 import graphics.SpriteImpl;
 import level.Level;
 import level.tile.Tile;
+import level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -94,7 +95,7 @@ public abstract class EntityImpl implements Entity{
   /*position è la posizione in cui si sposterà l'entità, la posizione va divisa per la grandezza della tile per capire
     in quale tile si troverà*/
   protected boolean isSolidTile(int positionX, int positionY) {
-    Tile newTile = level.getTile(new Vector2Impl(Math.floorDiv(positionX, Tile.TILE_SIZE), Math.floorDiv(positionY, Tile.TILE_SIZE)));
+    Tile newTile = level.getTile(new Vector2Impl(Math.floorDiv(positionX, TileImpl.TILE_SIZE), Math.floorDiv(positionY, TileImpl.TILE_SIZE)));
     return newTile.isSolid();
   }
 }

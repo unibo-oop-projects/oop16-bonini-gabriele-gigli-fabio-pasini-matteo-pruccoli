@@ -7,6 +7,7 @@ import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
 import graphics.SpriteSheet;
+import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
@@ -17,22 +18,22 @@ public class Player extends MobImpl {
 
   private KeyBoardInputImpl input;
   private MouseInputImpl mouse;
-  private static final AnimatedSprite DOWN = new AnimatedSprite(SpriteSheet.PLAYER_DOWN, 16, 16, 4, 5);
-  private static final AnimatedSprite UP = new AnimatedSprite(SpriteSheet.PLAYER_UP, 16, 16, 4, 5);
-  private static final AnimatedSprite LEFT = new AnimatedSprite(SpriteSheet.PLAYER_LEFT, 16, 16, 4, 5);
-  private static final AnimatedSprite RIGHT = new AnimatedSprite(SpriteSheet.PLAYER_RIGHT, 16, 16, 4, 5);
-  private static final AnimatedSprite SWIMMING_DOWN = new AnimatedSprite(SpriteSheet.PLAYER_SWIMMING_DOWN, 16, 16, 4, 15);
-  private static final AnimatedSprite SWIMMING_UP = new AnimatedSprite(SpriteSheet.PLAYER_SWIMMING_UP, 16, 16, 4, 15);
-  private static final AnimatedSprite SWIMMING_LEFT = new AnimatedSprite(SpriteSheet.PLAYER_SWIMMING_LEFT, 16, 16, 4, 15);
-  private static final AnimatedSprite SWIMMING_RIGHT = new AnimatedSprite(SpriteSheet.PLAYER_SWIMMING_RIGHT, 16, 16, 4, 15);
-  private static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(SpriteSheet.PLAYER_ATTACK_DOWN, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_UP = new AnimatedSprite(SpriteSheet.PLAYER_ATTACK_UP, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(SpriteSheet.PLAYER_ATTACK_LEFT, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(SpriteSheet.PLAYER_ATTACK_RIGHT, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(SpriteSheet.PLAYER_ATTACK_MOVING_DOWN, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(SpriteSheet.PLAYER_ATTACK_MOVING_UP, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(SpriteSheet.PLAYER_ATTACK_MOVING_LEFT, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(SpriteSheet.PLAYER_ATTACK_MOVING_RIGHT, 16, 16, 4, 10);
+  private static final AnimatedSprite DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_DOWN, 16, 16, 4, 5);
+  private static final AnimatedSprite UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_UP, 16, 16, 4, 5);
+  private static final AnimatedSprite LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_LEFT, 16, 16, 4, 5);
+  private static final AnimatedSprite RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_RIGHT, 16, 16, 4, 5);
+  private static final AnimatedSprite SWIMMING_DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_SWIMMING_DOWN, 16, 16, 4, 15);
+  private static final AnimatedSprite SWIMMING_UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_SWIMMING_UP, 16, 16, 4, 15);
+  private static final AnimatedSprite SWIMMING_LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_SWIMMING_LEFT, 16, 16, 4, 15);
+  private static final AnimatedSprite SWIMMING_RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_SWIMMING_RIGHT, 16, 16, 4, 15);
+  /*private static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_DOWN, 16, 16, 3, 10);
+  private static final AnimatedSprite ATTACK_UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_UP, 16, 16, 3, 10);
+  private static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_LEFT, 16, 16, 3, 10);
+  private static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_RIGHT, 16, 16, 3, 10);
+  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_DOWN, 16, 16, 4, 10);
+  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_UP, 16, 16, 4, 10);
+  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_LEFT, 16, 16, 4, 10);
+  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_RIGHT, 16, 16, 4, 10); */
 
   private AnimatedSprite animSprite = DOWN;
   private int fireRate = 0;
@@ -73,7 +74,7 @@ public class Player extends MobImpl {
 
       if (input != null) {
 
-          if (input.isPressedSpace() && timer <= 0) {
+         /* if (input.isPressedSpace() && timer <= 0) {
               attacking = true;
               timer = 60;
               if (dir == Direction.UP && !walking) {
@@ -88,7 +89,7 @@ public class Player extends MobImpl {
               if (dir == Direction.RIGHT && !walking) {
                   animSprite = ATTACK_RIGHT;
               }
-              attack();
+              attack(); */       // NON ATTACCA PER ORA RAVVICINATO
           }
 
           if (walking || swimming || attacking) {
@@ -127,7 +128,7 @@ public class Player extends MobImpl {
                   animSprite = SWIMMING_UP;
               }
               if (attacking) {
-                  animSprite = ATTACK_MOVING_UP;
+                 // animSprite = ATTACK_MOVING_UP;
               }
               pos.setY(pos.getY()-speed);
           } else
@@ -137,7 +138,7 @@ public class Player extends MobImpl {
                       animSprite = SWIMMING_DOWN;
                   }
                   if (attacking) {
-                      animSprite = ATTACK_MOVING_DOWN;
+                      //animSprite = ATTACK_MOVING_DOWN;
                   }
                   pos.setY(pos.getY()+speed);
               }
@@ -147,7 +148,7 @@ public class Player extends MobImpl {
                   animSprite = SWIMMING_LEFT;
               }
               if (attacking) {
-                  animSprite = ATTACK_MOVING_LEFT;
+                 // animSprite = ATTACK_MOVING_LEFT;
               }
               pos.setX(pos.getX()-speed);
               
@@ -158,7 +159,7 @@ public class Player extends MobImpl {
                       animSprite = SWIMMING_RIGHT;
                   }
                   if (attacking) {
-                      animSprite = ATTACK_MOVING_RIGHT;
+                    //  animSprite = ATTACK_MOVING_RIGHT;
                   }
                   pos.setX(pos.getX()+speed);
               }
