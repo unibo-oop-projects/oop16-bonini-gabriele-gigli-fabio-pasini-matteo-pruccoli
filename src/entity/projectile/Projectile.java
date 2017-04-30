@@ -2,6 +2,9 @@ package entity.projectile;
 
 import java.util.Random;
 
+import entity.Entity;
+import entity.EntityImpl;
+
 public abstract class Projectile extends EntityImpl implements Entity {
     protected final double xOrigin, yOrigin;
     protected double angle;

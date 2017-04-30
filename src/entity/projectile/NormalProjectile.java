@@ -2,6 +2,12 @@ package entity.projectile;
 
 import java.awt.Rectangle;
 
+import entity.mob.MobImpl;
+import entity.particle.Particle;
+import graphics.ScreenImpl;
+import graphics.SpriteImpl;
+import util.Vector2;
+
 public class NormalProjectile extends Projectile{
 
     public static final int FIRE_RATE = 10;
@@ -47,7 +53,7 @@ public class NormalProjectile extends Projectile{
     }
 
     public void render() {
-        ScreenImpl.getScreen().render((int) x, (int) y, this.sprite, 1.0, false);
+        ScreenImpl.getScreen().render((int) x, (int) y, (SpriteImpl) this.sprite, 1.0, false);
     }
 
 }

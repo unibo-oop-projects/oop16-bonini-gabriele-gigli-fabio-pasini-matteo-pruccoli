@@ -3,6 +3,12 @@ package entity.particle;
 import java.awt.Rectangle;
 import java.util.Random;
 
+import entity.Entity;
+import entity.EntityImpl;
+import graphics.ScreenImpl;
+import graphics.SpriteImpl;
+import util.Vector2;
+
 public class Particle extends EntityImpl implements Entity {
 
     private SpriteImpl sprite;
@@ -68,6 +74,6 @@ public class Particle extends EntityImpl implements Entity {
     }
 
     public void render() {
-        Screen.getScreen().render((int) x, (int) y - (int) z, sprite, 1.0,false);
+        ScreenImpl.getScreen().render((int) x, (int) y - (int) z, sprite, 1.0,false);
     }
 }
