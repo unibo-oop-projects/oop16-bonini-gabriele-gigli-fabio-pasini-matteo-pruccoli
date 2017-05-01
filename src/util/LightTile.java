@@ -8,8 +8,8 @@ public class LightTile extends Vector2Impl<Integer>{
     double intensity;
     public static List<LightTile> lightTiles = new ArrayList<>();
 
-    public LightTile(int x, int y, double intensity) {
-        super(x, y);
+    public LightTile(final Vector2<Integer> position,final double intensity) {
+        super(position);
         this.intensity = intensity;
     }
 
@@ -17,7 +17,7 @@ public class LightTile extends Vector2Impl<Integer>{
         return intensity;
     }
 
-    public void setIntensity(double intensity) {
+    public void setIntensity(final double intensity) {
         this.intensity = intensity;
     }
 

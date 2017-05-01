@@ -1,99 +1,106 @@
 package graphics;
-/**
- * Implementazione di Screen,e void render
- *
- */
 
 import game.Game;
-import level.Level;
+import level.LevelImpl;
 import util.Color;
+import util.Vector2;
+import util.Vector2Impl;
 
 public class ScreenImpl implements Screen {
 
-    public final int width;
-    public final int height;
-    private int[] pixels;
-    private int xOffset; // da sistemare con Vector??
-    private int yOffset;
+	private final Vector2<Integer> dimension;
+	private int[] pixels;
+	private int[] originalPixels;
+	private Vector2<Integer> offset = new Vector2Impl<Integer>(0,0);
+	private static final Screen SINGLETON = new ScreenImpl(Game.getDimension());
 
-    private static final int BACKCOLOR = 0xFFFF00FF;
-    private static final int WHITECOLOR = 0xFFFFFF;
+	private ScreenImpl(final Vector2<Integer> dimension) {
+		this.dimension = dimension;
+		pixels = new int[dimension.getX() * dimension.getY()];
+		originalPixels = new int[dimension.getX() * dimension.getY()];
+	}
 
-    private static final ScreenImpl SINGLETON = new ScreenImpl(Game.width, Game.height);
+	public static Screen getScreen() {
+		return SINGLETON;
+	}
 
-    private ScreenImpl(int width, int height) {
-        this.width = width;
-        this.height = height;
-        pixels = new int[width * height];
-    }
+	public void render(final Vector2<Integer> position,final Sprite sprite,final double intensity,final boolean damaged) {
+		Vector2<Integer> pos = new Vector2Impl<>(position);
+		pos.set(position.getX()-offset.getX(),position.getY()-offset.getY());
+		Vector2<Integer>p=new Vector2Impl<>(0,0);
+		for (int y = 0; y < sprite.getDimension().getY(); y++) {
+			p.setY(y+pos.getY());
+			for (int x = 0; x < sprite.getDimension().getX(); x++) {
+				p.setX(x+pos.getX());
+				if (p.getX() < -sprite.getDimension().getX() || p.getX() >= dimension.getX() || p.getY() < 0 || p.getY() >= dimension.getY()) {
+					break;
+				}
+				if (p.getX() < 0) {
+					p.setX(0);
+				}
+				if (p.getY() < 0) {
+					p.setY(0);
+				}
+				int col = sprite.getPixels()[x + y * sprite.getDimension().getX()];
+				if (col != 0xFFFF00FF) {
+					originalPixels[p.getX() + p.getY() * dimension.getX()] = col;
+					if (!damaged) {
+						col = Color.alphaBlending(col, LevelImpl.brightness, intensity);
+					} else {
+						col = 0xFFFFFF;
+					}
+					pixels[p.getX() + p.getY() * dimension.getX()] = col;
+				}
+			}
+		}
+	}
 
-    // Lo screen singleton è privato, e si accede solo chiamando getScreen();
-    public static ScreenImpl getScreen() {
-        return SINGLETON;
-    }
+	public void renderHud(final int health,final int maxHealth) {
+		for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
+			for (int y = 0; y < SpriteImpl.HEART.getDimension().getY(); y++) {
+				for (int x = 0; x < SpriteImpl.HEART.getDimension().getX(); x++) {
+					int col = SpriteImpl.HEART.getPixels()[x + y * SpriteImpl.HEART.getDimension().getX()];
+					if (col != 0xFFFF00FF)
+						pixels[x + y * dimension.getX() + (dimension.getX() * 5 + 5 + (10 * i))] = col;
+				}
+			}
+		}
+	}
 
-    // Render dell'immagine , con intensità e colore bianco(colpito) in caso di
-    // danneggiamento Mob
-    public void render(int xp, int yp, SpriteImpl sprite, double intensity, boolean damaged) {
-        xp -= xOffset;
-        yp -= yOffset;
-        for (int y = 0; y < sprite.height; y++) {
-            int ya = y + yp;
-            for (int x = 0; x < sprite.width; x++) {
-                int xa = x + xp;
-                if (xa < -sprite.width || xa >= width || ya < 0 || ya >= height) {
-                    break;
-                }
-                if (xa < 0) {
-                    xa = 0;
-                }
-                if (ya < 0) {
-                    ya = 0;
-                }
-                int col = sprite.getPixels()[x + y * sprite.width];
-                if (col != BACKCOLOR) {
-                    if (!damaged) {
-                        col = Color.alphaBlending(col, 10, intensity); // 10 =
-                                                                       // LEVEL
-                                                                       // BRIGHTNESS
-                                                                       // (mancante)
-                    } else {
-                        col = WHITECOLOR;// Caso in cui è danneggiato, bianco.
-                    }
-                    pixels[xa + ya * width] = col;
-                }
-            }
-        }
-    }
+	public void renderFont(final Vector2<Integer> position,final Sprite character,final int color) {
+		Vector2<Integer>p=new Vector2Impl<>(0,0);
+		for (int y = 0; y < character.getDimension().getY(); y++) {
+			p.setY(y+position.getY());
+			for (int x = 0; x < character.getDimension().getX(); x++) {
+				p.setX(x+position.getX());
+				if (p.getX() < 0 || p.getX() >= dimension.getX() || p.getY() < 0 || p.getY() >= dimension.getY()) {
+					break;
+				}
+				int col = character.getPixels()[x + y * character.getDimension().getX()];
+				if (col != 0xFFFF00FF)
+					pixels[p.getX() + p.getY() * dimension.getX()] = color;
+			}
+		}
+	}
 
-    // Render dell'Hud(heads-up display), cioè dell'Health(vita player)
-    // finisciii
-    public void renderHud(int health, int maxHealth) {
-        for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
-            for (int y = 0; y < SpriteImpl.HEART.height; y++) {
-                for (int x = 0; x < SpriteImpl.HEART.width; x++) {
-                    int col = SpriteImpl.HEART.getPixels()[x + y * SpriteImpl.HEART.width];
-                    if (col != BACKCOLOR)
-                        pixels[x + y * width + (width * 5 + 5 + (10 * i))] = col;
-                }
-            }
-        }
-    }
+	public void setOffset(final Vector2<Integer> offset) {
+		this.offset.set(offset);
+	}
 
-    @Override
-    public void setOffset(int xOffset, int yOffset) {
-        this.xOffset = xOffset;
-        this.yOffset = yOffset;
-    }
+	public int[] getPixels() {
+		return pixels;
+	}
 
-    @Override
-    public int[] getPixels() {
-        return pixels;
-    }
+	public int[] getOriginalPixels() {
+		return originalPixels;
+	}
 
-    @Override
-    public void setPixels(int i, int color) {
-        pixels[i] = color;
-    }
+	public void setPixels(final int i,final int color) {
+		pixels[i] = color;
+	}
+	
+	public Vector2<Integer> getDimension(){
+		return new Vector2Impl<Integer>(dimension);
+	}
 
 }

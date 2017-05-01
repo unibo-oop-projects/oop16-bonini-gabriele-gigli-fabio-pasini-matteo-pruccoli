@@ -1,31 +1,28 @@
 package entity;
 
+import entity.mob.Mob;
 import graphics.Sprite;
 import level.Level;
 import util.Vector2;
-import util.Vector2Impl;
 
 public interface Entity {
-  
-  void update();
-  
-  void render();
 
-  /*mette a true se deve essere rimosso*/
-  void setTemove();
+	void update();
 
-  Vector2 getPosition();
+	void render();
 
-  /*l'immagine da renderizzare*/
-  Sprite getSprite();
+	void remove();
 
-  /*true se l' entità è da cancellare*/
-  boolean isRemoved();
+	Vector2<Integer> getPosition();
 
-  /*per inizializzare l' entità dentro quel livello*/
-  void init(Level level);
+	Sprite getSprite();
 
-  boolean tileCollision(Vector2Impl movement);
-  
-  //Mob mobCollision(int xa, int ya);
+	boolean isRemoved();
+
+	void init(Level level);
+
+	boolean tileCollision(Vector2<Integer> movement);
+
+	Mob mobCollision(Vector2<Integer> movement, boolean projectile);
+
 }

@@ -1,6 +1,5 @@
 package level.tile;
 
-import graphics.Screen;
 import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -10,21 +9,21 @@ import util.Vector2Impl;
 
 public class GrassTile extends BasicTile {
 
-    public GrassTile(String name,int levelColor, Sprite sprite) {
+    public GrassTile(final String name,final int levelColor,final Sprite sprite) {
         super(name,levelColor, sprite);
     }
 
-    public void render(Vector2<Integer> position, Level level) {
-        ScreenImpl.getScreen().render(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE, getSprite(new Vector2Impl<Integer>(position.getX(), position.getY()), level), 1.0, false);
+    public void render(final Vector2<Integer> position,final Level level) {
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE), getSprite(position, level), 1.0, false);
     }
 
-    public Sprite getSprite(Vector2<Integer> position, Level level) {
+    public Sprite getSprite(final Vector2<Integer> position,final Level level) {
         sprite = getSprite(position, level, TileImpl.WATER, SpriteImpl.GRASSWATERSPRITES);
         if (sprite == null) {
             sprite = getSprite(position, level, TileImpl.SAND, SpriteImpl.GRASSSANDSPRITES);
             if (sprite == null) {
                 if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
-                    sprite = SpriteImpl.GRASS;
+                    sprite = SpriteImpl.GRASS1;
                     return sprite;
                 }
                 if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {

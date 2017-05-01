@@ -1,7 +1,13 @@
 package graphics;
 
-public interface SpriteSheet {
+import util.Vector2;
 
-    int[] getPixels();
+public interface Spritesheet {
+
+	int[] getPixels();
+
+	SpriteImpl[] getSprites();
+
+	Vector2<Integer> getDimension();
 
 }
