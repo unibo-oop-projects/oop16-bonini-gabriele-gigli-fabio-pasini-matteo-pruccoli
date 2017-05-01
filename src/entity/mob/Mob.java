@@ -2,14 +2,14 @@ package entity.mob;
 
 import entity.Entity;
 import graphics.Sprite;
-import util.Vector2Impl;
+import util.Vector2;
 
 
 public interface Mob extends Entity {
   
 
 
-  void move(Vector2Impl pos, boolean knockback);
+  void move(Vector2<Integer> pos, boolean knockback);
   
   void renderBodies(boolean editor);
   

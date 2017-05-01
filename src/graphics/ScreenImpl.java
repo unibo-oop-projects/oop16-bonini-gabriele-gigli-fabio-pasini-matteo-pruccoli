@@ -19,7 +19,7 @@ public class ScreenImpl implements Screen {
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
 
-    private static final ScreenImpl SINGLETON = new ScreenImpl(Game.width, Game.height);
+    private static final ScreenImpl SINGLETON = new ScreenImpl(Game.WIDTH, Game.HEIGHT);
 
     private ScreenImpl(int width, int height) {
         this.width = width;

@@ -40,12 +40,12 @@ public class Player extends MobImpl {
   private int speed = 1;
   private int maxHealth;
 
-  public Player(Vector2Impl position, KeyBoardInputImpl input) {
+  public Player(Vector2<Integer> position, KeyBoardInputImpl input) {
       super(position, true, -1, null);
       this.input = input;
       hitboxXOffset = -4;
       hitboxYOffset = -1;
-      hitbox = new Rectangle(position.getIntX() + hitboxXOffset, position.getY() + hitboxYOffset, 8, 8);
+      hitbox = new Rectangle(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset, 8, 8);
       sprite = animSprite.getSprite();
       renderXOffset = sprite.width / 2;
       renderXOffsetEditor = sprite.width / 4;
@@ -53,7 +53,7 @@ public class Player extends MobImpl {
   }
 
   public Player(int levelColor, String name) {
-      super(new Vector2Impl(), true, levelColor, name);
+      super(new Vector2Impl<Integer>(0,0), true, levelColor, name);
       hitboxXOffset = -4;
       hitboxYOffset = -1;
       hitbox = new Rectangle(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset, 8, 8);
@@ -120,7 +120,7 @@ public class Player extends MobImpl {
 
           int xa = 0;
           int ya = 0;
-          Vector2Impl pos = new Vector2Impl(0,0);
+          Vector2Impl<Integer> pos = new Vector2Impl<>(0,0);
 
           if (input.isPressedUp()) {
               animSprite = UP;
@@ -174,11 +174,11 @@ public class Player extends MobImpl {
 
           }
 
-          clear();
-          updateShooting();
+          //clear();
+         // updateShooting();
       }
-  }
-
+  
+/*
   private void clear() {
       for (int i = 0; i < level.getProjectiles().size(); i++) {
           Projectile p = level.getProjectiles().get(i);
@@ -198,7 +198,7 @@ public class Player extends MobImpl {
           fireRate = NormalProjectile.FIRE_RATE;
       }
   }
-
+*/
   public SpriteImpl getAnimationSprite() {
       return animSprite.getSprite();
   }

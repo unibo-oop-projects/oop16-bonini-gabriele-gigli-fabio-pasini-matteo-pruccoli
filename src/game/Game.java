@@ -15,6 +15,7 @@ import input.mouseInput.MouseInputImpl;
 import level.Level;
 import level.LevelImpl;
 import menu.menu.MenuImpl;
+import util.Vector2;
 import util.Vector2Impl;
 
 import java.awt.image.DataBufferInt;
@@ -24,38 +25,35 @@ public class Game extends Canvas implements Runnable {
     * 
     */
     private static final long serialVersionUID = 1L;
-    public static int width = 300;
-    public static int height = width / 16 * 9;
-    public static int scale = 3;
+    public static int WIDTH = 300;
+    public static int HEIGHT = WIDTH / 16 * 9;
+    public static int SCALE = 3;
 
     private Thread thread;
     private boolean running = false;
 
     private JFrame frame;
 
-    private Screen screen;
+    
     
     //immagine finale da mostrare
     private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
     private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-    private static Level level;
+    private static LevelImpl level;
     private static Player player;
-    private static Vector2Impl playerPos;
+    private static Vector2Impl<Integer> playerPos;
     private static KeyBoardInputImpl keyboard;
-    private MenuImpl menu;
     //private GUI gui;
-    private static boolean enabled = true;
     BufferStrategy bs;
     MouseInputImpl mouse;
 
   
     public Game() {
 
-        Dimension size = new Dimension(width * scale, height * scale);
+        Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
         setPreferredSize(size);
 
         frame = new JFrame();
-        screen = ScreenImpl.getScreen();
         level = LevelImpl.LEVEL;
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
@@ -92,7 +90,7 @@ public class Game extends Canvas implements Runnable {
         int updates = 0;
         
         requestFocus();
-        setMenu(new MenuImpl());
+      
 
         while (running) {
             boolean limitFps = false;
@@ -101,21 +99,16 @@ public class Game extends Canvas implements Runnable {
             lastTime = now;
 
             while (delta >= 1) {
-              if (!enabled) {
-                gui.update();
-            } else{
-                update();
+              
+         
+               update();
               updates++;
               delta--;
               limitFps = false;
-                  }
+                  
             }
             
             if (!limitFps) {
-              if (!enabled) {
-                  gui.render();
-              } else
-                  render();
               frames++;
           }
 
@@ -131,41 +124,21 @@ public class Game extends Canvas implements Runnable {
     }
 
     public static int getWindowWidth() {
-      return width * scale;
+      return WIDTH * SCALE;
   }
 
   public static int getWindowHeight() {
-      return height * scale;
+      return HEIGHT * SCALE;
   }
 
   
     public void update() {
-      if (menu != null && enabled) {
-        menu.update();
-    } else {
+     
         level.update(-1);
-    }
-    if (enabled == false) {
-        frame.setEnabled(false);
-        if (gui == null) {
-            gui = new GUI();
-        }
-        if (!gui.isVisible()) {
-            gui.setVisible(true);
-        }
-    } else {
-        frame.setEnabled(true);
-        if (menu != null) {
-            keyboard.reset();
-        }
-        if (gui != null) {
-            gui = null;
-        }
         requestFocus();
         ScreenImpl.getScreen().setOffset(0, 0);
     }
-    }
-
+    
     public void render() {
 
       BufferStrategy bs = getBufferStrategy();
@@ -174,16 +147,13 @@ public class Game extends Canvas implements Runnable {
           createBufferStrategy(3);
           return;
       }
-
+      Vector2Impl<Integer> v = new Vector2Impl<>(0,0);
       double xScroll = player.getPosition().getX() - ScreenImpl.getScreen().width / 2;
       double yScroll = player.getPosition().getY() - ScreenImpl.getScreen().height / 2;
-      if (menu != null) {
-
-          menu.render();
-
-      } else {
-          level.render((int) xScroll, (int) yScroll);
-      }
+      v.set((int)xScroll, (int)yScroll);
+     
+          level.render(v);
+     
 
       for (int i = 0; i < pixels.length; i++) {
           pixels[i] = ScreenImpl.getScreen().getPixels()[i];
@@ -201,19 +171,9 @@ public class Game extends Canvas implements Runnable {
 
     }
 
-        public void setMenu(MenuImpl menu) {
-            this.menu = menu;
-            if (menu != null)
-            menu.init(this, keyboard);
-        }
-
-      public static void setEnable(boolean enabled) {
-        Game.enabled = enabled;
-       }
-
-    public static void addPlayer(Vector2Impl position) {
-    playerPos = position;
-    }
+    public static void addPlayer(Vector2<Integer> position) {
+      playerPos = (Vector2Impl<Integer>) position;
+  }
   
     public static void main(String[] args) {
         Game game = new Game();

@@ -14,7 +14,7 @@ public interface Entity {
   /*mette a true se deve essere rimosso*/
   void setTemove();
 
-  Vector2 getPosition();
+  Vector2<Integer> getPosition();
 
   /*l'immagine da renderizzare*/
   Sprite getSprite();
@@ -25,7 +25,7 @@ public interface Entity {
   /*per inizializzare l' entità dentro quel livello*/
   void init(Level level);
 
-  boolean tileCollision(Vector2Impl movement);
+  boolean tileCollision(Vector2<Integer> movement);
   
   //Mob mobCollision(int xa, int ya);
 }
