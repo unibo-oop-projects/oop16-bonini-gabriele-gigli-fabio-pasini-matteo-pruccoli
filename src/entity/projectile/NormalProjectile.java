@@ -7,6 +7,7 @@ import entity.particle.Particle;
 import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import util.Vector2;
+import util.Vector2Impl;
 
 public class NormalProjectile extends Projectile{
 
@@ -28,9 +29,9 @@ public class NormalProjectile extends Projectile{
     public void update() {
         if (tileCollision((int) (nx), (int) (ny))) {
             for (int i = 0; i < 50; i++) {
-                level.add(new Particle(new Vector2((int) x, (int) y), 44));
+                level.add(new Particle(new Vector2Impl((int) x, (int) y), 44));
             }
-            remove();
+            setRemove();
         }
         MobImpl mob = mobCollision((int) nx, (int) ny, true);
         if (mob != null) {
@@ -38,7 +39,7 @@ public class NormalProjectile extends Projectile{
             mob.setDamaged(true);
             mob.setDamagedTimer(10);
             mob.move(nx > 0 ? 3 : -3, ny > 0 ? 3 : -3, true);
-            remove();
+            setRemove();
         }
         move();
         hitbox.setLocation((int) x + hitboxXOffset, (int) y + hitboxYOffset);
@@ -47,8 +48,8 @@ public class NormalProjectile extends Projectile{
     protected void move() {
         x += nx;
         y += ny;
-        if (Vector2.getDistance(new Vector2((int) xOrigin, (int) yOrigin), new Vector2((int) x, (int) y)) > range) {
-            remove();
+        if (Vector2.getDistance(new Vector2Impl((int) xOrigin, (int) yOrigin), new Vector2((int) x, (int) y)) > range) {
+            setRemove();
         }
     }
 
