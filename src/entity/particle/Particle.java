@@ -8,6 +8,7 @@ import entity.EntityImpl;
 import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import util.Vector2;
+import util.Vector2Impl;
 
 public class Particle extends EntityImpl implements Entity {
 
@@ -25,7 +26,7 @@ public class Particle extends EntityImpl implements Entity {
      *                remove()
      */
 
-    public Particle(Vector2 position, int life) {
+    public Particle(Vector2Impl position, int life) {
         this.position = position;
         x = position.getX();
         y = position.getY();
@@ -45,7 +46,7 @@ public class Particle extends EntityImpl implements Entity {
             time = 0;
         }
         if (time > life) {
-            remove();
+            setRemove();
         }
 
         za -= 0.1;
