@@ -244,19 +244,19 @@ public class LevelImpl implements Level {
 	public void render(Vector2<Integer> scroll) {
 		if (scroll.getX() < 0 || scroll.getX() > ((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width) || scroll.getY() < 0 || scroll.getY() > ((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height)) {
 			if (scroll.getX() < 0) {
-				playerXOffset = Game.getWindowWidth() / 2 + scroll.getX() * Game.scale;
+				playerXOffset = Game.getWindowWidth() / 2 + scroll.getX() * Game.SCALE;
 				scroll.setX(0);
 			}
 			if (scroll.getX() > ((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width)) {
-				playerXOffset = Game.getWindowWidth() / 2 + (scroll.getX() - ((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width)) * Game.scale;
+				playerXOffset = Game.getWindowWidth() / 2 + (scroll.getX() - ((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width)) * Game.SCALE;
 				scroll.setX(((width * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().width));
 			}
 			if (scroll.getY() < 0) {
-				playerYOffset = Game.getWindowHeight() / 2 + scroll.getY() * Game.scale;
+				playerYOffset = Game.getWindowHeight() / 2 + scroll.getY() * Game.SCALE;
 				scroll.setY(0);
 			}
 			if (scroll.getY() > ((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height)) {
-				playerYOffset = Game.getWindowHeight() / 2 + (scroll.getY() - ((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height)) * Game.scale;
+				playerYOffset = Game.getWindowHeight() / 2 + (scroll.getY() - ((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height)) * Game.SCALE;
 				scroll.setY(((height * TileImpl.TILE_SIZE) - ScreenImpl.getScreen().height));
 			}
 		} else {

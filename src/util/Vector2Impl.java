@@ -4,20 +4,15 @@ public class Vector2Impl<X extends Number> implements Vector2<X> {
 
 	private X x, y;
 
-<<<<<<< HEAD
 	public static double getDistance(Vector2Impl<?> v, Vector2Impl<?> v1) {
 	    double x = v.getX().doubleValue() - v1.getX().doubleValue();
 	    double y = v.getY().doubleValue() - v1.getY().doubleValue();
 	    return Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
 	}
 	
-	 public Vector2Impl(Vector2Impl<X> vector) {
-		set(vector.x, vector.y);
-=======
-	public Vector2Impl(Vector2<X> vector) {
-		set(vector.getX(), vector.getY());
->>>>>>> 7e5304a83a3a7954342d6d7ce1ec027517b25f4f
-	}
+	 public Vector2Impl(Vector2<X> vector) {
+	   set(vector.getX(), vector.getY());
+	 }
 
 	public Vector2Impl(X x, X y) {
 		set(x, y);
@@ -61,4 +56,5 @@ public class Vector2Impl<X extends Number> implements Vector2<X> {
 		}
 		return false;
 	}
+
 }

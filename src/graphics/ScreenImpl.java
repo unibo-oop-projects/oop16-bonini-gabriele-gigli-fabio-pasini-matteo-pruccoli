@@ -6,6 +6,7 @@ package graphics;
 
 import game.Game;
 import level.Level;
+import level.LevelImpl;
 import util.Color;
 
 public class ScreenImpl implements Screen {
@@ -19,7 +20,7 @@ public class ScreenImpl implements Screen {
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
 
-    private static final ScreenImpl SINGLETON = new ScreenImpl(Game.width, Game.height);
+    private static final ScreenImpl SINGLETON = new ScreenImpl(Game.WIDTH, Game.HEIGHT);
 
     private ScreenImpl(int width, int height) {
         this.width = width;
@@ -37,11 +38,11 @@ public class ScreenImpl implements Screen {
     public void render(int xp, int yp, SpriteImpl sprite, double intensity, boolean damaged) {
         xp -= xOffset;
         yp -= yOffset;
-        for (int y = 0; y < sprite.height; y++) {
+        for (int y = 0; y < sprite.getHeight(); y++) {
             int ya = y + yp;
-            for (int x = 0; x < sprite.width; x++) {
+            for (int x = 0; x < sprite.getWidth(); x++) {
                 int xa = x + xp;
-                if (xa < -sprite.width || xa >= width || ya < 0 || ya >= height) {
+                if (xa < -sprite.getWidth() || xa >= width || ya < 0 || ya >= height) {
                     break;
                 }
                 if (xa < 0) {
@@ -50,13 +51,10 @@ public class ScreenImpl implements Screen {
                 if (ya < 0) {
                     ya = 0;
                 }
-                int col = sprite.getPixels()[x + y * sprite.width];
+                int col = sprite.getPixels()[x + y * sprite.getWidth()];
                 if (col != BACKCOLOR) {
                     if (!damaged) {
-                        col = Color.alphaBlending(col, 10, intensity); // 10 =
-                                                                       // LEVEL
-                                                                       // BRIGHTNESS
-                                                                       // (mancante)
+                        col = Color.alphaBlending(col, LevelImpl.brightness, intensity); 
                     } else {
                         col = WHITECOLOR;// Caso in cui è danneggiato, bianco.
                     }
@@ -67,12 +65,11 @@ public class ScreenImpl implements Screen {
     }
 
     // Render dell'Hud(heads-up display), cioè dell'Health(vita player)
-    // finisciii
     public void renderHud(int health, int maxHealth) {
         for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
-            for (int y = 0; y < SpriteImpl.HEART.height; y++) {
-                for (int x = 0; x < SpriteImpl.HEART.width; x++) {
-                    int col = SpriteImpl.HEART.getPixels()[x + y * SpriteImpl.HEART.width];
+            for (int y = 0; y < SpriteImpl.HEART.getHeight(); y++) {
+                for (int x = 0; x < SpriteImpl.HEART.getWidth(); x++) {
+                    int col = SpriteImpl.HEART.getPixels()[x + y * SpriteImpl.HEART.getWidth()];
                     if (col != BACKCOLOR)
                         pixels[x + y * width + (width * 5 + 5 + (10 * i))] = col;
                 }

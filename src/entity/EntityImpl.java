@@ -1,7 +1,10 @@
 package entity;
 
 import java.awt.Rectangle;
+import java.util.List;
 
+import entity.mob.Mob;
+import entity.mob.MobImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
 import level.Level;
@@ -11,10 +14,10 @@ import util.Vector2;
 import util.Vector2Impl;
 
 
-public abstract class EntityImpl implements Entity{
+public abstract class EntityImpl implements Entity {
   
   protected SpriteImpl sprite;
-  protected Vector2Impl<Integer> position;
+  protected Vector2<Integer> position;
   private boolean removed;
   protected Level level;
   protected Rectangle hitbox;
@@ -24,8 +27,8 @@ public abstract class EntityImpl implements Entity{
   
   public EntityImpl() {
   }
-  
-  public EntityImpl(final Vector2Impl<Integer> position) {
+
+  public EntityImpl(final Vector2<Integer> position) {
     this.position = new Vector2Impl<Integer>(position);
   }
   
@@ -35,7 +38,7 @@ public abstract class EntityImpl implements Entity{
   }
   
   @Override
-  public Vector2Impl<Integer> getPosition() {
+  public Vector2<Integer> getPosition() {
     return new Vector2Impl<Integer>(this.position);
   }
  
@@ -56,7 +59,7 @@ public abstract class EntityImpl implements Entity{
   }
   
   @Override
-  public boolean tileCollision(Vector2Impl<Integer> movement) {
+  public boolean tileCollision(Vector2<Integer> movement) {
     /* se x < 0 direzione ovest */
     if (movement.getX() < 0) {
       for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
@@ -97,5 +100,53 @@ public abstract class EntityImpl implements Entity{
   protected boolean isSolidTile(int positionX, int positionY) {
     Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(positionX, TileImpl.TILE_SIZE), Math.floorDiv(positionY, TileImpl.TILE_SIZE)));
     return newTile.isSolid();
+  }
+  
+  @Override
+  public Mob mobCollision(final Vector2<Integer> movement, final boolean projectile) {
+
+    List<MobImpl> mobs = null;
+    if (projectile) {
+      mobs = level.getMobsProjectile((Projectile) this, 20);
+    } else {
+      mobs = level.getMobs((MobImpl) this, 20);
+    }
+    
+    Rectangle nextHitbox = new Rectangle((int) hitbox.getMinX() + movement.getX(), (int) hitbox.getMinY() + movement.getY(), hitbox.width, hitbox.height);
+
+    for (MobImpl e : mobs) {
+      if (movement.getX() < 0) {
+        if (nextHitbox.intersectsLine(e.hitbox.getMaxX(), e.hitbox.getMinY(), e.hitbox.getMaxX(), e.hitbox.getMaxY())) {
+          return e;
+        }
+      }
+      if (movement.getX() > 0) {
+        if (nextHitbox.intersectsLine(e.hitbox.getMinX(), e.hitbox.getMinY(), e.hitbox.getMinX(), e.hitbox.getMaxY())) {
+          return e;
+        }
+      }
+      if (movement.getY() > 0) {
+        if (nextHitbox.intersectsLine(e.hitbox.getMinX(), e.hitbox.getMinY(), e.hitbox.getMaxX(), e.hitbox.getMinY())) {
+          return e;
+        }
+      }
+      if (movement.getY() < 0) {
+        if (nextHitbox.intersectsLine(e.hitbox.getMinX(), e.hitbox.getMaxY(), e.hitbox.getMaxX(), e.hitbox.getMaxY())) {
+          return e;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  protected boolean isSolidTile(final Vector2<Integer> position, final Vector2<Integer> movement) {
+    Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE), Math.floorDiv(position.getY() + movement.getY(), TileImpl.TILE_SIZE)));
+
+    if (newTile.isSolid()) {
+      return true;
+    }
+
+    return false;
   }
 }
