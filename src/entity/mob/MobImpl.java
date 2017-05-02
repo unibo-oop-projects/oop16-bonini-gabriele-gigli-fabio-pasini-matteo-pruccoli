@@ -1,16 +1,12 @@
 package entity.mob;
 
-import java.util.List;
-import java.util.Random;
-
 import entity.EntityImpl;
 import entity.Player;
 import entity.mob.enemy.Enemy;
-import graphics.Screen;
 import graphics.ScreenImpl;
-import graphics.Sprite;
 import graphics.SpriteImpl;
-import level.Level;
+import java.util.List;
+import java.util.Random;
 import level.tile.Tile;
 import level.tile.TileImpl;
 import util.Vector2;
@@ -58,38 +54,35 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
   }
   
   public void move(Vector2<Integer> pos, boolean knockback) {
-   
-  //se ti muovi in diagonale, chiami move 2 volte move(x,0), move(0,y)
+
+    // se ti muovi in diagonale, chiami move 2 volte move(x,0), move(0,y)
     if (pos.getX() != 0 && pos.getY() != 0) {
-        Vector2Impl<Integer> pospass =new Vector2Impl<> (pos.getX(),pos.getY());
-        pospass.setY(0);
-        move(pos, false);
-        pospass.set(0, pos.getY());
-        move(pospass, false);
-        return;
+      move(new Vector2Impl<Integer>(pos.getX(), 0), false);
+      move(new Vector2Impl<Integer>(0, pos.getY()), false);
+      return;
     }
 
     if (!knockback) {
-        if (pos.getX() > 0) {
-            dir = Direction.RIGHT;
-        }
-        if (pos.getX() < 0) {
-            dir = Direction.LEFT;
-        }
-        if (pos.getY() > 0) {
-            dir = Direction.DOWN;
-        }
-        if (pos.getY() < 0) {
-            dir = Direction.UP;
-        }
+      if (pos.getX() > 0) {
+        dir = Direction.RIGHT;
+      }
+      if (pos.getX() < 0) {
+        dir = Direction.LEFT;
+      }
+      if (pos.getY() > 0) {
+        dir = Direction.DOWN;
+      }
+      if (pos.getY() < 0) {
+        dir = Direction.UP;
+      }
     }
-   
-    //se non c'� collisione con oggetti o mob, ti sposti
+
+    // se non c'� collisione con oggetti o mob, ti sposti
     if (!tileCollision(pos) && mobCollision(pos, false) == null) {
-        position.setX(position.getX() + pos.getX());
-        position.setY(position.getY() + pos.getY());
+      position.setX(position.getX() + pos.getX());
+      position.setY(position.getY() + pos.getY());
     }
-}
+  }
 
 public void update() {
     time++;

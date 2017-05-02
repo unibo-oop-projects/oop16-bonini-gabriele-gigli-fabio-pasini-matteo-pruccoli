@@ -47,8 +47,8 @@ public class Player extends MobImpl {
       hitboxYOffset = -1;
       hitbox = new Rectangle(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset, 8, 8);
       sprite = animSprite.getSprite();
-      renderXOffset = sprite.width / 2;
-      renderXOffsetEditor = sprite.width / 4;
+      renderXOffset = sprite.getWidth() / 2;
+      renderXOffsetEditor = sprite.getWidth() / 4;
       maxHealth = health;
   }
 
@@ -58,14 +58,14 @@ public class Player extends MobImpl {
       hitboxYOffset = -1;
       hitbox = new Rectangle(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset, 8, 8);
       sprite = animSprite.getSprite();
-      renderXOffset = sprite.width / 2;
-      renderXOffsetEditor = sprite.width / 4;
+      renderXOffset = sprite.getWidth() / 2;
+      renderXOffsetEditor = sprite.getWidth() / 4;
       maxHealth = health;
   }
 
   public void update() {
 
-      if (level.getTile(position.tileCoordinate(0, 0)).isSwimmable()) {
+    if (level.getTile(tileCoordinate(position,new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
           swimming = true;
           animSprite = SWIMMING_DOWN;
       } else {
@@ -118,8 +118,6 @@ public class Player extends MobImpl {
               fireRate--;
           }
 
-          int xa = 0;
-          int ya = 0;
           Vector2Impl<Integer> pos = new Vector2Impl<>(0,0);
 
           if (input.isPressedUp()) {
@@ -215,10 +213,5 @@ public class Player extends MobImpl {
       return input;
   }
 
-  @Override
-  public void render() {
-    // TODO Auto-generated method stub
-    
-  }
 
 }
