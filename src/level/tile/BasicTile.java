@@ -2,12 +2,12 @@ package level.tile;
 
 import graphics.ScreenImpl;
 import graphics.Sprite;
-import level.Level;
 import util.Vector2;
+import util.Vector2Impl;
 
 public class BasicTile extends TileImpl {
 
-    public BasicTile(String name,int levelColor, Sprite sprite) {
+    public BasicTile(final String name,final int levelColor,final Sprite sprite) {
         super(name,false, false, levelColor, sprite);
     }
 
@@ -15,8 +15,8 @@ public class BasicTile extends TileImpl {
 
     }
 
-    public void render(Vector2<Integer> position,Level Level) {
-        ScreenImpl.getScreen().render(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE, this.sprite, 1.0,false);
+    public void render(final Vector2<Integer> position,final level.Level Level) {
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE), this.sprite, 1.0,false);
     }
 
 }
