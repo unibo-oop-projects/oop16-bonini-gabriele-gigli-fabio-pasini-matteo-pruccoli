@@ -11,7 +11,7 @@ public class AnimatedSprite extends SpriteImpl {
     private int length;
     private int count;
 
-    public AnimatedSprite(final Vector2<Integer> dimension,final int length,final int rate,final Spritesheet sheet) {
+    public AnimatedSprite(final Vector2<Integer> dimension,final int length,final int rate,final SpriteSheet sheet) {
         super(dimension);
         this.sheet=sheet;
         this.length = length;

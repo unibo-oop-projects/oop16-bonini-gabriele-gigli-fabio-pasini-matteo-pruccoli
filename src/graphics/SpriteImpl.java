@@ -10,10 +10,9 @@ public class SpriteImpl implements Sprite {
 	protected SpriteSheet sheet;
 
   private static final int VOIDCOLOR = 0x000000;
-  private static final int DIMENS = 8; // Dimesione standard di 8pixel
-  private static final int PARTICLE_DIMENSION = 2;   //DA CORREGGERE O TOGLIERE
-  private static final int PROJECTILE_DIMENSION = 4;
-  
+  //private static final int DIMENS = 8; // Dimesione standard di 8pixel
+  //private static final int PARTICLE_DIMENSION = 2;   //DA CORREGGERE O TOGLIERE
+  //private static final int PROJECTILE_DIMENSION = 4;
   
 	public static final Sprite VOID = SpriteImpl.spriteFromColor(new Vector2Impl<Integer>(8, 8), VOIDCOLOR);
 	public static final Sprite GRASS1 = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(0, 0), SpriteSheetImpl.TILESET);
@@ -149,4 +148,5 @@ public class SpriteImpl implements Sprite {
 	public Vector2<Integer> getDimension() {
 		return new Vector2Impl<Integer>(dimension);
 	}
+
 }

@@ -95,7 +95,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 						spritePixels[x1 + y1 * spriteDimension.getX()] = pixels[(x1 + x * spriteDimension.getX()) + (y1 + y * spriteDimension.getY()) * this.dimension.getX()];
 					}
 				}
-				SpriteImpl sprite = SpriteImpl.SpriteFromPixels(spriteDimension, spritePixels);
+				SpriteImpl sprite = SpriteImpl.spriteFromPixels(spriteDimension, spritePixels);
 				sprites[frame++] = sprite;
 			}
 		}

@@ -17,20 +17,12 @@ public class ScreenImpl implements Screen {
    private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
 
-<<<<<<< HEAD
-  private ScreenImpl(final Vector2<Integer> dimension) {
-		this.dimension = dimension;
-		pixels = new int[dimension.getX() * dimension.getY()];
-		originalPixels = new int[dimension.getX() * dimension.getY()];
-	}
-=======
 	
 	private ScreenImpl(final Vector2<Integer> dimension) {
 		this.dimension = dimension;
 		pixels = new int[dimension.getX() * dimension.getY()];
 		originalPixels = new int[dimension.getX() * dimension.getY()];
 	}
->>>>>>> featurebonini
 
 	public static Screen getScreen() {
 		return SINGLETON;

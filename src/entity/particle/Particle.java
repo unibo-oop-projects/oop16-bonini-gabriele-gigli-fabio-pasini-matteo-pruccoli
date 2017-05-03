@@ -19,15 +19,9 @@ public class Particle extends EntityImpl {
 	private int life;
 	private int time = 0;
 
-<<<<<<< HEAD
 	private Vector3<Double> position;
 	private Vector3<Double> movement;
 	private Random random = new Random();
-=======
-	private Vector3<Double> position;
-	private Vector3<Double> movement;
-	private Random random = new Random();
->>>>>>> featurebonini
 
 	public Particle(final Vector2<Integer> position, final int life) {
 		this.position = new Vector3Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue(), random.nextFloat() + 2.0);
