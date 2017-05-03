@@ -39,7 +39,7 @@ public class Game extends Canvas implements Runnable {
     //immagine finale da mostrare
     private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
     private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-    private static LevelImpl level;
+    private static Level level;
     private static Player player;
     private static Vector2Impl<Integer> playerPos;
     private static KeyBoardInputImpl keyboard;
@@ -136,23 +136,21 @@ public class Game extends Canvas implements Runnable {
      
         level.update(-1);
         requestFocus();
-        ScreenImpl.getScreen().setOffset(0, 0);
+        ScreenImpl.getScreen().setOffset(new Vector2Impl<Integer>(0, 0));
     }
     
     public void render() {
 
       BufferStrategy bs = getBufferStrategy();
       if (bs == null) {
-          requestFocus();
-          createBufferStrategy(3);
-          return;
+        requestFocus();
+        createBufferStrategy(3);
+        return;
       }
-      Vector2Impl<Integer> v = new Vector2Impl<>(0,0);
-      double xScroll = player.getPosition().getX() - ScreenImpl.getScreen().width / 2;
-      double yScroll = player.getPosition().getY() - ScreenImpl.getScreen().height / 2;
-      v.set((int)xScroll, (int)yScroll);
+      
+      Vector2<Integer> scroll = new Vector2Impl<>(player.getPosition().getX() - ScreenImpl.getScreen().getDimension().getX() / 2,player.getPosition().getY() - ScreenImpl.getScreen().getDimension().getY() / 2);
      
-          level.render(v);
+          level.render(scroll);
      
 
       for (int i = 0; i < pixels.length; i++) {

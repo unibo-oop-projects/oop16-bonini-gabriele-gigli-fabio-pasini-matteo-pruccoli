@@ -18,50 +18,48 @@ public class Player extends MobImpl {
 
   private KeyBoardInputImpl input;
   private MouseInputImpl mouse;
-  private static final AnimatedSprite DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_DOWN, 16, 16, 4, 5);
-  private static final AnimatedSprite UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_UP, 16, 16, 4, 5);
-  private static final AnimatedSprite LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_LEFT, 16, 16, 4, 5);
-  private static final AnimatedSprite RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_RIGHT, 16, 16, 4, 5);
-  private static final AnimatedSprite SWIMMING_DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_SWIMMING_DOWN, 16, 16, 4, 15);
-  private static final AnimatedSprite SWIMMING_UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_SWIMMING_UP, 16, 16, 4, 15);
-  private static final AnimatedSprite SWIMMING_LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_SWIMMING_LEFT, 16, 16, 4, 15);
-  private static final AnimatedSprite SWIMMING_RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_SWIMMING_RIGHT, 16, 16, 4, 15);
-  /*private static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_DOWN, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_UP, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_LEFT, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_RIGHT, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_DOWN, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_UP, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_LEFT, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_RIGHT, 16, 16, 4, 10); */
+  public static final AnimatedSprite DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_DOWN);
+  private static final AnimatedSprite UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_UP);
+  private static final AnimatedSprite LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_LEFT);
+  private static final AnimatedSprite RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_RIGHT);
+  private static final AnimatedSprite SWIMMING_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 15, SpriteSheetImpl.PLAYER_SWIMMING_DOWN);
+  private static final AnimatedSprite SWIMMING_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 15, SpriteSheetImpl.PLAYER_SWIMMING_UP);
+  private static final AnimatedSprite SWIMMING_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 15, SpriteSheetImpl.PLAYER_SWIMMING_LEFT);
+  private static final AnimatedSprite SWIMMING_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 15, SpriteSheetImpl.PLAYER_SWIMMING_RIGHT);
+  private static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_DOWN);
+  private static final AnimatedSprite ATTACK_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_UP);
+  private static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_LEFT);
+  private static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_RIGHT);
+  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_DOWN);
+  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_UP);
+  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_LEFT);
+  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_RIGHT);
 
   private AnimatedSprite animSprite = DOWN;
   private int fireRate = 0;
   private int speed = 1;
   private int maxHealth;
 
-  public Player(Vector2<Integer> position, KeyBoardInputImpl input) {
-      super(position, true, -1, null);
-      this.input = input;
-      hitboxXOffset = -4;
-      hitboxYOffset = -1;
-      hitbox = new Rectangle(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset, 8, 8);
-      sprite = animSprite.getSprite();
-      renderXOffset = sprite.getWidth() / 2;
-      renderXOffsetEditor = sprite.getWidth() / 4;
-      maxHealth = health;
-  }
+  public Player(final Vector2<Integer> position,final KeyBoardInputImpl input) {
+    super(position, true, -1, null);
+    this.input = input;
+    hitboxOffset.set(-4,-1);
+    hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 8, 8);
+    sprite = animSprite.getSprite();
+    renderXOffset = sprite.getDimension().getX() / 2;
+    renderXOffsetEditor = sprite.getDimension().getX() / 4;
+    maxHealth = health;
+}
 
-  public Player(int levelColor, String name) {
-      super(new Vector2Impl<Integer>(0,0), true, levelColor, name);
-      hitboxXOffset = -4;
-      hitboxYOffset = -1;
-      hitbox = new Rectangle(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset, 8, 8);
-      sprite = animSprite.getSprite();
-      renderXOffset = sprite.getWidth() / 2;
-      renderXOffsetEditor = sprite.getWidth() / 4;
-      maxHealth = health;
-  }
+public Player(final int levelColor,final String name) {
+    super(new Vector2Impl<Integer>(0,0), true, levelColor, name);
+    hitboxOffset.set(-4,-1);
+    hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 8, 8);
+    sprite = animSprite.getSprite();
+    renderXOffset = sprite.getDimension().getX() / 2;
+    renderXOffsetEditor = sprite.getDimension().getX() / 4;
+    maxHealth = health;
+}
 
   public void update() {
 
@@ -162,7 +160,7 @@ public class Player extends MobImpl {
                   pos.setX(pos.getX()+speed);
               }
           super.update();
-          hitbox.setLocation(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset);
+          hitbox.setLocation(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY());
 
           if (pos.getX() != 0 || pos.getY() != 0) {
               move(pos, false);

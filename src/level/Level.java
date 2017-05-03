@@ -4,7 +4,7 @@ import java.util.List;
 
 import entity.Entity;
 import entity.mob.MobImpl;
-import entity.mob.Player;
+import entity.Player;
 import entity.projectile.Projectile;
 import level.tile.Tile;
 import util.Vector2;

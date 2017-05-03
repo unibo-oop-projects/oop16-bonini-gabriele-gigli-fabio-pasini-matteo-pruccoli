@@ -16,14 +16,13 @@ import util.Vector2Impl;
 
 public abstract class EntityImpl implements Entity {
   
-  protected SpriteImpl sprite;
+  protected Sprite sprite;
   protected Vector2<Integer> position;
   private boolean removed;
   protected Level level;
   protected Rectangle hitbox;
   /*quanto è spostato il vertice alto del rettangolo di hitbox*/
-  protected int hitboxXOffset;
-  protected int hitboxYOffset;
+  protected Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
   
   public EntityImpl() {
   }

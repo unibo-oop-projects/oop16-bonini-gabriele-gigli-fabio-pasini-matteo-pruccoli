@@ -9,10 +9,10 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import entity.Entity;
-import entity.items.ItemImpl;
+//import entity.items.ItemImpl;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
-import entity.mob.Player;
+import entity.Player;
 import entity.particle.Particle;
 import entity.projectile.Projectile;
 import game.Game;
@@ -37,7 +37,7 @@ public class LevelImpl implements Level {
 	private boolean day;
 	private Player player;
 	public List<MobImpl> mobs = new ArrayList<>();
-	public List<ItemImpl> items = new ArrayList<>();
+	//public List<ItemImpl> items = new ArrayList<>();
 	private List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
 	private List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
 	private List<Projectile> projectiles = new ArrayList<>();
@@ -98,7 +98,7 @@ public class LevelImpl implements Level {
 						}
 					}
 				}
-			}
+			}/*
 			for (int i2 = 0; i2 < ItemImpl.ITEMS.length; i2++) {
 				if (mobsItems[i] == ItemImpl.ITEMS[i2].levelColor) {
 					try {
@@ -107,7 +107,7 @@ public class LevelImpl implements Level {
 						e.printStackTrace();
 					}
 				}
-			}
+			}*/
 		}
 	}
 
@@ -189,9 +189,9 @@ public class LevelImpl implements Level {
 		for (int i = 0; i < mobs.size(); i++) {
 			mobs.get(i).update();
 		}
-		for (int i = 0; i < items.size(); i++) {
+		/*for (int i = 0; i < items.size(); i++) {
 			items.get(i).update();
-		}
+		}*/
 		for (int i = 0; i < projectiles.size(); i++) {
 			projectiles.get(i).update();
 		}
@@ -237,7 +237,7 @@ public class LevelImpl implements Level {
 			}
 			mobs.add((MobImpl) e);
 		} else {
-			items.add((ItemImpl) e);
+			//items.add((ItemImpl) e);
 		}
 	}
 
@@ -247,11 +247,11 @@ public class LevelImpl implements Level {
 				mobs.remove(i);
 			}
 		}
-		for (int i = 0; i < items.size(); i++) {
+		/*for (int i = 0; i < items.size(); i++) {
 			if (items.get(i).isRemoved()) {
 				items.remove(i);
 			}
-		}
+		}*/
 		for (int i = 0; i < projectiles.size(); i++) {
 			if (projectiles.get(i).isRemoved()) {
 				projectiles.remove(i);
@@ -353,9 +353,9 @@ public class LevelImpl implements Level {
 		for (int i = 0; i < particles.size(); i++) {
 			particles.get(i).render();
 		}
-		for (int i = 0; i < items.size(); i++) {
+		/*for (int i = 0; i < items.size(); i++) {
 			items.get(i).render();
-		}
+		}*/
 		for (int i = 0; i < mobs.size(); i++) {
 			mobs.get(i).renderBodies(editor);
 		}
