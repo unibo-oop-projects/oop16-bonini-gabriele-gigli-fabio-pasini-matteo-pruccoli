@@ -21,19 +21,20 @@ import util.Vector2;
 import util.Vector2Impl;
 
 public class Enemy extends MobImpl{
-  public static final AnimatedSprite DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_DOWN, 16, 16, 4, 5);
-  private static final AnimatedSprite UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_UP, 16, 16, 4, 5);
-  private static final AnimatedSprite LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_LEFT, 16, 16, 4, 5);
-  private static final AnimatedSprite RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_RIGHT, 16, 16, 4, 5);
-  /*private static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_DOWN, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_UP, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_LEFT, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_RIGHT, 16, 16, 3, 10);
-  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_DOWN, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_UP, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_LEFT, 16, 16, 4, 10);
-  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(SpriteSheetImpl.PLAYER_ATTACK_MOVING_RIGHT, 16, 16, 4, 10);
-  */
+  //sprite provvisorie
+  public static final AnimatedSprite DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_DOWN);
+  private static final AnimatedSprite UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_UP);
+  private static final AnimatedSprite LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_LEFT);
+  private static final AnimatedSprite RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_RIGHT);
+  private static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_DOWN);
+  private static final AnimatedSprite ATTACK_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_UP);
+  private static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_LEFT);
+  private static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_RIGHT);
+  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_DOWN);
+  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_UP);
+  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_LEFT);
+  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_RIGHT);
+  
   private AnimatedSprite enemySprite = null;
   private int speed = 1;
   private static final int HEIGHT_HITBOX = 6;
@@ -48,8 +49,8 @@ public class Enemy extends MobImpl{
                                 this.HEIGHT_HITBOX, this.HEIGHT_HITBOX);
     super.sprite = enemySprite.getSprite();
     //per spostare dal centro altrimenti si incastrerebbe nelle tile
-    super.renderXOffset = sprite.getWidth() / 4;
-    super.renderXOffsetEditor = sprite.getWidth() / 4;
+    super.renderXOffset = sprite.getDimension().getX() / 4;
+    super.renderXOffsetEditor = sprite.getDimension().getX() / 4;
   }
 
   //serve per creare una lista di enemy possibili
@@ -59,8 +60,8 @@ public class Enemy extends MobImpl{
     hitboxYOffset = 0;
     hitbox = new Rectangle(position.getX() + hitboxXOffset, position.getY() + hitboxYOffset, 6, 6);
     sprite = enemySprite.getSprite();
-    renderXOffset = sprite.getWidth() / 4;
-    renderXOffsetEditor = sprite.getWidth() / 4;
+    renderXOffset = sprite.getDimension().getX() / 4;
+    renderXOffsetEditor = sprite.getDimension().getX() / 4;
   }
   
   @Override

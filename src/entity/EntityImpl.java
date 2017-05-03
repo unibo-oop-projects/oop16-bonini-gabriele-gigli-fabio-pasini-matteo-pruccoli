@@ -5,6 +5,7 @@ import java.util.List;
 
 import entity.mob.Mob;
 import entity.mob.MobImpl;
+import entity.projectile.Projectile;
 import graphics.Sprite;
 import graphics.SpriteImpl;
 import level.Level;
