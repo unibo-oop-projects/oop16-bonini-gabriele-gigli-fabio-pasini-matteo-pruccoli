@@ -1,13 +1,23 @@
 package graphics;
 
+import util.Vector2;
+
 public interface Screen {
 
-    void render(int xp, int yp, SpriteImpl sprite, double intensity, boolean damaged);
+	void render(Vector2<Integer> position, Sprite sprite, double intensity, boolean damaged);
 
-    void setOffset(int xOffset, int yOffset);
+	void renderHud(int health, int maxHealth);
 
-    int[] getPixels();
+	void renderFont(Vector2<Integer> position, Sprite character, int color);
 
-    void setPixels(int i, int color);
+	void setOffset(Vector2<Integer> offset);
+
+	int[] getPixels();
+
+	int[] getOriginalPixels();
+
+	void setPixels(int i, int color);
+
+	Vector2<Integer> getDimension();
 
 }

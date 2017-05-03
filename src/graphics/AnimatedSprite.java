@@ -1,9 +1,7 @@
 package graphics;
 
-/**
- * Implementazione della classe estesa AnimatedSprite
- *
- */
+import util.Vector2;
+
 public class AnimatedSprite extends SpriteImpl {
 
     private int frame = 0;
@@ -13,9 +11,9 @@ public class AnimatedSprite extends SpriteImpl {
     private int length;
     private int count;
 
-    public AnimatedSprite(SpriteSheetImpl sheet, int width, int height, int length, int rate) {
-        super(width, height);
-        this.sheet = sheet;
+    public AnimatedSprite(final Vector2<Integer> dimension,final int length,final int rate,final Spritesheet sheet) {
+        super(dimension);
+        this.sheet=sheet;
         this.length = length;
         this.rate = rate;
         sprite = sheet.getSprites()[0];
@@ -37,24 +35,24 @@ public class AnimatedSprite extends SpriteImpl {
     public SpriteImpl getSprite() {
         return sprite;
     }
-
+    
     public int getCount() {
         return count;
     }
-
     public void resetCount() {
-        count = 0;
+        count=0;
     }
 
-    public void setFrameRate(int frames) {
+    public void setFrameRate(final int frames) {
         rate = frames;
     }
-
+    
     public int getFrame() {
         return frame;
     }
 
-    public void setFrame(int index) {
+    public void setFrame(final int index) {
         sprite = sheet.getSprites()[index];
     }
+
 }
