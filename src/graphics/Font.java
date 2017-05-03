@@ -13,7 +13,7 @@ public class Font {
 		for (int i = 0; i < m.length(); i++) {
 			int charIndex = chars.indexOf(m.charAt(i));
 			if (charIndex >= 0)
-				ScreenImpl.getScreen().renderFont(new Vector2Impl<Integer>(position.getX() + (i * 8), position.getY()), SpriteImpl.spriteFromSpritesheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(charIndex, 0), SpriteSheetImpl.FONT), color);
+				ScreenImpl.getScreen().renderFont(new Vector2Impl<Integer>(position.getX() + (i * 8), position.getY()), SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(charIndex, 0), SpriteSheetImpl.FONT), color);
 		}
 	}
 
