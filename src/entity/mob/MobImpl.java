@@ -26,7 +26,6 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
   protected Random random = new Random();
   protected int time = 0;
   protected int health = 100;
-  public static final MobImpl[] ENEMIES = new MobImpl[] { new Player(0xFF00FF7B, "Player"), new Enemy(0xFFFF0000, "Enemy") };
 
   
   protected int timer;
@@ -98,6 +97,9 @@ public void update() {
 
 public void renderBodies(final boolean editor) {
   SpriteImpl animationSprite = getAnimationSprite();
+  if (animationSprite.getPixels() == null) {
+    System.out.println("cc");
+  }
   sprite = SpriteImpl.spriteFromSprite(new Vector2Impl<Integer>(animationSprite.getDimension().getX(), animationSprite.getDimension().getY() / 2), new Vector2Impl<Integer>(0, 1), animationSprite);
   double light = level.getLightIntensity(position, this);
   if (light != -1) {

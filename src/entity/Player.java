@@ -65,7 +65,6 @@ public Player(final int levelColor,final String name) {
 
     if (level.getTile(tileCoordinate(position,new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
           swimming = true;
-          animSprite = SWIMMING_DOWN;
       } else {
           swimming = false;
       }

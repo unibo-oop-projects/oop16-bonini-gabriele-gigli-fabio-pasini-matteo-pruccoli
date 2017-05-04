@@ -54,5 +54,10 @@ public class AnimatedSprite extends SpriteImpl {
     public void setFrame(final int index) {
         sprite = sheet.getSprites()[index];
     }
+    
+    @Override
+    public int[] getPixels() {
+      return sprite.getPixels();
+    }
 
 }

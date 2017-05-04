@@ -12,6 +12,7 @@ import entity.Entity;
 //import entity.items.ItemImpl;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
+import entity.mob.enemy.Enemy;
 import entity.Player;
 import entity.particle.Particle;
 import entity.projectile.Projectile;
@@ -48,7 +49,8 @@ public class LevelImpl implements Level {
 	private Vector2<Integer> playerPos;
 	private boolean editor;
 	private int maxRadius = 0;
-
+	 public static final MobImpl[] ENEMIES = new MobImpl[] { new Player(0xFF00FF7B, "Player"), new Enemy(0xFFFF0000, "Enemy") };
+	 
 	public static final Level LEVEL = new LevelImpl("/levels/level.png", "/levels/mobs-items/level.png");
 	public static final int DAY_DURATION = 4;
 
@@ -86,13 +88,13 @@ public class LevelImpl implements Level {
 
 	public void addMobs() {
 		for (int i = 0; i < mobsItems.length; i++) {
-			for (int i2 = 0; i2 < MobImpl.ENEMIES.length; i2++) {
-				if (mobsItems[i] == MobImpl.ENEMIES[i2].levelColor) {
-					if (MobImpl.ENEMIES[i2] instanceof Player) {
+			for (int i2 = 0; i2 < this.ENEMIES.length; i2++) {
+				if (mobsItems[i] == this.ENEMIES[i2].levelColor) {
+					if (this.ENEMIES[i2] instanceof Player) {
 						playerPos = new Vector2Impl<Integer>((i % dimension.getX()) * TileImpl.TILE_SIZE, (i / dimension.getX()) * TileImpl.TILE_SIZE);
 					} else {
 						try {
-							this.add(MobImpl.ENEMIES[i2].getClass().getConstructor(Vector2.class).newInstance(new Vector2Impl<Integer>((i % dimension.getX()) * TileImpl.TILE_SIZE, (i / dimension.getX()) * TileImpl.TILE_SIZE)));
+							this.add(this.ENEMIES[i2].getClass().getConstructor(Vector2.class).newInstance(new Vector2Impl<Integer>((i % dimension.getX()) * TileImpl.TILE_SIZE, (i / dimension.getX()) * TileImpl.TILE_SIZE)));
 						} catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
 							e.printStackTrace();
 						}

@@ -8,11 +8,11 @@ public interface MenuBuilder {
      * Crea il menu da visualizzare all'avvio dell'applicazione.
      * @return Menu
      */
-    Menu menuAvvio();
+    MenuImpl menuAvvio();
 
     /**
      * Crea il menu da visualizzare durante l'esecuzione dell'applicazione.
      * @return Menu
      */
-    Menu menuImpostazioni();
+    MenuImpl menuImpostazioni();
 }

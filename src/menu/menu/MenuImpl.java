@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import menu.guifactory.GUIFactoryMenuImpl;
+import menu.listener.InputListener;
 
 /**
  *Implementazione dell'interfaccia Menu, crea un oggetto menu con i comandi speificati per parametro.
@@ -32,7 +33,6 @@ public class MenuImpl extends JPanel implements Menu {
             this.add(x);
         }
         opzioniLabel.get(0).setText(Opzioni.SELEZIONATO.toString() + opzioniLabel.get(0).getText());
-
     }
 
     @Override

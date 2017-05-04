@@ -148,5 +148,4 @@ public class SpriteImpl implements Sprite {
 	public Vector2<Integer> getDimension() {
 		return new Vector2Impl<Integer>(dimension);
 	}
-
 }

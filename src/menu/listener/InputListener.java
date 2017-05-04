@@ -1,6 +1,9 @@
 package menu.listener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+
+import javax.swing.JFrame;
+
 import menu.menu.Menu;
 import menu.model.Model;
 import menu.model.ModelImpl;
@@ -10,12 +13,13 @@ import menu.model.ModelImpl;
  */
 public class InputListener implements KeyListener {
     private final Model model;
-
+    private final JFrame frame;
     /**
      *@param menu : menu a quale fa riferimento la classe InputListener
      */
-    public InputListener(final Menu menu) {
+    public InputListener(Menu menu, final JFrame frame) {
         this.model = new ModelImpl(menu);
+        this.frame = frame;
     }
 
     @Override
@@ -41,6 +45,7 @@ public class InputListener implements KeyListener {
         default:
             break;
         }
+        frame.validate();
     }
 
     @Override

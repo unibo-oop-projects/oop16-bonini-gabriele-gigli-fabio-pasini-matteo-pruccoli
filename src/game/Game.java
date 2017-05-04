@@ -7,6 +7,7 @@ import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 
 import entity.Player;
 import graphics.*;
@@ -14,6 +15,9 @@ import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
 import level.Level;
 import level.LevelImpl;
+import menu.listener.InputListener;
+import menu.menu.Menu;
+import menu.menu.MenuBuilderImpl;
 import menu.menu.MenuImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -33,9 +37,6 @@ public class Game extends Canvas implements Runnable {
     private boolean running = false;
 
     private JFrame frame;
-
-    
-    
     //immagine finale da mostrare
     private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
     private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
@@ -100,8 +101,8 @@ public class Game extends Canvas implements Runnable {
 
             while (delta >= 1) {
               
-         
-               update();
+              render();
+              update();
               updates++;
               delta--;
               limitFps = false;
@@ -191,6 +192,10 @@ public class Game extends Canvas implements Runnable {
         game.frame.setVisible(true);
 
         game.start();
+    }
+    
+    public static Vector2<Integer> getDimension() {
+      return new Vector2Impl<Integer>(WIDTH, HEIGHT);
     }
 
 }

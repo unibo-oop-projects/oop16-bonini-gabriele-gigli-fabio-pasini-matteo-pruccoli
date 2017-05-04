@@ -6,14 +6,14 @@ package menu.menu;
 public class MenuBuilderImpl implements MenuBuilder {
 
     @Override
-    public Menu menuAvvio() {
+    public MenuImpl menuAvvio() {
         // TODO Auto-generated method stub
         return new MenuImpl(Opzioni.AVVIO, Opzioni.DIFFICOLTA, Opzioni.COMANDO, Opzioni.RIPRISTINA,
                 Opzioni.STATISTICHE);
     }
 
     @Override
-    public Menu menuImpostazioni() {
+    public MenuImpl menuImpostazioni() {
         return new MenuImpl(Opzioni.RIPRISTINA, Opzioni.AVVIO);
     }
 
