@@ -16,7 +16,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
 	public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png", new Vector2Impl<Integer>(128, 128));
 
-	 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player2.png", new Vector2Impl<Integer>(64, 240));
+	 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/playerPROVA.png", new Vector2Impl<Integer>(64, 240));
 	
 	//public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Vector2Impl<Integer>(64, 240));
 	public static SpriteSheet PLAYER_DOWN = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(0, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
