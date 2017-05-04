@@ -29,7 +29,7 @@ public class NormalProjectile extends Projectile {
 			for (int i = 0; i < 50; i++) {
 				level.add(new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()), 44));
 			}
-			remove();
+			setRemove();
 		}
 		Mob mob = mobCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()), true);
 		if (mob != null) {
@@ -37,7 +37,7 @@ public class NormalProjectile extends Projectile {
 			mob.setDamaged(true);
 			mob.setDamagedTimer(10);
 			mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? 3 : -3, movement.getY() > 0 ? 3 : -3), true);
-			remove();
+			setRemove();
 		}
 		move();
 		hitbox.setLocation(position.getX().intValue() + hitboxOffset.getX(), position.getY().intValue() + hitboxOffset.getY());
@@ -47,7 +47,7 @@ public class NormalProjectile extends Projectile {
 		position.setX(position.getX() + movement.getX());
 		position.setY(position.getY() + movement.getY());
 		if (Vector2Impl.getDistance(new Vector2Impl<Integer>(origin.getX(), origin.getY()), new Vector2Impl<Double>(position.getX(), position.getY())) > range) {
-			remove();
+			setRemove();
 		}
 	}
 

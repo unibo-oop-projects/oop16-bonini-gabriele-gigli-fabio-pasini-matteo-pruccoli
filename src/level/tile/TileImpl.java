@@ -32,7 +32,10 @@ public abstract class TileImpl implements Tile {
     public static final TileImpl SAND = new SandTile("Sand", 0xFFF4DD89, SpriteImpl.SAND1);
     public static final Tile TREE = new BasicSolidTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK);
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
-    public static final Tile FLOWER = new BasicTile("Flower", 0xFFFFFF00, SpriteImpl.FLOWER);
+    
+    //public static final Tile FLOWER = new BasicTile("Flower", 0xFFFFFF00, SpriteImpl.FLOWER);
+    //DA AGGIUNGERE FLOWER2, FLOWER3 , TREETOP2
+    public static final Tile FLOWER = new BasicTile("Flower", 0xFFFFFF00, SpriteImpl.FLOWER2);
     public static final TileImpl WATER = new AnimatedSwimmableTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION);
     public static final Tile TORCH = new EmitterTile("Torch", 0xFFFFFFFF, SpriteImpl.TORCH, 4);
     

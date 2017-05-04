@@ -3,6 +3,8 @@ package entity;
 import java.awt.Rectangle;
 
 import entity.mob.MobImpl;
+import entity.projectile.NormalProjectile;
+import entity.projectile.Projectile;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -71,7 +73,7 @@ public Player(final int levelColor,final String name) {
 
       if (input != null) {
 
-         /* if (input.isPressedSpace() && timer <= 0) {
+         if (input.isPressedSpace() && timer <= 0) {
               attacking = true;
               timer = 60;
               if (dir == Direction.UP && !walking) {
@@ -86,7 +88,7 @@ public Player(final int levelColor,final String name) {
               if (dir == Direction.RIGHT && !walking) {
                   animSprite = ATTACK_RIGHT;
               }
-              attack(); */       // NON ATTACCA PER ORA RAVVICINATO
+              attack(); 
           }
 
           if (walking || swimming || attacking) {
@@ -123,7 +125,7 @@ public Player(final int levelColor,final String name) {
                   animSprite = SWIMMING_UP;
               }
               if (attacking) {
-                 // animSprite = ATTACK_MOVING_UP;
+                 animSprite = ATTACK_MOVING_UP;
               }
               pos.setY(pos.getY()-speed);
           } else
@@ -133,7 +135,7 @@ public Player(final int levelColor,final String name) {
                       animSprite = SWIMMING_DOWN;
                   }
                   if (attacking) {
-                      //animSprite = ATTACK_MOVING_DOWN;
+                      animSprite = ATTACK_MOVING_DOWN;
                   }
                   pos.setY(pos.getY()+speed);
               }
@@ -143,7 +145,7 @@ public Player(final int levelColor,final String name) {
                   animSprite = SWIMMING_LEFT;
               }
               if (attacking) {
-                 // animSprite = ATTACK_MOVING_LEFT;
+                  animSprite = ATTACK_MOVING_LEFT;
               }
               pos.setX(pos.getX()-speed);
               
@@ -154,7 +156,7 @@ public Player(final int levelColor,final String name) {
                       animSprite = SWIMMING_RIGHT;
                   }
                   if (attacking) {
-                    //  animSprite = ATTACK_MOVING_RIGHT;
+                      animSprite = ATTACK_MOVING_RIGHT;
                   }
                   pos.setX(pos.getX()+speed);
               }
@@ -169,11 +171,12 @@ public Player(final int levelColor,final String name) {
 
           }
 
-          //clear();
-         // updateShooting();
+         clear();
+        //updateShooting();
       }
+  }
   
-/*
+
   private void clear() {
       for (int i = 0; i < level.getProjectiles().size(); i++) {
           Projectile p = level.getProjectiles().get(i);
@@ -189,11 +192,11 @@ public Player(final int levelColor,final String name) {
           double dx = mouse.getX() - level.getPlayerXOffset();
           double dy = mouse.getY() - level.getPlayerYOffset();
           double dir = Math.atan2(dy, dx);
-          shoot(position.getX(), position.getY(), dir);
+          //shoot(position.getX(), position.getY(), dir);
           fireRate = NormalProjectile.FIRE_RATE;
       }
   }
-*/
+
   public SpriteImpl getAnimationSprite() {
       return animSprite.getSprite();
   }
