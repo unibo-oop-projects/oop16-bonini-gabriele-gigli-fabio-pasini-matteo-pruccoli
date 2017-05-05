@@ -13,6 +13,7 @@ import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -77,6 +78,7 @@ public Player(final int levelColor,final String name) {
          if (input.isPressedSpace() && timer <= 0) {
               attacking = true;
               timer = 60;
+              SoundImpl.sword.play(false);
               if (dir == Direction.UP && !walking) {
                   animSprite = ATTACK_UP;
               }

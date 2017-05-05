@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Random;
 import level.tile.Tile;
 import level.tile.TileImpl;
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -44,7 +45,6 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
     this.name = name;
     this.levelColor = levelColor;
     this.canSwim = canSwim;
-    this.damage=damage;
 }
   
   private void damage(final Vector2<Integer> pos,final Mob mob){
@@ -52,6 +52,9 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
     mob.setHealth(getHealth()-damage);
     mob.setDamaged(true);
     mob.setDamagedTimer(10);
+    
+    
+    SoundImpl.damagezombi.play(false);
   }
   
   public void move(final Vector2<Integer> pos, final boolean knockback) {
@@ -93,6 +96,7 @@ public void update() {
         damaged = false;
     }
     if (health <= 0) {
+        SoundImpl.dead.play(false);
         setRemove();
     }
 }

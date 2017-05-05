@@ -24,6 +24,8 @@ import util.Vector2Impl;
 
 import java.awt.image.DataBufferInt;
 
+import sound.SoundImpl;
+
 public class Game extends Canvas implements Runnable {
     /**
     * 
@@ -91,7 +93,8 @@ public class Game extends Canvas implements Runnable {
         int updates = 0;
         
         requestFocus();
-      
+        
+        SoundImpl.background.play(true);
 
         while (running) {
           

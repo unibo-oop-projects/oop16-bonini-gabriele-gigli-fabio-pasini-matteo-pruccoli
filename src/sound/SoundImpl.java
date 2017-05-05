@@ -8,6 +8,13 @@ public class SoundImpl implements Sound {
 
   //public static final Sound attack = new Sound("/sound/breed.wav");
 
+  public static final Sound background = new SoundImpl("/sound/sfondo.wav");
+  public static final Sound dead = new SoundImpl("/sound/mortezombi.wav");
+  public static final Sound damagezombi = new SoundImpl("/sound/dannoazombi.wav");
+  public static final Sound sword = new SoundImpl("/sound/sword.wav");
+  public static final Sound potion = new SoundImpl("/sound/potion.wav");
+  
+  
   private AudioClip sound;
 
   private SoundImpl(final String name) {
