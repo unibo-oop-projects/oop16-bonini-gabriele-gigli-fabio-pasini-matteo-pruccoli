@@ -94,6 +94,7 @@ public class Game extends Canvas implements Runnable {
       
 
         while (running) {
+          
             boolean limitFps = false;
             long now = System.nanoTime();
             delta += (now - lastTime) / ns;
@@ -101,15 +102,17 @@ public class Game extends Canvas implements Runnable {
 
             while (delta >= 1) {
               
-              render();
+              
               update();
               updates++;
               delta--;
-              limitFps = false;
+              
+                limitFps = false;
                   
             }
             
             if (!limitFps) {
+              render();
               frames++;
           }
 
@@ -196,6 +199,20 @@ public class Game extends Canvas implements Runnable {
     
     public static Vector2<Integer> getDimension() {
       return new Vector2Impl<Integer>(WIDTH, HEIGHT);
+    }
+    
+    private void sleep(){
+      int i =2000;
+      try {
+        thread.sleep(i);
+      } catch (InterruptedException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+    }
+    
+    public void sveglia(){
+      thread.notify();
     }
 
 }

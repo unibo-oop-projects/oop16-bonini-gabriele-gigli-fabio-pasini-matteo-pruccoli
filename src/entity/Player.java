@@ -51,6 +51,7 @@ public class Player extends MobImpl {
     renderXOffset = sprite.getDimension().getX() / 2;
     renderXOffsetEditor = sprite.getDimension().getX() / 4;
     maxHealth = health;
+    setDamage(20);
 }
 
 public Player(final int levelColor,final String name) {
