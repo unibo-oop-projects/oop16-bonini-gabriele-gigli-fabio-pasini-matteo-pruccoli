@@ -37,6 +37,7 @@ public class Game extends Canvas implements Runnable {
     private boolean running = false;
 
     private JFrame frame;
+    
     //immagine finale da mostrare
     private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
     private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
@@ -94,13 +95,13 @@ public class Game extends Canvas implements Runnable {
       
 
         while (running) {
+          
             boolean limitFps = false;
             long now = System.nanoTime();
             delta += (now - lastTime) / ns;
             lastTime = now;
 
             while (delta >= 1) {
-              
               render();
               update();
               updates++;
@@ -181,7 +182,7 @@ public class Game extends Canvas implements Runnable {
     public static void main(String[] args) {
         Game game = new Game();
         // non ridimensionabile dall'utente
-        game.frame.setResizable(false);
+        game.frame.setResizable(true);
         game.frame.setTitle("Jgame");
         // schermata impostata a valori preferiti
         game.frame.add(game);

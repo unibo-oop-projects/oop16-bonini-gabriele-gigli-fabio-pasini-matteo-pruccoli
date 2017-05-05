@@ -13,13 +13,11 @@ import menu.model.ModelImpl;
  */
 public class InputListener implements KeyListener {
     private final Model model;
-    private final JFrame frame;
     /**
      *@param menu : menu a quale fa riferimento la classe InputListener
      */
-    public InputListener(Menu menu, final JFrame frame) {
+    public InputListener(Menu menu) {
         this.model = new ModelImpl(menu);
-        this.frame = frame;
     }
 
     @Override
@@ -45,7 +43,6 @@ public class InputListener implements KeyListener {
         default:
             break;
         }
-        frame.validate();
     }
 
     @Override

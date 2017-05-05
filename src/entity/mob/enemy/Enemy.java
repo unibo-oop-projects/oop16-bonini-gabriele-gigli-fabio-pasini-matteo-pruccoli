@@ -26,19 +26,20 @@ public class Enemy extends MobImpl{
   private static final AnimatedSprite UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_UP);
   private static final AnimatedSprite LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_LEFT);
   private static final AnimatedSprite RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_RIGHT);
-  
+  private static final int DISTANCE_TO_ATTACK = 13;
   private AnimatedSprite enemySprite = DOWN;
   
   private int speed = 1;
   private static final int HEIGHT_HITBOX = 6;
   private List<Node> path = null;
   private List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
+  private int n;
   //per creare enemy
   public Enemy (final Vector2<Integer> position) {
     super(position, false, -1, null);
     hitboxOffset.set(new Vector2Impl<>(0,0));
     super.hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 
-                                this.HEIGHT_HITBOX, this.HEIGHT_HITBOX);
+                                Enemy.HEIGHT_HITBOX, Enemy.HEIGHT_HITBOX);
     super.sprite = enemySprite.getSprite();
     //per spostare dal centro altrimenti si incastrerebbe nelle tile
     super.renderXOffset = sprite.getDimension().getX() / 4;
@@ -62,131 +63,147 @@ public class Enemy extends MobImpl{
   
   @Override
   public void update() {
-    // indica di quanto mi muovo
-    int xa = 0;
-    int ya = 0;
-    
-    if (walking || attacking) {
-      this.setWalkingSprite();
-    } else {
-      enemySprite.setFrame(0);
-    }
-    // parametri tilecoordinate sono l'offset
-    Vector2<Integer> start = tileCoordinate(position, new Vector2Impl<Integer>(0, 0));
-    Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(), new Vector2Impl<Integer>(0, 0));
-
-    double distance = Vector2Impl.getDistance(position, level.getPlayer().getPosition());
-
-    // calcolo cammino ogni 3 update per limitarne la velocità
-    if (time % 3 == 0) {
-      if (distance <= 200 && distance >= 15 && !level.getPlayer().isSwimming()) {
-        path = findPath(start, destination);
-      } else {
-        path = null;
-      }
-    }
-
-    if (path != null && path.size() > 0) {
-      // prendo il primo passo da fare
-      Node step = path.get(path.size() - 1);
-   // controllo tramite pixel la localizzazione del mob rispetto al player, in questo caso se
-      // sono sopra
-      if (position.getY() < step.tile.getY() * TileImpl.TILE_SIZE) {
-        enemySprite = DOWN;
-        if (attacking) {
-          //enemySprite = ATTACK_MOVING_DOWN;
-        }
-        // rallenta nemico
-        ya += speed * (time & 1);
-      }
-      if (position.getY() > step.tile.getY() * TileImpl.TILE_SIZE) {
-        enemySprite = UP;
-        if (attacking) {
-          //enemySprite = ATTACK_MOVING_UP;
-        }
-        ya -= speed * (time & 1);
-      }
-      if (position.getX() < step.tile.getX() * TileImpl.TILE_SIZE) {
-        enemySprite = RIGHT;
-        if (attacking) {
-          //enemySprite = ATTACK_MOVING_RIGHT;
-        }
-        xa += speed * (time & 1);
-      }
-      if (position.getX() > step.tile.getX() * TileImpl.TILE_SIZE) {
-        enemySprite = LEFT;
-        if (attacking) {
-          //enemySprite = ATTACK_MOVING_LEFT;
-        }
-        xa -= speed * (time & 1);
-      }
-    } else
-      // se il player non è a raggio o se sta nuotando muovo il mob casualmente
-      if (distance >= 15) {
-
-        if (time % 60 == 0) {
-          int n;
-          Random random = new Random();
-          n = random.nextInt(6);
-          if (n <= 3) {
-            // in base a n controlla se si può muovere
-            if (n == 0 && !level.getTile(tileCoordinate(position ,new Vector2Impl<Integer>(0,1))).isSolid()
-                && !level.getTile(tileCoordinate(position ,new Vector2Impl<Integer>(0,1))).isSwimmable()) {
-              enemySprite = DOWN;
-              ya += speed * (time % 2);
-            }
-            if (n == 1 && !level.getTile(tileCoordinate(position ,new Vector2Impl<Integer>(0,-1))).isSolid()
-                && !level.getTile(tileCoordinate(position ,new Vector2Impl<Integer>(0,-1))).isSwimmable()) {
-              enemySprite = UP;
-              ya -= speed * (time % 2);
-            }
-            if (n == 2 && !level.getTile(tileCoordinate(position ,new Vector2Impl<Integer>(1,0))).isSolid()
-                && !level.getTile(tileCoordinate(position ,new Vector2Impl<Integer>(1,0))).isSwimmable()) {
-              enemySprite = RIGHT;
-              xa += speed * (time % 2);
-            }
-            if (n == 3 && !level.getTile(tileCoordinate(position ,new Vector2Impl<Integer>(-1,0))).isSolid()
-                && !level.getTile(tileCoordinate(position ,new Vector2Impl<Integer>(-1,0))).isSwimmable()) {
-              enemySprite = LEFT;
-              xa -= speed * (time % 2);
-            }
+    if (level.getPlayer() != null && level.getPlayer().getInput() != null) {
+      if (walking || attacking) {
+        enemySprite.update();
+        if (attacking && enemySprite.getCount() == 1) {
+          enemySprite.resetCount();
+          attacking = false;
+          if (dir == Direction.UP) {
+            enemySprite = UP;
+          }
+          if (dir == Direction.DOWN) {
+            enemySprite = DOWN;
+          }
+          if (dir == Direction.LEFT) {
+            enemySprite = LEFT;
+          }
+          if (dir == Direction.RIGHT) {
+            enemySprite = RIGHT;
           }
         }
       } else {
-        if (timer % 30 == 0) { // eseguo solo una volta al secondo
-          this.attacking = true;
+        enemySprite.setFrame(0);
+      }
+
+      Vector2<Integer> movement = new Vector2Impl<>(0, 0);
+
+      Vector2<Integer> start = tileCoordinate(position, new Vector2Impl<Integer>(0, 0));
+      Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(), new Vector2Impl<Integer>(0, 0));
+      double distance = Vector2Impl.getDistance(position, level.getPlayer().getPosition());
+      if (time % 2 == 0) {
+        if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && !level.getPlayer().isSwimming()) {
+          path = findPath(start, destination);
+        } else {
+          path = null;
+        }
+      }
+
+      if (path != null && path.size() > 0) {
+        //primo passo da fare
+        Node step = path.get(path.size() - 1);
+        //controllo traite la posizione in pixel la locazione del mob rispetto al player, in questo caso guardo se sono sopra
+        if (position.getY() < step.tile.getY() * TileImpl.TILE_SIZE) {
+          enemySprite = DOWN;
+          if (attacking) {
+            //attacca verso il baso, ATTACK_MOVING_DOWN
+            enemySprite = DOWN;
+          }
+          //rallento l'enemy
+          movement.setY(movement.getX() + (time % 2));
+        }
+        if (position.getY() > step.tile.getY() * TileImpl.TILE_SIZE) {
+          enemySprite = UP;
+          if (attacking) {
+            enemySprite = UP;
+          }
+          movement.setY(movement.getY() - (time % 2));
+        }
+        if (position.getX() < step.tile.getX() * TileImpl.TILE_SIZE) {
+          enemySprite = RIGHT;
+          if (attacking) {
+            enemySprite = RIGHT;
+          }
+          movement.setX(movement.getX() + (time % 2));
+        }
+        if (position.getX() > step.tile.getX() * TileImpl.TILE_SIZE) {
+          enemySprite = LEFT;
+          if (attacking) {
+            enemySprite = LEFT;
+          }
+          movement.setX(movement.getX() - (time % 2));
+        }
+      } else if (distance >= Enemy.DISTANCE_TO_ATTACK) {
+        //se il player non è a raggio o se sta nuotando, muovo l'enemy casualmete
+        if (time % 30 == 0) {
+          n = random.nextInt(6);
+        }
+
+        if (n <= 3) {
+          if (n == 0 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSolid() && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSwimmable()) {
+            enemySprite = DOWN;
+            movement.setY(movement.getX() + (time & 1));
+          }
+          if (n == 1 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSolid() && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSwimmable()) {
+            enemySprite = UP;
+            movement.setY(movement.getX() - (time & 1));
+          }
+          if (n == 2 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSolid() && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSwimmable()) {
+            enemySprite = RIGHT;
+            movement.setX(movement.getX() + (time & 1));
+          }
+          if (n == 3 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSolid() && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSwimmable()) {
+            enemySprite = LEFT;
+            movement.setX(movement.getX() - (time & 1));
+          }
+        }
+      } else {
+        if (timer % 30 == 0) {
+          attacking = true;
           timer = 60;
-          setSpriteAttack();
-          // se non lo becco mi muovo verso di lui guardando la posizione del player
+          if (dir == Direction.UP && attacking && !walking) {
+            //ATTACCA VERSO ALTO ATTACK_UP
+            enemySprite = UP;
+          }
+          if (dir == Direction.DOWN && attacking && !walking) {
+            enemySprite = DOWN;
+          }
+          if (dir == Direction.LEFT && attacking && !walking) {
+            enemySprite = LEFT;
+          }
+          if (dir == Direction.RIGHT && attacking && !walking) {
+            enemySprite = RIGHT;
+          }
           if (!attack()) {
             if (level.getPlayer().getPosition().getY() < position.getY()) {
               dir = Direction.UP;
-              ya -= speed;
+              movement.setY(movement.getY() - 1);
             } else if (level.getPlayer().getPosition().getY() > position.getY()) {
               dir = Direction.DOWN;
-              ya += speed;
+              movement.setY(movement.getY() + 1);
             }
             if (level.getPlayer().getPosition().getX() < position.getX()) {
               dir = Direction.LEFT;
-              xa -= speed;
+              movement.setX(movement.getX() - 1);
             } else if (level.getPlayer().getPosition().getX() > position.getX()) {
               dir = Direction.RIGHT;
-              xa += speed;
+              movement.setX(movement.getX() + 1);
             }
           }
         }
       }
-    // incrementa timer
-    super.update();
-    position.setX(position.getX() + xa);
-    position.setY(position.getY() + ya);
-    hitbox.setLocation(position.getX() + super.hitboxOffset.getX(), position.getY() + hitboxOffset.getY());
-    if (xa != 0 || ya != 0) {
-      move(new Vector2Impl<>(position.getX() + xa, position.getY() + ya), false);
-      
-      walking = true;
+      //INCREMENTA TIMER
+      super.update();
+      hitbox.setLocation(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY());
+      if (movement.getX() != 0 || movement.getY() != 0) {
+        move(movement, false);
+        walking = true;
+      } else if ((time & 1) == 0)
+        walking = false;
+
     }
-}
+  }
+
   
 
   private List<Node> findPath(final Vector2<Integer> start, final Vector2<Integer> goal) {
@@ -308,42 +325,6 @@ public class Enemy extends MobImpl{
       }
     }
     return null;
-  }
-  
-  private void setWalkingSprite() {
-    enemySprite.update();
-    // get count non fa ripartire animazione finche non è finita
-    if (attacking && enemySprite.getCount() == 1) {
-      enemySprite.resetCount();
-      this.attacking = false;
-      if (dir == Direction.UP) {
-        enemySprite = UP;
-      }
-      if (dir == Direction.DOWN) {
-        enemySprite = DOWN;
-      }
-      if (dir == Direction.LEFT) {
-        enemySprite = LEFT;
-      }
-      if (dir == Direction.RIGHT) {
-        enemySprite = RIGHT;
-      }
-    }
-  }
-  
-  private void setSpriteAttack() {
-    if (dir == Direction.UP && attacking && !walking) {
-      //enemySprite = ATTACK_UP;
-    }
-    if (dir == Direction.DOWN && attacking && !walking) {
-      //enemySprite = ATTACK_DOWN;
-    }
-    if (dir == Direction.LEFT && attacking && !walking) {
-      //enemySprite = ATTACK_LEFT;
-    }
-    if (dir == Direction.RIGHT && attacking && !walking) {
-      //enemySprite = ATTACK_RIGHT;
-    }
   }
 
 }

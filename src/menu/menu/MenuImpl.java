@@ -1,6 +1,8 @@
 package menu.menu;
 import java.awt.GridLayout;
 import java.util.ArrayList;
+
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import menu.guifactory.GUIFactoryMenuImpl;
@@ -13,7 +15,8 @@ public class MenuImpl extends JPanel implements Menu {
 
     private ArrayList<JLabel> opzioniLabel = new ArrayList<>();
     private ArrayList<Opzioni> opzioniEnum = new ArrayList<>();
-
+    private JFrame frame;
+    private InputListener listener;
     /**
      * 
      */
@@ -23,7 +26,7 @@ public class MenuImpl extends JPanel implements Menu {
     /**
      * @param arg comandi da assegnare allo specifico menu
      */
-    public MenuImpl(final Opzioni... arg) {
+    public MenuImpl(final JFrame frame, final Opzioni... arg) {
         for (Opzioni x : arg) {
             opzioniLabel.add(menuFactory.createLabel(x.toString()));
             opzioniEnum.add(x);
@@ -33,6 +36,8 @@ public class MenuImpl extends JPanel implements Menu {
             this.add(x);
         }
         opzioniLabel.get(0).setText(Opzioni.SELEZIONATO.toString() + opzioniLabel.get(0).getText());
+        this.frame = frame;
+        this.listener = new InputListener(this);
     }
 
     @Override
@@ -50,4 +55,12 @@ public class MenuImpl extends JPanel implements Menu {
         return this.opzioniEnum.get(n);
     }
 
+    @Override
+    public void enableCommand(final boolean enable) {
+        if (enable) {
+            frame.addKeyListener(listener);
+        } else {
+            frame.removeKeyListener(listener);
+        }
+    }
 }

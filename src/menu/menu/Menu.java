@@ -26,4 +26,6 @@ public interface Menu {
      * @return Enum specificato
      */
     Opzioni getOpzione(final int n);
+    
+    void enableCommand(final boolean enable);
 }
