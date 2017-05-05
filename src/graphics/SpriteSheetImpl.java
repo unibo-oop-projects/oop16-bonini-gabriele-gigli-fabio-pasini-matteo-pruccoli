@@ -15,9 +15,12 @@ public class SpriteSheetImpl implements SpriteSheet {
 	private SpriteImpl[] sprites;
 
 	public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png", new Vector2Impl<Integer>(128, 128));
-
-	 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/playerPROVA.png", new Vector2Impl<Integer>(64, 240));
+/* correzione pugni, attacco in acqua da togliere, */
 	
+	
+	 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/playerPROVA.png", new Vector2Impl<Integer>(64, 224));
+	//ERA 240, ora 224, tolto 1 sprite di troppo.
+	 
 	//public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Vector2Impl<Integer>(64, 240));
 	public static SpriteSheet PLAYER_DOWN = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(0, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
 	public static SpriteSheet PLAYER_UP = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(1, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
@@ -31,10 +34,12 @@ public class SpriteSheetImpl implements SpriteSheet {
 	public static SpriteSheet PLAYER_ATTACK_UP = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(1, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
 	public static SpriteSheet PLAYER_ATTACK_LEFT = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(2, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
 	public static SpriteSheet PLAYER_ATTACK_RIGHT = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(3, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
-	public static SpriteSheet PLAYER_ATTACK_MOVING_DOWN = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(0, 11), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
-	public static SpriteSheet PLAYER_ATTACK_MOVING_UP = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(1, 11), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
-	public static SpriteSheet PLAYER_ATTACK_MOVING_LEFT = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(2, 11), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
-	public static SpriteSheet PLAYER_ATTACK_MOVING_RIGHT = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(3, 11), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
+	public static SpriteSheet PLAYER_ATTACK_MOVING_DOWN = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(0, 11), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	public static SpriteSheet PLAYER_ATTACK_MOVING_UP = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(1, 11), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	public static SpriteSheet PLAYER_ATTACK_MOVING_LEFT = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(2, 11), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	public static SpriteSheet PLAYER_ATTACK_MOVING_RIGHT = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(3, 11), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	//HO CAMBIATO DA 4 in 3 LE SPRITE DI ATTACK MOVING !!! DA MODIFICARE ANCHE IN PLAYER2,ECC
+	
 	
 	//SKIN 2
   public static SpriteSheetImpl PLAYER2 = new SpriteSheetImpl("/spritesheets/player2.png", new Vector2Impl<Integer>( 64, 240));
@@ -56,11 +61,16 @@ public class SpriteSheetImpl implements SpriteSheet {
 	public static SpriteSheet PLAYER2_ATTACK_MOVING_RIGHT = new SpriteSheetImpl(PLAYER2, new Vector2Impl<Integer>(3, 11), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
 
   //ENEMY
-   public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png",new Vector2Impl<Integer>( 64, 64));
+   public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png",new Vector2Impl<Integer>( 64, 112));
    public static SpriteSheet ENEMY_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
    public static SpriteSheet ENEMY_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
    public static SpriteSheet ENEMY_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
    public static SpriteSheet ENEMY_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
+	//public static SpriteSheet ENEMY_ATTACK_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	//public static SpriteSheet ENEMY_ATTACK_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	//public static SpriteSheet ENEMY_ATTACK_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	//public static SpriteSheet ENEMY_ATTACK_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	
 	
    //AMBIENTE
 	public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Vector2Impl<Integer>(4, 1), new Vector2Impl<Integer>(8, 8));
