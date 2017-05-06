@@ -3,6 +3,8 @@ package entity.mob;
 import entity.EntityImpl;
 import entity.Player;
 import entity.mob.enemy.Enemy;
+import entity.projectile.NormalProjectile;
+import entity.projectile.Projectile;
 import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import java.util.List;
@@ -186,10 +188,10 @@ public Vector2<Integer> tileCoordinate(final Vector2<Integer> position, final Ve
   return new Vector2Impl<Integer>((position.getX() / TileImpl.TILE_SIZE) + offset.getX(), (position.getY() / TileImpl.TILE_SIZE) + offset.getY());
 }
 
-/*protected void shoot(double x, double y, double dir) {
-    Projectile p = new NormalProjectile(x, y, dir);
-    level.add(p);
-}*/
+protected void shoot(final Vector2<Integer> position,final double dir) {
+  Projectile p = new NormalProjectile(position, dir);
+  level.add(p);
+}
 
 public int getRenderXOffset() {
     return renderXOffset;

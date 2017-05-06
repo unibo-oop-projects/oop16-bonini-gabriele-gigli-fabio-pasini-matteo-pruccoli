@@ -18,7 +18,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 /* correzione pugni, attacco in acqua da togliere, */
 	
 	
-	 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/playerPROVA.png", new Vector2Impl<Integer>(64, 224));
+	 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/playerPROVADUE.png", new Vector2Impl<Integer>(64, 224));
 	//ERA 240, ora 224, tolto 1 sprite di troppo.
 	 
 	//public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Vector2Impl<Integer>(64, 240));

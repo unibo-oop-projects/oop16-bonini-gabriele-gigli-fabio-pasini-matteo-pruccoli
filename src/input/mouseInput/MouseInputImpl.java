@@ -4,67 +4,51 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 
-public class MouseInputImpl implements MouseInput, MouseListener, MouseMotionListener{
+public class MouseInputImpl implements MouseListener, MouseMotionListener, MouseInput {
 
-  private int mouseX;
-  private int mouseY;
-  private int mouseB;
+  private static int mouseX = -1;
+  private static int mouseY = -1;
+  private static int mouseB = -1;
 
-  public MouseInputImpl() {
-    this.mouseX = -1;
-    this.mouseY = -1;
-    this.mouseB = 0;
-  }
-  @Override
-  public void mouseClicked(final MouseEvent e) {
-    mouseB = e.getButton();
-  }
-
-  @Override
-  public void mouseEntered(final MouseEvent e) {
-    // TODO Auto-generated method stub
-
-  }
-
-  @Override
-  public void mouseExited(final MouseEvent e) {
-    // TODO Auto-generated method stub
-
-  }
-
-  @Override
-  public void mousePressed(final MouseEvent e) {
-    // TODO Auto-generated method stub
-
-  }
-
-  @Override
-  public void mouseReleased(final MouseEvent e) {
-    mouseB = 0;
-  }
-
-  /* mouse motion listener */
-  @Override
   public void mouseDragged(final MouseEvent e) {
-    mouseX = e.getX();
-    mouseY = e.getY();
+      mouseX = e.getX();
+      mouseY = e.getY();
   }
 
-  @Override
   public void mouseMoved(final MouseEvent e) {
-    mouseX = e.getX();
-    mouseY = e.getY();
+      mouseX = e.getX();
+      mouseY = e.getY();
   }
 
-  public int getY() {
-    return this.mouseY;
+  public void mouseClicked(final MouseEvent e) {
   }
 
-  public int getX() {
-    return this.mouseX;
+  public void mousePressed(final MouseEvent e) {
+      mouseB = e.getButton();
   }
 
-  public int getClickedButton() {
-    return this.mouseB;
+  public void mouseReleased(final MouseEvent e) {
+      mouseB = -1;
   }
+
+  public void mouseEntered(final MouseEvent e) {
+
+  }
+
+  public void mouseExited(final MouseEvent e) {
+
+  }
+
+  public static int getX() {
+      return mouseX;
+  }
+
+  public static int getY() {
+      return mouseY;
+  }
+
+  public static int getButton() {
+      return mouseB;
+  }
+
 }

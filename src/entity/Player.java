@@ -173,9 +173,9 @@ public Player(final int levelColor,final String name) {
               walking = false;
 
           }
-
+          
          clear();
-        //updateShooting();
+         updateShooting();
       }
   }
   
@@ -190,15 +190,14 @@ public Player(final int levelColor,final String name) {
   }
 
   private void updateShooting() {
-
-      if (mouse.getClickedButton() == 1 && fireRate <= 0) {
-          double dx = mouse.getX() - level.getPlayerXOffset();
-          double dy = mouse.getY() - level.getPlayerYOffset();
-          double dir = Math.atan2(dy, dx);
-          //shoot(position.getX(), position.getY(), dir);
-          fireRate = NormalProjectile.FIRE_RATE;
-      }
+    if (mouse.getButton() == 1 && fireRate <= 0) {
+      double dx = mouse.getX() - level.getPlayerXOffset();
+      double dy = mouse.getY() - level.getPlayerYOffset();
+      double dir = Math.atan2(dy, dx);
+      shoot( position, dir);
+      fireRate = NormalProjectile.FIRE_RATE;
   }
+}
 
   public SpriteImpl getAnimationSprite() {
       return animSprite.getSprite();
