@@ -3,6 +3,8 @@ package entity;
 import java.awt.Rectangle;
 
 import entity.mob.MobImpl;
+import entity.projectile.NormalProjectile;
+import entity.projectile.Projectile;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -11,6 +13,7 @@ import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -30,10 +33,10 @@ public class Player extends MobImpl {
   private static final AnimatedSprite ATTACK_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_UP);
   private static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_LEFT);
   private static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_RIGHT);
-  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_DOWN);
-  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_UP);
-  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_LEFT);
-  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_RIGHT);
+  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_DOWN);
+  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_UP);
+  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_LEFT);
+  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_RIGHT);
 
   private AnimatedSprite animSprite = DOWN;
   private int fireRate = 0;
@@ -49,6 +52,7 @@ public class Player extends MobImpl {
     renderXOffset = sprite.getDimension().getX() / 2;
     renderXOffsetEditor = sprite.getDimension().getX() / 4;
     maxHealth = health;
+    setDamage(20);
 }
 
 public Player(final int levelColor,final String name) {
@@ -71,9 +75,10 @@ public Player(final int levelColor,final String name) {
 
       if (input != null) {
 
-         /* if (input.isPressedSpace() && timer <= 0) {
+         if (input.isPressedSpace() && timer <= 0) {
               attacking = true;
               timer = 60;
+              SoundImpl.sword.play(false);
               if (dir == Direction.UP && !walking) {
                   animSprite = ATTACK_UP;
               }
@@ -86,7 +91,7 @@ public Player(final int levelColor,final String name) {
               if (dir == Direction.RIGHT && !walking) {
                   animSprite = ATTACK_RIGHT;
               }
-              attack(); */       // NON ATTACCA PER ORA RAVVICINATO
+              attack(); 
           }
 
           if (walking || swimming || attacking) {
@@ -123,7 +128,7 @@ public Player(final int levelColor,final String name) {
                   animSprite = SWIMMING_UP;
               }
               if (attacking) {
-                 // animSprite = ATTACK_MOVING_UP;
+                 animSprite = ATTACK_MOVING_UP;
               }
               pos.setY(pos.getY()-speed);
           } else
@@ -133,7 +138,7 @@ public Player(final int levelColor,final String name) {
                       animSprite = SWIMMING_DOWN;
                   }
                   if (attacking) {
-                      //animSprite = ATTACK_MOVING_DOWN;
+                      animSprite = ATTACK_MOVING_DOWN;
                   }
                   pos.setY(pos.getY()+speed);
               }
@@ -143,7 +148,7 @@ public Player(final int levelColor,final String name) {
                   animSprite = SWIMMING_LEFT;
               }
               if (attacking) {
-                 // animSprite = ATTACK_MOVING_LEFT;
+                  animSprite = ATTACK_MOVING_LEFT;
               }
               pos.setX(pos.getX()-speed);
               
@@ -154,7 +159,7 @@ public Player(final int levelColor,final String name) {
                       animSprite = SWIMMING_RIGHT;
                   }
                   if (attacking) {
-                    //  animSprite = ATTACK_MOVING_RIGHT;
+                      animSprite = ATTACK_MOVING_RIGHT;
                   }
                   pos.setX(pos.getX()+speed);
               }
@@ -169,11 +174,12 @@ public Player(final int levelColor,final String name) {
 
           }
 
-          //clear();
-         // updateShooting();
+         clear();
+        //updateShooting();
       }
+  }
   
-/*
+
   private void clear() {
       for (int i = 0; i < level.getProjectiles().size(); i++) {
           Projectile p = level.getProjectiles().get(i);
@@ -189,11 +195,11 @@ public Player(final int levelColor,final String name) {
           double dx = mouse.getX() - level.getPlayerXOffset();
           double dy = mouse.getY() - level.getPlayerYOffset();
           double dir = Math.atan2(dy, dx);
-          shoot(position.getX(), position.getY(), dir);
+          //shoot(position.getX(), position.getY(), dir);
           fireRate = NormalProjectile.FIRE_RATE;
       }
   }
-*/
+
   public SpriteImpl getAnimationSprite() {
       return animSprite.getSprite();
   }

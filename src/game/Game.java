@@ -24,6 +24,8 @@ import util.Vector2Impl;
 
 import java.awt.image.DataBufferInt;
 
+import sound.SoundImpl;
+
 public class Game extends Canvas implements Runnable {
     /**
     * 
@@ -92,7 +94,8 @@ public class Game extends Canvas implements Runnable {
         int updates = 0;
         
         requestFocus();
-      
+        
+        SoundImpl.background.play(true);
 
         while (running) {
           
@@ -106,11 +109,13 @@ public class Game extends Canvas implements Runnable {
               update();
               updates++;
               delta--;
-              limitFps = false;
+              
+                limitFps = false;
                   
             }
             
             if (!limitFps) {
+              render();
               frames++;
           }
 
@@ -197,6 +202,20 @@ public class Game extends Canvas implements Runnable {
     
     public static Vector2<Integer> getDimension() {
       return new Vector2Impl<Integer>(WIDTH, HEIGHT);
+    }
+    
+    private void sleep(){
+      int i =2000;
+      try {
+        thread.sleep(i);
+      } catch (InterruptedException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+    }
+    
+    public void sveglia(){
+      thread.notify();
     }
 
 }

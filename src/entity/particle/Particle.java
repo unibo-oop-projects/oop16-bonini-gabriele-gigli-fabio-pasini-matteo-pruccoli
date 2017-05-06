@@ -36,7 +36,7 @@ public class Particle extends EntityImpl {
 			time = 0;
 		}
 		if (time > life) {
-			remove();
+			setRemove();
 		}
 
 		movement.setZ(movement.getZ() - 0.1);

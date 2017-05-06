@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Random;
 import level.tile.Tile;
 import level.tile.TileImpl;
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -26,6 +27,7 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
   protected Random random = new Random();
   protected int time = 0;
   protected int health = 100;
+  protected int damage=20;
 
   
   protected int timer;
@@ -38,21 +40,24 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
   protected Direction dir = Direction.DOWN;
   
   
-  public MobImpl(Vector2<Integer> position, boolean canSwim, int levelColor, String name) {
+  public MobImpl(final Vector2<Integer> position,final  boolean canSwim, final int levelColor, final String name) {
     super(position);
     this.name = name;
     this.levelColor = levelColor;
     this.canSwim = canSwim;
 }
   
-  private void damage(final Vector2<Integer> pos, Mob mob){
+  private void damage(final Vector2<Integer> pos,final Mob mob){
     mob.move(pos, true);
-    mob.setHealth(getHealth()-random.nextInt(3) + 1);
+    mob.setHealth(getHealth()-damage);
     mob.setDamaged(true);
     mob.setDamagedTimer(10);
+    
+    
+    SoundImpl.damagezombi.play(false);
   }
   
-  public void move(Vector2<Integer> pos, boolean knockback) {
+  public void move(final Vector2<Integer> pos, final boolean knockback) {
 
     // se ti muovi in diagonale, chiami move 2 volte move(x,0), move(0,y)
     if (pos.getX() != 0 && pos.getY() != 0) {
@@ -91,6 +96,7 @@ public void update() {
         damaged = false;
     }
     if (health <= 0) {
+        SoundImpl.dead.play(false);
         setRemove();
     }
 }
@@ -137,7 +143,7 @@ public void renderHeads(final boolean editor) {
 }
 
 
-protected boolean isSolidTile(int xa, int ya, int x, int y) {
+protected boolean isSolidTile(final int xa, final int ya, final int x, final int y) {
     Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(x + xa, TileImpl.TILE_SIZE), Math.floorDiv(y + ya, TileImpl.TILE_SIZE)));
 
     if (newTile.isSolid() || (!canSwim && newTile.isSwimmable())) {
@@ -193,16 +199,19 @@ public int getHealth() {
     return health;
 }
 
-public void setHealth(int health) {
+public void setHealth(final int health) {
     this.health = health;
 }
 
-public void setDamaged(boolean isDamaged) {
+public void setDamaged(final boolean isDamaged) {
     damaged = isDamaged;
 }
 
-public void setDamagedTimer(int timer) {
+public void setDamagedTimer(final int timer) {
     damagedTimer = timer;
 }
 
+public void setDamage(final int danno){
+  damage=danno;
+}
 }
