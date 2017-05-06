@@ -82,7 +82,7 @@ public class SpriteImpl implements Sprite {
 	public static final AnimatedSprite TORCHFLAME = new AnimatedSprite(new Vector2Impl<Integer>(8, 8), 2, 15, SpriteSheetImpl.TORCHFLAME);
 	
 	//PROJECTILE
-	public static final Sprite PROJECTILE = SpriteImpl.spriteFromColor(new Vector2Impl<Integer>(4, 4), VOIDCOLOR);
+	public static final Sprite PROJECTILE =  SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16,16), new Vector2Impl<Integer>(1, 0), SpriteSheetImpl.PROJECTILE);
 	public static final Sprite PARTICLE = SpriteImpl.spriteFromColor(new Vector2Impl<Integer>(2, 2), 0x7F7F7F);
 	public static final Sprite HEART = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(9, 8), new Vector2Impl<Integer>(2, 2), SpriteSheetImpl.TILESET);
 	public static final Sprite LOGO = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(135, 25), new Vector2Impl<Integer>(0, 0), SpriteSheetImpl.LOGO);
