@@ -14,7 +14,7 @@ public class SuperProjectile extends Projectile {
   public static final int FIRE_RATE = 40;
 
   public SuperProjectile(final Vector2<Integer> position, final double dir) {
-    super(new Vector2Impl<Integer>(position.getX()-8,position.getY()-6), dir); // DA SISTEMARE  !!!!!!!!!
+    super(position, dir);
     range = 200;
     speed = 3;
     damage = 60; //CAMBIATI

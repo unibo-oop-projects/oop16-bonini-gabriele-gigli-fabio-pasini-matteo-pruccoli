@@ -67,7 +67,7 @@ public Player(final int levelColor,final String name) {
 }
 
   public void update() {
-
+    
     if (level.getTile(tileCoordinate(position,new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
           swimming = true;
       } else {
@@ -76,7 +76,7 @@ public Player(final int levelColor,final String name) {
 
       if (input != null) {
 
-         if (input.isPressedSpace() && timer <= 0) {
+         if (input.isPressedSpace() && timer <= 0 && !swimming /*CORRETTO*/) {
               attacking = true;
               timer = 60;
               SoundImpl.sword.play(false);
@@ -192,7 +192,7 @@ public Player(final int levelColor,final String name) {
   
   
   private void updateShooting() {
-    if ((mouse.getButton() == 1 || mouse.getButton() == 3) && fireRate <= 0) {
+    if ((mouse.getButton() == 1 || mouse.getButton() == 3) && fireRate <= 0 && !swimming) {
       double dx = mouse.getX() - level.getPlayerXOffset();
       double dy = mouse.getY() - level.getPlayerYOffset();
       double dir = Math.atan2(dy, dx);

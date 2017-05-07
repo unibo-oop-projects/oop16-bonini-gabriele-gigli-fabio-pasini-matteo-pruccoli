@@ -14,7 +14,7 @@ public class NormalProjectile extends Projectile {
 	public static final int FIRE_RATE = 10;
 
 	public NormalProjectile(final Vector2<Integer> position, final double dir) {
-		super(new Vector2Impl<Integer>(position.getX()-8,position.getY()-6), dir);  // DA SISTEMARE  !!!!!!!!!
+		super(position, dir);
 		range = 200;
 		speed = 4;
 		damage = 20;

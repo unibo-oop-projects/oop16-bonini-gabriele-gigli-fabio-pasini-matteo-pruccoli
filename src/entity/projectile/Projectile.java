@@ -31,7 +31,7 @@ public abstract class Projectile extends EntityImpl {
   }
 
   public void render() {
-    ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()), this.sprite, 1.0, false);
+    ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX().intValue()-8, position.getY().intValue()-8), this.sprite, 1.0, false);
   }
 
 	public Vector2<Integer> getPosition() {
