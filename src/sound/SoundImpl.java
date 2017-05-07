@@ -13,7 +13,8 @@ public class SoundImpl implements Sound {
   public static final Sound damagezombi = new SoundImpl("/sound/dannoazombi.wav");
   public static final Sound sword = new SoundImpl("/sound/sword.wav");
   public static final Sound potion = new SoundImpl("/sound/potion.wav");
-  
+  public static final Sound shot = new SoundImpl("/sound/shot.wav");
+  public static final Sound Kamehameha = new SoundImpl("/sound/Kamehameha.wav");
   
   private AudioClip sound;
 

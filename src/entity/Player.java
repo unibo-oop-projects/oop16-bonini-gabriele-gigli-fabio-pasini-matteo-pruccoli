@@ -198,11 +198,13 @@ public Player(final int levelColor,final String name) {
       double dir = Math.atan2(dy, dx);
       //SE PREMO MOUSE SX NORMALPROJECTILE
       if (mouse.getButton() == 1) {
+        SoundImpl.shot.play(false);
         shoot(new NormalProjectile(position,dir));
         fireRate = NormalProjectile.FIRE_RATE;
       }
       //SE PREMO MOUSE DX SUPERPROJECTILE
       if (mouse.getButton() == 3) {
+        SoundImpl.Kamehameha.play(false);
         shoot(new SuperProjectile(position,dir));
         fireRate = SuperProjectile.FIRE_RATE;
       }
