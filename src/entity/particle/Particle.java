@@ -23,10 +23,10 @@ public class Particle extends EntityImpl {
 	private Vector3<Double> movement;
 	private Random random = new Random();
 
-	public Particle(final Vector2<Integer> position, final int life) {
+	public Particle(final Vector2<Integer> position, final int life, Sprite spriteparticle) {
 		this.position = new Vector3Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue(), random.nextFloat() + 2.0);
 		this.life = life + (random.nextInt(20) - 10);
-		sprite = SpriteImpl.PARTICLE;
+		sprite = spriteparticle;
 		hitbox = new Rectangle(position.getX().intValue() + hitboxOffset.getX(), position.getY().intValue() + hitboxOffset.getY(), 2, 2);
 		movement = new Vector3Impl<Double>(random.nextGaussian() * 0.8, random.nextGaussian() * 0.8, 0.0);
 	}

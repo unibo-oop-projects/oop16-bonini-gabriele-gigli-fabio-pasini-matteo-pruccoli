@@ -188,8 +188,8 @@ public Vector2<Integer> tileCoordinate(final Vector2<Integer> position, final Ve
   return new Vector2Impl<Integer>((position.getX() / TileImpl.TILE_SIZE) + offset.getX(), (position.getY() / TileImpl.TILE_SIZE) + offset.getY());
 }
 
-protected void shoot(final Vector2<Integer> position,final double dir) {
-  Projectile p = new NormalProjectile(position, dir);
+protected void shoot(Projectile projectile) {
+  Projectile p = projectile;
   level.add(p);
 }
 

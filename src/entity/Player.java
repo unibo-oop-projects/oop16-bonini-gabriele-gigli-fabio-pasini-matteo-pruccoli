@@ -5,6 +5,7 @@ import java.awt.Rectangle;
 import entity.mob.MobImpl;
 import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
+import entity.projectile.SuperProjectile;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -188,15 +189,24 @@ public Player(final int levelColor,final String name) {
           }
       }
   }
-
+  
+  
   private void updateShooting() {
-    if (mouse.getButton() == 1 && fireRate <= 0) {
+    if ((mouse.getButton() == 1 || mouse.getButton() == 3) && fireRate <= 0) {
       double dx = mouse.getX() - level.getPlayerXOffset();
       double dy = mouse.getY() - level.getPlayerYOffset();
       double dir = Math.atan2(dy, dx);
-      shoot( position, dir);
-      fireRate = NormalProjectile.FIRE_RATE;
-  }
+      //SE PREMO MOUSE SX NORMALPROJECTILE
+      if (mouse.getButton() == 1) {
+        shoot(new NormalProjectile(position,dir));
+        fireRate = NormalProjectile.FIRE_RATE;
+      }
+      //SE PREMO MOUSE DX SUPERPROJECTILE
+      if (mouse.getButton() == 3) {
+        shoot(new SuperProjectile(position,dir));
+        fireRate = SuperProjectile.FIRE_RATE;
+      }
+    }
 }
 
   public SpriteImpl getAnimationSprite() {

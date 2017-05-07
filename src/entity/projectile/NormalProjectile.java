@@ -14,7 +14,7 @@ public class NormalProjectile extends Projectile {
 	public static final int FIRE_RATE = 10;
 
 	public NormalProjectile(final Vector2<Integer> position, final double dir) {
-		super(position, dir);
+		super(new Vector2Impl<Integer>(position.getX()-8,position.getY()-6), dir);  // DA SISTEMARE  !!!!!!!!!
 		range = 200;
 		speed = 4;
 		damage = 20;
@@ -27,7 +27,7 @@ public class NormalProjectile extends Projectile {
 	public void update() {
 		if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))) {
 			for (int i = 0; i < 50; i++) {
-				level.add(new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()), 44));
+				level.add(new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()), 44, SpriteImpl.PARTICLE));
 			}
 			setRemove();
 		}
@@ -43,16 +43,5 @@ public class NormalProjectile extends Projectile {
 		hitbox.setLocation(position.getX().intValue() + hitboxOffset.getX(), position.getY().intValue() + hitboxOffset.getY());
 	}
 
-	protected void move() {
-		position.setX(position.getX() + movement.getX());
-		position.setY(position.getY() + movement.getY());
-		if (Vector2Impl.getDistance(new Vector2Impl<Integer>(origin.getX(), origin.getY()), new Vector2Impl<Double>(position.getX(), position.getY())) > range) {
-			setRemove();
-		}
-	}
-
-	public void render() {
-		ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()), this.sprite, 1.0, false);
-	}
 
 }
