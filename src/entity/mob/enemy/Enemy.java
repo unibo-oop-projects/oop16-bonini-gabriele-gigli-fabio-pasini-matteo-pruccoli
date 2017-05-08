@@ -340,7 +340,7 @@ public class Enemy extends MobImpl {
 				if (xi != 0 && yi != 0) {
 					gCost = current.gCost + 1;
 				} else {
-					gCost = current.gCost + 1.05;
+					gCost = current.gCost + 1.01;
 				}
 
 				// costa da tile adiacente a current(quella che sto
