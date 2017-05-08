@@ -4,7 +4,6 @@ import java.awt.Rectangle;
 
 import entity.mob.Mob;
 import entity.particle.Particle;
-import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -20,8 +19,8 @@ public class SuperProjectile extends Projectile {
     damage = 60; //CAMBIATI
     sprite = SpriteImpl.SUPERPROJECTILE;
     movement.set(speed * Math.cos(angle),speed * Math.sin(angle));
-    hitboxOffset.set(0,-4);
-    hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 4, 8);
+    hitboxOffset.set(-6,-6);
+    hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 12, 12);
   }
 
   public void update() {

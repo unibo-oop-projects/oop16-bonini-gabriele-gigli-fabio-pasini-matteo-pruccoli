@@ -2,8 +2,6 @@ package menu.listener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-import javax.swing.JFrame;
-
 import menu.menu.Menu;
 import menu.model.Model;
 import menu.model.ModelImpl;

@@ -4,7 +4,6 @@ import java.awt.Rectangle;
 
 import entity.mob.Mob;
 import entity.particle.Particle;
-import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -20,8 +19,8 @@ public class NormalProjectile extends Projectile {
 		damage = 20;
 		sprite = SpriteImpl.PROJECTILE;
 		movement.set(speed * Math.cos(angle),speed * Math.sin(angle));
-		hitboxOffset.set(0,-4);
-		hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 4, 8);
+		hitboxOffset.set(-2,-2);
+		hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 5, 5);
 	}
 
 	public void update() {

@@ -5,26 +5,19 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
+import java.awt.image.DataBufferInt;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 
 import entity.Player;
-import graphics.*;
+import graphics.ScreenImpl;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
 import level.Level;
 import level.LevelImpl;
-import menu.listener.InputListener;
-import menu.menu.Menu;
-import menu.menu.MenuBuilderImpl;
-import menu.menu.MenuImpl;
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
-
-import java.awt.image.DataBufferInt;
-
-import sound.SoundImpl;
 
 public class Game extends Canvas implements Runnable {
     /**

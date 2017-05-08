@@ -11,6 +11,7 @@ public abstract class Projectile extends EntityImpl {
 	protected Vector2<Integer> origin;
 	protected Vector2<Double> position;
 	protected Vector2<Double> movement = new Vector2Impl<Double>(0.0, 0.0);
+	protected Vector2<Integer> hitboxOffset=new Vector2Impl<Integer>(0,0);
 	protected double angle;
 	protected double speed, range, damage;
 
@@ -30,12 +31,11 @@ public abstract class Projectile extends EntityImpl {
     }
   }
 
-  public void render() {
-    ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX().intValue()-8, position.getY().intValue()-8), this.sprite, 1.0, false);
-  }
-
 	public Vector2<Integer> getPosition() {
 		return new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue());
 	}
 
+	public void render() {
+		ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX().intValue()-8, position.getY().intValue()-8), this.sprite, 1.0, false);
+	}
 }

@@ -7,7 +7,6 @@ import entity.mob.Mob;
 import entity.mob.MobImpl;
 import entity.projectile.Projectile;
 import graphics.Sprite;
-import graphics.SpriteImpl;
 import level.Level;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -22,8 +21,6 @@ public abstract class EntityImpl implements Entity {
   private boolean removed;
   protected Level level;
   protected Rectangle hitbox;
-  /*quanto è spostato il vertice alto del rettangolo di hitbox*/
-  protected Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
   
   public EntityImpl() {
   }

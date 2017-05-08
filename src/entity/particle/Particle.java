@@ -6,7 +6,6 @@ import java.util.Random;
 import entity.EntityImpl;
 import graphics.ScreenImpl;
 import graphics.Sprite;
-import graphics.SpriteImpl;
 import util.Vector2;
 import util.Vector2Impl;
 import util.Vector3;
@@ -27,7 +26,7 @@ public class Particle extends EntityImpl {
 		this.position = new Vector3Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue(), random.nextFloat() + 2.0);
 		this.life = life + (random.nextInt(20) - 10);
 		sprite = spriteparticle;
-		hitbox = new Rectangle(position.getX().intValue() + hitboxOffset.getX(), position.getY().intValue() + hitboxOffset.getY(), 2, 2);
+		hitbox = new Rectangle(position.getX().intValue(), position.getY().intValue(), 2, 2);
 		movement = new Vector3Impl<Double>(random.nextGaussian() * 0.8, random.nextGaussian() * 0.8, 0.0);
 	}
 
@@ -45,7 +44,7 @@ public class Particle extends EntityImpl {
 			position.setZ(0.0);
 			movement.set(movement.getX() * -0.2, movement.getY() * -0.2, movement.getZ() * -0.6);
 		}
-		hitbox.setLocation(position.getX().intValue() + hitboxOffset.getX(), (int) (position.getY() - position.getZ()) + hitboxOffset.getY());
+		hitbox.setLocation(position.getX().intValue(), (int) (position.getY() - position.getZ()));
 
 		if (movement.getX() > 0 || (movement.getY() + movement.getZ()) > 0) {
 			if (tileCollision(new Vector2Impl<Integer>((int) Math.ceil(movement.getX()), (int) Math.ceil(movement.getY() + movement.getZ())))) {

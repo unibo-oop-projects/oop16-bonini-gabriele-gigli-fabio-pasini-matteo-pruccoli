@@ -7,9 +7,7 @@ import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
 import entity.projectile.SuperProjectile;
 import graphics.AnimatedSprite;
-import graphics.Sprite;
 import graphics.SpriteImpl;
-import graphics.SpriteSheet;
 import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
@@ -21,7 +19,6 @@ import util.Vector2Impl;
 public class Player extends MobImpl {
 
   private KeyBoardInputImpl input;
-  private MouseInputImpl mouse;
   public static final AnimatedSprite DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_DOWN);
   private static final AnimatedSprite UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_UP);
   private static final AnimatedSprite LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_LEFT);
@@ -41,28 +38,23 @@ public class Player extends MobImpl {
 
   private AnimatedSprite animSprite = DOWN;
   private int fireRate = 0;
-  private int speed = 1;
   private int maxHealth;
 
   public Player(final Vector2<Integer> position,final KeyBoardInputImpl input) {
     super(position, true, -1, null);
     this.input = input;
-    hitboxOffset.set(-4,-1);
-    hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 8, 8);
+    hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
     sprite = animSprite.getSprite();
-    renderXOffset = sprite.getDimension().getX() / 2;
-    renderXOffsetEditor = sprite.getDimension().getX() / 4;
+    renderXOffset = sprite.getDimension().getX() / 4;
     maxHealth = health;
     setDamage(20);
 }
 
 public Player(final int levelColor,final String name) {
     super(new Vector2Impl<Integer>(0,0), true, levelColor, name);
-    hitboxOffset.set(-4,-1);
-    hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 8, 8);
+    hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
     sprite = animSprite.getSprite();
-    renderXOffset = sprite.getDimension().getX() / 2;
-    renderXOffsetEditor = sprite.getDimension().getX() / 4;
+    renderXOffset = sprite.getDimension().getX() / 4;
     maxHealth = health;
 }
 
@@ -121,7 +113,6 @@ public Player(final int levelColor,final String name) {
               fireRate--;
           }
 
-          Vector2Impl<Integer> pos = new Vector2Impl<>(0,0);
 
           if (input.isPressedUp()) {
               animSprite = UP;
@@ -131,7 +122,7 @@ public Player(final int levelColor,final String name) {
               if (attacking) {
                  animSprite = ATTACK_MOVING_UP;
               }
-              pos.setY(pos.getY()-speed);
+              movement.setY(movement.getY()-1);
           } else
               if (input.isPressedDown()) {
                   animSprite = DOWN;
@@ -141,7 +132,7 @@ public Player(final int levelColor,final String name) {
                   if (attacking) {
                       animSprite = ATTACK_MOVING_DOWN;
                   }
-                  pos.setY(pos.getY()+speed);
+                  movement.setY(movement.getY()+1);
               }
           if (input.isPressedLeft()) {
               animSprite = LEFT;
@@ -151,7 +142,7 @@ public Player(final int levelColor,final String name) {
               if (attacking) {
                   animSprite = ATTACK_MOVING_LEFT;
               }
-              pos.setX(pos.getX()-speed);
+              movement.setX(movement.getX()-1);
               
           } else
               if (input.isPressedRight()) {
@@ -162,13 +153,14 @@ public Player(final int levelColor,final String name) {
                   if (attacking) {
                       animSprite = ATTACK_MOVING_RIGHT;
                   }
-                  pos.setX(pos.getX()+speed);
+                  movement.setX(movement.getX()+1);
               }
           super.update();
-          hitbox.setLocation(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY());
+          hitbox.setLocation(position.getX(), position.getY());
 
-          if (pos.getX() != 0 || pos.getY() != 0) {
-              move(pos, false);
+          if (movement.getX() != 0 || movement.getY() != 0) {
+              move(movement, false);
+              movement.set(0,0);
               walking = true;
           } else {
               walking = false;
@@ -192,18 +184,18 @@ public Player(final int levelColor,final String name) {
   
   
   private void updateShooting() {
-    if ((mouse.getButton() == 1 || mouse.getButton() == 3) && fireRate <= 0 && !swimming) {
-      double dx = mouse.getX() - level.getPlayerXOffset();
-      double dy = mouse.getY() - level.getPlayerYOffset();
+    if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !swimming) {
+      double dx = MouseInputImpl.getX() - level.getPlayerXOffset();
+      double dy = MouseInputImpl.getY() - level.getPlayerYOffset();
       double dir = Math.atan2(dy, dx);
       //SE PREMO MOUSE SX NORMALPROJECTILE
-      if (mouse.getButton() == 1) {
+      if (MouseInputImpl.getButton() == 1) {
         SoundImpl.shot.play(false);
         shoot(new NormalProjectile(position,dir));
         fireRate = NormalProjectile.FIRE_RATE;
       }
       //SE PREMO MOUSE DX SUPERPROJECTILE
-      if (mouse.getButton() == 3) {
+      if (MouseInputImpl.getButton() == 3) {
         SoundImpl.Kamehameha.play(false);
         shoot(new SuperProjectile(position,dir));
         fireRate = SuperProjectile.FIRE_RATE;

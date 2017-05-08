@@ -1,14 +1,12 @@
 package entity.mob;
 
+import java.util.List;
+import java.util.Random;
+
 import entity.EntityImpl;
-import entity.Player;
-import entity.mob.enemy.Enemy;
-import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
 import graphics.ScreenImpl;
 import graphics.SpriteImpl;
-import java.util.List;
-import java.util.Random;
 import level.tile.Tile;
 import level.tile.TileImpl;
 import sound.SoundImpl;
@@ -25,11 +23,12 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
   public final int levelColor;
   protected boolean canSwim;
   protected int renderXOffset;
-  protected int renderXOffsetEditor;
   protected Random random = new Random();
   protected int time = 0;
   protected int health = 100;
   protected int damage=20;
+  protected Vector2<Integer> movement = new Vector2Impl<>(0, 0);
+  protected int hitTimer;
 
   
   protected int timer;
@@ -51,7 +50,8 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
   
   private void damage(final Vector2<Integer> pos,final Mob mob){
     mob.move(pos, true);
-    mob.setHealth(getHealth()-damage);
+    movement.set(0,0);
+    mob.setHealth(mob.getHealth()-damage);
     mob.setDamaged(true);
     mob.setDamagedTimer(10);
     
@@ -93,6 +93,7 @@ public abstract class MobImpl extends EntityImpl implements Mob  {
 public void update() {
     time++;
     timer--;
+    hitTimer--;
     damagedTimer--;
     if (damagedTimer == 0) {
         damaged = false;
@@ -112,15 +113,15 @@ public void renderBodies(final boolean editor) {
   double light = level.getLightIntensity(position, this);
   if (light != -1) {
     if (damaged) {
-      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - (editor ? renderXOffsetEditor : renderXOffset), position.getY()), sprite, light, true);
+      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light, true);
     } else {
-      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - (editor ? renderXOffsetEditor : renderXOffset), position.getY()), sprite, light, false);
+      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light, false);
     }
   } else {
     if (damaged) {
-      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - (editor ? renderXOffsetEditor : renderXOffset), position.getY()), sprite, 1.0, true);
+      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, true);
     } else {
-      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - (editor ? renderXOffsetEditor : renderXOffset), position.getY()), sprite, 1.0, false);
+      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, false);
     }
   }
 }
@@ -131,15 +132,15 @@ public void renderHeads(final boolean editor) {
   double light = level.getLightIntensity(position, this);
   if (light != -1) {
     if (damaged) {
-      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - (editor ? renderXOffsetEditor : renderXOffset), position.getY() - (sprite.getDimension().getY())), sprite, light, true);
+      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY() - (sprite.getDimension().getY())), sprite, light, true);
     } else {
-      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - (editor ? renderXOffsetEditor : renderXOffset), position.getY() - (sprite.getDimension().getY())), sprite, light, false);
+      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY() - (sprite.getDimension().getY())), sprite, light, false);
     }
   } else {
     if (damaged) {
-      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - (editor ? renderXOffsetEditor : renderXOffset), position.getY() - (sprite.getDimension().getY())), sprite, 1.0, true);
+      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY() - (sprite.getDimension().getY())), sprite, 1.0, true);
     } else {
-      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - (editor ? renderXOffsetEditor : renderXOffset), position.getY() - (sprite.getDimension().getY())), sprite, 1.0, false);
+      ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY() - (sprite.getDimension().getY())), sprite, 1.0, false);
     }
   }
 }
@@ -159,6 +160,11 @@ public abstract SpriteImpl getAnimationSprite();
 
 protected boolean attack() {
   List<MobImpl> mobs = level.getMobs(this, 20);
+  /*Mob m;
+  if((m=mobCollision(movement, false))!=null){
+	  damage(new Vector2Impl<Integer>(0,0),m);
+      return true;
+  }*/
 
 
     for (Mob e : mobs) {
