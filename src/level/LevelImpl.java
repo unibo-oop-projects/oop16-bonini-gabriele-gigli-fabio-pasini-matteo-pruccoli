@@ -405,7 +405,9 @@ public class LevelImpl implements Level {
 	
 	public void setDamage(final int damage){
 	  for(Mob m : mobs){
-	    m.setDamage(damage);
+		if(!(m instanceof Player)){ 
+           m.setDamage(damage);
+		}
 	  }  
 	}
 }
