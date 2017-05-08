@@ -44,5 +44,7 @@ public interface Level {
 	int getPlayerYOffset();
 
 	void setTiles(int[] tiles);
+	
+	void setDamage(int damage);
 
 }

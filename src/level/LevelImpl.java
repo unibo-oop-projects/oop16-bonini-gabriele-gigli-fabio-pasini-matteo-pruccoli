@@ -89,13 +89,13 @@ public class LevelImpl implements Level {
 
 	public void addMobs() {
 		for (int i = 0; i < mobsItems.length; i++) {
-			for (int i2 = 0; i2 < this.ENEMIES.length; i2++) {
-				if (mobsItems[i] == this.ENEMIES[i2].levelColor) {
-					if (this.ENEMIES[i2] instanceof Player) {
+			for (int i2 = 0; i2 < ENEMIES.length; i2++) {
+				if (mobsItems[i] == ENEMIES[i2].levelColor) {
+					if (ENEMIES[i2] instanceof Player) {
 						playerPos = new Vector2Impl<Integer>((i % dimension.getX()) * TileImpl.TILE_SIZE, (i / dimension.getX()) * TileImpl.TILE_SIZE);
 					} else {
 						try {
-							this.add(this.ENEMIES[i2].getClass().getConstructor(Vector2.class).newInstance(new Vector2Impl<Integer>((i % dimension.getX()) * TileImpl.TILE_SIZE, (i / dimension.getX()) * TileImpl.TILE_SIZE)));
+							this.add(ENEMIES[i2].getClass().getConstructor(Vector2.class).newInstance(new Vector2Impl<Integer>((i % dimension.getX()) * TileImpl.TILE_SIZE, (i / dimension.getX()) * TileImpl.TILE_SIZE)));
 						} catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
 							e.printStackTrace();
 						}
@@ -401,5 +401,11 @@ public class LevelImpl implements Level {
 
 	public void setTiles(final int[] tiles) {
 		this.tiles = tiles;
+	}
+	
+	public void setDamage(final int damage){
+	  for(Mob m : mobs){
+	    m.setDamage(damage);
+	  }  
 	}
 }

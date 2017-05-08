@@ -26,5 +26,7 @@ public interface Mob extends Entity {
   void setDamaged(boolean isDamaged);
   
   void setDamagedTimer(int timer);
+  
+  void setDamage(int danno);
 
 }
