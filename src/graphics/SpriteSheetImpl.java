@@ -2,9 +2,7 @@ package graphics;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-
 import javax.imageio.ImageIO;
-
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -19,6 +17,9 @@ public class SpriteSheetImpl implements SpriteSheet {
   public static SpriteSheet PROJECTILE = new SpriteSheetImpl("/spritesheets/projectiles.png", new Vector2Impl<Integer>(48, 48));
 
 	public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player2.png", new Vector2Impl<Integer>(64, 224));
+	//SKIN 1 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Vector2Impl<Integer>(64, 224));
+	//SKIN 3 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player3.png", new Vector2Impl<Integer>(64, 224));
+	
 	public static SpriteSheet PLAYER_DOWN = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(0, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
 	public static SpriteSheet PLAYER_UP = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(1, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
 	public static SpriteSheet PLAYER_LEFT = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(2, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));

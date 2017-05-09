@@ -41,6 +41,7 @@ public abstract class TileImpl implements Tile {
     public static final TileImpl WATER = new AnimatedSwimmableTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION);
     public static final Tile TORCH = new EmitterTile("Torch", 0xFFFFFFFF, SpriteImpl.TORCH, 4);
     
+    
     private List<Vector2<Integer>> cardinalVectors = Arrays.asList(new Vector2Impl<Integer>(0,-1),new Vector2Impl<Integer>(1,0),new Vector2Impl<Integer>(0,1),new Vector2Impl<Integer>(-1,0),new Vector2Impl<Integer>(1,-1),new Vector2Impl<Integer>(-1,-1),new Vector2Impl<Integer>(1,1),new Vector2Impl<Integer>(-1,1));
 
     public TileImpl(final String name,final boolean solid,final boolean emitter,final int levelColor,final Sprite sprite) {

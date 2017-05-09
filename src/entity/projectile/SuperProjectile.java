@@ -41,9 +41,5 @@ public class SuperProjectile extends Projectile {
     move();
     hitbox.setLocation(position.getX().intValue() + hitboxOffset.getX(), position.getY().intValue() + hitboxOffset.getY());
   }
-
-  
-
-
  
 }
