@@ -61,10 +61,10 @@ public class SpriteSheetImpl implements SpriteSheet {
    public static SpriteSheet ENEMY_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
    public static SpriteSheet ENEMY_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
    public static SpriteSheet ENEMY_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
-	//public static SpriteSheet ENEMY_ATTACK_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
-	//public static SpriteSheet ENEMY_ATTACK_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
-	//public static SpriteSheet ENEMY_ATTACK_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
-	//public static SpriteSheet ENEMY_ATTACK_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 8), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	public static SpriteSheet ENEMY_ATTACK_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 4), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	public static SpriteSheet ENEMY_ATTACK_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	public static SpriteSheet ENEMY_ATTACK_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 4), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	public static SpriteSheet ENEMY_ATTACK_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 4), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
 	
 	
    //AMBIENTE

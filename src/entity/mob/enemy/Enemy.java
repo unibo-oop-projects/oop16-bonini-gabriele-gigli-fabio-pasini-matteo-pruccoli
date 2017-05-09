@@ -24,6 +24,17 @@ public class Enemy extends MobImpl {
 	private static final AnimatedSprite UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_UP);
 	private static final AnimatedSprite LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_LEFT);
 	private static final AnimatedSprite RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_RIGHT);
+	
+	//aggiunte:::
+	public static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_DOWN);
+	public  static final AnimatedSprite ATTACK_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_UP);
+	public  static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_LEFT);
+	public static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_RIGHT);
+	
+	
+	
+	
+	
 	private static final int DISTANCE_TO_ATTACK = 15;
 	private AnimatedSprite enemySprite = DOWN;
 	private List<Node> path = null;
@@ -155,16 +166,16 @@ public class Enemy extends MobImpl {
 					timer = 30;
 					if (dir == Direction.UP && attacking && !walking) {
 						// ATTACCA VERSO ALTO ATTACK_UP
-						enemySprite = UP;
+						enemySprite = ATTACK_UP;                        //AGGIUNTE ATTACK_wd
 					}
 					if (dir == Direction.DOWN && attacking && !walking) {
-						enemySprite = DOWN;
+						enemySprite = ATTACK_DOWN;
 					}
 					if (dir == Direction.LEFT && attacking && !walking) {
-						enemySprite = LEFT;
+						enemySprite = ATTACK_LEFT;
 					}
 					if (dir == Direction.RIGHT && attacking && !walking) {
-						enemySprite = RIGHT;
+						enemySprite = ATTACK_RIGHT;
 					}
 					int diff;
 					if (hitTimer <= 0) {
