@@ -16,8 +16,8 @@ public class SpriteSheetImpl implements SpriteSheet {
 
   public static SpriteSheet PROJECTILE = new SpriteSheetImpl("/spritesheets/projectiles.png", new Vector2Impl<Integer>(48, 48));
 
-	public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player2.png", new Vector2Impl<Integer>(64, 224));
-	//SKIN 1 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Vector2Impl<Integer>(64, 224));
+	public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Vector2Impl<Integer>(64, 224));
+	//SKIN 2 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player2.png", new Vector2Impl<Integer>(64, 224));
 	//SKIN 3 public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player3.png", new Vector2Impl<Integer>(64, 224));
 	
 	public static SpriteSheet PLAYER_DOWN = new SpriteSheetImpl(PLAYER, new Vector2Impl<Integer>(0, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
@@ -55,7 +55,12 @@ public class SpriteSheetImpl implements SpriteSheet {
 	public static SpriteSheet PLAYER2_ATTACK_MOVING_UP = new SpriteSheetImpl(PLAYER2, new Vector2Impl<Integer>(1, 11), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
 	public static SpriteSheet PLAYER2_ATTACK_MOVING_LEFT = new SpriteSheetImpl(PLAYER2, new Vector2Impl<Integer>(2, 11), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
 	public static SpriteSheet PLAYER2_ATTACK_MOVING_RIGHT = new SpriteSheetImpl(PLAYER2, new Vector2Impl<Integer>(3, 11), new Vector2Impl<Integer>(1, 3), new Vector2Impl<Integer>(16, 16));
+	
+	//SKIN 3
+	  public static SpriteSheetImpl PLAYER3 = new SpriteSheetImpl("/spritesheets/player3.png", new Vector2Impl<Integer>( 64, 224));
 
+		
+		
   //ENEMY
    public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png",new Vector2Impl<Integer>( 64, 112));
    public static SpriteSheet ENEMY_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 0), new Vector2Impl<Integer>(1, 4), new Vector2Impl<Integer>(16, 16));
@@ -73,7 +78,8 @@ public class SpriteSheetImpl implements SpriteSheet {
 	public static SpriteSheet FONT = new SpriteSheetImpl("/spritesheets/font.png", new Vector2Impl<Integer>(432, 8));
 	public static SpriteSheet LOGO = new SpriteSheetImpl("/spritesheets/logo.png", new Vector2Impl<Integer>(135, 25));
 	public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 1), new Vector2Impl<Integer>(1, 2), new Vector2Impl<Integer>(8, 8));
-	
+	public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 8), new Vector2Impl<Integer>(1, 2), new Vector2Impl<Integer>(8, 8));
+
 
 	public SpriteSheetImpl(final String path, final Vector2<Integer> dimension) {
 		this.dimension = new Vector2Impl<>(dimension);

@@ -11,8 +11,8 @@ public class SpriteImpl implements Sprite {
 
   private static final int VOIDCOLOR = 0x000000;
   //private static final int DIMENS = 8; // Dimesione standard di 8pixel
-  //private static final int PARTICLE_DIMENSION = 2;   //DA CORREGGERE O TOGLIERE
-  //private static final int PROJECTILE_DIMENSION = 4;
+  //private static final int PART_DIMENSION = 2;    //SAREBBE MEGLIO FARLE VECTOR(2,2)
+  //private static final int PROJ_DIMENSION = 16;
   private static final int SUPERPARTCOLOR = 0x3F9EFF;
   private static final int PARTCOLOR = 0x7F7F7F;
  
@@ -69,26 +69,29 @@ public class SpriteImpl implements Sprite {
 
 	//AMBIENTALI
 	public static final Sprite WALL = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(0, 7), SpriteSheetImpl.TILESET);
-  public static final Sprite ROCK = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(4, 0), SpriteSheetImpl.TILESET);
-  public static final Sprite FLOWER = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(5, 0), SpriteSheetImpl.TILESET);
-  public static final Sprite FLOWER2 = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(1, 6), SpriteSheetImpl.TILESET);
-   public static final Sprite FLOWER3 = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(2, 6), SpriteSheetImpl.TILESET);
+	public static final Sprite ROCK = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(4, 0), SpriteSheetImpl.TILESET);
+  	public static final Sprite FLOWER = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(5, 0), SpriteSheetImpl.TILESET);
+  	public static final Sprite FLOWER2 = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(1, 6), SpriteSheetImpl.TILESET);
+  	public static final Sprite FLOWER3 = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(2, 6), SpriteSheetImpl.TILESET);
   
-  public static final Sprite TREETRUNK = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(0, 2), SpriteSheetImpl.TILESET);
+  	public static final Sprite TREETRUNK = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(0, 2), SpriteSheetImpl.TILESET);
 	public static final Sprite TREETOP = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16, 16), new Vector2Impl<Integer>(3, 0), SpriteSheetImpl.TILESET);
-	public static final Sprite TREETOP2 = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16, 16), new Vector2Impl<Integer>(0, 7), SpriteSheetImpl.TILESET);
+	public static final Sprite TREETOP2 = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16, 16), new Vector2Impl<Integer>(4,0), SpriteSheetImpl.TILESET);
   
-	
 	//TORCH
 	public static final Sprite TORCH = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(1, 2), SpriteSheetImpl.TILESET);
 	public static final AnimatedSprite TORCHFLAME = new AnimatedSprite(new Vector2Impl<Integer>(8, 8), 2, 15, SpriteSheetImpl.TORCHFLAME);
+	public static final AnimatedSprite BLUETORCHFLAME = new AnimatedSprite(new Vector2Impl<Integer>(8, 8), 2, 15, SpriteSheetImpl.BLUETORCHFLAME);
+
 	
 	//PROJECTILE
 	public static final Sprite PROJECTILE =  SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16,16), new Vector2Impl<Integer>(0, 0), SpriteSheetImpl.PROJECTILE);
 	public static final Sprite SUPERPROJECTILE =  SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16,16), new Vector2Impl<Integer>(1, 0), SpriteSheetImpl.PROJECTILE);
-
 	public static final Sprite SUPERPARTICLE = SpriteImpl.spriteFromColor(new Vector2Impl<Integer>(2, 2), SUPERPARTCOLOR);
 	public static final Sprite PARTICLE = SpriteImpl.spriteFromColor(new Vector2Impl<Integer>(2, 2), PARTCOLOR);
+	//ITEMS
+	public static final Sprite HELM = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16, 8), new Vector2Impl<Integer>(5,0), SpriteSheetImpl.TILESET);
+
 	public static final Sprite HEART = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(9, 8), new Vector2Impl<Integer>(2, 2), SpriteSheetImpl.TILESET);
 	public static final Sprite LOGO = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(135, 25), new Vector2Impl<Integer>(0, 0), SpriteSheetImpl.LOGO);
 	public static final Sprite POTION = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(5, 1), SpriteSheetImpl.TILESET);

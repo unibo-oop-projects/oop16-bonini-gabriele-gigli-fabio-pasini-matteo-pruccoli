@@ -45,7 +45,9 @@ public class LevelImpl implements Level {
 	private List<Projectile> projectiles = new ArrayList<>();
 	private List<Particle> particles = new ArrayList<>();
 	private int playerXOffset;
-	private AnimatedSprite animSprite = SpriteImpl.TORCHFLAME;
+	//CAMBIATO
+	private AnimatedSprite animTorch = SpriteImpl.TORCHFLAME;
+	private AnimatedSprite animBlueTorch = SpriteImpl.BLUETORCHFLAME;
 	private int playerYOffset;
 	private Vector2<Integer> playerPos;
 	private boolean editor;
@@ -185,7 +187,9 @@ public class LevelImpl implements Level {
 		if (time++ >= Integer.MAX_VALUE - 1) {
 			time = 0;
 		}
-		animSprite.update();
+		animTorch.update();
+		animBlueTorch.update();
+		
 		if (time % DAY_DURATION == 0) {
 			time(fixedLuminosity);
 		}
@@ -370,10 +374,12 @@ public class LevelImpl implements Level {
 		}
 
 		for (Vector2<Integer> c : treeCoordinates) {
-			ScreenImpl.getScreen().render(new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE) - 4, (c.getY() * TileImpl.TILE_SIZE) - 16), SpriteImpl.TREETOP, 1.0, false);
+			//O TREETOP
+			ScreenImpl.getScreen().render(new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE) - 4, (c.getY() * TileImpl.TILE_SIZE) - 16), SpriteImpl.TREETOP2, 1.0, false);
 		}
 		for (Vector2<Integer> c : torchCoordinates) {
-			ScreenImpl.getScreen().render(new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE), (c.getY() * TileImpl.TILE_SIZE) - 8), animSprite.getSprite(), 0.0, false);
+			//TORCH: ScreenImpl.getScreen().render(new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE), (c.getY() * TileImpl.TILE_SIZE) - 8), animTorch.getSprite(), 0.0, false);
+			ScreenImpl.getScreen().render(new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE), (c.getY() * TileImpl.TILE_SIZE) - 8), animBlueTorch.getSprite(), 0.0, false);
 		}
 		if (player != null && player.getInput() != null) {
 			ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
