@@ -13,6 +13,7 @@ public class SpriteImpl implements Sprite {
   //private static final int DIMENS = 8; // Dimesione standard di 8pixel
   //private static final int PART_DIMENSION = 2;    //SAREBBE MEGLIO FARLE VECTOR(2,2)
   //private static final int PROJ_DIMENSION = 16;
+  private static final int REDSUPERPARTCOLOR = 0xFF7F27;
   private static final int SUPERPARTCOLOR = 0x3F9EFF;
   private static final int PARTCOLOR = 0x7F7F7F;
  
@@ -85,15 +86,17 @@ public class SpriteImpl implements Sprite {
 
 	
 	//PROJECTILE
-	public static final Sprite PROJECTILE =  SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16,16), new Vector2Impl<Integer>(0, 0), SpriteSheetImpl.PROJECTILE);
-	public static final Sprite SUPERPROJECTILE =  SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16,16), new Vector2Impl<Integer>(1, 0), SpriteSheetImpl.PROJECTILE);
+	public static final AnimatedSprite SUPERPROJECTILE = new AnimatedSprite(new Vector2Impl<Integer>(16,16), 2, 15, SpriteSheetImpl.SUPERPROJECTILE);
+	public static final AnimatedSprite SUPERPROJECTILE2 = new AnimatedSprite(new Vector2Impl<Integer>(16,16), 2, 15, SpriteSheetImpl.SUPERPROJECTILE2);
+	public static final Sprite PROJECTILE =  SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16,16), new Vector2Impl<Integer>(0, 0), SpriteSheetImpl.PROJECTILES);
 	public static final Sprite SUPERPARTICLE = SpriteImpl.spriteFromColor(new Vector2Impl<Integer>(2, 2), SUPERPARTCOLOR);
+	public static final Sprite SUPERPARTICLE2 = SpriteImpl.spriteFromColor(new Vector2Impl<Integer>(2, 2), REDSUPERPARTCOLOR);
 	public static final Sprite PARTICLE = SpriteImpl.spriteFromColor(new Vector2Impl<Integer>(2, 2), PARTCOLOR);
+	
 	//ITEMS
 	public static final Sprite HELM = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(16, 8), new Vector2Impl<Integer>(5,0), SpriteSheetImpl.TILESET);
 
 	public static final Sprite HEART = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(9, 8), new Vector2Impl<Integer>(2, 2), SpriteSheetImpl.TILESET);
-	public static final Sprite LOGO = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(135, 25), new Vector2Impl<Integer>(0, 0), SpriteSheetImpl.LOGO);
 	public static final Sprite POTION = SpriteImpl.spriteFromSpriteSheet(new Vector2Impl<Integer>(8, 8), new Vector2Impl<Integer>(5, 1), SpriteSheetImpl.TILESET);
 
 	//WATER ANIMATION
