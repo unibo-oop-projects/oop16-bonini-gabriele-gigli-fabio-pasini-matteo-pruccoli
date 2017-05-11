@@ -14,11 +14,7 @@ public interface Level {
 	void addMobs();
 
 	void findMaxRadius();
-
-	int getWidth();
-
-	int getHeight();
-
+	
 	Tile getTile(Vector2<Integer> position);
 
 	int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
@@ -46,5 +42,7 @@ public interface Level {
 	void setTiles(int[] tiles);
 	
 	void setDamage(int damage);
+	
+	Vector2<Integer> getDimension();
 
 }

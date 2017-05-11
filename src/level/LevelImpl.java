@@ -127,21 +127,13 @@ public class LevelImpl implements Level {
 		}
 	}
 
-	public int getWidth() {
-		return dimension.getX();
-	}
-
-	public int getHeight() {
-		return dimension.getY();
-	}
-
 	public Tile getTile(final Vector2<Integer> position) {
 		if (position.getX() < 0 || position.getY() < 0 || position.getX() >= dimension.getX() || position.getY() >= dimension.getY()) {
 			return TileImpl.VOID;
 		}
 		for (int i = 0; i < TileImpl.getTiles().size(); i++) {
 			TileImpl tile = TileImpl.getTiles().get(i);
-			if (tiles[position.getX() + position.getY() * dimension.getX()] == tile.levelColor) {
+			if (tiles[position.getX() + position.getY() * dimension.getX()] == tile.getLevelColor()) {
 				return tile;
 			}
 		}
@@ -415,5 +407,9 @@ public class LevelImpl implements Level {
            m.setDamage(damage);
 		}
 	  }  
+	}
+	
+	public Vector2<Integer> getDimension(){
+		return dimension;
 	}
 }
