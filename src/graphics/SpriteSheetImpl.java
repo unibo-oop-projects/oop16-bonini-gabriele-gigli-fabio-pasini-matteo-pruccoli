@@ -79,6 +79,11 @@ public class SpriteSheetImpl implements SpriteSheet {
 	public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Vector2Impl<Integer>(4, 1), new Vector2Impl<Integer>(8, 8));
 	public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 1), new Vector2Impl<Integer>(1, 2), new Vector2Impl<Integer>(8, 8));
 	public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 8), new Vector2Impl<Integer>(1, 2), new Vector2Impl<Integer>(8, 8));
+	public static SpriteSheet GRASS_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 3), new Vector2Impl<Integer>(4, 3), new Vector2Impl<Integer>(8, 8));
+	public static SpriteSheet SAND_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 3), new Vector2Impl<Integer>(4, 3), new Vector2Impl<Integer>(8, 8));
+	public static SpriteSheet GRASS_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 3), new Vector2Impl<Integer>(4, 3), new Vector2Impl<Integer>(8, 8));
+	public static SpriteSheet GRASS_GRASS_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 6), new Vector2Impl<Integer>(4, 3), new Vector2Impl<Integer>(8, 8));
+	public static SpriteSheet GRASS_SAND_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 7), new Vector2Impl<Integer>(4, 3), new Vector2Impl<Integer>(8, 8));
 
 
 	public SpriteSheetImpl(final String path, final Vector2<Integer> dimension) {
