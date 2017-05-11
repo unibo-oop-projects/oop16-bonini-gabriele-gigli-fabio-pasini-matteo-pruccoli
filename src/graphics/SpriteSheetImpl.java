@@ -75,8 +75,6 @@ public class SpriteSheetImpl implements SpriteSheet {
 	
    //AMBIENTE
 	public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Vector2Impl<Integer>(4, 1), new Vector2Impl<Integer>(8, 8));
-	public static SpriteSheet FONT = new SpriteSheetImpl("/spritesheets/font.png", new Vector2Impl<Integer>(432, 8));
-	public static SpriteSheet LOGO = new SpriteSheetImpl("/spritesheets/logo.png", new Vector2Impl<Integer>(135, 25));
 	public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 1), new Vector2Impl<Integer>(1, 2), new Vector2Impl<Integer>(8, 8));
 	public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 8), new Vector2Impl<Integer>(1, 2), new Vector2Impl<Integer>(8, 8));
 
