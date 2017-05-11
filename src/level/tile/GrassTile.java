@@ -18,9 +18,9 @@ public class GrassTile extends BasicTile {
     }
 
     public Sprite getSprite(final Vector2<Integer> position,final Level level) {
-        sprite = getSprite(position, level, TileImpl.WATER, SpriteImpl.GRASSWATERSPRITES);
+        sprite = getSprite(position, level, TileImpl.WATER, SpriteImpl.GRASS_WATER_SPRITES);
         if (sprite == null) {
-            sprite = getSprite(position, level, TileImpl.SAND, SpriteImpl.GRASSSANDSPRITES);
+            sprite = getSprite(position, level, TileImpl.SAND, SpriteImpl.GRASS_SAND_SPRITES);
             if (sprite == null) {
                 if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
                     sprite = SpriteImpl.GRASS1;
