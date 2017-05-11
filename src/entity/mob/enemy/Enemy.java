@@ -93,7 +93,7 @@ public class Enemy extends MobImpl {
 			Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(), new Vector2Impl<Integer>(0, 0));
 			double distance = Vector2Impl.getDistance(position, level.getPlayer().getPosition());
 			if (time % 4 == 0) {
-				if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && !level.getPlayer().isSwimming()) {
+				if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && hitTimer <=0 && !level.getPlayer().isSwimming()) {
 					path = findPath(start, destination);
 				} else {
 					path = null;
