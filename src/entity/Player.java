@@ -1,14 +1,15 @@
 package entity;
 
 import java.awt.Rectangle;
+import java.util.List;
 
 import entity.mob.MobImpl;
 import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
 import entity.projectile.SuperProjectile;
 import graphics.AnimatedSprite;
+import graphics.Sprite;
 import graphics.SpriteImpl;
-import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
@@ -18,206 +19,188 @@ import util.Vector2Impl;
 
 public class Player extends MobImpl {
 
-  private KeyBoardInputImpl input;
-  public static final AnimatedSprite DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_DOWN);
-  private static final AnimatedSprite UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_UP);
-  private static final AnimatedSprite LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_LEFT);
-  private static final AnimatedSprite RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.PLAYER_RIGHT);
-  private static final AnimatedSprite SWIMMING_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 15, SpriteSheetImpl.PLAYER_SWIMMING_DOWN);
-  private static final AnimatedSprite SWIMMING_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 15, SpriteSheetImpl.PLAYER_SWIMMING_UP);
-  private static final AnimatedSprite SWIMMING_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 15, SpriteSheetImpl.PLAYER_SWIMMING_LEFT);
-  private static final AnimatedSprite SWIMMING_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 15, SpriteSheetImpl.PLAYER_SWIMMING_RIGHT);
-  private static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_DOWN);
-  private static final AnimatedSprite ATTACK_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_UP);
-  private static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_LEFT);
-  private static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_RIGHT);
-  private static final AnimatedSprite ATTACK_MOVING_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_DOWN);
-  private static final AnimatedSprite ATTACK_MOVING_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_UP);
-  private static final AnimatedSprite ATTACK_MOVING_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_LEFT);
-  private static final AnimatedSprite ATTACK_MOVING_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 10, SpriteSheetImpl.PLAYER_ATTACK_MOVING_RIGHT);
+	private KeyBoardInputImpl input;
+	private List<AnimatedSprite> animations = SpriteImpl.PLAYER_ANIMATIONS;
+	private AnimatedSprite animation = animations.get(Animation.DOWN.ordinal());
+	private int fireRate = 0;
+	private int maxHealth;
 
-  private AnimatedSprite animSprite = DOWN;
-  private int fireRate = 0;
-  private int maxHealth;
+	private enum Animation {
+		DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
+	}
 
-  public Player(final Vector2<Integer> position,final KeyBoardInputImpl input) {
-    super(position, true, -1, null);
-    this.input = input;
-    hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-    sprite = animSprite.getSprite();
-    renderXOffset = sprite.getDimension().getX() / 4;
-    maxHealth = health;
-    setDamage(20);
-}
+	public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
+		super(position, true, -1, null);
+		this.input = input;
+		hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
+		sprite = animation.getSprite();
+		renderXOffset = (int) sprite.getDimension().getWidth() / 4;
+		maxHealth = health;
+		setDamage(20);
+	}
 
-public Player(final int levelColor,final String name) {
-    super(new Vector2Impl<Integer>(0,0), true, levelColor, name);
-    hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-    sprite = animSprite.getSprite();
-    renderXOffset = sprite.getDimension().getX() / 4;
-    maxHealth = health;
-}
+	public Player(final int levelColor, final String name) {
+		super(new Vector2Impl<Integer>(0, 0), true, levelColor, name);
+		hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
+		sprite = animation.getSprite();
+		renderXOffset = (int) sprite.getDimension().getWidth() / 4;
+		maxHealth = health;
+	}
 
-  public void update() {
-    
-    if (level.getTile(tileCoordinate(position,new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
-          swimming = true;
-      } else {
-          swimming = false;
-      }
+	public void update() {
 
-      if (input != null) {
+		if (level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
+			swimming = true;
+		} else {
+			swimming = false;
+		}
 
-         if (input.isPressedSpace() && timer <= 0 && !swimming /*CORRETTO*/) {
-              attacking = true;
-              timer = 60;
-              SoundImpl.sword.play(false);
-              if (dir == Direction.UP && !walking) {
-                  animSprite = ATTACK_UP;
-              }
-              if (dir == Direction.DOWN && !walking) {
-                  animSprite = ATTACK_DOWN;
-              }
-              if (dir == Direction.LEFT && !walking) {
-                  animSprite = ATTACK_LEFT;
-              }
-              if (dir == Direction.RIGHT && !walking) {
-                  animSprite = ATTACK_RIGHT;
-              }
-              attack(); 
-          }
+		if (input != null) {
 
-          if (walking || swimming || attacking) {
-              animSprite.update();
-              if (attacking && animSprite.getCount() == 1) {
-                  animSprite.resetCount();
-                  attacking = false;
-                  if (dir == Direction.UP) {
-                      animSprite = UP;
-                  }
-                  if (dir == Direction.DOWN) {
-                      animSprite = DOWN;
-                  }
-                  if (dir == Direction.LEFT) {
-                      animSprite = LEFT;
-                  }
-                  if (dir == Direction.RIGHT) {
-                      animSprite = RIGHT;
-                  }
-              }
-          } else {
-              animSprite.setFrame(0);
-          }
+			if (input.isPressedSpace() && timer <= 0 && !swimming /* CORRETTO */) {
+				attacking = true;
+				timer = 60;
+				SoundImpl.sword.play(false);
+				if (dir == Direction.UP && !walking) {
+					animation = animations.get(Animation.ATTACK_UP.ordinal());
+				}
+				if (dir == Direction.DOWN && !walking) {
+					animation = animations.get(Animation.ATTACK_DOWN.ordinal());
+				}
+				if (dir == Direction.LEFT && !walking) {
+					animation = animations.get(Animation.ATTACK_LEFT.ordinal());
+				}
+				if (dir == Direction.RIGHT && !walking) {
+					animation = animations.get(Animation.ATTACK_RIGHT.ordinal());
+				}
+				attack();
+			}
 
-          if (fireRate > 0) {
-              fireRate--;
-          }
+			if (walking || swimming || attacking) {
+				animation.update();
+				if (attacking && animation.getCount() == 1) {
+					animation.resetCount();
+					attacking = false;
+					if (dir == Direction.UP) {
+						animation = animations.get(Animation.UP.ordinal());
+					}
+					if (dir == Direction.DOWN) {
+						animation = animations.get(Animation.DOWN.ordinal());
+					}
+					if (dir == Direction.LEFT) {
+						animation = animations.get(Animation.LEFT.ordinal());
+					}
+					if (dir == Direction.RIGHT) {
+						animation = animations.get(Animation.RIGHT.ordinal());
+					}
+				}
+			} else {
+				animation.setFrame(0);
+			}
 
+			if (fireRate > 0) {
+				fireRate--;
+			}
 
-          if (input.isPressedUp()) {
-              animSprite = UP;
-              if (swimming) {
-                  animSprite = SWIMMING_UP;
-              }
-              if (attacking) {
-                 animSprite = ATTACK_MOVING_UP;
-              }
-              movement.setY(movement.getY()-1);
-          } else
-              if (input.isPressedDown()) {
-                  animSprite = DOWN;
-                  if (swimming) {
-                      animSprite = SWIMMING_DOWN;
-                  }
-                  if (attacking) {
-                      animSprite = ATTACK_MOVING_DOWN;
-                  }
-                  movement.setY(movement.getY()+1);
-              }
-          if (input.isPressedLeft()) {
-              animSprite = LEFT;
-              if (swimming) {
-                  animSprite = SWIMMING_LEFT;
-              }
-              if (attacking) {
-                  animSprite = ATTACK_MOVING_LEFT;
-              }
-              movement.setX(movement.getX()-1);
-              
-          } else
-              if (input.isPressedRight()) {
-                  animSprite = RIGHT;
-                  if (swimming) {
-                      animSprite = SWIMMING_RIGHT;
-                  }
-                  if (attacking) {
-                      animSprite = ATTACK_MOVING_RIGHT;
-                  }
-                  movement.setX(movement.getX()+1);
-              }
-          super.update();
-          hitbox.setLocation(position.getX(), position.getY());
+			if (input.isPressedUp()) {
+				animation = animations.get(Animation.UP.ordinal());
+				if (swimming) {
+					animation = animations.get(Animation.SWIMMING_UP.ordinal());
+				}
+				if (attacking) {
+					animation = animations.get(Animation.ATTACK_MOVING_UP.ordinal());
+				}
+				movement.setY(movement.getY() - 1);
+			} else if (input.isPressedDown()) {
+				animation = animations.get(Animation.DOWN.ordinal());
+				if (swimming) {
+					animation = animations.get(Animation.SWIMMING_DOWN.ordinal());
+				}
+				if (attacking) {
+					animation = animations.get(Animation.ATTACK_MOVING_DOWN.ordinal());
+				}
+				movement.setY(movement.getY() + 1);
+			}
+			if (input.isPressedLeft()) {
+				animation = animations.get(Animation.LEFT.ordinal());
+				if (swimming) {
+					animation = animations.get(Animation.SWIMMING_LEFT.ordinal());
+				}
+				if (attacking) {
+					animation = animations.get(Animation.ATTACK_MOVING_LEFT.ordinal());
+				}
+				movement.setX(movement.getX() - 1);
 
-          if (movement.getX() != 0 || movement.getY() != 0) {
-              move(movement, false);
-              movement.set(0,0);
-              walking = true;
-          } else {
-              walking = false;
+			} else if (input.isPressedRight()) {
+				animation = animations.get(Animation.RIGHT.ordinal());
+				if (swimming) {
+					animation = animations.get(Animation.SWIMMING_RIGHT.ordinal());
+				}
+				if (attacking) {
+					animation = animations.get(Animation.ATTACK_MOVING_RIGHT.ordinal());
+				}
+				movement.setX(movement.getX() + 1);
+			}
+			super.update();
+			hitbox.setLocation(position.getX(), position.getY());
 
-          }
-          
-         clear();
-         updateShooting();
-      }
-  }
-  
+			if (movement.getX() != 0 || movement.getY() != 0) {
+				move(movement, false);
+				movement.set(0, 0);
+				walking = true;
+			} else {
+				walking = false;
 
-  private void clear() {
-      for (int i = 0; i < level.getProjectiles().size(); i++) {
-          Projectile p = level.getProjectiles().get(i);
-          if (p.isRemoved()) {
-              level.getProjectiles().remove(i);
-          }
-      }
-  }
-  
-  
-  private void updateShooting() {
-    if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !swimming) {
-      double dx = MouseInputImpl.getX() - level.getPlayerXOffset();
-      double dy = MouseInputImpl.getY() - level.getPlayerYOffset();
-      double dir = Math.atan2(dy, dx);
-      //SE PREMO MOUSE SX NORMALPROJECTILE
-      if (MouseInputImpl.getButton() == 1) {
-        SoundImpl.shot.play(false);
-        shoot(new NormalProjectile(position,dir));
-        fireRate = NormalProjectile.FIRE_RATE;
-      }
-      //SE PREMO MOUSE DX SUPERPROJECTILE
-      if (MouseInputImpl.getButton() == 3) {
-        SoundImpl.Kamehameha.play(false);
-        shoot(new SuperProjectile(position,dir));
-        fireRate = SuperProjectile.FIRE_RATE;
-      }
-    }
-}
+			}
 
-  public SpriteImpl getAnimationSprite() {
-      return animSprite.getSprite();
-  }
+			clear();
+			updateShooting();
+		}
+	}
 
-  public int getMaxHealth() {
-      return maxHealth;
-  }
-  
-  public boolean isSwimming() {
-    return this.swimming;
-  }
+	private void clear() {
+		for (int i = 0; i < level.getProjectiles().size(); i++) {
+			Projectile p = level.getProjectiles().get(i);
+			if (p.isRemoved()) {
+				level.getProjectiles().remove(i);
+			}
+		}
+	}
 
-  public KeyBoardInput getInput(){
-      return input;
-  }
+	private void updateShooting() {
+		if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !swimming) {
+			double dx = MouseInputImpl.getX() - level.getPlayerXOffset();
+			double dy = MouseInputImpl.getY() - level.getPlayerYOffset();
+			double dir = Math.atan2(dy, dx);
+			// SE PREMO MOUSE SX NORMALPROJECTILE
+			if (MouseInputImpl.getButton() == 1) {
+				SoundImpl.shot.play(false);
+				shoot(new NormalProjectile(position, dir));
+				fireRate = NormalProjectile.FIRE_RATE;
+			}
+			// SE PREMO MOUSE DX SUPERPROJECTILE
+			if (MouseInputImpl.getButton() == 3) {
+				SoundImpl.Kamehameha.play(false);
+				shoot(new SuperProjectile(position, dir));
+				fireRate = SuperProjectile.FIRE_RATE;
+			}
+		}
+	}
 
+	public Sprite getAnimationSprite() {
+		return animation.getSprite();
+	}
+
+	public int getMaxHealth() {
+		return maxHealth;
+	}
+
+	public boolean isSwimming() {
+		return this.swimming;
+	}
+
+	public KeyBoardInput getInput() {
+		return input;
+	}
 
 }

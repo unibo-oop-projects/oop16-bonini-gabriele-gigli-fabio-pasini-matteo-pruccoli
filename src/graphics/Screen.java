@@ -1,5 +1,7 @@
 package graphics;
 
+import java.awt.Dimension;
+
 import util.Vector2;
 
 public interface Screen {
@@ -18,6 +20,6 @@ public interface Screen {
 
 	void setPixels(int i, int color);
 
-	Vector2<Integer> getDimension();
+	Dimension getDimension();
 
 }

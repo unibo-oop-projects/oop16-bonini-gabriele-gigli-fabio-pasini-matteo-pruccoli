@@ -18,7 +18,7 @@ public class SandTile extends BasicTile {
     }
 
     public Sprite getSprite(final Vector2<Integer> position,final Level level) {
-        sprite = getSprite(position, level, TileImpl.WATER, SpriteImpl.SANDWATERSPRITES);
+        sprite = getSprite(position, level, TileImpl.WATER, SpriteImpl.SAND_WATER_SPRITES);
         if (sprite == null) {
             if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
                 sprite = SpriteImpl.SAND1;
