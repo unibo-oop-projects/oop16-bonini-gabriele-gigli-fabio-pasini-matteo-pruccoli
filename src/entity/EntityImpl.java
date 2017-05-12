@@ -49,7 +49,7 @@ public abstract class EntityImpl implements Entity {
   }
   
   @Override
-  public void init(level.Level level) {
+  public void init(Level level) {
     this.level = level;
     
   }
@@ -59,14 +59,14 @@ public abstract class EntityImpl implements Entity {
     /* se x < 0 direzione ovest */
     if (movement.getX() < 0) {
       for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
-        if (isSolidTile((int) movement.getX() + (int) hitbox.getMinX(),
+        if (isSolidTile((int) (movement.getX() +  hitbox.getMinX()),
             (int) movement.getY() + y)) {
           return true;
         }
       }
     } else if (movement.getX() > 0) {
       for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
-        if (isSolidTile((int) movement.getX() + (int) hitbox.getMaxX(),
+        if (isSolidTile((int) (movement.getX() + hitbox.getMaxX()),
             (int) movement.getY() + y)) {
           return true;
         }
@@ -76,14 +76,14 @@ public abstract class EntityImpl implements Entity {
     if (movement.getY() > 0) {
       for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
         if (isSolidTile((int) movement.getX() + x,
-            (int) movement.getY() + (int) hitbox.getMaxY())) {
+            (int) (movement.getY() + hitbox.getMaxY()))) {
           return true;
         }
       }
     } else if (movement.getY() < 0) {
       for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
         if (isSolidTile((int) movement.getX() + x,
-            (int) movement.getY() + (int) hitbox.getMinY())) {
+            (int) (movement.getY() + hitbox.getMinY()))) {
           return true;
         }
       }

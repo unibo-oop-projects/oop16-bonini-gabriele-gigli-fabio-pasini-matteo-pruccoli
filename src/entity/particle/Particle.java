@@ -8,8 +8,6 @@ import graphics.ScreenImpl;
 import graphics.Sprite;
 import util.Vector2;
 import util.Vector2Impl;
-import util.Vector3;
-import util.Vector3Impl;
 
 public class Particle extends EntityImpl {
 
@@ -18,16 +16,20 @@ public class Particle extends EntityImpl {
 	private int life;
 	private int time = 0;
 
-	private Vector3<Double> position;
-	private Vector3<Double> movement;
+	private Vector2<Double> position;
+	private double zPosition;
+	private Vector2<Double> movement;
+	private double zMovement;
 	private Random random = new Random();
 
 	public Particle(final Vector2<Integer> position, final int life, Sprite spriteparticle) {
-		this.position = new Vector3Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue(), random.nextFloat() + 2.0);
+		this.position = new Vector2Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue());
+		zPosition = random.nextFloat() + 3.0;
 		this.life = life + (random.nextInt(20) - 10);
 		sprite = spriteparticle;
 		hitbox = new Rectangle(position.getX().intValue(), position.getY().intValue(), 2, 2);
-		movement = new Vector3Impl<Double>(random.nextGaussian() * 0.8, random.nextGaussian() * 0.8, 0.0);
+		movement = new Vector2Impl<Double>(random.nextGaussian() * 0.8, random.nextGaussian() * 0.8);
+		zMovement = 0;
 	}
 
 	public void update() {
@@ -38,29 +40,25 @@ public class Particle extends EntityImpl {
 			setRemove();
 		}
 
-		movement.setZ(movement.getZ() - 0.1);
+		zMovement -= 0.1;
 
-		if (position.getZ() < 0) {
-			position.setZ(0.0);
-			movement.set(movement.getX() * -0.2, movement.getY() * -0.2, movement.getZ() * -0.6);
-		}
-		hitbox.setLocation(position.getX().intValue(), (int) (position.getY() - position.getZ()));
-
-		if (movement.getX() > 0 || (movement.getY() + movement.getZ()) > 0) {
-			if (tileCollision(new Vector2Impl<Integer>((int) Math.ceil(movement.getX()), (int) Math.ceil(movement.getY() + movement.getZ())))) {
-				movement.set(movement.getX() * -0.5, movement.getY() * -0.5, movement.getZ() * -0.5);
-			}
-		}
-		if (movement.getX() < 0 || (movement.getY() + movement.getZ()) < 0) {
-			if (tileCollision(new Vector2Impl<Integer>((int) Math.floor(movement.getX()), (int) Math.floor(movement.getY() + movement.getZ())))) {
-				movement.set(movement.getX() * -0.5, movement.getY() * -0.5, movement.getZ() * -0.5);
-			}
+		if (zPosition < 0) {
+			zPosition = 0;
+			movement.set(movement.getX() * -0.2, movement.getY() * -0.2);
+			zMovement *= -0.3;
 		}
 
-		position.set(position.getX() + movement.getX(), position.getY() + movement.getY(), position.getZ() + movement.getZ());
+		if (tileCollision(new Vector2Impl<Integer>((int) Math.floor(movement.getX()), (int) Math.floor(movement.getY() - zMovement)))) {
+			movement.set(movement.getX() * -0.5, movement.getY() * -0.5);
+			zMovement *= -0.5;
+		}
+
+		position.set(position.getX() + movement.getX(), position.getY() + movement.getY());
+		zPosition += zMovement;
+		hitbox.setLocation(position.getX().intValue(), (int) (position.getY() - zPosition));
 	}
 
 	public void render() {
-		ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue() + position.getZ().intValue()), sprite, 1.0, false);
+		ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX().intValue(), (int) (position.getY() - zPosition)), sprite, 1.0, false);
 	}
 }
