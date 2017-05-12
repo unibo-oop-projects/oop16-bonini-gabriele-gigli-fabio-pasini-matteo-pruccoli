@@ -3,6 +3,9 @@ package editor.guiEditor;
 import java.awt.Component;
 
 import javax.swing.JComboBox;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 
@@ -13,4 +16,8 @@ public interface GUIFactoryEditor {
     JComboBox<String> createComboBox(String ... value);
     
     JPanel createPanel(int rows, int colum, Component ... components);
+    
+    JMenuBar createJMenuBar(JMenu ... components);
+    
+    JMenu createJMenu(String name, JMenuItem ...items );
 }

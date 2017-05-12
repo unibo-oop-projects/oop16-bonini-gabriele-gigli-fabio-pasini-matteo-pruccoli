@@ -6,8 +6,8 @@ import java.awt.Checkbox;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-
 import javax.swing.ButtonGroup;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
@@ -19,13 +19,23 @@ import javax.swing.JSlider;
 
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
+import editor.listener.WindowsListenerFrame;
 
 public class GUIEditor {
+    
+    public static GUIEditor EDITOR = new GUIEditor(); 
+    
     private JPanel option;
     private JPanel mappa = new JPanel();
     private JPanel main = new JPanel();
     private Canvas canvas = new Canvas();
-    
+    private JMenu file;
+    private JMenu edit;
+    private JMenu tool;
+    private JComboBox<String> cmbTile;
+    private JComboBox<String> cmbMob;
+    private JComboBox<String> cmbObject;
+    private boolean exit = false;
     private GUIFactoryEditor factory = new GUIFactoryEditorImpl();
     
     public GUIEditor () {
@@ -33,6 +43,7 @@ public class GUIEditor {
         JFrame frame = new JFrame();
         frame.setSize(300 * 3, 300 * 3 * 9 /16);
         
+        frame.addWindowListener(new WindowsListenerFrame());
         
         frame.setJMenuBar(createJMenuBar());
         frame.setResizable(false);
@@ -45,49 +56,64 @@ public class GUIEditor {
         mappa.setPreferredSize(new Dimension(width * 70 /100, height * 70 /100));
         mappa.setBackground(new Color(0xffffff));
         mappa.add(canvas);
-        
+        mappa.setVisible(false);
         frame.setVisible(true);
         frame.setContentPane(main);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
     
+    public void enableCmbTile (boolean enable) {
+        if (enable) {
+            cmbTile.setEnabled(true);
+        } else {
+            cmbTile.setEnabled(false);
+        }
+    }
     
+    public void enableCmbMob (boolean enable) {
+        if (enable) {
+            cmbMob.setEnabled(true);
+        } else {
+            cmbMob.setEnabled(false);
+        }
+    }
+    
+    public void enableCmbObjects(boolean enable) {
+        if (enable){
+            cmbObject.setEnabled(true);
+        } else {
+            cmbObject.setEnabled(false);
+        }
+    }
+    
+    public int getIndexSelectedTile() {
+        return cmbTile.getSelectedIndex();
+    }
+    
+    public int getIndexSelectedMob() {
+        return cmbMob.getSelectedIndex();
+    }
+    
+    public int getIndexSelectedObject() {
+        return cmbObject.getSelectedIndex();
+    }
+    
+    public boolean getExit() {
+        return this.exit;
+    }
+    
+    public void setExit(boolean exit) {
+        this.exit = exit;
+    }
     private JMenuBar createJMenuBar() {
-        JMenuBar menu = new JMenuBar();
-        JMenu file = new JMenu("File");
-        JMenu modifica = new JMenu("Modifica");
-        JMenu strumenti = new JMenu("Strumenti");
-        JMenuItem nuovo = new JMenuItem("Nuovo");
-        JMenuItem carica = new JMenuItem("Carica");
-        JMenuItem salva = new JMenuItem("Salva");
-        JMenuItem annulla = new JMenuItem("Annulla");
-        JMenuItem ripeti = new JMenuItem("Ripeti");
-        JMenuItem seleziona = new JMenuItem("Seleziona tutto");
-        ButtonGroup group = new ButtonGroup();
-        JRadioButtonMenuItem disegna = new JRadioButtonMenuItem("Strumento di posizionamento");
-        JRadioButtonMenuItem cancella = new JRadioButtonMenuItem("Strumento di cancellazione");
         
-        menu.add(file);
-        menu.add(modifica);
-        menu.add(strumenti);
-        file.add(nuovo);
-        file.add(carica);
-        file.add(salva);
-        salva.setEnabled(false);
-        modifica.add(annulla);
-        annulla.setEnabled(false);
-        modifica.add(ripeti);
-        ripeti.setEnabled(false);
-        modifica.add(seleziona);
-        seleziona.setEnabled(false);
-        group.add(cancella);
-        cancella.setEnabled(false);
-        group.add(disegna);
-        strumenti.add(disegna);
-        disegna.setEnabled(false);
-        strumenti.add(cancella);
-        cancella.setEnabled(false);
-        return menu;
+        file = setFile();
+        
+        edit = setEdit();
+        
+        tool = setTool();
+
+        return factory.createJMenuBar(file, edit, tool);
     }
     
     private JPanel createOpzioni() {
@@ -103,13 +129,48 @@ public class GUIEditor {
         
         option.add(griglia);
         
-        option.add(factory.createPanel(0,0, new JLabel("Objects"), factory.createComboBox("value1", "value2", "value3")));
+        option.add(factory.createPanel(0,0, new JLabel("Tiles:"), cmbTile = factory.createComboBox("value1", "value2", "value3")));
         
-        option.add(factory.createPanel(0,0, new JLabel("Objects1"), factory.createComboBox("value1", "value2", "value3")));
+        option.add(factory.createPanel(0,0, new JLabel("Mobs:"), cmbMob = factory.createComboBox("value1", "value2", "value3")));
         
-        option.add(factory.createPanel(0,0, new JLabel("Objects2"), factory.createComboBox("value1", "value2", "value3")));
+        option.add(factory.createPanel(0,0, new JLabel("Items:"), cmbObject = factory.createComboBox("value1", "value2", "value3")));
 
         return option;
+    }
+    
+    private JMenu setFile() {
+        JMenuItem nuovo = new JMenuItem("Nuovo");
+        JMenuItem carica = new JMenuItem("Carica");
+        JMenuItem salva = new JMenuItem("Salva");
+        salva.setEnabled(false);
+        return factory.createJMenu("File", nuovo, carica, salva);
+        
+    }
+    
+    private JMenu setEdit() {
+        JMenuItem annulla = new JMenuItem("Annulla");
+        JMenuItem ripeti = new JMenuItem("Ripeti");
+        JMenuItem seleziona = new JMenuItem("Seleziona tutto");
+
+        annulla.setEnabled(false);
+        ripeti.setEnabled(false);
+        seleziona.setEnabled(false);
+        
+        return factory.createJMenu("Edit", annulla, ripeti, seleziona);
+    }
+    
+    private JMenu setTool() {
+        ButtonGroup group = new ButtonGroup();
+        JRadioButtonMenuItem draw = new JRadioButtonMenuItem("Draw");
+        JRadioButtonMenuItem clear = new JRadioButtonMenuItem("Clear");
+        
+        group.add(clear);
+        clear.setEnabled(false);
+        group.add(draw);
+        draw.setEnabled(false);
+        clear.setEnabled(false);
+        
+        return factory.createJMenu("Tools", draw, clear);
     }
     
     public static void main(String[] agrv) {
