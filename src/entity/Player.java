@@ -6,6 +6,7 @@ import java.util.List;
 import entity.mob.MobImpl;
 import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
+import entity.projectile.RedSuperProjectile;
 import entity.projectile.SuperProjectile;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
@@ -24,6 +25,7 @@ public class Player extends MobImpl {
 	private AnimatedSprite animation = animations.get(Animation.DOWN.ordinal());
 	private int fireRate = 0;
 	private int maxHealth;
+	private int skin = 1;
 
 	private enum Animation {
 		DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
@@ -181,9 +183,17 @@ public class Player extends MobImpl {
 			// SE PREMO MOUSE DX SUPERPROJECTILE
 			if (MouseInputImpl.getButton() == 3) {
 				SoundImpl.Kamehameha.play(false);
-				shoot(new SuperProjectile(position, dir));
-				fireRate = SuperProjectile.FIRE_RATE;
+				if (skin == 2){
+					shoot(new RedSuperProjectile(position, dir));
+					fireRate = RedSuperProjectile.FIRE_RATE;
+				}
+				else{
+					shoot(new SuperProjectile(position, dir));
+					fireRate = SuperProjectile.FIRE_RATE;
+				}
 			}
+			
+			
 		}
 	}
 
@@ -202,5 +212,15 @@ public class Player extends MobImpl {
 	public KeyBoardInput getInput() {
 		return input;
 	}
+
+	public void setAnimations(List<AnimatedSprite> animations) {
+		this.animations = animations;
+	}
+
+	public void setSkin(int skin) {
+		this.skin = skin;
+	}
+	
+	
 
 }

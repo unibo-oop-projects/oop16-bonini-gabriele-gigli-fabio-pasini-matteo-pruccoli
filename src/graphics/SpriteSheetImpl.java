@@ -17,7 +17,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 	public static final SpriteSheetImpl PROJECTILES = new SpriteSheetImpl("/spritesheets/projectiles.png", new Dimension(48, 48));
 
 	public static SpriteSheet SUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 0), new Dimension(2, 1), new Dimension(16, 16));
-	public static SpriteSheet SUPERPROJECTILE2 = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 1), new Dimension(2, 1), new Dimension(16, 16));
+	public static SpriteSheet REDSUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 1), new Dimension(2, 1), new Dimension(16, 16));
 
 	public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Dimension(64, 224));
 	public static SpriteSheetImpl PLAYER2 = new SpriteSheetImpl("/spritesheets/player2.png", new Dimension( 64, 224));
@@ -34,18 +34,19 @@ public class SpriteSheetImpl implements SpriteSheet {
 	public static SpriteSheet ENEMY_ATTACK_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 4), new Dimension(1, 3), new Dimension(16, 16));
 	public static SpriteSheet ENEMY_ATTACK_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 4), new Dimension(1, 3), new Dimension(16, 16));
 	
-	  //SHEEP
-	   public static SpriteSheetImpl SHEEP = new SpriteSheetImpl("/spritesheets/sheep.png",new Dimension( 64, 48));
-	   public static SpriteSheet SHEEP_DOWN = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(0, 0), new Dimension(1, 3), new Dimension(16, 16));
-	   public static SpriteSheet SHEEP_UP = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(1, 0), new Dimension(1, 3), new Dimension(16, 16));
-	   public static SpriteSheet SHEEP_LEFT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(2, 0), new Dimension(1, 3), new Dimension(16, 16));
-	   public static SpriteSheet SHEEP_RIGHT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(3, 0), new Dimension(1, 3), new Dimension(16, 16));
+	 //SHEEP
+	 public static SpriteSheetImpl SHEEP = new SpriteSheetImpl("/spritesheets/sheep.png",new Dimension( 64, 48));
+	 public static SpriteSheet SHEEP_DOWN = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(0, 0), new Dimension(1, 3), new Dimension(16, 16));
+	 public static SpriteSheet SHEEP_UP = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(1, 0), new Dimension(1, 3), new Dimension(16, 16));
+	 public static SpriteSheet SHEEP_LEFT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(2, 0), new Dimension(1, 3), new Dimension(16, 16));
+	 public static SpriteSheet SHEEP_RIGHT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(3, 0), new Dimension(1, 3), new Dimension(16, 16));
 
 	   
 	// AMBIENTE
 	public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1), new Dimension(8, 8));
 	public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(11, 0), new Dimension(1, 2), new Dimension(8, 8));
 	public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 0), new Dimension(1, 2), new Dimension(8, 8));
+	
 	public static SpriteSheet GRASS_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 3), new Dimension(4, 3), new Dimension(8, 8));
 	public static SpriteSheet SAND_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 3), new Dimension(4, 3), new Dimension(8, 8));
 	public static SpriteSheet GRASS_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 3), new Dimension(4, 3), new Dimension(8, 8));
