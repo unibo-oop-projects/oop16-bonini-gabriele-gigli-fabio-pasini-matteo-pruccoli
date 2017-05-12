@@ -4,7 +4,6 @@ import java.awt.Rectangle;
 import java.util.List;
 
 import entity.mob.Mob;
-import entity.mob.MobImpl;
 import entity.projectile.Projectile;
 import graphics.Sprite;
 import level.Level;
@@ -102,33 +101,33 @@ public abstract class EntityImpl implements Entity {
   @Override
   public Mob mobCollision(final Vector2<Integer> movement, final boolean projectile) {
 
-    List<MobImpl> mobs = null;
+    List<Mob> mobs = null;
     if (projectile) {
       mobs = level.getMobsProjectile((Projectile) this, 20);
     } else {
-      mobs = level.getMobs((MobImpl) this, 20);
+      mobs = level.getMobs((Mob) this, 20);
     }
     
     Rectangle nextHitbox = new Rectangle((int) hitbox.getMinX() + movement.getX(), (int) hitbox.getMinY() + movement.getY(), hitbox.width, hitbox.height);
 
-    for (MobImpl e : mobs) {
+    for (Mob e : mobs) {
       if (movement.getX() < 0) {
-        if (nextHitbox.intersectsLine(e.hitbox.getMaxX(), e.hitbox.getMinY(), e.hitbox.getMaxX(), e.hitbox.getMaxY())) {
+        if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(), e.getHitbox().getMaxY())) {
           return e;
         }
       }
       if (movement.getX() > 0) {
-        if (nextHitbox.intersectsLine(e.hitbox.getMinX(), e.hitbox.getMinY(), e.hitbox.getMinX(), e.hitbox.getMaxY())) {
+        if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(), e.getHitbox().getMaxY())) {
           return e;
         }
       }
       if (movement.getY() > 0) {
-        if (nextHitbox.intersectsLine(e.hitbox.getMinX(), e.hitbox.getMinY(), e.hitbox.getMaxX(), e.hitbox.getMinY())) {
+        if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(), e.getHitbox().getMinY())) {
           return e;
         }
       }
       if (movement.getY() < 0) {
-        if (nextHitbox.intersectsLine(e.hitbox.getMinX(), e.hitbox.getMaxY(), e.hitbox.getMaxX(), e.hitbox.getMaxY())) {
+        if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(), e.getHitbox().getMaxY())) {
           return e;
         }
       }
