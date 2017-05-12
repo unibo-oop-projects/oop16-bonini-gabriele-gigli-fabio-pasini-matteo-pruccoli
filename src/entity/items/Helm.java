@@ -1,8 +1,6 @@
 package entity.items;
 
 import graphics.SpriteImpl;
-import graphics.SpriteSheetImpl;
-import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 

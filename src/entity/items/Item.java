@@ -1,6 +1,8 @@
 package entity.items;
 
-public interface Item {
+import entity.Entity;
+
+public interface Item extends Entity{
   void update();
 
   void render();

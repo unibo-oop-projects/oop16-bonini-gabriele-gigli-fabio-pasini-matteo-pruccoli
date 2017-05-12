@@ -1,13 +1,13 @@
 package graphics;
 
-import util.Vector2;
+import java.awt.Dimension;
 
 public interface SpriteSheet {
 
 	int[] getPixels();
 
-	SpriteImpl[] getSprites();
+	Sprite[] getSprites();
 
-	Vector2<Integer> getDimension();
+	Dimension getDimension();
 
 }
