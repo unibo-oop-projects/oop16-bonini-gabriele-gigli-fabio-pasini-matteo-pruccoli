@@ -31,7 +31,8 @@ public interface Menu {
      *            numero enumerativo specificato
      * @return Enum specificato
      */
-    Opzioni getOpzione(final int n);
+
+    Option getOption(final int n);
 
     void enableCommand(final boolean enable);
 }

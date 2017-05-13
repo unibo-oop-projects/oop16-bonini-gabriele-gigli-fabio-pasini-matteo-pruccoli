@@ -3,17 +3,23 @@ package entity.projectile;
 import java.util.Random;
 
 import entity.EntityImpl;
+import entity.mob.Mob;
+import entity.particle.Particle;
 import graphics.ScreenImpl;
+import graphics.Sprite;
 import util.Vector2;
 import util.Vector2Impl;
 
 public abstract class Projectile extends EntityImpl {
+
     protected Vector2<Integer> origin;
     protected Vector2<Double> position;
     protected Vector2<Double> movement = new Vector2Impl<Double>(0.0, 0.0);
     protected Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
     protected double angle;
-    protected double speed, range, damage;
+    protected double speed, range;
+    protected int damage;
+    protected Sprite particle;
 
     protected final Random random = new Random();
 
@@ -32,13 +38,30 @@ public abstract class Projectile extends EntityImpl {
         }
     }
 
-    public Vector2<Integer> getPosition() {
-        return new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue());
-    }
-
     public void update() {
+        if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))) {
+            for (int i = 0; i < 50; i++) {
+                level.add(new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()),
+                        30, particle));
+            }
+            setRemove();
+        }
+        Mob mob = mobCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()), true);
+        if (mob != null) {
+            mob.setHealth(mob.getHealth() - damage);
+            mob.setDamaged(true);
+            mob.setDamagedTimer(10);
+            mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? 3 : -3, movement.getY() > 0 ? 3 : -3), true);
+            setRemove();
+        }
+        move();
+
         hitbox.setLocation(position.getX().intValue() + hitboxOffset.getX(),
                 position.getY().intValue() + hitboxOffset.getY());
+    }
+
+    public Vector2<Integer> getPosition() {
+        return new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue());
     }
 
     public void render() {

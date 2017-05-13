@@ -1,9 +1,11 @@
 package menu.model;
 
+import game.Game;
 import menu.menu.Menu;
-import menu.menu.Opzioni;
+import menu.menu.Option;
 
 public class ModelImpl implements Model {
+
     private int index = 0;
     private Menu myMenu;
     private static final int GO_UP = -1;
@@ -15,10 +17,10 @@ public class ModelImpl implements Model {
 
     public void changeSelected(final boolean up) {
         String newString;
-        String oldString = myMenu.getLabel(index).getText().substring(Opzioni.SELEZIONATO.toString().length());
+        String oldString = myMenu.getLabel(index).getText().substring(Option.SELEZIONATO.toString().length());
 
         if ((index < myMenu.getOptionSize() - 1 && !up) || index > 0 && up) {
-            newString = Opzioni.SELEZIONATO.toString() + myMenu.getLabel(index + (up ? GO_UP : GO_DOWN)).getText();
+            newString = Option.SELEZIONATO.toString() + myMenu.getLabel(index + (up ? GO_UP : GO_DOWN)).getText();
             myMenu.getLabel(index).setText(oldString);
             myMenu.getLabel(index + (up ? GO_UP : GO_DOWN)).setText(newString);
             if (up) {
@@ -27,6 +29,7 @@ public class ModelImpl implements Model {
                 index++;
             }
         }
+
     }
 
     public void escMenu() {
@@ -34,7 +37,7 @@ public class ModelImpl implements Model {
     }
 
     public void enter() {
-        switch (this.myMenu.getOpzione(index)) {
+        switch (this.myMenu.getOption(index)) {
         case DIFFICOLTA:
             System.out.println("difficoltà");
             break;
@@ -55,6 +58,7 @@ public class ModelImpl implements Model {
             break;
         default:
             break;
+
         }
     }
 }

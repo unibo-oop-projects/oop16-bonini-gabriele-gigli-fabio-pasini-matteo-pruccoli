@@ -20,7 +20,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     public static SpriteSheet SUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 0),
             new Dimension(2, 1), new Dimension(16, 16));
-    public static SpriteSheet SUPERPROJECTILE2 = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 1),
+    public static SpriteSheet REDSUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 1),
             new Dimension(2, 1), new Dimension(16, 16));
 
     public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Dimension(64, 224));
@@ -46,28 +46,36 @@ public class SpriteSheetImpl implements SpriteSheet {
     public static SpriteSheet ENEMY_ATTACK_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 4),
             new Dimension(1, 3), new Dimension(16, 16));
 
+    // SHEEP
+    public static SpriteSheetImpl SHEEP = new SpriteSheetImpl("/spritesheets/sheep.png", new Dimension(64, 48));
+    public static SpriteSheet SHEEP_DOWN = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(0, 0),
+            new Dimension(1, 3), new Dimension(16, 16));
+    public static SpriteSheet SHEEP_UP = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(1, 0), new Dimension(1, 3),
+            new Dimension(16, 16));
+    public static SpriteSheet SHEEP_LEFT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(2, 0),
+            new Dimension(1, 3), new Dimension(16, 16));
+    public static SpriteSheet SHEEP_RIGHT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(3, 0),
+            new Dimension(1, 3), new Dimension(16, 16));
+
     // AMBIENTE
     public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1),
             new Dimension(8, 8));
-    public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 1),
+    public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(11, 0),
             new Dimension(1, 2), new Dimension(8, 8));
-    public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 8),
+    public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 0),
             new Dimension(1, 2), new Dimension(8, 8));
+
     public static SpriteSheet GRASS_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 3),
             new Dimension(4, 3), new Dimension(8, 8));
     public static SpriteSheet SAND_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 3),
             new Dimension(4, 3), new Dimension(8, 8));
     public static SpriteSheet GRASS_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 3),
             new Dimension(4, 3), new Dimension(8, 8));
-    public static SpriteSheet GRASS_GRASS_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 6),
+    public static SpriteSheet PATH_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(2, 6),
             new Dimension(4, 3), new Dimension(8, 8));
-    public static SpriteSheet GRASS_SAND_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 7),
+    public static SpriteSheet PATH_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(6, 6),
             new Dimension(4, 3), new Dimension(8, 8));
-    public static SpriteSheet PATH_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 9),
-            new Dimension(4, 3), new Dimension(8, 8));
-    public static SpriteSheet PATH_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 9),
-            new Dimension(4, 3), new Dimension(8, 8));
-    public static SpriteSheet PATH_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(11, 9),
+    public static SpriteSheet PATH_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 6),
             new Dimension(4, 3), new Dimension(8, 8));
 
     public SpriteSheetImpl(final String path, final Dimension dimension) {

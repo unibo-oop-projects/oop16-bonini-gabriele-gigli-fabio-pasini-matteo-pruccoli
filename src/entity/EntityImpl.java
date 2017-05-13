@@ -25,8 +25,8 @@ public abstract class EntityImpl implements Entity {
     public EntityImpl(final Vector2<Integer> position) {
         this.position = new Vector2Impl<Integer>(position);
     }
-    
-    public void update(){
+
+    public void update() {
         hitbox.setLocation(position.getX(), position.getY());
     }
 
@@ -108,7 +108,7 @@ public abstract class EntityImpl implements Entity {
                 (int) hitbox.getMinY() + movement.getY(), hitbox.width, hitbox.height);
 
         for (Mob e : mobs) {
-            if(projectile && e instanceof Player){
+            if (projectile && e instanceof Player) {
                 continue;
             }
             if (movement.getX() < 0) {
@@ -116,8 +116,7 @@ public abstract class EntityImpl implements Entity {
                         e.getHitbox().getMaxY())) {
                     return e;
                 }
-            }
-            else if (movement.getX() > 0) {
+            } else if (movement.getX() > 0) {
                 if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
                         e.getHitbox().getMaxY())) {
                     return e;
@@ -128,15 +127,14 @@ public abstract class EntityImpl implements Entity {
                         e.getHitbox().getMinY())) {
                     return e;
                 }
-            }
-            else if (movement.getY() < 0) {
+            } else if (movement.getY() < 0) {
                 if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
                         e.getHitbox().getMaxY())) {
                     return e;
                 }
             }
-            if (movement.getX() == 0 && movement.getY() == 0){
-                if (nextHitbox.intersects(e.getHitbox())){
+            if (movement.getX() == 0 && movement.getY() == 0) {
+                if (nextHitbox.intersects(e.getHitbox())) {
                     return e;
                 }
             }

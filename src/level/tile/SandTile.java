@@ -24,7 +24,7 @@ public class SandTile extends BasicTile {
         if (sprite == null) {
             if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
                 if (level.getSandSteps().contains(position)) {
-                    sprite = SpriteImpl.SAND_STEP1;
+                    sprite = SpriteImpl.SAND1_STEP;
                 } else {
                     sprite = SpriteImpl.SAND1;
                 }
@@ -32,7 +32,7 @@ public class SandTile extends BasicTile {
             }
             if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
                 if (level.getSandSteps().contains(position)) {
-                    sprite = SpriteImpl.SAND_STEP2;
+                    sprite = SpriteImpl.SAND2_STEP;
                 } else {
                     sprite = SpriteImpl.SAND2;
                 }
@@ -40,7 +40,7 @@ public class SandTile extends BasicTile {
             }
             if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
                 if (level.getSandSteps().contains(position)) {
-                    sprite = SpriteImpl.SAND_STEP3;
+                    sprite = SpriteImpl.SAND3_STEP;
                 } else {
                     sprite = SpriteImpl.SAND3;
                 }
@@ -48,7 +48,7 @@ public class SandTile extends BasicTile {
             }
             if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
                 if (level.getSandSteps().contains(position)) {
-                    sprite = SpriteImpl.SAND_STEP4;
+                    sprite = SpriteImpl.SAND4_STEP;
                 } else {
                     sprite = SpriteImpl.SAND4;
                 }
