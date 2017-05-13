@@ -8,9 +8,6 @@ import javax.swing.JOptionPane;
 import editor.GUIEditor;
 
 public class WindowsListenerFrame extends WindowAdapter {
-
-    private boolean exit = false;
-
     @Override
     public void windowClosing(WindowEvent e) {
         if (/* getLevel() != null */ true) {

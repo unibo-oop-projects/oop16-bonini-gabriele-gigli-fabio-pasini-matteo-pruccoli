@@ -13,8 +13,8 @@ import menu.listener.InputListener;
  */
 public class MenuImpl extends JPanel implements Menu {
 
-    private ArrayList<JLabel> opzioniLabel = new ArrayList<>();
-    private ArrayList<Opzioni> opzioniEnum = new ArrayList<>();
+    private ArrayList<JLabel> optionLabel = new ArrayList<>();
+    private ArrayList<Option> optionEnum = new ArrayList<>();
     private JFrame frame;
     private InputListener listener;
     /**
@@ -26,33 +26,33 @@ public class MenuImpl extends JPanel implements Menu {
     /**
      * @param arg comandi da assegnare allo specifico menu
      */
-    public MenuImpl(final JFrame frame, final Opzioni... arg) {
-        for (Opzioni x : arg) {
-            opzioniLabel.add(menuFactory.createLabel(x.toString()));
-            opzioniEnum.add(x);
+    public MenuImpl(final JFrame frame, final Option... arg) {
+        for (Option x : arg) {
+            optionLabel.add(menuFactory.createLabel(x.toString()));
+            optionEnum.add(x);
         }
-        this.setLayout(new GridLayout(opzioniLabel.size(), 1));
-        for (JLabel x : opzioniLabel) {
+        this.setLayout(new GridLayout(optionLabel.size(), 1));
+        for (JLabel x : optionLabel) {
             this.add(x);
         }
-        opzioniLabel.get(0).setText(Opzioni.SELEZIONATO.toString() + opzioniLabel.get(0).getText());
+        optionLabel.get(0).setText(Option.SELEZIONATO.toString() + optionLabel.get(0).getText());
         this.frame = frame;
         this.listener = new InputListener(this);
     }
 
     @Override
     public int getOptionSize() {
-        return this.opzioniLabel.size();
+        return this.optionLabel.size();
     }
 
     @Override
     public JLabel getLabel(final int n) {
-        return this.opzioniLabel.get(n);
+        return this.optionLabel.get(n);
     }
 
     @Override
-    public Opzioni getOpzione(final int n) {
-        return this.opzioniEnum.get(n);
+    public Option getOption(final int n) {
+        return this.optionEnum.get(n);
     }
 
     @Override

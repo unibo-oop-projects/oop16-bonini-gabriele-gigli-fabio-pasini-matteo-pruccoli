@@ -4,7 +4,7 @@ package menu.menu;
 /**
  * enum che contiene i possibili comandi che un menù generico può gestire.
  */
-public enum Opzioni {
+public enum Option {
 
   AVVIO("Avvio"), RIPRISTINA("Ripristina"), SELEZIONATO("-"), COMANDO("Comandi"), DIFFICOLTA(
       "Imposta difficoltà"), STATISTICHE("Statistiche");
@@ -15,7 +15,7 @@ public enum Opzioni {
    * @param text
    *          Stringa che rappresenta il comando
    */
-  private Opzioni(final String text) {
+  private Option(final String text) {
     this.opzione = text;
   }
 

@@ -46,13 +46,6 @@ public class Game extends Canvas implements Runnable {
     private static KeyBoardInputImpl keyboard;
     
     private MenuImpl menu = new MenuBuilderImpl().menuAvvio(frame);
-    
-    
-    /********************************************************************************/
-    public JPanel panelMain = new JPanel();
-    private JPanel panelMenu = new JPanel();
-    private JPanel panelCanvas = new JPanel();
-    /********************************************************************************/
     BufferStrategy bs;
     MouseInputImpl mouse;
 
@@ -71,14 +64,8 @@ public class Game extends Canvas implements Runnable {
         addMouseListener(mouse);
         addMouseMotionListener(mouse);
         menu.enableCommand(true);
-        panelCanvas.add(this);
-        panelMenu.add(menu);
-        panelMain.add(panelCanvas);
-        panelMain.add(menu);
-        menu.setVisible(true);
-        panelCanvas.setVisible(false);
-        frame.getContentPane().add(panelMain);
-        frame.pack();
+
+
     }
 
     public synchronized void start() {
@@ -106,19 +93,7 @@ public class Game extends Canvas implements Runnable {
         int updates = 0;
         
         requestFocus();
-      
-        SoundImpl.background.play(true);
-        /*************************************************/
-        synchronized(thread){
-            try{
-                
-                thread.wait();
-            }catch(InterruptedException e){
-                e.printStackTrace();
-            }
 
-        }
-        /****************************************************/
         
         while (running) {
             System.out.println("ccc");
@@ -213,13 +188,13 @@ public class Game extends Canvas implements Runnable {
         game.frame.setResizable(true);
         game.frame.setTitle("Jgame");
         // schermata impostata a valori preferiti
-        
+        game.frame.add(game);
         game.frame.pack();
         game.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         // centro la schermata
         game.frame.setLocationRelativeTo(null);
         game.frame.setVisible(true);
-
+      
         game.start();
     }
     

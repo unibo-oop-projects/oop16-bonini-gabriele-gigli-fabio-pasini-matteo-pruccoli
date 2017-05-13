@@ -16,7 +16,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JSlider;
-
+import static editor.listener.ActionListenerMenuItem.listener;
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
 import editor.listener.WindowsListenerFrame;
@@ -24,20 +24,38 @@ import editor.listener.WindowsListenerFrame;
 public class GUIEditor {
     
     public static GUIEditor EDITOR = new GUIEditor(); 
+    public static final String menuCommandNew = "New";
+    public static final String menuCommnadLoad = "Load";
+    public static final String menuCommnadSave = "Save";
+    public static final String menuCommandUndo = "Undo";
+    public static final String menuCommnadRedo = "Redo";
+    public static final String menuCommnadSelectAll = "Select all";
     
     private JPanel option;
     private JPanel mappa = new JPanel();
     private JPanel main = new JPanel();
     private Canvas canvas = new Canvas();
+    
     private JMenu file;
     private JMenu edit;
-    private JMenu tool;
+    private JMenu menuTool;
+    private JMenuItem menuItemNew;
+    private JMenuItem menuItemLoad;
+    private JMenuItem menuItemSave;
+    JMenuItem menuItemUndo;
+    JMenuItem menuItemRedo;
+    JMenuItem menuItemSelectAll;
+    
     private JComboBox<String> cmbTile;
     private JComboBox<String> cmbMob;
     private JComboBox<String> cmbObject;
     private boolean exit = false;
     private GUIFactoryEditor factory = new GUIFactoryEditorImpl();
+    private Tool tool = null;
     
+    private enum Tool {
+        DRAW, CLEAR;
+    }
     public GUIEditor () {
 
         JFrame frame = new JFrame();
@@ -62,28 +80,42 @@ public class GUIEditor {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
     
-    public void enableCmbTile (boolean enable) {
-        if (enable) {
-            cmbTile.setEnabled(true);
-        } else {
-            cmbTile.setEnabled(false);
+    public void enableMenuItem(final String actionCommand, final boolean enable) {
+        switch (actionCommand) {
+        case menuCommandNew:
+            menuItemNew.setEnabled(enable);
+            break;
+        case menuCommnadSave:
+            menuItemSave.setEnabled(enable);
+            break;
+        case menuCommnadLoad:
+            menuItemLoad.setEnabled(enable);
+            break;
+        case menuCommandUndo:
+            menuItemUndo.setEnabled(enable);
+            break;
+        case menuCommnadRedo:
+            menuItemRedo.setEnabled(enable);
+            break;
+        case menuCommnadSelectAll:
+            menuItemSelectAll.setEnabled(enable);
+            break;
+        default:
+            break;
         }
     }
     
-    public void enableCmbMob (boolean enable) {
-        if (enable) {
-            cmbMob.setEnabled(true);
-        } else {
-            cmbMob.setEnabled(false);
-        }
+    public void enableCmbTile (final boolean enable) {
+        cmbTile.setEditable(enable);
     }
     
-    public void enableCmbObjects(boolean enable) {
-        if (enable){
-            cmbObject.setEnabled(true);
-        } else {
-            cmbObject.setEnabled(false);
-        }
+    public void enableCmbMob (final boolean enable) {
+        cmbMob.setEnabled(enable);
+
+    }
+    
+    public void enableCmbObjects(final boolean enable) {
+        cmbObject.setEnabled(enable);
     }
     
     public int getIndexSelectedTile() {
@@ -111,9 +143,9 @@ public class GUIEditor {
         
         edit = setEdit();
         
-        tool = setTool();
+        menuTool = setTool();
 
-        return factory.createJMenuBar(file, edit, tool);
+        return factory.createJMenuBar(file, edit, menuTool);
     }
     
     private JPanel createOpzioni() {
@@ -139,24 +171,35 @@ public class GUIEditor {
     }
     
     private JMenu setFile() {
-        JMenuItem nuovo = new JMenuItem("Nuovo");
-        JMenuItem carica = new JMenuItem("Carica");
-        JMenuItem salva = new JMenuItem("Salva");
-        salva.setEnabled(false);
-        return factory.createJMenu("File", nuovo, carica, salva);
+        menuItemNew = new JMenuItem(menuCommandNew);
+        menuItemLoad = new JMenuItem(menuCommnadLoad);
+        menuItemSave = new JMenuItem(menuCommnadSave);
+        menuItemNew.setActionCommand(menuCommandNew);
+        menuItemLoad.setActionCommand(menuCommnadLoad);
+        menuItemSave.setActionCommand(menuCommnadSave);
+        menuItemNew.addActionListener(listener);
+        menuItemLoad.addActionListener(listener);
+        menuItemSave.addActionListener(listener);
+        menuItemSave.setEnabled(false);
+        return factory.createJMenu("File", menuItemNew, menuItemLoad, menuItemSave);
         
     }
     
     private JMenu setEdit() {
-        JMenuItem annulla = new JMenuItem("Annulla");
-        JMenuItem ripeti = new JMenuItem("Ripeti");
-        JMenuItem seleziona = new JMenuItem("Seleziona tutto");
-
-        annulla.setEnabled(false);
-        ripeti.setEnabled(false);
-        seleziona.setEnabled(false);
+        menuItemUndo = new JMenuItem(menuCommandNew);
+        menuItemRedo = new JMenuItem(menuCommnadRedo);
+        menuItemSelectAll = new JMenuItem(menuCommnadSelectAll);
+        menuItemUndo.setActionCommand(menuCommandUndo);
+        menuItemRedo.setActionCommand(menuCommnadRedo);
+        menuItemSelectAll.setActionCommand(menuCommnadSelectAll);
+        menuItemUndo.addActionListener(listener);
+        menuItemRedo.addActionListener(listener);
+        menuItemSelectAll.addActionListener(listener);
+        menuItemUndo.setEnabled(false);
+        menuItemRedo.setEnabled(false);
+        menuItemSelectAll.setEnabled(false);
         
-        return factory.createJMenu("Edit", annulla, ripeti, seleziona);
+        return factory.createJMenu("Edit", menuItemUndo, menuItemRedo, menuItemSelectAll);
     }
     
     private JMenu setTool() {
@@ -174,6 +217,6 @@ public class GUIEditor {
     }
     
     public static void main(String[] agrv) {
-        new GUIEditor();
+
     }
 }
