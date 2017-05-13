@@ -2,18 +2,18 @@ package input.keyBoardInput;
 
 public interface KeyBoardInput {
 
-  boolean isPressedUp();
+    boolean isPressedUp();
 
-  boolean isPressedDown();
+    boolean isPressedDown();
 
-  boolean isPressedLeft();
-  
-  boolean isPressedRight();
+    boolean isPressedLeft();
 
-  boolean isPressedEsc();
+    boolean isPressedRight();
 
-  boolean isPressedSpace();
+    boolean isPressedEsc();
 
-  boolean isPressedEnter();
+    boolean isPressedSpace();
+
+    boolean isPressedEnter();
 
 }

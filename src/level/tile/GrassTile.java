@@ -9,38 +9,40 @@ import util.Vector2Impl;
 
 public class GrassTile extends BasicTile {
 
-	public GrassTile(final String name, final int levelColor, final Sprite sprite) {
-		super(name, levelColor, sprite);
-	}
+    public GrassTile(final String name, final int levelColor, final Sprite sprite) {
+        super(name, levelColor, sprite);
+    }
 
-	public void render(final Vector2<Integer> position, final Level level) {
-		ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE), getSprite(position, level), 1.0, false);
-	}
+    public void render(final Vector2<Integer> position, final Level level) {
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(position, level), 1.0, false);
+    }
 
-	public Sprite getSprite(final Vector2<Integer> position, final Level level) {
-		sprite = getSprite(position, level, TileImpl.WATER, SpriteImpl.GRASS_WATER_SPRITES);
-		if (sprite == null) {
-			sprite = getSprite(position, level, TileImpl.SAND, SpriteImpl.GRASS_SAND_SPRITES);
-			if (sprite == null) {
-				if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
-					sprite = SpriteImpl.GRASS1;
-					return sprite;
-				}
-				if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
-					sprite = SpriteImpl.GRASS2;
-					return sprite;
-				}
-				if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
-					sprite = SpriteImpl.GRASS3;
-					return sprite;
-				}
-				if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
-					sprite = SpriteImpl.GRASS4;
-					return sprite;
-				}
-			}
-		}
-		return sprite;
-	}
+    public Sprite getSprite(final Vector2<Integer> position, final Level level) {
+        sprite = getSprite(position, level, TileImpl.WATER, SpriteImpl.GRASS_WATER_SPRITES);
+        if (sprite == null) {
+            sprite = getSprite(position, level, TileImpl.SAND, SpriteImpl.GRASS_SAND_SPRITES);
+            if (sprite == null) {
+                if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
+                    sprite = SpriteImpl.GRASS1;
+                    return sprite;
+                }
+                if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
+                    sprite = SpriteImpl.GRASS2;
+                    return sprite;
+                }
+                if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
+                    sprite = SpriteImpl.GRASS3;
+                    return sprite;
+                }
+                if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
+                    sprite = SpriteImpl.GRASS4;
+                    return sprite;
+                }
+            }
+        }
+        return sprite;
+    }
 
 }

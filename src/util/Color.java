@@ -2,13 +2,13 @@ package util;
 
 public class Color {
 
-    public static int alphaBlending(final int color,final int alpha,final double intensity) {
+    public static int alphaBlending(final int color, final int alpha, final double intensity) {
 
         int rColor = (color & 0xff0000) >> 16;
         int gColor = (color & 0xff00) >> 8;
         int bColor = (color & 0xff);
 
-        int a = (int)(alpha * intensity);
+        int a = (int) (alpha * intensity);
 
         if (a == 0) {
             return rColor << 16 | gColor << 8 | bColor;
@@ -21,7 +21,7 @@ public class Color {
         return r << 16 | g << 8 | b;
     }
 
-    public static int alphaBlendingSelect(final int color,final int alpha,final int lightColor) {
+    public static int alphaBlendingSelect(final int color, final int alpha, final int lightColor) {
 
         int rColor = (color & 0xff0000) >> 16;
         int gColor = (color & 0xff00) >> 8;

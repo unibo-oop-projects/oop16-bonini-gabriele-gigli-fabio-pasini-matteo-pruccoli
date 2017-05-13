@@ -1,4 +1,5 @@
 package menu.menu;
+
 import java.awt.GridLayout;
 import java.util.ArrayList;
 
@@ -9,7 +10,8 @@ import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;
 
 /**
- *Implementazione dell'interfaccia Menu, crea un oggetto menu con i comandi speificati per parametro.
+ * Implementazione dell'interfaccia Menu, crea un oggetto menu con i comandi
+ * speificati per parametro.
  */
 public class MenuImpl extends JPanel implements Menu {
 
@@ -24,7 +26,8 @@ public class MenuImpl extends JPanel implements Menu {
     private final GUIFactoryMenuImpl menuFactory = new GUIFactoryMenuImpl();
 
     /**
-     * @param arg comandi da assegnare allo specifico menu
+     * @param arg
+     *            comandi da assegnare allo specifico menu
      */
     public MenuImpl(final JFrame frame, final Opzioni... arg) {
         for (Opzioni x : arg) {

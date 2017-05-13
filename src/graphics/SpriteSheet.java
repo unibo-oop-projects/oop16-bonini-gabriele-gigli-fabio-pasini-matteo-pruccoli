@@ -4,10 +4,10 @@ import java.awt.Dimension;
 
 public interface SpriteSheet {
 
-	int[] getPixels();
+    int[] getPixels();
 
-	Sprite[] getSprites();
+    Sprite[] getSprites();
 
-	Dimension getDimension();
+    Dimension getDimension();
 
 }

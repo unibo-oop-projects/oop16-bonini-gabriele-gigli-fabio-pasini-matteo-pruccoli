@@ -9,31 +9,49 @@ import util.Vector2Impl;
 
 public class SandTile extends BasicTile {
 
-    public SandTile(final String name,final int levelColor,final Sprite sprite) {
-        super(name,levelColor, sprite);
+    public SandTile(final String name, final int levelColor, final Sprite sprite) {
+        super(name, levelColor, sprite);
     }
 
-    public void render(final Vector2<Integer> position,final Level level) {
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE), getSprite(position, level), 1.0, false);
+    public void render(final Vector2<Integer> position, final Level level) {
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(position, level), 1.0, false);
     }
 
-    public Sprite getSprite(final Vector2<Integer> position,final Level level) {
+    public Sprite getSprite(final Vector2<Integer> position, final Level level) {
         sprite = getSprite(position, level, TileImpl.WATER, SpriteImpl.SAND_WATER_SPRITES);
         if (sprite == null) {
             if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
-                sprite = SpriteImpl.SAND1;
+                if (level.getSandSteps().contains(position)) {
+                    sprite = SpriteImpl.SAND_STEP1;
+                } else {
+                    sprite = SpriteImpl.SAND1;
+                }
                 return sprite;
             }
             if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
-                sprite = SpriteImpl.SAND2;
+                if (level.getSandSteps().contains(position)) {
+                    sprite = SpriteImpl.SAND_STEP2;
+                } else {
+                    sprite = SpriteImpl.SAND2;
+                }
                 return sprite;
             }
             if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
-                sprite = SpriteImpl.SAND3;
+                if (level.getSandSteps().contains(position)) {
+                    sprite = SpriteImpl.SAND_STEP3;
+                } else {
+                    sprite = SpriteImpl.SAND3;
+                }
                 return sprite;
             }
             if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
-                sprite = SpriteImpl.SAND4;
+                if (level.getSandSteps().contains(position)) {
+                    sprite = SpriteImpl.SAND_STEP4;
+                } else {
+                    sprite = SpriteImpl.SAND4;
+                }
                 return sprite;
             }
         }

@@ -7,34 +7,34 @@ import util.Vector2;
 
 public interface Editor {
 
-	void newLevel(Vector2<Integer> dimension);
+    void newLevel(Vector2<Integer> dimension);
 
-	boolean loadLevel(String fileName);
+    boolean loadLevel(String fileName);
 
-	void createLevel();
+    void createLevel();
 
-	void save(File fileName);
+    void save(File fileName);
 
-	boolean undo();
+    boolean undo();
 
-	boolean redo();
+    boolean redo();
 
-	void updateHistory();
+    void updateHistory();
 
-	void toolsActions(boolean dragging);
+    void toolsActions(boolean dragging);
 
-	void mapMovement(int scrollVelocity);
+    void mapMovement(int scrollVelocity);
 
-	void update();
+    void update();
 
-	void render();
+    void render();
 
-	void resetPlayerStartPosition();
+    void resetPlayerStartPosition();
 
-	void setTool(Tool tool);
+    void setTool(Tool tool);
 
-	void setAllSelected(boolean allSelected);
+    void setAllSelected(boolean allSelected);
 
-	Editor getEditor();
+    Editor getEditor();
 
 }

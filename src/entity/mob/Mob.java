@@ -8,26 +8,26 @@ import util.Vector2;
 
 public interface Mob extends Entity {
 
-	void move(Vector2<Integer> pos, boolean knockback);
+    void move(Vector2<Integer> pos, boolean knockback);
 
-	void renderBodies(boolean editor);
+    void renderBodies(boolean editor);
 
-	void renderHeads(boolean editor);
+    void renderHeads(boolean editor);
 
-	Sprite getAnimationSprite();
+    Sprite getAnimationSprite();
 
-	int getRenderXOffset();
+    int getRenderXOffset();
 
-	int getHealth();
+    int getHealth();
 
-	void setHealth(int health);
+    void setHealth(int health);
 
-	void setDamaged(boolean isDamaged);
+    void setDamaged(boolean isDamaged);
 
-	void setDamagedTimer(int timer);
+    void setDamagedTimer(int timer);
 
-	void setDamage(int danno);
-	
-	Rectangle getHitbox();
+    void setDamage(int danno);
+
+    Rectangle getHitbox();
 
 }

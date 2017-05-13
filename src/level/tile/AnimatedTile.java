@@ -10,8 +10,8 @@ public class AnimatedTile extends BasicTile {
 
     private AnimatedSprite AnimSprite;
 
-    public AnimatedTile(final String name,final int levelColor,final AnimatedSprite sprite) {
-        super(name,levelColor, sprite);
+    public AnimatedTile(final String name, final int levelColor, final AnimatedSprite sprite) {
+        super(name, levelColor, sprite);
         AnimSprite = sprite;
     }
 
@@ -19,9 +19,11 @@ public class AnimatedTile extends BasicTile {
         AnimSprite.update();
     }
 
-    public void render(final Vector2<Integer> position,final Level level) {
+    public void render(final Vector2<Integer> position, final Level level) {
         sprite = AnimSprite.getSprite();
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE), this.sprite, 1.0,false);
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                this.sprite, 1.0, false);
     }
 
 }

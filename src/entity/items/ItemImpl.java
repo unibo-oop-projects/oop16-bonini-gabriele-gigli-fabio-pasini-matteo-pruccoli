@@ -8,8 +8,8 @@ public abstract class ItemImpl extends EntityImpl implements Item {
 
     public final String name;
     public final int levelColor;
-    
-    public ItemImpl(final Vector2<Integer> position,final int levelColor,final String name) {
+
+    public ItemImpl(final Vector2<Integer> position, final int levelColor, final String name) {
         super(position);
         this.name = name;
         this.levelColor = levelColor;

@@ -12,38 +12,40 @@ import util.Vector2;
 
 public interface Level {
 
-	void addMobs();
+    void addMobs();
 
-	void findMaxRadius();
-	
-	Tile getTile(Vector2<Integer> position);
+    void findMaxRadius();
 
-	int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
+    Tile getTile(Vector2<Integer> position);
 
-	double getLightIntensity(Vector2<Integer> position, Mob m);
+    int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
 
-	void update(int fixedLuminosity);
+    double getLightIntensity(Vector2<Integer> position, Mob m);
 
-	void add(Entity e);
+    void update(int fixedLuminosity);
 
-	List<Mob> getMobs(Mob e, int radius);
+    void add(Entity e);
 
-	List<Mob> getMobsProjectile(Projectile e, int radius);
+    List<Mob> getMobs(Entity e, int radius);
 
-	void render(Vector2<Integer> scroll);
+    void render(Vector2<Integer> scroll);
 
-	Player getPlayer();
+    Player getPlayer();
 
-	List<Projectile> getProjectiles();
+    List<Projectile> getProjectiles();
 
-	int getPlayerXOffset();
+    int getPlayerXOffset();
 
-	int getPlayerYOffset();
+    int getPlayerYOffset();
 
-	void setTiles(int[] tiles);
-	
-	void setDamage(int damage);
-	
-	Dimension getDimension();
+    void setTiles(int[] tiles);
+
+    void setDamage(int damage);
+
+    Dimension getDimension();
+
+    void addSandStep(Vector2<Integer> position);
+    
+    public List<Vector2<Integer>> getSandSteps();
 
 }

@@ -1,8 +1,9 @@
 package menu.menu;
+
 import javax.swing.JLabel;
 
 /**
- *Interfaccia di un menu generico.
+ * Interfaccia di un menu generico.
  */
 public interface Menu {
 
@@ -15,17 +16,22 @@ public interface Menu {
 
     /**
      * Ritorna la JLabel del menu specificata dal parametro.
-     * @param n numero JLabel
+     * 
+     * @param n
+     *            numero JLabel
      * @return JLabel specificata
      */
     JLabel getLabel(final int n);
 
     /**
-     * Ritorna l'enumerativo corrispondete al comando specificato come parametro.
-     * @param n numero enumerativo specificato
+     * Ritorna l'enumerativo corrispondete al comando specificato come
+     * parametro.
+     * 
+     * @param n
+     *            numero enumerativo specificato
      * @return Enum specificato
      */
     Opzioni getOpzione(final int n);
-    
+
     void enableCommand(final boolean enable);
 }

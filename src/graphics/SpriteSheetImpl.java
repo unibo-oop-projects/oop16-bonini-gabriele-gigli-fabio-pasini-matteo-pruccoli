@@ -9,98 +9,127 @@ import util.Vector2Impl;
 
 public class SpriteSheetImpl implements SpriteSheet {
 
-	private Dimension dimension;
-	private int[] pixels;
-	private SpriteImpl[] sprites;
+    private Dimension dimension;
+    private int[] pixels;
+    private SpriteImpl[] sprites;
 
-	public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png", new Dimension(128, 128));
-	public static final SpriteSheetImpl PROJECTILES = new SpriteSheetImpl("/spritesheets/projectiles.png", new Dimension(48, 48));
+    public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png",
+            new Dimension(128, 128));
+    public static final SpriteSheetImpl PROJECTILES = new SpriteSheetImpl("/spritesheets/projectiles.png",
+            new Dimension(48, 48));
 
-	public static SpriteSheet SUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 0), new Dimension(2, 1), new Dimension(16, 16));
-	public static SpriteSheet SUPERPROJECTILE2 = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 1), new Dimension(2, 1), new Dimension(16, 16));
+    public static SpriteSheet SUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 0),
+            new Dimension(2, 1), new Dimension(16, 16));
+    public static SpriteSheet SUPERPROJECTILE2 = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 1),
+            new Dimension(2, 1), new Dimension(16, 16));
 
-	public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Dimension(64, 224));
-	public static SpriteSheetImpl PLAYER2 = new SpriteSheetImpl("/spritesheets/player2.png", new Dimension( 64, 224));
-	public static SpriteSheetImpl PLAYER3 = new SpriteSheetImpl("/spritesheets/player3.png", new Dimension(64, 224));
+    public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Dimension(64, 224));
+    public static SpriteSheetImpl PLAYER2 = new SpriteSheetImpl("/spritesheets/player2.png", new Dimension(64, 224));
+    public static SpriteSheetImpl PLAYER3 = new SpriteSheetImpl("/spritesheets/player3.png", new Dimension(64, 224));
 
-	// ENEMY
-	public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png", new Dimension(64, 112));
-	public static SpriteSheet ENEMY_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 0), new Dimension(1, 4), new Dimension(16, 16));
-	public static SpriteSheet ENEMY_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 0), new Dimension(1, 4), new Dimension(16, 16));
-	public static SpriteSheet ENEMY_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 0), new Dimension(1, 4), new Dimension(16, 16));
-	public static SpriteSheet ENEMY_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 0), new Dimension(1, 4), new Dimension(16, 16));
-	public static SpriteSheet ENEMY_ATTACK_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 4), new Dimension(1, 3), new Dimension(16, 16));
-	public static SpriteSheet ENEMY_ATTACK_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 4), new Dimension(1, 3), new Dimension(16, 16));
-	public static SpriteSheet ENEMY_ATTACK_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 4), new Dimension(1, 3), new Dimension(16, 16));
-	public static SpriteSheet ENEMY_ATTACK_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 4), new Dimension(1, 3), new Dimension(16, 16));
+    // ENEMY
+    public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png", new Dimension(64, 112));
+    public static SpriteSheet ENEMY_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 0),
+            new Dimension(1, 4), new Dimension(16, 16));
+    public static SpriteSheet ENEMY_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 0), new Dimension(1, 4),
+            new Dimension(16, 16));
+    public static SpriteSheet ENEMY_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 0),
+            new Dimension(1, 4), new Dimension(16, 16));
+    public static SpriteSheet ENEMY_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 0),
+            new Dimension(1, 4), new Dimension(16, 16));
+    public static SpriteSheet ENEMY_ATTACK_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 4),
+            new Dimension(1, 3), new Dimension(16, 16));
+    public static SpriteSheet ENEMY_ATTACK_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 4),
+            new Dimension(1, 3), new Dimension(16, 16));
+    public static SpriteSheet ENEMY_ATTACK_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 4),
+            new Dimension(1, 3), new Dimension(16, 16));
+    public static SpriteSheet ENEMY_ATTACK_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 4),
+            new Dimension(1, 3), new Dimension(16, 16));
 
-	// AMBIENTE
-	public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1), new Dimension(8, 8));
-	public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 1), new Dimension(1, 2), new Dimension(8, 8));
-	public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 8), new Dimension(1, 2), new Dimension(8, 8));
-	public static SpriteSheet GRASS_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 3), new Dimension(4, 3), new Dimension(8, 8));
-	public static SpriteSheet SAND_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 3), new Dimension(4, 3), new Dimension(8, 8));
-	public static SpriteSheet GRASS_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 3), new Dimension(4, 3), new Dimension(8, 8));
-	public static SpriteSheet GRASS_GRASS_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 6), new Dimension(4, 3), new Dimension(8, 8));
-	public static SpriteSheet GRASS_SAND_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 7), new Dimension(4, 3), new Dimension(8, 8));
-	public static SpriteSheet PATH_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 9), new Dimension(4, 3), new Dimension(8, 8));
-	public static SpriteSheet PATH_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 9), new Dimension(4, 3), new Dimension(8, 8));
-	public static SpriteSheet PATH_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(11, 9), new Dimension(4, 3), new Dimension(8, 8));
+    // AMBIENTE
+    public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1),
+            new Dimension(8, 8));
+    public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 1),
+            new Dimension(1, 2), new Dimension(8, 8));
+    public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 8),
+            new Dimension(1, 2), new Dimension(8, 8));
+    public static SpriteSheet GRASS_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 3),
+            new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet SAND_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 3),
+            new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet GRASS_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 3),
+            new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet GRASS_GRASS_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 6),
+            new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet GRASS_SAND_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 7),
+            new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet PATH_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 9),
+            new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet PATH_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 9),
+            new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet PATH_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(11, 9),
+            new Dimension(4, 3), new Dimension(8, 8));
 
-	public SpriteSheetImpl(final String path, final Dimension dimension) {
-		this.dimension = new Dimension(dimension);
-		pixels = new int[(int)(dimension.getWidth() * dimension.getHeight())];
-		load(path);
-	}
+    public SpriteSheetImpl(final String path, final Dimension dimension) {
+        this.dimension = new Dimension(dimension);
+        pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+        load(path);
+    }
 
-	public SpriteSheetImpl(final SpriteSheet sheet, final Vector2<Integer> position, final Dimension dimension, final Dimension spriteDimension) {
-		this.dimension = new Dimension((int)(dimension.getWidth() * spriteDimension.getWidth()), (int)(dimension.getHeight() * spriteDimension.getHeight()));
-		pixels = new int[(int)this.dimension.getWidth() * (int)this.dimension.getHeight()];
-		Vector2<Integer> v = new Vector2Impl<Integer>(0, 0);
-		for (int y = 0; y < this.dimension.getHeight(); y++) {
-			v.setY(position.getY() * (int)spriteDimension.getHeight() + y);
-			for (int x = 0; x < this.dimension.getWidth(); x++) {
-				v.setX(position.getX() * (int)spriteDimension.getWidth() + x);
-				pixels[x + y * (int)this.dimension.getWidth()] = sheet.getPixels()[v.getX() + v.getY() * (int)sheet.getDimension().getWidth()];
-			}
-		}
+    public SpriteSheetImpl(final SpriteSheet sheet, final Vector2<Integer> position, final Dimension dimension,
+            final Dimension spriteDimension) {
+        this.dimension = new Dimension((int) (dimension.getWidth() * spriteDimension.getWidth()),
+                (int) (dimension.getHeight() * spriteDimension.getHeight()));
+        pixels = new int[(int) this.dimension.getWidth() * (int) this.dimension.getHeight()];
+        Vector2<Integer> v = new Vector2Impl<Integer>(0, 0);
+        for (int y = 0; y < this.dimension.getHeight(); y++) {
+            v.setY(position.getY() * (int) spriteDimension.getHeight() + y);
+            for (int x = 0; x < this.dimension.getWidth(); x++) {
+                v.setX(position.getX() * (int) spriteDimension.getWidth() + x);
+                pixels[x + y * (int) this.dimension.getWidth()] = sheet.getPixels()[v.getX()
+                        + v.getY() * (int) sheet.getDimension().getWidth()];
+            }
+        }
 
-		int frame = 0;
-		sprites = new SpriteImpl[(int)dimension.getWidth() * (int)dimension.getHeight()];
-		for (int y = 0; y < dimension.getHeight(); y++) {
-			for (int x = 0; x < dimension.getWidth(); x++) {
-				int[] spritePixels = new int[(int)spriteDimension.getWidth() * (int)spriteDimension.getHeight()];
-				for (int y1 = 0; y1 < spriteDimension.getHeight(); y1++) {
-					for (int x1 = 0; x1 < spriteDimension.getWidth(); x1++) {
-						spritePixels[x1 + y1 * (int)spriteDimension.getWidth()] = pixels[(x1 + x * (int)spriteDimension.getWidth()) + (y1 + y * (int)spriteDimension.getHeight()) * (int)this.dimension.getWidth()];
-					}
-				}
-				SpriteImpl sprite = SpriteImpl.spriteFromPixels(spriteDimension, spritePixels);
-				sprites[frame++] = sprite;
-			}
-		}
-	}
+        int frame = 0;
+        sprites = new SpriteImpl[(int) dimension.getWidth() * (int) dimension.getHeight()];
+        for (int y = 0; y < dimension.getHeight(); y++) {
+            for (int x = 0; x < dimension.getWidth(); x++) {
+                int[] spritePixels = new int[(int) spriteDimension.getWidth() * (int) spriteDimension.getHeight()];
+                for (int y1 = 0; y1 < spriteDimension.getHeight(); y1++) {
+                    for (int x1 = 0; x1 < spriteDimension.getWidth(); x1++) {
+                        spritePixels[x1 + y1
+                                * (int) spriteDimension.getWidth()] = pixels[(x1 + x * (int) spriteDimension.getWidth())
+                                        + (y1 + y * (int) spriteDimension.getHeight())
+                                                * (int) this.dimension.getWidth()];
+                    }
+                }
+                SpriteImpl sprite = SpriteImpl.spriteFromPixels(spriteDimension, spritePixels);
+                sprites[frame++] = sprite;
+            }
+        }
+    }
 
-	public int[] getPixels() {
-		return pixels;
-	}
+    public int[] getPixels() {
+        return pixels;
+    }
 
-	private void load(final String path) {
-		BufferedImage image;
-		try {
-			image = ImageIO.read(SpriteSheetImpl.class.getResource(path));
-			image.getRGB(0, 0, image.getWidth(), image.getHeight(), pixels, 0, image.getWidth());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
+    private void load(final String path) {
+        BufferedImage image;
+        try {
+            image = ImageIO.read(SpriteSheetImpl.class.getResource(path));
+            image.getRGB(0, 0, image.getWidth(), image.getHeight(), pixels, 0, image.getWidth());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
-	public Sprite[] getSprites() {
-		return sprites;
-	}
+    public Sprite[] getSprites() {
+        return sprites;
+    }
 
-	public Dimension getDimension() {
-		return new Dimension(dimension);
-	}
+    public Dimension getDimension() {
+        return new Dimension(dimension);
+    }
 
 }

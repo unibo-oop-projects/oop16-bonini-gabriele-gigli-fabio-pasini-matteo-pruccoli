@@ -2,18 +2,18 @@ package util;
 
 public interface Vector2<X extends Number> {
 
-	void set(X x,X y);
-	
-	void set(Vector2<X> v);
+    void set(X x, X y);
 
-	X getX();
+    void set(Vector2<X> v);
 
-	X getY();
+    X getX();
 
-	void setX(X x);
+    X getY();
 
-	void setY(X y);
-	
-	boolean equals(Object object);
+    void setX(X x);
+
+    void setY(X y);
+
+    boolean equals(Object object);
 
 }

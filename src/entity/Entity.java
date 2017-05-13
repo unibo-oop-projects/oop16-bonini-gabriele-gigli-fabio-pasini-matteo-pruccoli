@@ -6,26 +6,26 @@ import level.Level;
 import util.Vector2;
 
 public interface Entity {
-  
-  void update();
 
-  /*mette a true se deve essere rimosso*/
-  void setRemove();
+    void update();
 
-  Vector2<Integer> getPosition();
+    /* mette a true se deve essere rimosso */
+    void setRemove();
 
-  /*l'immagine da renderizzare*/
-  Sprite getSprite();
+    Vector2<Integer> getPosition();
 
-  /*true se l' entità è da cancellare*/
-  boolean isRemoved();
+    /* l'immagine da renderizzare */
+    Sprite getSprite();
 
-  /*per inizializzare l' entità dentro quel livello*/
-  void init(Level level);
+    /* true se l' entità è da cancellare */
+    boolean isRemoved();
 
-  /*serve a vedere se sono sopra ad una certa tile con un offset*/
-  boolean tileCollision(Vector2<Integer> movement);
-  
-  /*guarda se collido con un mob*/
-  Mob mobCollision(Vector2<Integer> position, final boolean projectile);
+    /* per inizializzare l' entità dentro quel livello */
+    void init(Level level);
+
+    /* serve a vedere se sono sopra ad una certa tile con un offset */
+    boolean tileCollision(Vector2<Integer> movement);
+
+    /* guarda se collido con un mob */
+    Mob mobCollision(Vector2<Integer> position, final boolean projectile);
 }

@@ -1,4 +1,5 @@
 package menu.listener;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
@@ -11,8 +12,10 @@ import menu.model.ModelImpl;
  */
 public class InputListener implements KeyListener {
     private final Model model;
+
     /**
-     *@param menu : menu a quale fa riferimento la classe InputListener
+     * @param menu
+     *            : menu a quale fa riferimento la classe InputListener
      */
     public InputListener(Menu menu) {
         this.model = new ModelImpl(menu);

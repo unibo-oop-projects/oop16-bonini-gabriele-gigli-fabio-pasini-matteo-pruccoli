@@ -20,192 +20,194 @@ import util.Vector2;
 import util.Vector2Impl;
 
 public class Game extends Canvas implements Runnable {
-	/**
-	* 
-	*/
-	private static final long serialVersionUID = 1L;
-	public static int WIDTH = 300;
-	public static int HEIGHT = WIDTH * 9 / 16;
-	public static int SCALE = 3;
+    /**
+    * 
+    */
+    private static final long serialVersionUID = 1L;
+    public static int WIDTH = 300;
+    public static int HEIGHT = WIDTH * 9 / 16;
+    public static int SCALE = 3;
 
-	private Thread thread;
-	private boolean running = false;
+    private Thread thread;
+    private boolean running = false;
 
-	private JFrame frame;
+    private JFrame frame;
 
-	// immagine finale da mostrare
-	private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
-	private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-	private static Level level;
-	private static Player player;
-	private static Vector2Impl<Integer> playerPos;
-	private static KeyBoardInputImpl keyboard;
-	// private GUI gui;
-	BufferStrategy bs;
-	MouseInputImpl mouse;
+    // immagine finale da mostrare
+    private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
+    private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
+    private static Level level;
+    private static Player player;
+    private static Vector2Impl<Integer> playerPos;
+    private static KeyBoardInputImpl keyboard;
+    // private GUI gui;
+    BufferStrategy bs;
+    MouseInputImpl mouse;
 
-	public Game() {
+    public Game() {
 
-		Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
-		setPreferredSize(size);
+        Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
+        setPreferredSize(size);
 
-		frame = new JFrame();
-		level = LevelImpl.LEVEL;
-		keyboard = new KeyBoardInputImpl();
-		addKeyListener(keyboard);
-		player = new Player(playerPos, keyboard);
-		level.add(player);
+        frame = new JFrame();
+        level = LevelImpl.LEVEL;
+        keyboard = new KeyBoardInputImpl();
+        addKeyListener(keyboard);
+        player = new Player(playerPos, keyboard);
+        level.add(player);
 
-		mouse = new MouseInputImpl();
-		addMouseListener(mouse);
-		addMouseMotionListener(mouse);
-	}
+        mouse = new MouseInputImpl();
+        addMouseListener(mouse);
+        addMouseMotionListener(mouse);
+    }
 
-	public synchronized void start() {
-		running = true;
-		thread = new Thread(this, "Display");
-		thread.run();
-	}
+    public synchronized void start() {
+        running = true;
+        thread = new Thread(this, "Display");
+        thread.run();
+    }
 
-	public synchronized void stop() {
-		try {
-			running = false;
-			thread.join();
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
-	}
+    public synchronized void stop() {
+        try {
+            running = false;
+            thread.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
 
-	public void run() {
+    public void run() {
 
-		long lastTime = System.nanoTime();
-		long timer = System.currentTimeMillis();
-		final double ns = 1000000000.0 / 60.0;
-		double delta = 0;
-		int frames = 0;
-		int updates = 0;
+        long lastTime = System.nanoTime();
+        long timer = System.currentTimeMillis();
+        final double ns = 1000000000.0 / 60.0;
+        double delta = 0;
+        int frames = 0;
+        int updates = 0;
 
-		requestFocus();
+        requestFocus();
 
-		SoundImpl.background.play(true);
+        SoundImpl.background.play(true);
 
-		while (running) {
+        while (running) {
 
-			boolean limitFps = false;
-			long now = System.nanoTime();
-			delta += (now - lastTime) / ns;
-			lastTime = now;
+            boolean limitFps = false;
+            long now = System.nanoTime();
+            delta += (now - lastTime) / ns;
+            lastTime = now;
 
-			while (delta >= 1) {
-				render();
-				update();
-				updates++;
-				delta--;
+            while (delta >= 1) {
+                render();
+                update();
+                updates++;
+                delta--;
 
-				limitFps = false;
+                limitFps = false;
 
-			}
+            }
 
-			if (!limitFps) {
-				render();
-				frames++;
-			}
+            if (!limitFps) {
+                render();
+                frames++;
+            }
 
-			if (System.currentTimeMillis() - timer > 1000) {
-				timer = timer + 1000;
-				System.out.println(updates + " ups, " + frames + " fps");
-				frame.setTitle("Jgame ups " + updates + "| frame " + frames);
-				updates = 0;
-				frames = 0;
-			}
-		}
-		stop();
-	}
+            if (System.currentTimeMillis() - timer > 1000) {
+                timer = timer + 1000;
+                System.out.println(updates + " ups, " + frames + " fps");
+                frame.setTitle("Jgame ups " + updates + "| frame " + frames);
+                updates = 0;
+                frames = 0;
+            }
+        }
+        stop();
+    }
 
-	public static int getWindowWidth() {
-		return WIDTH * SCALE;
-	}
+    public static int getWindowWidth() {
+        return WIDTH * SCALE;
+    }
 
-	public static int getWindowHeight() {
-		return HEIGHT * SCALE;
-	}
+    public static int getWindowHeight() {
+        return HEIGHT * SCALE;
+    }
 
-	public void update() {
+    public void update() {
 
-		level.update(-1);
-		requestFocus();
-		ScreenImpl.getScreen().setOffset(new Vector2Impl<Integer>(0, 0));
-	}
+        level.update(-1);
+        requestFocus();
+        ScreenImpl.getScreen().setOffset(new Vector2Impl<Integer>(0, 0));
+    }
 
-	public void render() {
+    public void render() {
 
-		BufferStrategy bs = getBufferStrategy();
-		if (bs == null) {
-			requestFocus();
-			createBufferStrategy(3);
-			return;
-		}
+        BufferStrategy bs = getBufferStrategy();
+        if (bs == null) {
+            requestFocus();
+            createBufferStrategy(3);
+            return;
+        }
 
-		Vector2<Integer> scroll = new Vector2Impl<>(player.getPosition().getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2, player.getPosition().getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
+        Vector2<Integer> scroll = new Vector2Impl<>(
+                player.getPosition().getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
+                player.getPosition().getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
 
-		level.render(scroll);
+        level.render(scroll);
 
-		for (int i = 0; i < pixels.length; i++) {
-			pixels[i] = ScreenImpl.getScreen().getPixels()[i];
-		}
+        for (int i = 0; i < pixels.length; i++) {
+            pixels[i] = ScreenImpl.getScreen().getPixels()[i];
+        }
 
-		// creo link tra graphics e buffer
-		Graphics g = bs.getDrawGraphics();
+        // creo link tra graphics e buffer
+        Graphics g = bs.getDrawGraphics();
 
-		g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
+        g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
 
-		// rilascio le grafiche vecchie
-		g.dispose();
+        // rilascio le grafiche vecchie
+        g.dispose();
 
-		bs.show();
+        bs.show();
 
-	}
+    }
 
-	public static void addPlayer(Vector2<Integer> position) {
-		playerPos = (Vector2Impl<Integer>) position;
-	}
+    public static void addPlayer(Vector2<Integer> position) {
+        playerPos = (Vector2Impl<Integer>) position;
+    }
 
-	public static Level getLevel() {
-		return level;
-	}
+    public static Level getLevel() {
+        return level;
+    }
 
-	public static void main(String[] args) {
-		Game game = new Game();
-		// non ridimensionabile dall'utente
-		game.frame.setResizable(true);
-		game.frame.setTitle("Jgame");
-		// schermata impostata a valori preferiti
-		game.frame.add(game);
-		game.frame.pack();
-		game.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		// centro la schermata
-		game.frame.setLocationRelativeTo(null);
-		game.frame.setVisible(true);
+    public static void main(String[] args) {
+        Game game = new Game();
+        // non ridimensionabile dall'utente
+        game.frame.setResizable(true);
+        game.frame.setTitle("Jgame");
+        // schermata impostata a valori preferiti
+        game.frame.add(game);
+        game.frame.pack();
+        game.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // centro la schermata
+        game.frame.setLocationRelativeTo(null);
+        game.frame.setVisible(true);
 
-		game.start();
-	}
+        game.start();
+    }
 
-	public static Dimension getDimension() {
-		return new Dimension(WIDTH, HEIGHT);
-	}
+    public static Dimension getDimension() {
+        return new Dimension(WIDTH, HEIGHT);
+    }
 
-	private void sleep() {
-		int i = 2000;
-		try {
-			thread.sleep(i);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
+    private void sleep() {
+        int i = 2000;
+        try {
+            thread.sleep(i);
+        } catch (InterruptedException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+    }
 
-	public void sveglia() {
-		thread.notify();
-	}
+    public void sveglia() {
+        thread.notify();
+    }
 
 }

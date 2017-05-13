@@ -7,11 +7,12 @@ import javax.swing.JLabel;
  */
 public interface GUIFactoryMenu {
     /**
-     *Crea e ritorna una JLabel.
+     * Crea e ritorna una JLabel.
      *
-     *@param text Testo visualizzato dalla JLabel
+     * @param text
+     *            Testo visualizzato dalla JLabel
      *
-     *@return JLabel
+     * @return JLabel
      */
     JLabel createLabel(String text);
 
