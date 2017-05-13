@@ -47,7 +47,8 @@ public class Game extends Canvas implements Runnable {
 	private static Player player;
 	private static Vector2Impl<Integer> playerPos;
 	private static KeyBoardInputImpl keyboard;
-	 private MenuImpl menuavvio = new MenuBuilderImpl().menuAvvio(frame);
+	private MenuImpl menuavvio = new MenuBuilderImpl().menuAvvio(frame);
+	private MenuImpl menugioco = new MenuBuilderImpl().menuImpostazioni(frame); 
 	BufferStrategy bs;
 	MouseInputImpl mouse;
 
@@ -67,8 +68,13 @@ public class Game extends Canvas implements Runnable {
 		menuavvio.enableCommand(true);
         panelCanvas.add(this);
         panelMenu.add(menuavvio);
+        panelMenu.add(menugioco);
+        
         panelMain.add(panelCanvas);
         panelMain.add(menuavvio);
+        panelMain.add(menugioco);
+        
+        menugioco.setVisible(false);
         menuavvio.setVisible(false);
         panelCanvas.setVisible(true);
         frame.getContentPane().add(panelMain);
@@ -102,17 +108,9 @@ public class Game extends Canvas implements Runnable {
 		requestFocus();
 
 		SoundImpl.background.play(true);
-		/*
-		synchronized(thread){
-            try{
-                
-                thread.wait();
-            }catch(InterruptedException e){
-                e.printStackTrace();
-            }
-
-        }*/
-
+		
+		//openmenu();
+		
 		while (running) {
 
 			boolean limitFps = false;
@@ -120,6 +118,15 @@ public class Game extends Canvas implements Runnable {
 			delta += (now - lastTime) / ns;
 			lastTime = now;
 
+			if(keyboard.isPressedEsc()){
+				menugioco.setVisible(true);
+				panelCanvas.setVisible(false);
+				//mettere qualcosa command false
+				openmenu();
+			}
+			
+			
+			
 			while (delta >= 1) {
 				render();
 				update();
@@ -223,5 +230,17 @@ public class Game extends Canvas implements Runnable {
 		thread.notify();
 	}
 	
+	private void openmenu(){
+		
+		synchronized(thread){
+            try{
+                
+                thread.wait();
+            }catch(InterruptedException e){
+                e.printStackTrace();
+            }
 
+        }
+
+	}
 }
