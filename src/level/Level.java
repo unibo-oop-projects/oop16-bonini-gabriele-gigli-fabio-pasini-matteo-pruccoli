@@ -1,10 +1,11 @@
 package level;
 
+import java.awt.Dimension;
 import java.util.List;
 
 import entity.Entity;
-import entity.mob.MobImpl;
 import entity.Player;
+import entity.mob.Mob;
 import entity.projectile.Projectile;
 import level.tile.Tile;
 import util.Vector2;
@@ -14,24 +15,20 @@ public interface Level {
 	void addMobs();
 
 	void findMaxRadius();
-
-	int getWidth();
-
-	int getHeight();
-
+	
 	Tile getTile(Vector2<Integer> position);
 
 	int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
 
-	double getLightIntensity(Vector2<Integer> position, MobImpl m);
+	double getLightIntensity(Vector2<Integer> position, Mob m);
 
 	void update(int fixedLuminosity);
 
 	void add(Entity e);
 
-	List<MobImpl> getMobs(MobImpl e, int radius);
+	List<Mob> getMobs(Mob e, int radius);
 
-	List<MobImpl> getMobsProjectile(Projectile e, int radius);
+	List<Mob> getMobsProjectile(Projectile e, int radius);
 
 	void render(Vector2<Integer> scroll);
 
@@ -46,5 +43,7 @@ public interface Level {
 	void setTiles(int[] tiles);
 	
 	void setDamage(int damage);
+	
+	Dimension getDimension();
 
 }

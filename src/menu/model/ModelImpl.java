@@ -1,9 +1,10 @@
 package menu.model;
 
+import game.Game;
 import menu.menu.Menu;
 import menu.menu.Option;
 
-public class ModelImpl implements Model{
+public class ModelImpl implements Model {
   private int index = 0;
   private Menu myMenu;
   private static final int GO_UP = -1;

@@ -1,5 +1,6 @@
 package entity.mob.enemy;
 
+import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,7 +11,7 @@ import java.util.List;
 import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
-import graphics.SpriteImpl;
+import graphics.Sprite;
 import graphics.SpriteSheetImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -20,21 +21,17 @@ import util.Vector2Impl;
 
 public class Enemy extends MobImpl {
 	// sprite provvisorie
-	public static final AnimatedSprite DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_DOWN);
-	private static final AnimatedSprite UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_UP);
-	private static final AnimatedSprite LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_LEFT);
-	private static final AnimatedSprite RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 4, 5, SpriteSheetImpl.ENEMY_RIGHT);
-	
-	//aggiunte:::
-	public static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_DOWN);
-	public  static final AnimatedSprite ATTACK_UP = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_UP);
-	public  static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_LEFT);
-	public static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(new Vector2Impl<Integer>(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_RIGHT);
-	
-	
-	
-	
-	
+	public static final AnimatedSprite DOWN = new AnimatedSprite(new Dimension(16, 16), 4, 5, SpriteSheetImpl.ENEMY_DOWN);
+	private static final AnimatedSprite UP = new AnimatedSprite(new Dimension(16, 16), 4, 5, SpriteSheetImpl.ENEMY_UP);
+	private static final AnimatedSprite LEFT = new AnimatedSprite(new Dimension(16, 16), 4, 5, SpriteSheetImpl.ENEMY_LEFT);
+	private static final AnimatedSprite RIGHT = new AnimatedSprite(new Dimension(16, 16), 4, 5, SpriteSheetImpl.ENEMY_RIGHT);
+
+	// aggiunte:::
+	public static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(new Dimension(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_DOWN);
+	public static final AnimatedSprite ATTACK_UP = new AnimatedSprite(new Dimension(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_UP);
+	public static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(new Dimension(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_LEFT);
+	public static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(new Dimension(16, 16), 3, 5, SpriteSheetImpl.ENEMY_ATTACK_RIGHT);
+
 	private static final int DISTANCE_TO_ATTACK = 15;
 	private AnimatedSprite enemySprite = DOWN;
 	private List<Node> path = null;
@@ -47,7 +44,7 @@ public class Enemy extends MobImpl {
 		super.hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
 		super.sprite = enemySprite.getSprite();
 		// per spostare dal centro altrimenti si incastrerebbe nelle tile
-		super.renderXOffset = sprite.getDimension().getX() / 4;
+		super.renderXOffset = (int) sprite.getDimension().getWidth() / 4;
 	}
 
 	// serve per creare una lista di enemy possibili
@@ -55,11 +52,11 @@ public class Enemy extends MobImpl {
 		super(new Vector2Impl<Integer>(0, 0), false, levelColor, name);
 		hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
 		sprite = enemySprite.getSprite();
-		renderXOffset = sprite.getDimension().getX() / 4;
+		renderXOffset = (int) sprite.getDimension().getWidth() / 4;
 	}
 
 	@Override
-	public SpriteImpl getAnimationSprite() {
+	public Sprite getAnimationSprite() {
 		return this.enemySprite.getSprite();
 	}
 
@@ -93,7 +90,7 @@ public class Enemy extends MobImpl {
 			Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(), new Vector2Impl<Integer>(0, 0));
 			double distance = Vector2Impl.getDistance(position, level.getPlayer().getPosition());
 			if (time % 4 == 0) {
-				if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && !level.getPlayer().isSwimming()) {
+				if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && hitTimer <= 0 && !level.getPlayer().isSwimming()) {
 					path = findPath(start, destination);
 				} else {
 					path = null;
@@ -166,7 +163,7 @@ public class Enemy extends MobImpl {
 					timer = 30;
 					if (dir == Direction.UP && attacking && !walking) {
 						// ATTACCA VERSO ALTO ATTACK_UP
-						enemySprite = ATTACK_UP;                        //AGGIUNTE ATTACK_wd
+						enemySprite = ATTACK_UP; // AGGIUNTE ATTACK_wd
 					}
 					if (dir == Direction.DOWN && attacking && !walking) {
 						enemySprite = ATTACK_DOWN;

@@ -7,6 +7,7 @@ import java.util.List;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
+import graphics.SpriteSheetImpl;
 import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
@@ -15,7 +16,7 @@ public abstract class TileImpl implements Tile {
 
     protected Sprite sprite;
     protected List<SpriteImpl> sprites;
-    public final int levelColor;
+    private final int levelColor;
     protected String name;
     protected boolean solid;
     protected boolean emitter;
@@ -26,10 +27,17 @@ public abstract class TileImpl implements Tile {
     protected enum Cardinal {   	
         N, E, S, W, NE, NW, SE, SW, NE1, NW1, SE1, SW1;
     }
+    
+    //public static final Tile MAT = new BasicTile("Mat", 0xFFFFFF, SpriteImpl.MAT);
+    //public static final Tile GREATWALL1 = new BasicSolidTile("S
+    //public static final Tile GREATWALL2 = new BasicSolidTile("S
+    //public static final Tile  SHAFT = new BasicSolidTile("
+    //public static final Tile  WOODBRIDGE = new BasicTile(" 
+    //public static final Tile  DOOR = new BasicSolidTile("
 
     public static final Tile VOID = new BasicSolidTile("Void", 0xFF000000, SpriteImpl.VOID);
-    public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00, SpriteImpl.GRASS1);
-    public static final TileImpl SAND = new SandTile("Sand", 0xFFF4DD89, SpriteImpl.SAND1);
+    public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00, null);
+    public static final Tile SAND = new SandTile("Sand", 0xFFF4DD89, null);
     public static final Tile TREE = new BasicSolidTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK);
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
     
@@ -38,7 +46,7 @@ public abstract class TileImpl implements Tile {
     public static final Tile FLOWER3 = new BasicTile("Flower3", 0xFFFFFF88, SpriteImpl.FLOWER3);
     public static final Tile WALL = new BasicSolidTile("Wall", 0xFF7F0000, SpriteImpl.WALL);
     
-    public static final TileImpl WATER = new AnimatedSwimmableTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION);
+    public static final Tile WATER = new AnimatedSwimmableTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION);
     public static final Tile TORCH = new EmitterTile("Torch", 0xFFFFFFFF, SpriteImpl.TORCH, 4);
     
     
@@ -50,7 +58,7 @@ public abstract class TileImpl implements Tile {
         this.emitter = emitter;
         this.levelColor = levelColor;
         this.sprite = sprite;
-        if (!sprite.equals(SpriteImpl.VOID)) {
+        if (!name.equals("Void")) {
             tiles.add(this);
         }
     }
@@ -87,50 +95,50 @@ public abstract class TileImpl implements Tile {
         this.sprite = sprite;
     }
 
-    public Sprite getSprite(final Vector2<Integer> position,final Level level,final TileImpl tile,final Sprite[] sprites) {
-        if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.levelColor || level.getTile2(position,cardinalVectors.get(Cardinal.W.ordinal())) == tile.levelColor || level.getTile2(position, cardinalVectors.get(Cardinal.S.ordinal())) == tile.levelColor || level.getTile2(position, cardinalVectors.get(Cardinal.N.ordinal())) == tile.levelColor) {
-            if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.levelColor) {
-                if (level.getTile2(position, cardinalVectors.get(Cardinal.N.ordinal())) == tile.levelColor) {
+    public Sprite getSprite(final Vector2<Integer> position,final Level level,final Tile tile,final Sprite[] sprites) {
+        if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.getLevelColor() || level.getTile2(position,cardinalVectors.get(Cardinal.W.ordinal())) == tile.getLevelColor() || level.getTile2(position, cardinalVectors.get(Cardinal.S.ordinal())) == tile.getLevelColor() || level.getTile2(position, cardinalVectors.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+            if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+                if (level.getTile2(position, cardinalVectors.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
                     sprite = sprites[Cardinal.NE.ordinal()];
                     return sprite;
                 }
-                if (level.getTile2(position, cardinalVectors.get(Cardinal.S.ordinal())) == tile.levelColor) {
+                if (level.getTile2(position, cardinalVectors.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
                     sprite = sprites[Cardinal.SE.ordinal()];
                     return sprite;
                 }
                 sprite = sprites[Cardinal.E.ordinal()];
                 return sprite;
             }
-            if (level.getTile2(position, cardinalVectors.get(Cardinal.W.ordinal())) == tile.levelColor) {
-                if (level.getTile2(position, cardinalVectors.get(Cardinal.N.ordinal())) == tile.levelColor) {
+            if (level.getTile2(position, cardinalVectors.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
+                if (level.getTile2(position, cardinalVectors.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
                     sprite = sprites[Cardinal.NW.ordinal()];
                     return sprite;
                 }
-                if (level.getTile2(position, cardinalVectors.get(Cardinal.S.ordinal())) == tile.levelColor) {
+                if (level.getTile2(position, cardinalVectors.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
                     sprite = sprites[Cardinal.SW.ordinal()];
                     return sprite;
                 }
                 sprite = sprites[Cardinal.W.ordinal()];
                 return sprite;
             }
-            if (level.getTile2(position, cardinalVectors.get(Cardinal.S.ordinal())) == tile.levelColor) {
-                if (level.getTile2(position, cardinalVectors.get(Cardinal.W.ordinal())) == tile.levelColor) {
+            if (level.getTile2(position, cardinalVectors.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+                if (level.getTile2(position, cardinalVectors.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
                     sprite = sprites[Cardinal.SW.ordinal()];
                     return sprite;
                 }
-                if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.levelColor) {
+                if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
                     sprite = sprites[Cardinal.SE.ordinal()];
                     return sprite;
                 }
                 sprite = sprites[Cardinal.S.ordinal()];
                 return sprite;
             }
-            if (level.getTile2(position, cardinalVectors.get(Cardinal.N.ordinal())) == tile.levelColor) {
-                if (level.getTile2(position, cardinalVectors.get(Cardinal.W.ordinal())) == tile.levelColor) {
+            if (level.getTile2(position, cardinalVectors.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+                if (level.getTile2(position, cardinalVectors.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
                     sprite = sprites[Cardinal.NW.ordinal()];
                     return sprite;
                 }
-                if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.levelColor) {
+                if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
                     sprite = sprites[Cardinal.NE.ordinal()];
                     return sprite;
                 }
@@ -138,24 +146,28 @@ public abstract class TileImpl implements Tile {
                 return sprite;
             }
         } else {
-            if (level.getTile2(position, cardinalVectors.get(Cardinal.SE.ordinal())) == tile.levelColor) {
+            if (level.getTile2(position, cardinalVectors.get(Cardinal.SE.ordinal())) == tile.getLevelColor()) {
                 sprite = sprites[Cardinal.SE1.ordinal()];
                 return sprite;
             }
-            if (level.getTile2(position, cardinalVectors.get(Cardinal.NE.ordinal())) == tile.levelColor) {
+            if (level.getTile2(position, cardinalVectors.get(Cardinal.NE.ordinal())) == tile.getLevelColor()) {
                 sprite = sprites[Cardinal.NE1.ordinal()];
                 return sprite;
             }
-            if (level.getTile2(position, cardinalVectors.get(Cardinal.SW.ordinal())) == tile.levelColor) {
+            if (level.getTile2(position, cardinalVectors.get(Cardinal.SW.ordinal())) == tile.getLevelColor()) {
                 sprite = sprites[Cardinal.SW1.ordinal()];
                 return sprite;
             }
-            if (level.getTile2(position, cardinalVectors.get(Cardinal.NW.ordinal())) == tile.levelColor) {
+            if (level.getTile2(position, cardinalVectors.get(Cardinal.NW.ordinal())) == tile.getLevelColor()) {
                 sprite = sprites[Cardinal.NW1.ordinal()];
                 return sprite;
             }
         }
         return null;
+    }
+    
+    public int getLevelColor(){
+    	return levelColor;
     }
 
 }

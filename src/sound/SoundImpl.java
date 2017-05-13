@@ -15,6 +15,7 @@ public class SoundImpl implements Sound {
   public static final Sound potion = new SoundImpl("/sound/potion.wav");
   public static final Sound shot = new SoundImpl("/sound/shot.wav");
   public static final Sound Kamehameha = new SoundImpl("/sound/Kamehameha.wav");
+  public static final Sound levelup = new SoundImpl("/sound/levelup.wav");
   
   private AudioClip sound;
 
