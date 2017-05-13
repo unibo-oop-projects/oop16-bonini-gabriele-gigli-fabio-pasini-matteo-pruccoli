@@ -26,6 +26,9 @@ public class Player extends MobImpl {
 	private int fireRate = 0;
 	private int maxHealth;
 	private int skin = 1;
+	private int exp = 0;
+	private int nextLevel;
+	private int levelPlayer = 0;
 
 	private enum Animation {
 		DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
@@ -39,6 +42,8 @@ public class Player extends MobImpl {
 		renderXOffset = (int) sprite.getDimension().getWidth() / 4;
 		maxHealth = health;
 		setDamage(20);
+		nextLevel = 100;
+
 	}
 
 	public Player(final int levelColor, final String name) {
@@ -183,17 +188,15 @@ public class Player extends MobImpl {
 			// SE PREMO MOUSE DX SUPERPROJECTILE
 			if (MouseInputImpl.getButton() == 3) {
 				SoundImpl.Kamehameha.play(false);
-				if (skin == 2){
+				if (skin == 2) {
 					shoot(new RedSuperProjectile(position, dir));
 					fireRate = RedSuperProjectile.FIRE_RATE;
-				}
-				else{
+				} else {
 					shoot(new SuperProjectile(position, dir));
 					fireRate = SuperProjectile.FIRE_RATE;
 				}
 			}
-			
-			
+
 		}
 	}
 
@@ -220,7 +223,23 @@ public class Player extends MobImpl {
 	public void setSkin(int skin) {
 		this.skin = skin;
 	}
-	
-	
+
+	public void setExp(int expnem) {
+		exp = exp + expnem;
+		levelup();
+	}
+
+private  void levelup(){
+  if (exp>=nextLevel){
+  	levelPlayer  = levelPlayer + 1 ;
+  	nextLevel = nextLevel + 200 ;
+  	SoundImpl.levelup.play(false);
+  	level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
+  	
+  		if (levelPlayer>1){
+  			level.getPlayer().setDamage(level.getPlayer().damage + 5);
+  		}
+  }
+}
 
 }
