@@ -28,12 +28,12 @@ public abstract class TileImpl implements Tile {
         N, E, S, W, NE, NW, SE, SW, NE1, NW1, SE1, SW1;
     }
     
-    //public static final Tile MAT = new BasicTile("Mat", 0xFFFFFF, SpriteImpl.MAT);
-    //public static final Tile GREATWALL1 = new BasicSolidTile("S
+    public static final Tile MAT = new BasicTile("Mat", 0xFFD04648, SpriteImpl.MAT);
+    public static final Tile GREATWALL1 = new BasicSolidTile("GreatWall",0xFF8595A1, SpriteImpl.GREATWALL1);
     //public static final Tile GREATWALL2 = new BasicSolidTile("S
-    //public static final Tile  SHAFT = new BasicSolidTile("
-    //public static final Tile  WOODBRIDGE = new BasicTile(" 
-    //public static final Tile  DOOR = new BasicSolidTile("
+    public static final Tile  SHAFT = new BasicSolidTile("Shaft" , 0xFFD27D2C, SpriteImpl.SHAFT);
+    public static final Tile  WOODBRIDGE = new BasicTile("WoodBridge", 0xFFA9934D, SpriteImpl.WOODBRIDGE);
+ 
 
     public static final Tile VOID = new BasicSolidTile("Void", 0xFF000000, SpriteImpl.VOID);
     public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00, null);

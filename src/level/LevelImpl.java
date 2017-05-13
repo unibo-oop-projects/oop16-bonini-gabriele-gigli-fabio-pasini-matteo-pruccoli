@@ -11,6 +11,8 @@ import javax.imageio.ImageIO;
 
 import entity.Entity;
 import entity.Player;
+import entity.items.Chest;
+import entity.items.Door;
 import entity.items.Helm;
 import entity.items.Item;
 import entity.items.ItemImpl;
@@ -61,7 +63,7 @@ public class LevelImpl implements Level {
     public static final MobImpl[] ENEMIES = new MobImpl[] { new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy") };
     public static final ItemImpl[] ITEMS = new ItemImpl[] { new Potion(0xFF7FEEFF, "Potion"),
-            new Helm(0xFFC0C0C0, "Helm") };
+            new Helm(0xFFC0C0C0, "Helm"), new Chest(0xFFDAD45E, "Chest"), new Door(0xFF854C30, "Door") };
 
     public static final Level LEVEL = new LevelImpl("/levels/level.png", "/levels/mobs-items/level.png");
     public static final int DAY_DURATION = 4;
