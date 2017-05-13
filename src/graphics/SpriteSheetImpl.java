@@ -43,6 +43,9 @@ public class SpriteSheetImpl implements SpriteSheet {
 	public static SpriteSheet GRASS_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 3), new Dimension(4, 3), new Dimension(8, 8));
 	public static SpriteSheet GRASS_GRASS_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 6), new Dimension(4, 3), new Dimension(8, 8));
 	public static SpriteSheet GRASS_SAND_MOUNTAIN = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 7), new Dimension(4, 3), new Dimension(8, 8));
+	public static SpriteSheet PATH_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(3, 9), new Dimension(4, 3), new Dimension(8, 8));
+	public static SpriteSheet PATH_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(7, 9), new Dimension(4, 3), new Dimension(8, 8));
+	public static SpriteSheet PATH_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(11, 9), new Dimension(4, 3), new Dimension(8, 8));
 
 	public SpriteSheetImpl(final String path, final Dimension dimension) {
 		this.dimension = new Dimension(dimension);
