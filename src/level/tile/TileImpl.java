@@ -41,6 +41,7 @@ public abstract class TileImpl implements Tile {
     public static final Tile PATH_ROCK = new PathRockTile("Rock path", 0xFF9D8672, null);
     public static final Tile TREE = new BasicSolidTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK);
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
+    public static final Tile WALL1 = new WallTile("Wall1", 0xFF6DC2CA, null);
 
     public static final Tile FLOWER = new BasicTile("Flower", 0xFFFFFF33, SpriteImpl.FLOWER);
     public static final Tile FLOWER2 = new BasicTile("Flower2", 0xFFFFFF00, SpriteImpl.FLOWER2);
@@ -50,7 +51,7 @@ public abstract class TileImpl implements Tile {
     public static final Tile WATER = new AnimatedSwimmableTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION);
     public static final Tile TORCH = new EmitterTile("Torch", 0xFFFFFFFF, SpriteImpl.TORCH, 4);
 
-    private List<Vector2<Integer>> cardinalVectors = Arrays.asList(new Vector2Impl<Integer>(0, -1),
+    public static final List<Vector2<Integer>> cardinalVectors = Arrays.asList(new Vector2Impl<Integer>(0, -1),
             new Vector2Impl<Integer>(1, 0), new Vector2Impl<Integer>(0, 1), new Vector2Impl<Integer>(-1, 0),
             new Vector2Impl<Integer>(1, -1), new Vector2Impl<Integer>(-1, -1), new Vector2Impl<Integer>(1, 1),
             new Vector2Impl<Integer>(-1, 1));

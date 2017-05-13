@@ -31,6 +31,7 @@ import graphics.SpriteImpl;
 import level.tile.EmitterTile;
 import level.tile.Tile;
 import level.tile.TileImpl;
+import level.tile.WallTile;
 import util.LightTile;
 import util.Vector2;
 import util.Vector2Impl;
@@ -49,10 +50,12 @@ public class LevelImpl implements Level {
     public List<Item> items = new ArrayList<>();
     private List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
     private List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
-    private List<Vector2<Integer>> sandSteps = new ArrayList<>();
-    private List<Integer> sandStepsTimers = new ArrayList<>();
     private List<Projectile> projectiles = new ArrayList<>();
     private List<Particle> particles = new ArrayList<>();
+    private List<Vector2<Integer>> sandSteps = new ArrayList<>();
+    private List<Vector2<Integer>> wallCoordinatesUp = new ArrayList<>();
+    private List<Vector2<Integer>> wallCoordinatesDown = new ArrayList<>();
+    private List<Integer> sandStepsTimers = new ArrayList<>();
     private int playerXOffset;
     // CAMBIATO
     private AnimatedSprite animTorch = SpriteImpl.TORCHFLAME;
@@ -372,6 +375,15 @@ public class LevelImpl implements Level {
                 if (t.equals(TileImpl.TORCH)) {
                     torchCoordinates.add(new Vector2Impl<Integer>(x, y));
                 }
+                if (t.equals(TileImpl.WALL1)) {
+                    if (((WallTile) t).getTileOrientation(new Vector2Impl<Integer>(x, y),
+                            this) == WallTile.Orientation.HORIZONTAL_UP) {
+                        wallCoordinatesUp.add(new Vector2Impl<Integer>(x, y));
+                    } else if (((WallTile) t).getTileOrientation(new Vector2Impl<Integer>(x, y),
+                            this) == WallTile.Orientation.HORIZONTAL_DOWN) {
+                        wallCoordinatesDown.add((new Vector2Impl<Integer>(x, y)));
+                    }
+                }
                 if (!(t instanceof EmitterTile)) {
                     t.render(new Vector2Impl<Integer>(x, y), this, Optional.of(1.0));
                 }
@@ -406,18 +418,37 @@ public class LevelImpl implements Level {
             projectiles.get(i).render();
         }
 
+        for (Vector2<Integer> c : wallCoordinatesUp) {
+            ScreenImpl.getScreen().render(
+                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
+                            (c.getY() * TileImpl.TILE_SIZE)
+                                    - (int) SpriteImpl.WALL_TOP_HORIZONTAL_UP.getDimension().getHeight()),
+                    SpriteImpl.WALL_TOP_HORIZONTAL_UP, 1.0, false);
+        }
+        for (Vector2<Integer> c : wallCoordinatesDown) {
+            ScreenImpl.getScreen().render(
+                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
+                            (c.getY() * TileImpl.TILE_SIZE)
+                                    - (int) SpriteImpl.WALL_TOP_HORIZONTAL_UP.getDimension().getHeight()),
+                    SpriteImpl.WALL_TOP_HORIZONTAL_DOWN, 1.0, false);
+        }
+
         for (Vector2<Integer> c : treeCoordinates) {
             // O TREETOP
-            ScreenImpl.getScreen().render(
-                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE) - 4, (c.getY() * TileImpl.TILE_SIZE) - 16),
-                    SpriteImpl.TREETOP2, 1.0, false);
+            ScreenImpl.getScreen()
+                    .render(new Vector2Impl<Integer>(
+                            (c.getX() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP2.getDimension().getWidth() / 4,
+                            (c.getY() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP2.getDimension().getHeight()),
+                            SpriteImpl.TREETOP2, 1.0, false);
         }
         for (Vector2<Integer> c : torchCoordinates) {
             // TORCH: ScreenImpl.getScreen().render(new
             // Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE), (c.getY() *
             // TileImpl.TILE_SIZE) - 8), animTorch.getSprite(), 0.0, false);
             ScreenImpl.getScreen().render(
-                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE), (c.getY() * TileImpl.TILE_SIZE) - 8),
+                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
+                            (c.getY() * TileImpl.TILE_SIZE)
+                                    - (int) animBlueTorch.getSprite().getDimension().getHeight()),
                     animBlueTorch.getSprite(), 0.0, false);
         }
         if (player != null && player.getInput() != null) {
@@ -426,6 +457,8 @@ public class LevelImpl implements Level {
         LightTile.lightTiles.clear();
         treeCoordinates.clear();
         torchCoordinates.clear();
+        wallCoordinatesUp.clear();
+        wallCoordinatesDown.clear();
     }
 
     public Player getPlayer() {
