@@ -18,8 +18,9 @@ public class PathTile extends TerrainTile {
     public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                getSprite(position, level, SpriteImpl.PATH_SPRITES, SpriteImpl.PATH_TRANSITION_SPRITES,new Tile[]{TileImpl.GRASS,TileImpl.SAND,TileImpl.WATER}, false), luminosity.get(),
-                false);
+                getSprite(position, level, SpriteImpl.PATH_SPRITES, SpriteImpl.PATH_TRANSITION_SPRITES,
+                        new Tile[] { TileImpl.GRASS, TileImpl.SAND, TileImpl.WATER }, false),
+                luminosity.get(), false);
     }
 
 }

@@ -80,6 +80,20 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[] PATH_WATER_SPRITES = SpriteSheetImpl.PATH_WATER.getSprites();
     public static final Sprite[] PATH_SAND_SPRITES = SpriteSheetImpl.PATH_SAND.getSprites();
     public static final Sprite[][] PATH_TRANSITION_SPRITES = new Sprite[][]{PATH_GRASS_SPRITES,PATH_SAND_SPRITES,PATH_WATER_SPRITES};
+    
+    public static final Sprite PATH_ROCK1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 9),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite PATH_ROCK2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 9),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite PATH_ROCK3 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(6, 9),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite PATH_ROCK4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(7, 9),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite[] PATH_ROCK_SPRITES = new Sprite[]{PATH_ROCK1,PATH_ROCK2,PATH_ROCK3,PATH_ROCK4};
+    public static final Sprite[] PATH_ROCK_GRASS_SPRITES = SpriteSheetImpl.PATH_ROCK_GRASS.getSprites();
+    public static final Sprite[] PATH_ROCK_WATER_SPRITES = SpriteSheetImpl.PATH_ROCK_WATER.getSprites();
+    public static final Sprite[] PATH_ROCK_SAND_SPRITES = SpriteSheetImpl.PATH_ROCK_SAND.getSprites();
+    public static final Sprite[][] PATH_ROCK_TRANSITION_SPRITES = new Sprite[][]{PATH_ROCK_GRASS_SPRITES,PATH_ROCK_SAND_SPRITES,PATH_ROCK_WATER_SPRITES};
 
     // PAVIMENTO ROSSO
     public static final Sprite MAT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 2),

@@ -38,6 +38,7 @@ public abstract class TileImpl implements Tile {
     public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00, null);
     public static final Tile SAND = new SandTile("Sand", 0xFFF4DD89, null);
     public static final Tile PATH = new PathTile("Path", 0xFF875D10, null);
+    public static final Tile PATH_ROCK = new PathRockTile("Rock path", 0xFF9D8672, null);
     public static final Tile TREE = new BasicSolidTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK);
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
 

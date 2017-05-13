@@ -21,55 +21,33 @@ public class TerrainTile extends BasicTile {
         }
         if (sprites.length == 1) {
             sprite = sprites[0];
-            return sprite;
         } else {
             if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
-                if (sand) {
-                    if (level.getSandSteps().contains(position)) {
-                        sprite = sprites[4];
-                    } else {
-                        sprite = sprites[0];
-                    }
+                if (sand && level.getSandSteps().contains(position)) {
+                    sprite = sprites[4];
                 } else {
                     sprite = sprites[0];
                 }
-                return sprite;
-            }
-            if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
-                if (sand) {
-                    if (level.getSandSteps().contains(position)) {
-                        sprite = sprites[5];
-                    } else {
-                        sprite = sprites[1];
-                    }
+            } else if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
+                if (sand && level.getSandSteps().contains(position)) {
+                    sprite = sprites[5];
                 } else {
                     sprite = sprites[1];
                 }
-                return sprite;
-            }
-            if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
-                if (sand) {
-                    if (level.getSandSteps().contains(position)) {
-                        sprite = sprites[6];
-                    } else {
-                        sprite = sprites[2];
-                    }
+
+            } else if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
+                if (sand && level.getSandSteps().contains(position)) {
+                    sprite = sprites[6];
                 } else {
                     sprite = sprites[2];
                 }
-                return sprite;
-            }
-            if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
-                if (sand) {
-                    if (level.getSandSteps().contains(position)) {
-                        sprite = sprites[7];
-                    } else {
-                        sprite = sprites[3];
-                    }
+
+            } else if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
+                if (sand && level.getSandSteps().contains(position)) {
+                    sprite = sprites[7];
                 } else {
                     sprite = sprites[3];
                 }
-                return sprite;
             }
         }
         return sprite;
