@@ -1,40 +1,34 @@
 package editor;
 
-import java.io.File;
+import java.awt.Dimension;
 
+import editor.EditorImpl.CheckboxType;
 import editor.EditorImpl.Tool;
 import util.Vector2;
 
 public interface Editor {
 
-    void newLevel(Vector2<Integer> dimension);
+    void newLevel(Dimension dimension);
 
-    boolean loadLevel(String fileName);
+    void loadLevel(String fileName);
 
-    void createLevel();
+    void undo();
 
-    void save(File fileName);
-
-    boolean undo();
-
-    boolean redo();
-
-    void updateHistory();
-
-    void toolsActions(boolean dragging);
-
-    void mapMovement(int scrollVelocity);
+    void redo();
 
     void update();
 
     void render();
 
-    void resetPlayerStartPosition();
+    void createLevel();
 
-    void setTool(Tool tool);
+    void updateHistory();
 
-    void setAllSelected(boolean allSelected);
+    void save();
 
-    Editor getEditor();
+    void toolsActions(Tool tool, Vector2<Integer> mousePosition, CheckboxType type, int index, boolean dragging);
+
+    void mapMovement(Vector2<Integer> mousePosition, Vector2<Integer> mouseStartPosition,
+            Vector2<Integer> playerStartPosition, int scrollVelocity);
 
 }
