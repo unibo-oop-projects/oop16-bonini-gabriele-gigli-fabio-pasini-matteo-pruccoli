@@ -8,6 +8,7 @@ import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 
 import entity.Player;
 import graphics.ScreenImpl;
@@ -15,6 +16,8 @@ import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
 import level.Level;
 import level.LevelImpl;
+import menu.menu.MenuBuilderImpl;
+import menu.menu.MenuImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -23,6 +26,7 @@ public class Game extends Canvas implements Runnable {
 	/**
 	* 
 	*/
+
 	private static final long serialVersionUID = 1L;
 	public static int WIDTH = 300;
 	public static int HEIGHT = WIDTH * 9 / 16;
@@ -31,8 +35,11 @@ public class Game extends Canvas implements Runnable {
 	private Thread thread;
 	private boolean running = false;
 
-	private JFrame frame;
-
+	private JFrame frame = new JFrame();
+	public JPanel panelMain = new JPanel();
+    private JPanel panelMenu = new JPanel();
+    private JPanel panelCanvas = new JPanel();
+    
 	// immagine finale da mostrare
 	private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
 	private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
@@ -40,7 +47,7 @@ public class Game extends Canvas implements Runnable {
 	private static Player player;
 	private static Vector2Impl<Integer> playerPos;
 	private static KeyBoardInputImpl keyboard;
-	// private GUI gui;
+	 private MenuImpl menuavvio = new MenuBuilderImpl().menuAvvio(frame);
 	BufferStrategy bs;
 	MouseInputImpl mouse;
 
@@ -48,8 +55,6 @@ public class Game extends Canvas implements Runnable {
 
 		Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
 		setPreferredSize(size);
-
-		frame = new JFrame();
 		level = LevelImpl.LEVEL;
 		keyboard = new KeyBoardInputImpl();
 		addKeyListener(keyboard);
@@ -59,6 +64,15 @@ public class Game extends Canvas implements Runnable {
 		mouse = new MouseInputImpl();
 		addMouseListener(mouse);
 		addMouseMotionListener(mouse);
+		menuavvio.enableCommand(true);
+        panelCanvas.add(this);
+        panelMenu.add(menuavvio);
+        panelMain.add(panelCanvas);
+        panelMain.add(menuavvio);
+        menuavvio.setVisible(false);
+        panelCanvas.setVisible(true);
+        frame.getContentPane().add(panelMain);
+        frame.pack();
 	}
 
 	public synchronized void start() {
@@ -66,15 +80,15 @@ public class Game extends Canvas implements Runnable {
 		thread = new Thread(this, "Display");
 		thread.run();
 	}
-
+	
 	public synchronized void stop() {
-		try {
-			running = false;
-			thread.join();
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
-	}
+        try {
+            running = false;
+            thread.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
 
 	public void run() {
 
@@ -88,6 +102,16 @@ public class Game extends Canvas implements Runnable {
 		requestFocus();
 
 		SoundImpl.background.play(true);
+		/*
+		synchronized(thread){
+            try{
+                
+                thread.wait();
+            }catch(InterruptedException e){
+                e.printStackTrace();
+            }
+
+        }*/
 
 		while (running) {
 
@@ -180,7 +204,7 @@ public class Game extends Canvas implements Runnable {
 		game.frame.setResizable(true);
 		game.frame.setTitle("Jgame");
 		// schermata impostata a valori preferiti
-		game.frame.add(game);
+		
 		game.frame.pack();
 		game.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		// centro la schermata
@@ -194,18 +218,10 @@ public class Game extends Canvas implements Runnable {
 		return new Dimension(WIDTH, HEIGHT);
 	}
 
-	private void sleep() {
-		int i = 2000;
-		try {
-			thread.sleep(i);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
 
 	public void sveglia() {
 		thread.notify();
 	}
+	
 
 }
