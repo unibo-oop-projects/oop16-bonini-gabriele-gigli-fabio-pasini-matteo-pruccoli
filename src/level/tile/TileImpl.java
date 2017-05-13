@@ -7,6 +7,7 @@ import java.util.List;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
+import graphics.SpriteSheetImpl;
 import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
@@ -26,10 +27,17 @@ public abstract class TileImpl implements Tile {
     protected enum Cardinal {   	
         N, E, S, W, NE, NW, SE, SW, NE1, NW1, SE1, SW1;
     }
+    
+    //public static final Tile MAT = new BasicTile("Mat", 0xFFFFFF, SpriteImpl.MAT);
+    //public static final Tile GREATWALL1 = new BasicSolidTile("S
+    //public static final Tile GREATWALL2 = new BasicSolidTile("S
+    //public static final Tile  SHAFT = new BasicSolidTile("
+    //public static final Tile  WOODBRIDGE = new BasicTile(" 
+    //public static final Tile  DOOR = new BasicSolidTile("
 
     public static final Tile VOID = new BasicSolidTile("Void", 0xFF000000, SpriteImpl.VOID);
-    public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00, SpriteImpl.GRASS1);
-    public static final Tile SAND = new SandTile("Sand", 0xFFF4DD89, SpriteImpl.SAND1);
+    public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00, null);
+    public static final Tile SAND = new SandTile("Sand", 0xFFF4DD89, null);
     public static final Tile TREE = new BasicSolidTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK);
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
     
@@ -50,7 +58,7 @@ public abstract class TileImpl implements Tile {
         this.emitter = emitter;
         this.levelColor = levelColor;
         this.sprite = sprite;
-        if (!sprite.equals(SpriteImpl.VOID)) {
+        if (!name.equals("Void")) {
             tiles.add(this);
         }
     }

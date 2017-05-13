@@ -1,6 +1,6 @@
 package graphics;
 
-import util.Vector2;
+import java.awt.Dimension;
 
 public interface Sprite {
 
@@ -8,6 +8,6 @@ public interface Sprite {
 
 	void setPixels(int[] pixels);
 
-	Vector2<Integer> getDimension();
+	Dimension getDimension();
 
 }
