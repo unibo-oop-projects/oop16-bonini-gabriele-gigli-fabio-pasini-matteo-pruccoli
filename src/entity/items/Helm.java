@@ -11,14 +11,13 @@ public class Helm extends ItemImpl {
     // DA CAMBIARE HITBOX ,,è 16x8 non 8x8
 
     public Helm(final Vector2<Integer> position) {
-        super(position, -1, null);
+        super(position);
         sprite = SpriteImpl.HELM;
         hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
     }
 
     public Helm(final int levelColor, final String name) {
-        super(new Vector2Impl<Integer>(0, 0), levelColor, name);
-        sprite = SpriteImpl.HELM;
+        super(levelColor, name);
     }
 
     public void update() {

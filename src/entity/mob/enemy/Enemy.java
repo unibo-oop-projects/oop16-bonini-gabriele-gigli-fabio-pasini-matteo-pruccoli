@@ -47,7 +47,7 @@ public class Enemy extends MobImpl {
 
     // per creare enemy
     public Enemy(final Vector2<Integer> position) {
-        super(position, false, -1, null);
+        super(position, false);
         super.hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
         super.sprite = enemySprite.getSprite();
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
@@ -56,10 +56,7 @@ public class Enemy extends MobImpl {
 
     // serve per creare una lista di enemy possibili
     public Enemy(final int levelColor, final String name) {
-        super(new Vector2Impl<Integer>(0, 0), false, levelColor, name);
-        hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        sprite = enemySprite.getSprite();
-        renderXOffset = (int) sprite.getDimension().getWidth() / 4;
+        super(levelColor, name);
     }
 
     @Override

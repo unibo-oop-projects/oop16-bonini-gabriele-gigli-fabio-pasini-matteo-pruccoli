@@ -31,6 +31,7 @@ public class Game extends Canvas implements Runnable {
     public static int WIDTH = 300;
     public static int HEIGHT = WIDTH * 9 / 16;
     public static int SCALE = 3;
+    public static final Game GAME = new Game();
 
     private Thread thread;
     private boolean running = false;
@@ -52,7 +53,7 @@ public class Game extends Canvas implements Runnable {
     BufferStrategy bs;
     MouseInputImpl mouse;
 
-    public Game() {
+    private Game() {
 
         Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
         setPreferredSize(size);
@@ -206,19 +207,18 @@ public class Game extends Canvas implements Runnable {
     }
 
     public static void main(String[] args) {
-        Game game = new Game();
         // non ridimensionabile dall'utente
-        game.frame.setResizable(true);
-        game.frame.setTitle("Jgame");
+        GAME.frame.setResizable(true);
+        GAME.frame.setTitle("Jgame");
         // schermata impostata a valori preferiti
 
-        game.frame.pack();
-        game.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        GAME.frame.pack();
+        GAME.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         // centro la schermata
-        game.frame.setLocationRelativeTo(null);
-        game.frame.setVisible(true);
+        GAME.frame.setLocationRelativeTo(null);
+        GAME.frame.setVisible(true);
 
-        game.start();
+        GAME.start();
     }
 
     public static Dimension getDimension() {
@@ -241,5 +241,9 @@ public class Game extends Canvas implements Runnable {
 
         }
 
+    }
+    
+    public static Game getGame(){
+        return GAME;
     }
 }

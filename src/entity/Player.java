@@ -34,7 +34,7 @@ public class Player extends MobImpl {
     }
 
     public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
-        super(position, true, -1, null);
+        super(position, true);
         this.input = input;
         hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
         sprite = animation.getSprite();
@@ -46,17 +46,29 @@ public class Player extends MobImpl {
     }
 
     public Player(final int levelColor, final String name) {
-        super(new Vector2Impl<Integer>(0, 0), true, levelColor, name);
-        hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        sprite = animation.getSprite();
-        renderXOffset = (int) sprite.getDimension().getWidth() / 4;
-        maxHealth = health;
+        super(levelColor, name);
     }
 
     public void update() {
-
-        if (level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
+        if (level
+                .getTile(tileCoordinate(
+                        new Vector2Impl<Integer>(position.getX() + renderXOffset,
+                                position.getY() + (int) sprite.getDimension().getHeight() / 2),
+                        new Vector2Impl<Integer>(0, 0)))
+                .isSwimmable()) {
             swimming = true;
+            if (dir == Direction.UP) {
+                animation = animations.get(Animation.SWIMMING_UP.ordinal());
+            }
+            if (dir == Direction.DOWN) {
+                animation = animations.get(Animation.SWIMMING_DOWN.ordinal());
+            }
+            if (dir == Direction.LEFT) {
+                animation = animations.get(Animation.SWIMMING_LEFT.ordinal());
+            }
+            if (dir == Direction.RIGHT) {
+                animation = animations.get(Animation.SWIMMING_RIGHT.ordinal());
+            }
         } else {
             swimming = false;
         }

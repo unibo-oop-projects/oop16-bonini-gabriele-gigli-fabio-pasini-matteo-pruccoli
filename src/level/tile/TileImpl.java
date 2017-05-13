@@ -3,11 +3,11 @@ package level.tile;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
-import graphics.SpriteSheetImpl;
 import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
@@ -27,13 +27,14 @@ public abstract class TileImpl implements Tile {
     protected enum Cardinal {
         N, E, S, W, NE, NW, SE, SW, NE1, NW1, SE1, SW1;
     }
-    
-    //public static final Tile MAT = new BasicTile("Mat", 0xFFFFFF, SpriteImpl.MAT);
-    //public static final Tile GREATWALL1 = new BasicSolidTile("S
-    //public static final Tile GREATWALL2 = new BasicSolidTile("S
-    //public static final Tile  SHAFT = new BasicSolidTile("
-    //public static final Tile  WOODBRIDGE = new BasicTile(" 
-    //public static final Tile  DOOR = new BasicSolidTile("
+
+    // public static final Tile MAT = new BasicTile("Mat", 0xFFFFFF,
+    // SpriteImpl.MAT);
+    // public static final Tile GREATWALL1 = new BasicSolidTile("S
+    // public static final Tile GREATWALL2 = new BasicSolidTile("S
+    // public static final Tile SHAFT = new BasicSolidTile("
+    // public static final Tile WOODBRIDGE = new BasicTile("
+    // public static final Tile DOOR = new BasicSolidTile("
 
     public static final Tile VOID = new BasicSolidTile("Void", 0xFF000000, SpriteImpl.VOID);
     public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00, null);
@@ -69,7 +70,7 @@ public abstract class TileImpl implements Tile {
 
     public abstract void update();
 
-    public abstract void render(final Vector2<Integer> position, final Level level);
+    public abstract void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity);
 
     public boolean isSolid() {
         return solid;
@@ -87,7 +88,7 @@ public abstract class TileImpl implements Tile {
         return tiles;
     }
 
-    public Sprite getSprite(final Vector2<Integer> position, final Level level) {
+    public Sprite getSprite() {
         return sprite;
     }
 
@@ -99,7 +100,7 @@ public abstract class TileImpl implements Tile {
         this.sprite = sprite;
     }
 
-    public Sprite getSprite(final Vector2<Integer> position, final Level level, final Tile tile,
+    public Sprite getSpriteFromPosition(final Vector2<Integer> position, final Level level, final Tile tile,
             final Sprite[] sprites) {
         if (level.getTile2(position, cardinalVectors.get(Cardinal.E.ordinal())) == tile.getLevelColor()
                 || level.getTile2(position, cardinalVectors.get(Cardinal.W.ordinal())) == tile.getLevelColor()

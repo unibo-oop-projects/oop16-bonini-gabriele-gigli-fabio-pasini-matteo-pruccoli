@@ -10,15 +10,13 @@ import util.Vector2Impl;
 public class Potion extends ItemImpl {
 
     public Potion(final Vector2<Integer> position) {
-        super(position, -1, null);
+        super(position);
         sprite = SpriteImpl.POTION;
         hitbox=new Rectangle(position.getX(),position.getY(),8,8);
     }
 
     public Potion(final int levelColor, final String name) {
-        super(new Vector2Impl<Integer>(0, 0), levelColor, name);
-        sprite = SpriteImpl.POTION;
-        hitbox=new Rectangle(position.getX(),position.getY(),8,8);
+        super(levelColor, name);
     }
 
     public void update() {

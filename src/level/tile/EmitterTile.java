@@ -1,6 +1,6 @@
 package level.tile;
+import java.util.Optional;
 
-import graphics.ScreenImpl;
 import graphics.Sprite;
 import level.Level;
 import util.LightTile;
@@ -22,7 +22,7 @@ public class EmitterTile extends BasicTile {
         return lightRadius;
     }
 
-    public void render(final Vector2<Integer> position, final Level level) {
+    public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
         LightTile l, l1;
         double maxDistance, distance, intensity;
         maxDistance = lightRadius + (lightRadius / 2);
@@ -47,10 +47,9 @@ public class EmitterTile extends BasicTile {
             }
         }
         for (LightTile c : LightTile.lightTiles) {
-            ScreenImpl.getScreen().render(
-                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE), (c.getY() * TileImpl.TILE_SIZE)),
-                    level.getTile(new Vector2Impl<Integer>(c.getX(), c.getY())).getSprite(c, level), c.getIntensity(),
-                    false);
+            if (!c.equals(position)) {
+                level.getTile(c).render(c, level, Optional.of(c.getIntensity()));
+            }
         }
     }
 

@@ -1,5 +1,7 @@
 package level.tile;
 
+import java.util.Optional;
+
 import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import level.Level;
@@ -19,11 +21,11 @@ public class AnimatedTile extends BasicTile {
         AnimSprite.update();
     }
 
-    public void render(final Vector2<Integer> position, final Level level) {
+    public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
         sprite = AnimSprite.getSprite();
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                this.sprite, 1.0, false);
+                this.sprite, luminosity.get(), false);
     }
 
 }

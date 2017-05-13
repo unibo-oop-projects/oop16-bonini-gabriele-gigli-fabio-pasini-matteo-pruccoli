@@ -43,11 +43,16 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     protected Direction dir = Direction.DOWN;
 
-    public MobImpl(final Vector2<Integer> position, final boolean canSwim, final int levelColor, final String name) {
+    public MobImpl(final Vector2<Integer> position, final boolean canSwim) {
         super(position);
+        this.canSwim = canSwim;
+        levelColor = 0;
+        name = null;
+    }
+
+    public MobImpl(final int levelColor, final String name) {
         this.name = name;
         this.levelColor = levelColor;
-        this.canSwim = canSwim;
     }
 
     private void damage(final Vector2<Integer> pos, final Mob mob) {

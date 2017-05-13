@@ -1,5 +1,7 @@
 package level.tile;
 
+import java.util.Optional;
+
 import graphics.Sprite;
 import level.Level;
 import util.Vector2;
@@ -8,7 +10,7 @@ public interface Tile {
 
     void update();
 
-    void render(Vector2<Integer> position, Level level);
+    void render(Vector2<Integer> position, Level level,Optional<Double> luminosity);
 
     boolean isSolid();
 
@@ -16,13 +18,13 @@ public interface Tile {
 
     boolean isSwimmable();
 
-    Sprite getSprite(Vector2<Integer> position, Level level);
+    Sprite getSprite();
 
     String getName();
 
     void setSprite(Sprite sprite);
 
-    Sprite getSprite(Vector2<Integer> position, Level level, Tile tile, Sprite[] sprites);
+    Sprite getSpriteFromPosition(Vector2<Integer> position, Level level, Tile tile, Sprite[] sprites);
 
     int getLevelColor();
 

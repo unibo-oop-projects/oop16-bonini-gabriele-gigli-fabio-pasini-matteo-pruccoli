@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import javax.imageio.ImageIO;
 
@@ -370,7 +371,7 @@ public class LevelImpl implements Level {
                     torchCoordinates.add(new Vector2Impl<Integer>(x, y));
                 }
                 if (!(t instanceof EmitterTile)) {
-                    t.render(new Vector2Impl<Integer>(x, y), this);
+                    t.render(new Vector2Impl<Integer>(x, y), this, Optional.of(1.0));
                 }
             }
         }
@@ -379,7 +380,10 @@ public class LevelImpl implements Level {
             for (int x = x0 - maxRadius; x < x1 + maxRadius; x++) {
                 t = getTile(new Vector2Impl<Integer>(x, y));
                 if (t instanceof EmitterTile) {
-                    t.render(new Vector2Impl<Integer>(x, y), this);
+                    ScreenImpl.getScreen().render(
+                            new Vector2Impl<Integer>(x * TileImpl.TILE_SIZE, y * TileImpl.TILE_SIZE), t.getSprite(),
+                            0.0, false);
+                    t.render(new Vector2Impl<Integer>(x, y), this, Optional.empty());
                 }
             }
         }
@@ -437,13 +441,13 @@ public class LevelImpl implements Level {
     public int getPlayerYOffset() {
         return playerYOffset;
     }
-    
-    public void addSandStep(Vector2<Integer> position){
+
+    public void addSandStep(Vector2<Integer> position) {
         sandSteps.add(position);
         sandStepsTimers.add(600);
     }
-    
-    public List<Vector2<Integer>> getSandSteps(){
+
+    public List<Vector2<Integer>> getSandSteps() {
         return new ArrayList<Vector2<Integer>>(sandSteps);
     }
 
