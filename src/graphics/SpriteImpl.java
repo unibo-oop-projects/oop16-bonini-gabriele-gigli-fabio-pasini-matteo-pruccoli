@@ -96,7 +96,7 @@ public class SpriteImpl implements Sprite {
     // AMBIENTALI
     public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 2),
             SpriteSheetImpl.TILESET);
-    public static final Sprite WOODBRIDGE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 5),
+    public static final Sprite WOODBRIDGE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 6),
             SpriteSheetImpl.TILESET);
     public static final Sprite GREATWALL1 = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(0, 5),
             SpriteSheetImpl.TILESET);
