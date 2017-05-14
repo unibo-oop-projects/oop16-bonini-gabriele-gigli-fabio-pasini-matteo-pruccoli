@@ -30,6 +30,8 @@ public class Player extends MobImpl {
     private int skin = 1; //E' sempre solo o 1 o 2
     private boolean gotKey = false;
     private boolean injured = false;
+    private int numProjectiles = 0;
+    private int numSuperProj = 0;
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
