@@ -18,6 +18,9 @@ import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
+/**
+ * Classe del Player
+ */
 public class Player extends MobImpl {
     private KeyBoardInputImpl input;
     private List<AnimatedSprite> animations = SpriteImpl.PLAYER_ANIMATIONS;
@@ -28,11 +31,17 @@ public class Player extends MobImpl {
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
+    private int dannolevelup=5;
 
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
     }
 
+    /**
+     * costruttore del player per il gioco
+     * @param position
+     * @param input
+     */
     public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
         super(position, true);
         this.input = input;
@@ -44,11 +53,19 @@ public class Player extends MobImpl {
         nextLevel = 100;
 
     }
-
+    
+    /**
+     * costruttore del player per l' editor
+     * @param levelColor
+     * @param name
+     */
     public Player(final int levelColor, final String name) {
         super(levelColor, name);
     }
 
+    /**
+     * controlla cosa deve fare il player in base all'input dato e alla tile in cui si trova
+     */
     public void update() {
         if (level
                 .getTile(tileCoordinate(
@@ -75,7 +92,7 @@ public class Player extends MobImpl {
 
         if (input != null) {
 
-            if (input.isPressedSpace() && timer <= 0 && !swimming /* CORRETTO */) {
+            if (input.isPressedSpace() && timer <= 0 && !swimming ) {
                 attacking = true;
                 timer = 60;
                 SoundImpl.sword.play(false);
@@ -185,6 +202,9 @@ public class Player extends MobImpl {
         }
     }
 
+    /**
+     * funzione per sparare premendo i tasti del mouse
+     */
     private void updateShooting() {
         if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !swimming) {
             double dx = MouseInputImpl.getX() - level.getPlayerXOffset();
@@ -240,6 +260,10 @@ public class Player extends MobImpl {
         levelup();
     }
 
+    /**
+     * funzione che controlla se il player è superato di livello
+     * Se il livello >1, aumenta il danno corpo a corpo
+     */
     private void levelup() {
         if (exp >= nextLevel) {
             levelPlayer = levelPlayer + 1;
@@ -248,7 +272,7 @@ public class Player extends MobImpl {
             level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
 
             if (levelPlayer > 1) {
-                level.getPlayer().setDamage(level.getPlayer().damage + 5);
+                level.getPlayer().setDamage(level.getPlayer().damage + dannolevelup);
             }
         }
     }

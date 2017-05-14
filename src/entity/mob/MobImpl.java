@@ -1,15 +1,14 @@
 package entity.mob;
 
-import java.awt.Dimension;
-import java.awt.Rectangle;
-import java.util.List;
-import java.util.Random;
-
 import entity.EntityImpl;
 import entity.projectile.Projectile;
 import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
+import java.awt.Dimension;
+import java.awt.Rectangle;
+import java.util.List;
+import java.util.Random;
 import level.tile.SandTile;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -19,51 +18,64 @@ import util.Vector2Impl;
 
 public abstract class MobImpl extends EntityImpl implements Mob {
 
-    protected boolean walking = false;
-    protected boolean swimming = false;
-    protected boolean attacking = false;
-    protected boolean damaged = false;
-    public final String name;
-    public final int levelColor;
-    protected boolean canSwim;
-    protected int renderXOffset;
-    protected Random random = new Random();
-    protected int time = 0;
-    protected int health = 100;
-    protected int damage = 20;
-    protected Vector2<Integer> movement = new Vector2Impl<>(0, 0);
-    protected int hitTimer;
+  protected boolean walking = false;
+  protected boolean swimming = false;
+  protected boolean attacking = false;
+  protected boolean damaged = false;
+  public final String name;
+  public final int levelColor;
+  protected boolean canSwim;
+  protected int renderXOffset;
+  protected Random random = new Random();
+  protected int time = 0;
+  protected int health = 100;
+  protected int damage = 20;
+  protected Vector2<Integer> movement = new Vector2Impl<>(0, 0);
+  protected int hitTimer;
+  protected int timer;
+  private int damagedTimer;
+  
+  protected enum Direction {
+UP, DOWN, LEFT, RIGHT;
+  }
+  
+  protected Direction dir = Direction.DOWN;
 
-    protected int timer;
-    private int damagedTimer;
-
-    protected enum Direction {
-        UP, DOWN, LEFT, RIGHT;
-    }
-
-    protected Direction dir = Direction.DOWN;
-
-    public MobImpl(final Vector2<Integer> position, final boolean canSwim) {
+  /**.
+     * costruttore mob per il gioco
+     * @param position vettore con la posizione
+     * @param canSwim variabile se puo nuotare
+     */
+  public MobImpl(final Vector2<Integer> position, final boolean canSwim) {
         super(position);
-        this.canSwim = canSwim;
-        levelColor = 0;
-        name = null;
-    }
+    this.canSwim = canSwim;
+    levelColor = 0;
+    name = null;
+  }
 
-    public MobImpl(final int levelColor, final String name) {
-        this.name = name;
-        this.levelColor = levelColor;
-    }
+  /**.
+     * costruttore mob per l'editor
+     * @param levelColor .
+     * @param name nome
+     */
+  public MobImpl(final int levelColor, final String name) {
+    this.name = name;
+    this.levelColor = levelColor;
+  }
 
-    private void damage(final Vector2<Integer> pos, final Mob mob) {
-        mob.move(pos, true);
-        movement.set(0, 0);
-        mob.setHealth(mob.getHealth() - damage);
-        mob.setDamaged(true);
-        mob.setDamagedTimer(10);
-
-        SoundImpl.damagezombi.play(false);
-    }
+  /**.
+     * funzione per il calcolo del danno a un mob
+     * @param pos posizione del mob che colpisce
+     * @param mob mob colpito
+     */
+  private void damage(final Vector2<Integer> pos, final Mob mob) {
+    mob.move(pos, true);
+    movement.set(0, 0);
+    mob.setHealth(mob.getHealth() - damage);
+    mob.setDamaged(true);
+    mob.setDamagedTimer(10);
+    SoundImpl.damagezombi.play(false);
+  }
 
     public void move(final Vector2<Integer> pos, final boolean knockback) {
 
@@ -187,6 +199,10 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     public abstract Sprite getAnimationSprite();
 
+    /**
+     * funzione che controlla se un mob è nella giusta posizione per colpirne un altro
+     * @return
+     */
     protected boolean attack() {
         List<Mob> mobs = level.getMobs(this, 20);
         /*
@@ -237,6 +253,10 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     public int getHealth() {
         return health;
+    }
+    
+    public int getDamage(){
+    	return damage;
     }
 
     public void setHealth(final int health) {

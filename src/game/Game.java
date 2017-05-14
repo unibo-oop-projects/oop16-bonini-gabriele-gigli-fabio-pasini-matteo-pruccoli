@@ -23,10 +23,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 public class Game extends Canvas implements Runnable {
-    /**
-    * 
-    */
-
+	
     private static final long serialVersionUID = 1L;
     public static int WIDTH = 300;
     public static int HEIGHT = WIDTH * 9 / 16;

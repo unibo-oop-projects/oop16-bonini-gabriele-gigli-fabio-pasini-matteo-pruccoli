@@ -8,8 +8,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 public class Helm extends ItemImpl {
-    // DA CAMBIARE HITBOX ,,è 16x8 non 8x8
-
+   
     public Helm(final Vector2<Integer> position) {
         super(position);
         sprite = SpriteImpl.HELM;
@@ -25,9 +24,7 @@ public class Helm extends ItemImpl {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
                 level.getPlayer().setAnimations(SpriteImpl.PLAYER2_ANIMATIONS);
                 level.getPlayer().setSkin(2);
-                // DAMAGE ++
-                // SUPERPROJECTILE = REDSUPER PROJ
-
+                level.getPlayer().setDamage(level.getPlayer().getDamage() + 20);
                 level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
                 setRemove();
                 SoundImpl.potion.play(false);

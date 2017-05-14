@@ -1,33 +1,78 @@
 package entity.mob;
 
-import java.awt.Rectangle;
-
 import entity.Entity;
 import graphics.Sprite;
+import java.awt.Rectangle;
 import util.Vector2;
 
+/**
+ * Interfaccia di un menu generico.
+ */
 public interface Mob extends Entity {
+  /**.
+ * Funzione che permette al Mob di muoversi
+ * 
+ * @param pos
+ *            vettore con coordinate del mob
+ * @param knockback
+ *            contraccolpo
+ */
+  void move(final Vector2<Integer> pos, final boolean knockback);
 
-    void move(Vector2<Integer> pos, boolean knockback);
+  /**.
+* chiama la sprite del corpo del mob in base alla luce e se è colpito
+* 
+* @param editor
+*            variabile per l'editor
+*/
+  void renderBodies(final boolean editor);
 
-    void renderBodies(boolean editor);
+  /**.
+* chiama la sprite della testa del mob in base alla luce e se è colpito
+* 
+* @param editor
+*            variabile per l'editor
+*/
+  void renderHeads(final boolean editor);
 
-    void renderHeads(boolean editor);
+  /**.
+* 
+* @returnritorna la sprite animata del mob
+*/
+  Sprite getAnimationSprite();
 
-    Sprite getAnimationSprite();
+  int getRenderXOffset();
 
-    int getRenderXOffset();
+  int getHealth();
 
-    int getHealth();
+  /**.
+* setter per la vita
+* 
+* @param health intero per la vita
+*/
+  void setHealth(final int health);
 
-    void setHealth(int health);
+  /**.
+* setter se il mob è stato danneggiato
+* 
+* @param isDamaged boolean per sapere se danneggiato
+*/
+  void setDamaged(final boolean isDamaged);
 
-    void setDamaged(boolean isDamaged);
+  /**.
+* setter per il tempo in cui è danneggiato
+* 
+* @param timer intero per il tempo di danneggiamento
+*/
+  void setDamagedTimer(final int timer);
 
-    void setDamagedTimer(int timer);
+  /**.
+* setter per il danno corpo a corpo del mob
+* 
+* @param danno intero del danno
+*/
+  void setDamage(final int danno);
 
-    void setDamage(int danno);
-
-    Rectangle getHitbox();
+  Rectangle getHitbox();
 
 }
