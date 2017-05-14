@@ -12,6 +12,23 @@ public class SpriteImpl implements Sprite {
     private int[] pixels;
     protected SpriteSheet sheet;
 
+	//DA SISTEMARE: DOOR solid
+	//				HEARTBIT
+		//			DAMAGE e HEALTH , quanto danno si fa, 100 di vita? quanto 1 cuore
+			//		TILE GREAWALL
+				//	TILE TAPPETO N S E W
+					//PUNCH
+					//TORCIE E ALBERI2 CON COLORE IN LEVEL
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
     private final static Dimension dim8 = new Dimension(8, 8);
     private final static Dimension dim16 = new Dimension(16, 16);
     private final static Dimension dim16x8 = new Dimension(16, 8);
