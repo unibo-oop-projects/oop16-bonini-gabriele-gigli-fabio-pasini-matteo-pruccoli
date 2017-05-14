@@ -10,7 +10,7 @@ import util.Vector2Impl;
 public class BigPotion extends ItemImpl {
 
     public BigPotion(final Vector2<Integer> position) {
-        super(position);
+        super(position,false);
         sprite = SpriteImpl.BIGPOTION;
         hitbox=new Rectangle(position.getX(),position.getY(),8,8);
     }

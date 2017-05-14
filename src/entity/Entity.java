@@ -1,5 +1,7 @@
 package entity;
 
+import java.awt.Rectangle;
+
 import entity.mob.Mob;
 import graphics.Sprite;
 import level.Level;
@@ -28,4 +30,6 @@ public interface Entity {
 
     /* guarda se collido con un mob */
     Mob mobCollision(Vector2<Integer> position, final boolean projectile);
+    
+    Rectangle getHitbox();
 }

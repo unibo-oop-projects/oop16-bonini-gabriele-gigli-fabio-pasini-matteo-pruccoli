@@ -5,6 +5,7 @@ import java.util.List;
 
 import entity.Entity;
 import entity.Player;
+import entity.items.Item;
 import entity.mob.Mob;
 import entity.projectile.Projectile;
 import level.tile.Tile;
@@ -28,6 +29,8 @@ public interface Level {
 
     List<Mob> getMobs(Entity e, int radius);
 
+    List<Item> getItems(Mob e, int radius);
+
     void render(Vector2<Integer> scroll);
 
     Player getPlayer();
@@ -45,7 +48,7 @@ public interface Level {
     Dimension getDimension();
 
     void addSandStep(Vector2<Integer> position);
-    
+
     public List<Vector2<Integer>> getSandSteps();
 
 }

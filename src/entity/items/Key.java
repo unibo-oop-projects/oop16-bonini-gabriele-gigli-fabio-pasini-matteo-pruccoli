@@ -10,7 +10,7 @@ import util.Vector2Impl;
 public class Key extends ItemImpl {
 
     public Key(final Vector2<Integer> position) {
-        super(position);
+        super(position,false);
         sprite = SpriteImpl.KEY;
         hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
     }

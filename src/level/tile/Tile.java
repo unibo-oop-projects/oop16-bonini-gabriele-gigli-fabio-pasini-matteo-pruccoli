@@ -24,8 +24,6 @@ public interface Tile {
 
     void setSprite(Sprite sprite);
 
-    Sprite getSpriteFromPosition(Vector2<Integer> position, Level level, Tile tile, Sprite[] sprites);
-
     int getLevelColor();
 
 }

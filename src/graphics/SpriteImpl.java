@@ -142,7 +142,7 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     public static final Sprite GREATWALL2 = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(1, 5),
             SpriteSheetImpl.TILESET);
-    public static final Sprite DOOR = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(2, 5),
+    public static final Sprite DOOR = SpriteImpl.spriteFromSpriteSheet(new Dimension(16,24), new Vector2Impl<Integer>(7, 2),
             SpriteSheetImpl.TILESET);
 
     public static final Sprite WALL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 6),

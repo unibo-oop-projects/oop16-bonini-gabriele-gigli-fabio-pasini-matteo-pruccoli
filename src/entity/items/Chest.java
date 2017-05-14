@@ -9,7 +9,7 @@ import util.Vector2Impl;
 public class Chest extends ItemImpl {
 
     public Chest(final Vector2<Integer> position) {
-        super(position);
+        super(position,false);
         sprite = SpriteImpl.CHEST;
         hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
     }

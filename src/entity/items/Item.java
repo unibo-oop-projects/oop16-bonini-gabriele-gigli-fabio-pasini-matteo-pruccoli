@@ -16,4 +16,6 @@ public interface Item extends Entity {
      * render del item
      */
     void render();
+    
+    boolean isSolid();
 }

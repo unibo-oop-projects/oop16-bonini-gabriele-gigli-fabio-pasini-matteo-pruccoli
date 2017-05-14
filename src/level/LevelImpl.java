@@ -69,7 +69,8 @@ public class LevelImpl implements Level {
     public static final MobImpl[] ENEMIES = new MobImpl[] { new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy") };
     public static final ItemImpl[] ITEMS = new ItemImpl[] { new Potion(0xFF7FEEFF, "Potion"),
-            new Helm(0xFFC0C0C0, "Helm"), new Chest(0xFFDAD45E, "Chest"), new Door(0xFF854C30, "Door"), new BigPotion(0xFF60ECFF, "BigPotion"), new Key(0xFFFFE45E,"Key") };
+            new Helm(0xFFC0C0C0, "Helm"), new Chest(0xFFDAD45E, "Chest"), new Door(0xFF854C30, "Door"),
+            new BigPotion(0xFF60ECFF, "BigPotion"), new Key(0xFFFFE45E, "Key") };
 
     public static final Level LEVEL = new LevelImpl("/levels/level.png", "/levels/mobs-items/level.png");
     public static final int DAY_DURATION = 4;
@@ -131,9 +132,13 @@ public class LevelImpl implements Level {
             for (int i2 = 0; i2 < ITEMS.length; i2++) {
                 if (mobsItems[i] == ITEMS[i2].levelColor) {
                     try {
-                        this.add(ITEMS[i2].getClass().getConstructor(Vector2.class).newInstance(
-                                new Vector2Impl<Integer>((i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
-                                        (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE)));
+                        if (!(getTile(new Vector2Impl<Integer>((i % (int) dimension.getWidth()),
+                                (i / (int) dimension.getWidth())))).isSolid()) {
+                            this.add(ITEMS[i2].getClass().getConstructor(Vector2.class)
+                                    .newInstance(new Vector2Impl<Integer>(
+                                            (i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
+                                            (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE)));
+                        }
                     } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                             | InvocationTargetException | NoSuchMethodException | SecurityException e) {
                         e.printStackTrace();
@@ -316,6 +321,21 @@ public class LevelImpl implements Level {
             }
             double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
             if (distance <= radius) {
+                result.add(m);
+            }
+        }
+        return result;
+    }
+    
+    public List<Item> getItems(final Mob e, final int radius) {
+        List<Item> result = new ArrayList<>();
+        for (int i = 0; i < items.size(); i++) {
+            Item m = items.get(i);
+            if (m.equals(e)) {
+                continue;
+            }
+            double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
+            if (distance <= radius && m.isSolid()) {
                 result.add(m);
             }
         }

@@ -20,7 +20,7 @@ public interface Mob extends Entity {
   void move(final Vector2<Integer> pos, final boolean knockback);
 
   /**.
-* chiama la sprite del corpo del mob in base alla luce e se è colpito
+* chiama la sprite del corpo del mob in base alla luce e se ï¿½ colpito
 * 
 * @param editor
 *            variabile per l'editor
@@ -28,7 +28,7 @@ public interface Mob extends Entity {
   void renderBodies(final boolean editor);
 
   /**.
-* chiama la sprite della testa del mob in base alla luce e se è colpito
+* chiama la sprite della testa del mob in base alla luce e se ï¿½ colpito
 * 
 * @param editor
 *            variabile per l'editor
@@ -53,14 +53,14 @@ public interface Mob extends Entity {
   void setHealth(final int health);
 
   /**.
-* setter se il mob è stato danneggiato
+* setter se il mob ï¿½ stato danneggiato
 * 
 * @param isDamaged boolean per sapere se danneggiato
 */
   void setDamaged(final boolean isDamaged);
 
   /**.
-* setter per il tempo in cui è danneggiato
+* setter per il tempo in cui ï¿½ danneggiato
 * 
 * @param timer intero per il tempo di danneggiamento
 */
@@ -72,7 +72,5 @@ public interface Mob extends Entity {
 * @param danno intero del danno
 */
   void setDamage(final int danno);
-
-  Rectangle getHitbox();
 
 }

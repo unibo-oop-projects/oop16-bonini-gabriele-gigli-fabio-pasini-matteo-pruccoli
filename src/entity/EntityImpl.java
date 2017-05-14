@@ -154,4 +154,8 @@ public abstract class EntityImpl implements Entity {
 
         return false;
     }
+    
+    public Rectangle getHitbox(){
+        return hitbox;
+    }
 }
