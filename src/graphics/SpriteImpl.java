@@ -11,15 +11,6 @@ public class SpriteImpl implements Sprite {
     private final Dimension dimension;
     private int[] pixels;
     protected SpriteSheet sheet;
-
-    // DA SISTEMARE: DOOR solid
-    // HEARTBIT
-    // DAMAGE e HEALTH , quanto danno si fa, 100 di vita? quanto 1 cuore
-    // TILE GREAWALL
-    // TILE TAPPETO N S E W
-    // PUNCH
-    // TORCIE E ALBERI2 CON COLORE IN LEVEL
-
     private final static Dimension dim8 = new Dimension(8, 8);
     private final static Dimension dim16 = new Dimension(16, 16);
     private final static Dimension dim16x8 = new Dimension(16, 8);
@@ -31,13 +22,13 @@ public class SpriteImpl implements Sprite {
 
     public static final List<AnimatedSprite> PLAYER_ANIMATIONS = AnimatedSprite.createAnimation(4,
             new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-            new int[] { 5, 15, 10, 10 }, SpriteSheetImpl.PLAYER);
+            new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER);
     public static final List<AnimatedSprite> PLAYER2_ANIMATIONS = AnimatedSprite.createAnimation(4,
             new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-            new int[] { 5, 15, 10, 10 }, SpriteSheetImpl.PLAYER2);
+            new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER2);
     public static final List<AnimatedSprite> PLAYER3_ANIMATIONS = AnimatedSprite.createAnimation(4,
             new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-            new int[] { 5, 15, 10, 10 }, SpriteSheetImpl.PLAYER3);
+            new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER3);
     public static final List<AnimatedSprite> ENEMY_ANIMATIONS = AnimatedSprite.createAnimation(2,
             new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) }, new int[] { 5, 5 }, SpriteSheetImpl.ENEMY);
     public static final List<AnimatedSprite> SHEEP_ANIMATIONS = AnimatedSprite.createAnimation(1,
@@ -186,7 +177,11 @@ public class SpriteImpl implements Sprite {
     // ITEMS
     public static final Sprite HELM = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 0),
             SpriteSheetImpl.TILESET);
-    public static final Sprite CHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 1),
+    public static final Sprite GOLDCHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 1),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite LITTLECHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(6, 5),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite CHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(7, 5),
             SpriteSheetImpl.TILESET);
     public static final Sprite KEY = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 2),
             SpriteSheetImpl.TILESET);
