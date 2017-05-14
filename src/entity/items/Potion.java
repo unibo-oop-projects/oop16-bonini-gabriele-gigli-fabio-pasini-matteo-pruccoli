@@ -22,7 +22,7 @@ public class Potion extends ItemImpl {
     public void update() {
         if (level.getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0,0), false)==level.getPlayer()) {
-                level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
+                level.getPlayer().setHealth(level.getPlayer().getHealth()+30);
                 setRemove();
                 SoundImpl.potion.play(false);
             }

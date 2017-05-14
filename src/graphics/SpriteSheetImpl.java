@@ -57,6 +57,8 @@ public class SpriteSheetImpl implements SpriteSheet {
     public static SpriteSheet SHEEP_RIGHT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(3, 0),
             new Dimension(1, 3), new Dimension(16, 16));
 
+    public static SpriteSheet HEARTBIT = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(14, 2),
+            new Dimension(2, 1), new Dimension(16, 10));
     // AMBIENTE
     public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1),
             new Dimension(8, 8));

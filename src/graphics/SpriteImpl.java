@@ -174,10 +174,13 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     public static final Sprite CHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
+    public static final Sprite KEY = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 2),
+            SpriteSheetImpl.TILESET);
 
-    public static final Sprite HEART = SpriteImpl.spriteFromSpriteSheet(new Dimension(9, 8),
-            new Vector2Impl<Integer>(11, 2), SpriteSheetImpl.TILESET);
-    public static final Sprite POTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 1),
+    public static final AnimatedSprite HEART = new AnimatedSprite(new Dimension(16,10), 2, 15, SpriteSheetImpl.HEARTBIT);
+    public static final Sprite POTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 1),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite BIGPOTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
 
     // WATER ANIMATION
