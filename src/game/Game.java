@@ -23,7 +23,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 public class Game extends Canvas implements Runnable {
-	
+
     private static final long serialVersionUID = 1L;
     public static int WIDTH = 300;
     public static int HEIGHT = WIDTH * 9 / 16;
@@ -124,13 +124,10 @@ public class Game extends Canvas implements Runnable {
             }
 
             while (delta >= 1) {
-                render();
                 update();
                 updates++;
                 delta--;
-
                 limitFps = false;
-
             }
 
             if (!limitFps) {
@@ -239,8 +236,8 @@ public class Game extends Canvas implements Runnable {
         }
 
     }
-    
-    public static Game getGame(){
+
+    public static Game getGame() {
         return GAME;
     }
 }
