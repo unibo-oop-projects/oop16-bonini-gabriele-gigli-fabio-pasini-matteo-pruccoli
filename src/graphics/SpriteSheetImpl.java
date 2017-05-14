@@ -83,6 +83,10 @@ public class SpriteSheetImpl implements SpriteSheet {
             new Dimension(4, 3), new Dimension(8, 8));
     public static SpriteSheet PATH_ROCK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 12),
             new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet BRIDGE = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 9),
+            new Dimension(4, 2), new Dimension(8, 8));
+    public static SpriteSheet FLOOR = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 3),
+            new Dimension(4, 2), new Dimension(8, 8));
 
     public SpriteSheetImpl(final String path, final Dimension dimension) {
         this.dimension = new Dimension(dimension);

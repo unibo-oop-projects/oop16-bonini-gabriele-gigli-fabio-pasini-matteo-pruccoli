@@ -131,9 +131,6 @@ UP, DOWN, LEFT, RIGHT;
 
     public void renderBodies(final boolean editor) {
         Sprite animationSprite = getAnimationSprite();
-        if (animationSprite.getPixels() == null) {
-            System.out.println("cc");
-        }
         sprite = SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
@@ -200,7 +197,7 @@ UP, DOWN, LEFT, RIGHT;
     public abstract Sprite getAnimationSprite();
 
     /**
-     * funzione che controlla se un mob è nella giusta posizione per colpirne un altro
+     * funzione che controlla se un mob ï¿½ nella giusta posizione per colpirne un altro
      * @return
      */
     protected boolean attack() {

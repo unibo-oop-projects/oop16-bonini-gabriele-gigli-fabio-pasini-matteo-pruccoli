@@ -27,8 +27,7 @@ public abstract class TileImpl implements Tile {
     protected enum Cardinal {
         N, E, S, W, NE, NW, SE, SW, NE1, NW1, SE1, SW1;
     }
-
-    public static final Tile MAT = new BasicTile("Mat", 0xFFD04648, SpriteImpl.MAT);
+    
     public static final Tile GREATWALL1 = new BasicSolidTile("GreatWall", 0xFF8595A1, SpriteImpl.GREATWALL1);
     // public static final Tile GREATWALL2 = new BasicSolidTile("S
     public static final Tile SHAFT = new BasicSolidTile("Shaft", 0xFFD27D2C, SpriteImpl.SHAFT);
@@ -42,6 +41,8 @@ public abstract class TileImpl implements Tile {
     public static final Tile TREE = new BasicSolidTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK);
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
     public static final Tile WALL1 = new WallTile("Wall1", 0xFF6DC2CA, null);
+    public static final Tile BRIDGE = new BridgeTile("Bridge", 0xFF464646, null);
+    public static final Tile FLOOR = new FloorTile("Floor", 0xFFD04648, null);
 
     public static final Tile FLOWER = new BasicTile("Flower", 0xFFFFFF33, SpriteImpl.FLOWER);
     public static final Tile FLOWER2 = new BasicTile("Flower2", 0xFFFFFF00, SpriteImpl.FLOWER2);

@@ -99,18 +99,6 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[][] PATH_ROCK_TRANSITION_SPRITES = new Sprite[][] { PATH_ROCK_GRASS_SPRITES,
             PATH_ROCK_SAND_SPRITES, PATH_ROCK_WATER_SPRITES };
 
-    // PAVIMENTO ROSSO
-    public static final Sprite MAT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 2),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite MATNE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(7, 10),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite MATNW = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(6, 10),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite MATSE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(7, 11),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite MATSW = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(6, 11),
-            SpriteSheetImpl.TILESET);
-
     public static final Sprite WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 9),
             SpriteSheetImpl.TILESET);
 
@@ -121,6 +109,12 @@ public class SpriteImpl implements Sprite {
 
     public static final Sprite WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 9),
             SpriteSheetImpl.TILESET);
+    public static final Sprite BRIDGE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 1),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite[] BRIDGE_SPRITES = SpriteSheetImpl.BRIDGE.getSprites();
+    public static final Sprite FLOOR = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 2),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite[] FLOOR_SPRITES = SpriteSheetImpl.FLOOR.getSprites();
 
     // AMBIENTALI
     public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 2),
