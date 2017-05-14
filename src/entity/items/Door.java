@@ -2,9 +2,7 @@ package entity.items;
 
 import java.awt.Rectangle;
 
-import graphics.ScreenImpl;
 import graphics.SpriteImpl;
-import level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -13,7 +11,7 @@ public class Door extends ItemImpl {
     public Door(final Vector2<Integer> position) {
         super(position, true);
         sprite = SpriteImpl.DOOR;
-        hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
+        hitbox = new Rectangle(position.getX(), position.getY(), 16, 7);
         // DA METTERE SOLID
     }
 

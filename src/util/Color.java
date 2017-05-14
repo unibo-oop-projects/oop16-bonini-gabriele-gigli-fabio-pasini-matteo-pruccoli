@@ -1,12 +1,35 @@
 package util;
 
-public class Color {
+/** Classe Color. */
+public final class Color {
+
+    private static final int RED_MASK = 0xff0000;
+    private static final int GREEN_MASK = 0xff00;
+    private static final int BLUE_MASK = 0xff;
+    private static final int MAX_RGB = 255;
+
+    private Color() {
+
+    }
+
+    /**
+     * Funzione utilizzate per effettuare aplha blending tra il colore passato
+     * come parametro ed il colore nero.
+     * 
+     * @param color
+     *            Colore a cui applicare alpha blending.
+     * @param alpha
+     *            Valore di trasparenza del colore.
+     * @param intensity
+     *            Moltiplicatore del valore di trasparenza.
+     * @return Colore a cui è stato applicato alpha blending con il colore nero
+     */
 
     public static int alphaBlending(final int color, final int alpha, final double intensity) {
 
-        int rColor = (color & 0xff0000) >> 16;
-        int gColor = (color & 0xff00) >> 8;
-        int bColor = (color & 0xff);
+        int rColor = (color & RED_MASK) >> 16;
+        int gColor = (color & GREEN_MASK) >> 8;
+        int bColor = (color & BLUE_MASK);
 
         int a = (int) (alpha * intensity);
 
@@ -14,26 +37,39 @@ public class Color {
             return rColor << 16 | gColor << 8 | bColor;
         }
 
-        int r = ((rColor * (255 - a))) >> 8;
-        int g = ((gColor * (255 - a))) >> 8;
-        int b = ((bColor * (255 - a))) >> 8;
+        int r = ((rColor * (MAX_RGB - a))) >> 8;
+        int g = ((gColor * (MAX_RGB - a))) >> 8;
+        int b = ((bColor * (MAX_RGB - a))) >> 8;
 
         return r << 16 | g << 8 | b;
     }
 
+    /**
+     * Funzione utilizzate per effettuare aplha blending tra il colore passato
+     * come parametro ed un altro colore passato come parametro.
+     * 
+     * @param color
+     *            Colore a cui applicare alpha blending.
+     * @param alpha
+     *            Valore di trasparenza del colore.
+     * @param lightColor
+     *            Colore base alphaBlending.
+     * @return Colore a cui è stato applicato alpha blending con il passato come
+     *         parametro
+     */
     public static int alphaBlendingSelect(final int color, final int alpha, final int lightColor) {
 
-        int rColor = (color & 0xff0000) >> 16;
-        int gColor = (color & 0xff00) >> 8;
-        int bColor = (color & 0xff);
+        int rColor = (color & RED_MASK) >> 16;
+        int gColor = (color & GREEN_MASK) >> 8;
+        int bColor = (color & BLUE_MASK);
 
         if (alpha == 0) {
             return rColor << 16 | gColor << 8 | bColor;
         }
 
-        int r = ((lightColor * alpha) + (rColor * (255 - alpha))) >> 8;
-        int g = ((lightColor * alpha) + (gColor * (255 - alpha))) >> 8;
-        int b = ((lightColor * alpha) + (bColor * (255 - alpha))) >> 8;
+        int r = ((lightColor * alpha) + (rColor * (MAX_RGB - alpha))) >> 8;
+        int g = ((lightColor * alpha) + (gColor * (MAX_RGB - alpha))) >> 8;
+        int b = ((lightColor * alpha) + (bColor * (MAX_RGB - alpha))) >> 8;
 
         return r << 16 | g << 8 | b;
     }

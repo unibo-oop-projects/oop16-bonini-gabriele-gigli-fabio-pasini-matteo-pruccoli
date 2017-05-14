@@ -54,7 +54,7 @@ public class ScreenImpl implements Screen {
                 if (col != BACKCOLOR) {
                     originalPixels[p.getX() + p.getY() * (int) dimension.getWidth()] = col;
                     if (!damaged) {
-                        col = Color.alphaBlending(col, LevelImpl.brightness, intensity);
+                        col = Color.alphaBlending(col, LevelImpl.getBrightness(), intensity);
                     } else {
                         col = WHITECOLOR;
                     }

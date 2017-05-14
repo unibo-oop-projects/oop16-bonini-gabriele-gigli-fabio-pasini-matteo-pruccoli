@@ -8,17 +8,31 @@ import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
 
+/** Classe BasicTile. */
 public class BasicTile extends TileImpl {
 
+    /**
+     * Crea una BasicTile a partire da un nome , una sprite ed un colore associato
+     * alla tile.
+     * 
+     * @param name
+     *            Nome della tile.
+     * @param levelColor
+     *            Colore associato alla tile.
+     * @param sprite
+     *            Sprite associata alla tile.
+     */
     public BasicTile(final String name, final int levelColor, final Sprite sprite) {
         super(name, false, false, levelColor, sprite);
     }
 
+    @Override
     public void update() {
 
     }
 
-    public void render(final Vector2<Integer> position, final Level Level, final Optional<Double> luminosity) {
+    @Override
+    public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
                 this.sprite, luminosity.get(), false);

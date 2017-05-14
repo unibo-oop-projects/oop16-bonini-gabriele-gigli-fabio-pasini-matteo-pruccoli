@@ -108,7 +108,7 @@ public class Enemy extends MobImpl {
                 Node step = path.get(path.size() - 1);
                 // controllo traite la posizione in pixel la locazione del mob
                 // rispetto al player, in questo caso guardo se sono sopra
-                if (position.getY() < step.tile.getY() * TileImpl.TILE_SIZE) {
+                if (position.getY() < step.getPosition().getY() * TileImpl.TILE_SIZE) {
                     enemySprite = DOWN;
                     if (attacking) {
                         // attacca verso il baso, ATTACK_MOVING_DOWN
@@ -117,21 +117,21 @@ public class Enemy extends MobImpl {
                     // rallento l'enemy
                     movement.setY(movement.getX() + (time % 2));
                 }
-                if (position.getY() > step.tile.getY() * TileImpl.TILE_SIZE) {
+                if (position.getY() > step.getPosition().getY() * TileImpl.TILE_SIZE) {
                     enemySprite = UP;
                     if (attacking) {
                         enemySprite = UP;
                     }
                     movement.setY(movement.getY() - (time % 2));
                 }
-                if (position.getX() < step.tile.getX() * TileImpl.TILE_SIZE) {
+                if (position.getX() < step.getPosition().getX() * TileImpl.TILE_SIZE) {
                     enemySprite = RIGHT;
                     if (attacking) {
                         enemySprite = RIGHT;
                     }
                     movement.setX(movement.getX() + (time % 2));
                 }
-                if (position.getX() > step.tile.getX() * TileImpl.TILE_SIZE) {
+                if (position.getX() > step.getPosition().getX() * TileImpl.TILE_SIZE) {
                     enemySprite = LEFT;
                     if (attacking) {
                         enemySprite = LEFT;
@@ -292,14 +292,14 @@ public class Enemy extends MobImpl {
         while (openList.size() > 0) {
             // ordino nodi in base alla distanza, fcost distanza tot
             // lamba comparator
-            Collections.sort(openList, (Node n0, Node n1) -> n0.fCost < n1.fCost ? -1 : n0.fCost > n1.fCost ? 1 : 0);
+            Collections.sort(openList);
             current = openList.get(0);
             // se sono arrivato alla fine, ricreo il cammino all'inverso
-            if (current.tile.equals(goal)) {
+            if (current.getPosition().equals(goal)) {
                 List<Node> path = new ArrayList<>();
-                while (current.parent != null) {
+                while (current.getParent() != null) {
                     path.add(current);
-                    current = current.parent;
+                    current = current.getParent();
                 }
                 openList.clear();
                 closedList.clear();
@@ -324,7 +324,8 @@ public class Enemy extends MobImpl {
                 int xi = (i % 3) - 1;
                 int yi = (i / 3) - 1;
 
-                Vector2<Integer> vect = new Vector2Impl<>(current.tile.getX() + xi, current.tile.getY() + yi);
+                Vector2<Integer> vect = new Vector2Impl<>(current.getPosition().getX() + xi,
+                        current.getPosition().getY() + yi);
                 // prendo la tile adiacente
                 Tile at = Game.getLevel().getTile(vect);
 
@@ -358,9 +359,9 @@ public class Enemy extends MobImpl {
                 // costo passo che devo fare
                 double gCost;
                 if (xi != 0 && yi != 0) {
-                    gCost = current.gCost + 1;
+                    gCost = current.getGCost() + 1;
                 } else {
-                    gCost = current.gCost + 1.01;
+                    gCost = current.getGCost() + 1.01;
                 }
 
                 // costa da tile adiacente a current(quella che sto
@@ -385,7 +386,7 @@ public class Enemy extends MobImpl {
                 // se c'è gia controllo se fcost delle tile adiacenti a quella
                 // che sto considerando è
                 // maggiore di fcost del nodo uguale a neighbour che c'è gia
-                if (gCost + hCost >= n1.fCost) {
+                if (gCost + hCost >= n1.getFCost()) {
                     continue;
                 } else {
                     openList.remove(n1);
@@ -400,7 +401,7 @@ public class Enemy extends MobImpl {
 
     private Node vecInList(List<Node> list, Vector2<Integer> vector) {
         for (Node n : list) {
-            if (n.tile.equals(vector)) {
+            if (n.getPosition().equals(vector)) {
                 return n;
             }
         }

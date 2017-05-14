@@ -12,23 +12,14 @@ public class SpriteImpl implements Sprite {
     private int[] pixels;
     protected SpriteSheet sheet;
 
-	//DA SISTEMARE: DOOR solid
-	//				HEARTBIT
-		//			DAMAGE e HEALTH , quanto danno si fa, 100 di vita? quanto 1 cuore
-			//		TILE GREAWALL
-				//	TILE TAPPETO N S E W
-					//PUNCH
-					//TORCIE E ALBERI2 CON COLORE IN LEVEL
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+    // DA SISTEMARE: DOOR solid
+    // HEARTBIT
+    // DAMAGE e HEALTH , quanto danno si fa, 100 di vita? quanto 1 cuore
+    // TILE GREAWALL
+    // TILE TAPPETO N S E W
+    // PUNCH
+    // TORCIE E ALBERI2 CON COLORE IN LEVEL
+
     private final static Dimension dim8 = new Dimension(8, 8);
     private final static Dimension dim16 = new Dimension(16, 16);
     private final static Dimension dim16x8 = new Dimension(16, 8);
@@ -118,14 +109,26 @@ public class SpriteImpl implements Sprite {
 
     public static final Sprite WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 9),
             SpriteSheetImpl.TILESET);
-
     public static final Sprite WALL_TOP_HORIZONTAL_DOWN = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
             new Vector2Impl<Integer>(8, 5), SpriteSheetImpl.TILESET);
     public static final Sprite WALL_TOP_HORIZONTAL_UP = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
             new Vector2Impl<Integer>(9, 5), SpriteSheetImpl.TILESET);
-
     public static final Sprite WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 9),
             SpriteSheetImpl.TILESET);
+    public static final Sprite[] WALL_SPRITES = new Sprite[] { WALL_HORIZONTAL, WALL_VERTICAL, WALL_TOP_HORIZONTAL_UP,
+            WALL_TOP_HORIZONTAL_DOWN };
+
+    public static final Sprite RED_WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8,
+            new Vector2Impl<Integer>(14, 9), SpriteSheetImpl.TILESET);
+    public static final Sprite RED_WALL_TOP_HORIZONTAL_DOWN = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
+            new Vector2Impl<Integer>(14, 5), SpriteSheetImpl.TILESET);
+    public static final Sprite RED_WALL_TOP_HORIZONTAL_UP = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
+            new Vector2Impl<Integer>(15, 5), SpriteSheetImpl.TILESET);
+    public static final Sprite RED_WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(dim8,
+            new Vector2Impl<Integer>(15, 9), SpriteSheetImpl.TILESET);
+    public static final Sprite[] RED_WALL_SPRITES = new Sprite[] { RED_WALL_HORIZONTAL, RED_WALL_VERTICAL,
+            RED_WALL_TOP_HORIZONTAL_UP, RED_WALL_TOP_HORIZONTAL_DOWN };
+
     public static final Sprite BRIDGE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(10, 11),
             SpriteSheetImpl.TILESET);
     public static final Sprite[] BRIDGE_SPRITES = SpriteSheetImpl.BRIDGE.getSprites();
@@ -142,8 +145,8 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     public static final Sprite GREATWALL2 = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(1, 5),
             SpriteSheetImpl.TILESET);
-    public static final Sprite DOOR = SpriteImpl.spriteFromSpriteSheet(new Dimension(16,24), new Vector2Impl<Integer>(7, 2),
-            SpriteSheetImpl.TILESET);
+    public static final Sprite DOOR = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
+            new Vector2Impl<Integer>(7, 2), SpriteSheetImpl.TILESET);
 
     public static final Sprite WALL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 6),
             SpriteSheetImpl.TILESET);
@@ -188,7 +191,8 @@ public class SpriteImpl implements Sprite {
     public static final Sprite KEY = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 2),
             SpriteSheetImpl.TILESET);
 
-    public static final AnimatedSprite HEART = new AnimatedSprite(new Dimension(16,10), 2, 15, SpriteSheetImpl.HEARTBIT);
+    public static final AnimatedSprite HEART = new AnimatedSprite(new Dimension(16, 10), 2, 15,
+            SpriteSheetImpl.HEARTBIT);
     public static final Sprite POTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 1),
             SpriteSheetImpl.TILESET);
     public static final Sprite BIGPOTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 1),

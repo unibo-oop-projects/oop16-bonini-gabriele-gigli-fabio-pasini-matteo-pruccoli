@@ -27,14 +27,14 @@ public class Player extends MobImpl {
     private AnimatedSprite animation = animations.get(Animation.DOWN.ordinal());
     private int fireRate = 0;
     private int maxHealth;
-    private int skin = 1; //E' sempre solo o 1 o 2
+    private int skin = 1; // E' sempre solo o 1 o 2
     private boolean gotKey = false;
     private boolean injured = false;
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
- 
-	private int dannolevelup=5;
+
+    private int dannolevelup = 5;
 
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
@@ -42,6 +42,7 @@ public class Player extends MobImpl {
 
     /**
      * costruttore del player per il gioco
+     * 
      * @param position
      * @param input
      */
@@ -56,9 +57,10 @@ public class Player extends MobImpl {
         nextLevel = 100;
 
     }
-    
+
     /**
      * costruttore del player per l' editor
+     * 
      * @param levelColor
      * @param name
      */
@@ -67,35 +69,37 @@ public class Player extends MobImpl {
     }
 
     /**
-     * controlla cosa deve fare il player in base all'input dato e alla tile in cui si trova
+     * controlla cosa deve fare il player in base all'input dato e alla tile in
+     * cui si trova
      */
     public void update() {
-    	
-    	if (injured)SpriteImpl.HEART.update();
-    	
-    	
-    	if(skin == 1){	
-    	if (!injured && this.getHealth() <= 23) { // QUANTO E' 1 SOLO CUORE???? definire damaage
-    		injured=true;					//meglio mettere come controllo dopo che subisce un qualsiasi danno?
-    		this.setAnimations(SpriteImpl.PLAYER3_ANIMATIONS);
 
-    		SoundImpl.background.stop();
-    		SoundImpl.heart.play(true);
-    		}
-    	else if (injured && this.getHealth() > 23){ 
-    		this.setAnimations(SpriteImpl.PLAYER_ANIMATIONS);
-    		SoundImpl.heart.stop();
-    		SoundImpl.background.play(true);
-    		if (injured){
-    			SpriteImpl.HEART.update(); //chiedere a prucco
-    			SpriteImpl.HEART.resetCount();
-        		
-        		injured=false;
-    		}
-    		}
-    	}
-    	
-    	
+        if (injured)
+            SpriteImpl.HEART.update();
+
+        if (skin == 1) {
+            if (!injured && this.getHealth() <= 23) { // QUANTO E' 1 SOLO
+                                                      // CUORE???? definire
+                                                      // damaage
+                injured = true; // meglio mettere come controllo dopo che
+                                // subisce un qualsiasi danno?
+                this.setAnimations(SpriteImpl.PLAYER3_ANIMATIONS);
+
+                SoundImpl.background.stop();
+                SoundImpl.heart.play(true);
+            } else if (injured && this.getHealth() > 23) {
+                this.setAnimations(SpriteImpl.PLAYER_ANIMATIONS);
+                SoundImpl.heart.stop();
+                SoundImpl.background.play(true);
+                if (injured) {
+                    SpriteImpl.HEART.update(); // chiedere a prucco
+                    SpriteImpl.HEART.resetCount();
+
+                    injured = false;
+                }
+            }
+        }
+
         if (level
                 .getTile(tileCoordinate(
                         new Vector2Impl<Integer>(position.getX() + renderXOffset,
@@ -121,7 +125,7 @@ public class Player extends MobImpl {
 
         if (input != null) {
 
-            if (input.isPressedSpace() && timer <= 0 && !swimming ) {
+            if (input.isPressedSpace() && timer <= 0 && !swimming) {
                 attacking = true;
                 timer = 60;
                 SoundImpl.punch.play(false);
@@ -236,23 +240,26 @@ public class Player extends MobImpl {
      */
     private void updateShooting() {
         if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !swimming) {
-            double dx = MouseInputImpl.getX() - level.getPlayerXOffset();
-            double dy = MouseInputImpl.getY() - level.getPlayerYOffset();
+            double dx = MouseInputImpl.getX() - level.getPlayerOffset().getX();
+            double dy = MouseInputImpl.getY() - level.getPlayerOffset().getY();
             double dir = Math.atan2(dy, dx);
             // SE PREMO MOUSE SX NORMALPROJECTILE
             if (MouseInputImpl.getButton() == 1) {
                 SoundImpl.shot.play(false);
-                shoot(new NormalProjectile(position, dir));
+                shoot(new NormalProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()),
+                        dir));
                 fireRate = NormalProjectile.FIRE_RATE;
             }
             // SE PREMO MOUSE DX SUPERPROJECTILE
             if (MouseInputImpl.getButton() == 3) {
                 SoundImpl.Kamehameha.play(false);
                 if (skin == 2) {
-                    shoot(new RedSuperProjectile(position, dir));
+                    shoot(new RedSuperProjectile(
+                            new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()), dir));
                     fireRate = RedSuperProjectile.FIRE_RATE;
                 } else {
-                    shoot(new SuperProjectile(position, dir));
+                    shoot(new SuperProjectile(
+                            new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()), dir));
                     fireRate = SuperProjectile.FIRE_RATE;
                 }
             }
@@ -290,8 +297,8 @@ public class Player extends MobImpl {
     }
 
     /**
-     * funzione che controlla se il player � superato di livello
-     * Se il livello >1, aumenta il danno corpo a corpo
+     * funzione che controlla se il player � superato di livello Se il livello
+     * >1, aumenta il danno corpo a corpo
      */
     private void levelup() {
         if (exp >= nextLevel) {
@@ -305,13 +312,13 @@ public class Player extends MobImpl {
             }
         }
     }
-    
-    public boolean getGotKey() {
- 		return gotKey;
- 	}
 
- 	public void setGotKey(boolean gotKey) {
- 		this.gotKey = gotKey;
- 	}
+    public boolean getGotKey() {
+        return gotKey;
+    }
+
+    public void setGotKey(boolean gotKey) {
+        this.gotKey = gotKey;
+    }
 
 }

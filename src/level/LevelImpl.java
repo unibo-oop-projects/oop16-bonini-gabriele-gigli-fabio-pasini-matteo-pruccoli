@@ -38,18 +38,21 @@ import util.LightTile;
 import util.Vector2;
 import util.Vector2Impl;
 
+/** Classe Level. */
+
 public class LevelImpl implements Level {
 
     private Dimension dimension;
     private int[] tiles;
     private int[] mobsItems;
     private int time = 0;
-    public static int brightness = 0;
-    public static int maxBrightness = 210;
+    private static int brightness = 0;
+    private static final int MAX_BRIGHTNESS = 210;
+    private static final int STEP_VANISH_TIME = 600;
     private boolean day;
     private Player player;
-    public List<Mob> mobs = new ArrayList<>();
-    public List<Item> items = new ArrayList<>();
+    private List<Mob> mobs = new ArrayList<>();
+    private List<Item> items = new ArrayList<>();
     private List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
     private List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
     private List<Projectile> projectiles = new ArrayList<>();
@@ -58,23 +61,36 @@ public class LevelImpl implements Level {
     private List<Vector2<Integer>> wallCoordinatesUp = new ArrayList<>();
     private List<Vector2<Integer>> wallCoordinatesDown = new ArrayList<>();
     private List<Integer> sandStepsTimers = new ArrayList<>();
-    private int playerXOffset;
+    private Vector2<Integer> playerOffset = new Vector2Impl<Integer>(0, 0);
     // CAMBIATO
     private AnimatedSprite animTorch = SpriteImpl.TORCHFLAME;
     private AnimatedSprite animBlueTorch = SpriteImpl.BLUETORCHFLAME;
-    private int playerYOffset;
     private Vector2<Integer> playerPos;
     private boolean editor;
     private int maxRadius = 0;
-    public static final MobImpl[] ENEMIES = new MobImpl[] { new Player(0xFF00FF7B, "Player"),
+    /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
+    public static final MobImpl[] MOBS = new MobImpl[] { new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy") };
+    /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
     public static final ItemImpl[] ITEMS = new ItemImpl[] { new Potion(0xFF7FEEFF, "Potion"),
             new Helm(0xFFC0C0C0, "Helm"), new Chest(0xFFDAD45E, "Chest"), new Door(0xFF854C30, "Door"),
             new BigPotion(0xFF60ECFF, "BigPotion"), new Key(0xFFFFE45E, "Key") };
-
+    /** Livello principale. */
     public static final Level LEVEL = new LevelImpl("/levels/level.png", "/levels/mobs-items/level.png");
-    public static final int DAY_DURATION = 4;
+    private static final int DAY_DURATION = 4;
 
+    /**
+     * Costruttore utilizzto per creare un livello a partire da due file png,
+     * uno per le tiles e l'altro per gli items/mobs.
+     * 
+     * @param levelPath
+     *            Percorso del file png in cui i colori sono assiciato alle
+     *            tiles.
+     * @param mobsItemsPath
+     *            Percorso del file png in cui i colori sono assiciato ad
+     *            oggetti/mobs.
+     * 
+     */
     public LevelImpl(final String levelPath, final String mobsItemsPath) {
         BufferedImage image;
         BufferedImage image1;
@@ -97,6 +113,20 @@ public class LevelImpl implements Level {
         findMaxRadius();
     }
 
+    /**
+     * Costruttore utilizzato per creare un file a partire da un array di
+     * integer contenete i colori che verranno poi associati a tiles,un array di
+     * integer contenete i colori che verranno poi associati ad oggetti(mobs e
+     * le dimensioni del livello da creare in tiles.
+     * 
+     * @param tiles
+     *            Array contenete i colori delle tiles.
+     * @param mobsItems
+     *            Array contenete i colori degli oggetti/mobs.
+     * @param dimension
+     *            Dimensioni de livello da creare.
+     */
+
     public LevelImpl(final int[] tiles, final int[] mobsItems, final Dimension dimension) {
         this.tiles = tiles.clone();
         this.mobsItems = mobsItems.clone();
@@ -109,16 +139,17 @@ public class LevelImpl implements Level {
         findMaxRadius();
     }
 
+    /** Aggiunge mob ed oggetti nel livello a partire da un file png. */
     public void addMobs() {
         for (int i = 0; i < mobsItems.length; i++) {
-            for (int i2 = 0; i2 < ENEMIES.length; i2++) {
-                if (mobsItems[i] == ENEMIES[i2].levelColor) {
-                    if (ENEMIES[i2] instanceof Player) {
+            for (int i2 = 0; i2 < MOBS.length; i2++) {
+                if (mobsItems[i] == MOBS[i2].levelColor) {
+                    if (MOBS[i2] instanceof Player) {
                         playerPos = new Vector2Impl<Integer>((i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
                                 (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE);
                     } else {
                         try {
-                            this.add(ENEMIES[i2].getClass().getConstructor(Vector2.class)
+                            this.add(MOBS[i2].getClass().getConstructor(Vector2.class)
                                     .newInstance(new Vector2Impl<Integer>(
                                             (i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
                                             (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE)));
@@ -148,6 +179,10 @@ public class LevelImpl implements Level {
         }
     }
 
+    /**
+     * Trova il maggior raggio luminoso tra tutte le EmitterTile presenti nel
+     * livello.
+     */
     public void findMaxRadius() {
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {
@@ -160,13 +195,20 @@ public class LevelImpl implements Level {
         }
     }
 
+    /**
+     * Ritorna la tile presente nel livello alla data posizione.
+     * 
+     * @param position
+     *            posizione della tile nel livello in precisione tile.
+     * @return Tile alla data posizione.
+     */
     public Tile getTile(final Vector2<Integer> position) {
         if (position.getX() < 0 || position.getY() < 0 || position.getX() >= dimension.getWidth()
                 || position.getY() >= dimension.getHeight()) {
             return TileImpl.VOID;
         }
         for (int i = 0; i < TileImpl.getTiles().size(); i++) {
-            TileImpl tile = TileImpl.getTiles().get(i);
+            Tile tile = TileImpl.getTiles().get(i);
             if (tiles[position.getX() + position.getY() * (int) dimension.getWidth()] == tile.getLevelColor()) {
                 return tile;
             }
@@ -175,6 +217,17 @@ public class LevelImpl implements Level {
         return TileImpl.VOID;
 
     }
+
+    /**
+     * Ritorna la tile presente nel livello alla data posizione sommando un dato
+     * offset.
+     * 
+     * @param position
+     *            posizione della tile nel livello in precisione tile.
+     * @param offset
+     *            offset a partire dalla posizione data.
+     * @return Colore assegnato alla Tile alla data posizione.
+     */
 
     public int getTile2(final Vector2<Integer> position, final Vector2<Integer> offset) {
         int x = position.getX() + offset.getX();
@@ -185,7 +238,15 @@ public class LevelImpl implements Level {
         return tiles[x + y * (int) dimension.getWidth()];
     }
 
-    public double getLightIntensity(final Vector2<Integer> position, final Mob m) {
+    /**
+     * Ritorna l'illuminazione di un mob in base a distanza da fonte luminosa.
+     * 
+     * @param m
+     *            Mob del quale deve essere calcolata l'illuminazione.
+     * @return Intensità dell'illuminazione.
+     */
+
+    public double getLightIntensity(final Mob m) {
         double radius, distance, light, lightIntensity = Double.MAX_VALUE;
 
         for (int i = 0; i < torchCoordinates.size(); i++) {
@@ -195,9 +256,9 @@ public class LevelImpl implements Level {
                     new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
                             l.getY() * TileImpl.TILE_SIZE),
                     new Vector2Impl<Integer>(
-                            position.getX()
+                            m.getPosition().getX()
                                     + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
-                            position.getY()));
+                            m.getPosition().getY()));
             radius = t.getLightRadius();
             if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
                 light = distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2));
@@ -214,6 +275,14 @@ public class LevelImpl implements Level {
         }
         return lightIntensity;
     }
+
+    /**
+     * Funziona chiamata 60 volte al secondo, gestisce la logica di level.
+     * 
+     * @param fixedLuminosity
+     *            Se diverso da -1 il livello viene renderizzato con una
+     *            luminosità predefinita, il ciclo notte/giorno è disattivato.
+     */
 
     public void update(final int fixedLuminosity) {
         if (time++ >= Integer.MAX_VALUE - 1) {
@@ -262,7 +331,7 @@ public class LevelImpl implements Level {
             if (brightness == 0) {
                 day = true;
             }
-            if (brightness == maxBrightness) {
+            if (brightness == MAX_BRIGHTNESS) {
                 day = false;
             }
             if (day) {
@@ -272,6 +341,13 @@ public class LevelImpl implements Level {
             }
         }
     }
+
+    /**
+     * Aggiunge un entità al livello.
+     * 
+     * @param e
+     *            Entità da aggiungere.
+     */
 
     public void add(final Entity e) {
         e.init(this);
@@ -312,6 +388,17 @@ public class LevelImpl implements Level {
         }
     }
 
+    /**
+     * Ritorna una lista do Mob presenti nel livello ad un certo raggio
+     * dall'entità passata come parametro.
+     * 
+     * @param e
+     *            Entità dalla quale si calcola la distanza.
+     * @param radius
+     *            raggio di ricerca dei mobs.
+     * @return Lista di Mob ad un certo raggio dall'entità.
+     */
+
     public List<Mob> getMobs(final Entity e, final int radius) {
         List<Mob> result = new ArrayList<>();
         for (int i = 0; i < mobs.size(); i++) {
@@ -326,7 +413,18 @@ public class LevelImpl implements Level {
         }
         return result;
     }
-    
+
+    /**
+     * Ritorna una lista do Item presenti nel livello ad un certo raggio dal Mob
+     * passata come parametro.
+     * 
+     * @param e
+     *            Mob dal quale si calcola la distanza.
+     * @param radius
+     *            raggio di ricerca degli Items.
+     * @return Lista di Items ad un certo raggio dal Mob.
+     */
+
     public List<Item> getItems(final Mob e, final int radius) {
         List<Item> result = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
@@ -342,6 +440,13 @@ public class LevelImpl implements Level {
         return result;
     }
 
+    /**
+     * Renderizza il livello in base ad un'offset passato come parametro.
+     * 
+     * @param scroll
+     *            Offset di renderizzazione del livello.
+     */
+
     public void render(final Vector2<Integer> scroll) {
         if (scroll.getX() < 0
                 || scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
@@ -349,32 +454,31 @@ public class LevelImpl implements Level {
                 || scroll.getY() < 0 || scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                         - ScreenImpl.getScreen().getDimension().getHeight())) {
             if (scroll.getX() < 0) {
-                playerXOffset = Game.getWindowWidth() / 2 + scroll.getX() * Game.SCALE;
+                playerOffset.setX(Game.getWindowWidth() / 2 + scroll.getX() * Game.SCALE);
                 scroll.setX(0);
             }
             if (scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getWidth())) {
-                playerXOffset = Game.getWindowWidth() / 2
-                        + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
-                                - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE;
+                playerOffset.setX(
+                        Game.getWindowWidth() / 2 + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
+                                - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE);
                 scroll.setX((((int) dimension.getWidth() * TileImpl.TILE_SIZE)
                         - (int) ScreenImpl.getScreen().getDimension().getWidth()));
             }
             if (scroll.getY() < 0) {
-                playerYOffset = Game.getWindowHeight() / 2 + scroll.getY() * Game.SCALE;
+                playerOffset.setY(Game.getWindowHeight() / 2 + scroll.getY() * Game.SCALE);
                 scroll.setY(0);
             }
             if (scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getHeight())) {
-                playerYOffset = Game.getWindowHeight() / 2
+                playerOffset.setX(Game.getWindowHeight() / 2
                         + (scroll.getY() - (((int) dimension.getHeight() * TileImpl.TILE_SIZE)
-                                - (int) ScreenImpl.getScreen().getDimension().getHeight())) * Game.SCALE;
+                                - (int) ScreenImpl.getScreen().getDimension().getHeight())) * Game.SCALE);
                 scroll.setY((((int) dimension.getHeight() * TileImpl.TILE_SIZE)
                         - (int) ScreenImpl.getScreen().getDimension().getHeight()));
             }
         } else {
-            playerXOffset = Game.getWindowWidth() / 2;
-            playerYOffset = Game.getWindowHeight() / 2;
+            playerOffset.set(Game.getWindowWidth() / 2, Game.getWindowHeight() / 2);
         }
 
         ScreenImpl.getScreen().setOffset(scroll);
@@ -397,7 +501,7 @@ public class LevelImpl implements Level {
                 if (t.equals(TileImpl.TORCH)) {
                     torchCoordinates.add(new Vector2Impl<Integer>(x, y));
                 }
-                if (t.equals(TileImpl.WALL1)) {
+                if (t instanceof WallTile) {
                     if (((WallTile) t).getTileOrientation(new Vector2Impl<Integer>(x, y),
                             this) == WallTile.Orientation.HORIZONTAL_UP) {
                         wallCoordinatesUp.add(new Vector2Impl<Integer>(x, y));
@@ -441,18 +545,24 @@ public class LevelImpl implements Level {
         }
 
         for (Vector2<Integer> c : wallCoordinatesUp) {
-            ScreenImpl.getScreen().render(
-                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
-                            (c.getY() * TileImpl.TILE_SIZE)
-                                    - (int) SpriteImpl.WALL_TOP_HORIZONTAL_UP.getDimension().getHeight()),
-                    SpriteImpl.WALL_TOP_HORIZONTAL_UP, 1.0, false);
+            ScreenImpl
+                    .getScreen().render(
+                            new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
+                                    (c.getY() * TileImpl.TILE_SIZE) - (int) ((WallTile) getTile(c))
+                                            .getSprites()[WallTile.Orientation.HORIZONTAL_UP.ordinal()].getDimension()
+                                                    .getHeight()),
+                            ((WallTile) getTile(c)).getSprites()[WallTile.Orientation.HORIZONTAL_UP.ordinal()], 1.0,
+                            false);
         }
         for (Vector2<Integer> c : wallCoordinatesDown) {
-            ScreenImpl.getScreen().render(
-                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
-                            (c.getY() * TileImpl.TILE_SIZE)
-                                    - (int) SpriteImpl.WALL_TOP_HORIZONTAL_UP.getDimension().getHeight()),
-                    SpriteImpl.WALL_TOP_HORIZONTAL_DOWN, 1.0, false);
+            ScreenImpl
+                    .getScreen().render(
+                            new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
+                                    (c.getY() * TileImpl.TILE_SIZE) - (int) ((WallTile) getTile(c))
+                                            .getSprites()[WallTile.Orientation.HORIZONTAL_DOWN.ordinal()].getDimension()
+                                                    .getHeight()),
+                            ((WallTile) getTile(c)).getSprites()[WallTile.Orientation.HORIZONTAL_DOWN.ordinal()], 1.0,
+                            false);
         }
 
         for (Vector2<Integer> c : treeCoordinates) {
@@ -476,41 +586,83 @@ public class LevelImpl implements Level {
         if (player != null && player.getInput() != null) {
             ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
         }
-        LightTile.lightTiles.clear();
+        LightTile.getLightTiles().clear();
         treeCoordinates.clear();
         torchCoordinates.clear();
         wallCoordinatesUp.clear();
         wallCoordinatesDown.clear();
     }
 
+    /**
+     * Ritorna il player appartenente al livello.
+     * 
+     * @return Player del livello.
+     */
+
     public Player getPlayer() {
         return player;
     }
+
+    /**
+     * Ritorna tutti i proiettili presenti nel livello.
+     * 
+     * @return Una lista contenente i proiettili presenti nel livello.
+     */
 
     public List<Projectile> getProjectiles() {
         return projectiles;
     }
 
-    public int getPlayerXOffset() {
-        return playerXOffset;
+    /**
+     * Ritorna la posizione del Player sullo schermo.
+     * 
+     * @return Posizione del Player sullo schermo.
+     */
+
+    public Vector2<Integer> getPlayerOffset() {
+        return playerOffset;
     }
 
-    public int getPlayerYOffset() {
-        return playerYOffset;
-    }
+    /**
+     * Aggiunge una SandTile all'array contenete tutte le tile di tipo SandTile
+     * calpestate.
+     * 
+     * @param position
+     *            Posizione della tile da aggiungere.
+     */
 
-    public void addSandStep(Vector2<Integer> position) {
+    public void addSandStep(final Vector2<Integer> position) {
         sandSteps.add(position);
-        sandStepsTimers.add(600);
+        sandStepsTimers.add(STEP_VANISH_TIME);
     }
+
+    /**
+     * Ritorna l'array contenente le SandTile calpestate.
+     * 
+     * @return Array contenente le coordinate delle SandTile calpestate.
+     */
 
     public List<Vector2<Integer>> getSandSteps() {
         return new ArrayList<Vector2<Integer>>(sandSteps);
     }
 
+    /**
+     * Setta le tile del livello.
+     * 
+     * @param tiles
+     *            Array di integer contenente i colori rappresentanti le tile
+     *            nel livello.
+     */
     public void setTiles(final int[] tiles) {
         this.tiles = tiles;
     }
+
+    /**
+     * Setta il danno di tutti i nemici presenti nel livello.
+     * 
+     * @param damage
+     *            Valore di danno da assegnare ai nemici.
+     */
 
     public void setDamage(final int damage) {
         for (Mob m : mobs) {
@@ -520,7 +672,23 @@ public class LevelImpl implements Level {
         }
     }
 
+    /**
+     * Ritorna il numero di Tile presenti nel livello.
+     * 
+     * @return Dimensione in tile del livello.
+     */
+
     public Dimension getDimension() {
         return dimension;
+    }
+
+    /**
+     * Ritorna la luminosità del livello..
+     * 
+     * @return Intensità luminosa del livello.
+     */
+
+    public static int getBrightness() {
+        return brightness;
     }
 }

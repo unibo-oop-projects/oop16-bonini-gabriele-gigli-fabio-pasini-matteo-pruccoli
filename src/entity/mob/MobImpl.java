@@ -146,7 +146,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 1), animationSprite);
-        double light = level.getLightIntensity(position, this);
+        double light = level.getLightIntensity(this);
         if (light != -1) {
             if (damaged) {
                 ScreenImpl.getScreen().render(
@@ -174,7 +174,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 0), animationSprite);
-        double light = level.getLightIntensity(position, this);
+        double light = level.getLightIntensity(this);
         if (light != -1) {
             if (damaged) {
                 ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
