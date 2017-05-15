@@ -139,7 +139,7 @@ public class LevelImpl implements Level {
         findMaxRadius();
     }
 
-    /** Aggiunge mob ed oggetti nel livello a partire da un file png. */
+    @Override
     public void addMobs() {
         for (int i = 0; i < mobsItems.length; i++) {
             for (int i2 = 0; i2 < MOBS.length; i2++) {
@@ -179,10 +179,7 @@ public class LevelImpl implements Level {
         }
     }
 
-    /**
-     * Trova il maggior raggio luminoso tra tutte le EmitterTile presenti nel
-     * livello.
-     */
+    @Override
     public void findMaxRadius() {
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {
@@ -195,13 +192,7 @@ public class LevelImpl implements Level {
         }
     }
 
-    /**
-     * Ritorna la tile presente nel livello alla data posizione.
-     * 
-     * @param position
-     *            posizione della tile nel livello in precisione tile.
-     * @return Tile alla data posizione.
-     */
+    @Override
     public Tile getTile(final Vector2<Integer> position) {
         if (position.getX() < 0 || position.getY() < 0 || position.getX() >= dimension.getWidth()
                 || position.getY() >= dimension.getHeight()) {
@@ -218,17 +209,7 @@ public class LevelImpl implements Level {
 
     }
 
-    /**
-     * Ritorna la tile presente nel livello alla data posizione sommando un dato
-     * offset.
-     * 
-     * @param position
-     *            posizione della tile nel livello in precisione tile.
-     * @param offset
-     *            offset a partire dalla posizione data.
-     * @return Colore assegnato alla Tile alla data posizione.
-     */
-
+    @Override
     public int getTile2(final Vector2<Integer> position, final Vector2<Integer> offset) {
         int x = position.getX() + offset.getX();
         int y = position.getY() + offset.getY();
@@ -238,14 +219,7 @@ public class LevelImpl implements Level {
         return tiles[x + y * (int) dimension.getWidth()];
     }
 
-    /**
-     * Ritorna l'illuminazione di un mob in base a distanza da fonte luminosa.
-     * 
-     * @param m
-     *            Mob del quale deve essere calcolata l'illuminazione.
-     * @return Intensità dell'illuminazione.
-     */
-
+    @Override
     public double getLightIntensity(final Mob m) {
         double radius, distance, light, lightIntensity = Double.MAX_VALUE;
 
@@ -276,14 +250,7 @@ public class LevelImpl implements Level {
         return lightIntensity;
     }
 
-    /**
-     * Funziona chiamata 60 volte al secondo, gestisce la logica di level.
-     * 
-     * @param fixedLuminosity
-     *            Se diverso da -1 il livello viene renderizzato con una
-     *            luminosità predefinita, il ciclo notte/giorno è disattivato.
-     */
-
+    @Override
     public void update(final int fixedLuminosity) {
         if (time++ >= Integer.MAX_VALUE - 1) {
             time = 0;
@@ -342,13 +309,7 @@ public class LevelImpl implements Level {
         }
     }
 
-    /**
-     * Aggiunge un entità al livello.
-     * 
-     * @param e
-     *            Entità da aggiungere.
-     */
-
+    @Override
     public void add(final Entity e) {
         e.init(this);
         if (e instanceof Projectile) {
@@ -388,17 +349,7 @@ public class LevelImpl implements Level {
         }
     }
 
-    /**
-     * Ritorna una lista do Mob presenti nel livello ad un certo raggio
-     * dall'entità passata come parametro.
-     * 
-     * @param e
-     *            Entità dalla quale si calcola la distanza.
-     * @param radius
-     *            raggio di ricerca dei mobs.
-     * @return Lista di Mob ad un certo raggio dall'entità.
-     */
-
+    @Override
     public List<Mob> getMobs(final Entity e, final int radius) {
         List<Mob> result = new ArrayList<>();
         for (int i = 0; i < mobs.size(); i++) {
@@ -414,17 +365,7 @@ public class LevelImpl implements Level {
         return result;
     }
 
-    /**
-     * Ritorna una lista do Item presenti nel livello ad un certo raggio dal Mob
-     * passata come parametro.
-     * 
-     * @param e
-     *            Mob dal quale si calcola la distanza.
-     * @param radius
-     *            raggio di ricerca degli Items.
-     * @return Lista di Items ad un certo raggio dal Mob.
-     */
-
+    @Override
     public List<Item> getItems(final Mob e, final int radius) {
         List<Item> result = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
@@ -440,13 +381,7 @@ public class LevelImpl implements Level {
         return result;
     }
 
-    /**
-     * Renderizza il livello in base ad un'offset passato come parametro.
-     * 
-     * @param scroll
-     *            Offset di renderizzazione del livello.
-     */
-
+    @Override
     public void render(final Vector2<Integer> scroll) {
         if (scroll.getX() < 0
                 || scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
@@ -566,7 +501,6 @@ public class LevelImpl implements Level {
         }
 
         for (Vector2<Integer> c : treeCoordinates) {
-            // O TREETOP
             ScreenImpl.getScreen()
                     .render(new Vector2Impl<Integer>(
                             (c.getX() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP2.getDimension().getWidth() / 4,
@@ -574,9 +508,6 @@ public class LevelImpl implements Level {
                             SpriteImpl.TREETOP2, 1.0, false, false);
         }
         for (Vector2<Integer> c : torchCoordinates) {
-            // TORCH: ScreenImpl.getScreen().render(new
-            // Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE), (c.getY() *
-            // TileImpl.TILE_SIZE) - 8), animTorch.getSprite(), 0.0, false);
             ScreenImpl.getScreen().render(
                     new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
                             (c.getY() * TileImpl.TILE_SIZE)
@@ -593,77 +524,38 @@ public class LevelImpl implements Level {
         wallCoordinatesDown.clear();
     }
 
-    /**
-     * Ritorna il player appartenente al livello.
-     * 
-     * @return Player del livello.
-     */
-
+    @Override
     public Player getPlayer() {
         return player;
     }
 
-    /**
-     * Ritorna tutti i proiettili presenti nel livello.
-     * 
-     * @return Una lista contenente i proiettili presenti nel livello.
-     */
-
+    @Override
     public List<Projectile> getProjectiles() {
         return projectiles;
     }
 
-    /**
-     * Ritorna la posizione del Player sullo schermo.
-     * 
-     * @return Posizione del Player sullo schermo.
-     */
-
+    @Override
     public Vector2<Integer> getPlayerOffset() {
         return playerOffset;
     }
 
-    /**
-     * Aggiunge una SandTile all'array contenete tutte le tile di tipo SandTile
-     * calpestate.
-     * 
-     * @param position
-     *            Posizione della tile da aggiungere.
-     */
-
+    @Override
     public void addSandStep(final Vector2<Integer> position) {
         sandSteps.add(position);
         sandStepsTimers.add(STEP_VANISH_TIME);
     }
 
-    /**
-     * Ritorna l'array contenente le SandTile calpestate.
-     * 
-     * @return Array contenente le coordinate delle SandTile calpestate.
-     */
-
+    @Override
     public List<Vector2<Integer>> getSandSteps() {
         return new ArrayList<Vector2<Integer>>(sandSteps);
     }
 
-    /**
-     * Setta le tile del livello.
-     * 
-     * @param tiles
-     *            Array di integer contenente i colori rappresentanti le tile
-     *            nel livello.
-     */
+    @Override
     public void setTiles(final int[] tiles) {
         this.tiles = tiles;
     }
 
-    /**
-     * Setta il danno di tutti i nemici presenti nel livello.
-     * 
-     * @param damage
-     *            Valore di danno da assegnare ai nemici.
-     */
-
+    @Override
     public void setDamage(final int damage) {
         for (Mob m : mobs) {
             if (!(m instanceof Player)) {
@@ -672,12 +564,7 @@ public class LevelImpl implements Level {
         }
     }
 
-    /**
-     * Ritorna il numero di Tile presenti nel livello.
-     * 
-     * @return Dimensione in tile del livello.
-     */
-
+    @Override
     public Dimension getDimension() {
         return dimension;
     }
