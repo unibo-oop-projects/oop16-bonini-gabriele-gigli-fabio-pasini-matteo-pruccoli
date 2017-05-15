@@ -15,7 +15,7 @@ public class SuperProjectile extends Projectile {
         super(position, dir);
         range = 200;
         speed = 3;
-        damage = 3;
+        damage = 45;
         particle = SpriteImpl.SUPERPARTICLE;
         sprite = animProj;
         movement.set(speed * Math.cos(angle), speed * Math.sin(angle));

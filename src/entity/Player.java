@@ -27,13 +27,14 @@ public class Player extends MobImpl {
     private int maxHealth;
     private int skin = 1; // E' sempre solo o 1 o 2
     private boolean gotKey = false;
-    private boolean injured = false;
-    private boolean blooded = false;
+    private boolean injured = false; //HA 1 CUORE
+    private boolean blooded = false; //HA 2 CUORI
     private int numProjectiles = 0;
     private int numSuperProj = 0;
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
+    
 
     private int dannolevelup = 5;
 
@@ -79,29 +80,27 @@ public class Player extends MobImpl {
 
         if (injured)
             SpriteImpl.HEART.update();
+            SpriteImpl.BLOOD.update();
 
         if (skin == 1) {
-            if (!blooded && this.getHealth() <= 36) { // 2 CUORI
+            if (!blooded && this.getHealth() <= 29) { // 2 CUORI
                 blooded = true;
                 this.setAnimations(SpriteImpl.PLAYER3_ANIMATIONS);
-            } else if (blooded && this.getHealth() > 36) {
+            } else if (blooded && this.getHealth() > 29) {
                 this.setAnimations(SpriteImpl.PLAYER_ANIMATIONS);
             }
         }
 
-        if (!injured && this.getHealth() <= 23) { // 1 CUORE
-
-            injured = true; // meglio mettere come controllo dopo che
-                            // subisce un qualsiasi danno?
-
+        if (!injured && this.getHealth() <= 19) { // 1 CUORE
+            injured = true;
             SoundImpl.background.stop();
             SoundImpl.heart.play(true);
-        } else if (injured && this.getHealth() > 23) {
+        } else if (injured && this.getHealth() > 19) {
+            
             SoundImpl.heart.stop();
             SoundImpl.background.play(true);
             if (injured) {
                 SpriteImpl.HEART.setFrame(0);
-
                 injured = false;
             }
         }

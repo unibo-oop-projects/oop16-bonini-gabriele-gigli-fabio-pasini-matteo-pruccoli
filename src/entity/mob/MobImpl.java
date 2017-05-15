@@ -32,7 +32,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     protected Random random = new Random();
     protected int time = 0;
     protected int health = 100;
-    protected int damage = 20;
+    protected int damage = 10;
     protected Vector2<Integer> movement = new Vector2Impl<>(0, 0);
     protected int hitTimer;
     protected int timer;
