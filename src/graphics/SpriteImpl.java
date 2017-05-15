@@ -132,17 +132,9 @@ public class SpriteImpl implements Sprite {
     // AMBIENTALI
     public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 2),
             SpriteSheetImpl.TILESET);
-    public static final Sprite WOODBRIDGE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 6),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite GREATWALL1 = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(0, 5),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite GREATWALL2 = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(1, 5),
-            SpriteSheetImpl.TILESET);
     public static final Sprite DOOR = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
             new Vector2Impl<Integer>(7, 2), SpriteSheetImpl.TILESET);
 
-    public static final Sprite WALL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 6),
-            SpriteSheetImpl.TILESET);
     public static final Sprite ROCK = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 0),
             SpriteSheetImpl.TILESET);
     public static final Sprite FLOWER = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 0),
@@ -195,7 +187,7 @@ public class SpriteImpl implements Sprite {
     public static final Sprite BIGPOTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
     //BLOODANIMATION
-    public static final Sprite BLOOD = SpriteImpl.spriteFromSpriteSheet(new Dimension(300, 168), new Vector2Impl<Integer>(0,0),
+    public static final AnimatedSprite BLOOD = new AnimatedSprite(new Dimension(300, 168), 2, 15,
             SpriteSheetImpl.BLOOD);
     
     

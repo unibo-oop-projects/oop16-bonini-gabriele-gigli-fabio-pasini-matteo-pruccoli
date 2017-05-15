@@ -25,6 +25,16 @@ import util.Vector2Impl;
 
 public class Game extends Canvas implements Runnable {
 
+    /*DANNI;   PLAYER: healt=100 
+     *         ENEMY:  healt=100 damage=10
+     *         PROIETTIL
+     *          -NORMAL PROJECTILE damage = 15        --ce ne vogliono 7 per ammazzar
+     *          -SUPERPROJECTILE damage = 45            ..ce ne vogliono 2
+     *          -RED SUPERPROJECTILEelmo damage = 60
+     *          -PUGNI =damage=20 (+5 ogni livello) (+10 con elmo)
+     */       
+    
+    
     private static final long serialVersionUID = 1L;
     public static int WIDTH = 300;
     public static int HEIGHT = WIDTH * 9 / 16;

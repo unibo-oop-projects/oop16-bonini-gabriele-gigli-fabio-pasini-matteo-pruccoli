@@ -13,7 +13,7 @@ public class NormalProjectile extends Projectile {
         super(position, dir);
         range = 200;
         speed = 4;
-        damage = 1;
+        damage = 15;
         sprite = SpriteImpl.PROJECTILE;
         particle = SpriteImpl.PARTICLE;
         movement.set(speed * Math.cos(angle), speed * Math.sin(angle));

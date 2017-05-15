@@ -15,7 +15,7 @@ public class RedSuperProjectile extends Projectile {
         super(position, dir);
         range = 200;
         speed = 3;
-        damage = 5;
+        damage = 60;
         particle = SpriteImpl.REDSUPERPARTICLE;
         sprite = animProj;
         movement.set(speed * Math.cos(angle), speed * Math.sin(angle));

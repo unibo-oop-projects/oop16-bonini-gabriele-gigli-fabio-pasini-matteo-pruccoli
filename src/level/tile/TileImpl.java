@@ -30,13 +30,9 @@ public abstract class TileImpl implements Tile {
     /** Dimensione delle tiles. */
     public static final int TILE_SIZE = 8;
 
-    /** Tile Muro. */
-    public static final Tile GREATWALL1 = new BasicSolidTile("GreatWall", 0xFF8595A1, SpriteImpl.GREATWALL1);
-    // public static final Tile GREATWALL2 = new BasicSolidTile("S
+
     /** Tile Palo. */
     public static final Tile SHAFT = new BasicSolidTile("Shaft", 0xFFD27D2C, SpriteImpl.SHAFT);
-    /** Tile Ponte. */
-    public static final Tile WOODBRIDGE = new BasicTile("WoodBridge", 0xFFA9934D, SpriteImpl.WOODBRIDGE);
 
     /** Tile Nulla. */
     public static final Tile VOID = new BasicSolidTile("Void", 0xFF000000, SpriteImpl.VOID);
@@ -67,9 +63,6 @@ public abstract class TileImpl implements Tile {
     public static final Tile FLOWER2 = new BasicTile("Flower2", 0xFFFFFF00, SpriteImpl.FLOWER2);
     /** Tile Fiore. */
     public static final Tile FLOWER3 = new BasicTile("Flower3", 0xFFFFFF88, SpriteImpl.FLOWER3);
-    /** Tile Muro. */
-    public static final Tile WALL = new BasicSolidTile("Wall", 0xFF7F0000, SpriteImpl.WALL);
-
     /** Tile Acqua. */
     public static final Tile WATER = new AnimatedSwimmableTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION);
     /** Tile Torcia . */
