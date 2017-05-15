@@ -6,23 +6,28 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+/**
+ * Implementazioni statistiche.
+ */
+public final class StatisticsImpl implements Statistics {
+    /**
+     * oggetto singleton con statistiche.
+     */
+    public static final  StatisticsImpl STATISTIC = new StatisticsImpl();
 
-public class StatisticsImpl implements Statistics {
-
-    public static StatisticsImpl statistic = new StatisticsImpl();
-
-    private static final String strKill = "Kills";
+    private static final String STRKILL = "Kills";
     private int kill = 0;
-    private static final String strSteps = "Steps";
+    private static final String STRSTEPS = "Steps";
     private int steps = 0;
-    private static final String strProjectile = "Projectile shoots";
+    private static final String STRPROJECTILE = "Projectile shoots";
     private int projectile = 0;
-    private static final String strTime = "Time played";
+    private static final String STRTIME = "Time played";
     private int hour = 0;
     private int minute = 0;
     private int second = 0;
-    private static final String strMaxScore = "Max score";
+    private static final String STRMAXSCORE = "Max score";
     private int maxScore = 0;
+    private final int div = 60;
 
     private static final String PATH_STATS = "res/statistics/stats.txt";
 
@@ -44,17 +49,17 @@ public class StatisticsImpl implements Statistics {
     private void writeFileStats(final File file) {
         try {
             BufferedWriter write = new BufferedWriter(new FileWriter(file));
-            write.write(strKill + System.getProperty("line.separator") + String.valueOf(kill)
+            write.write(STRKILL + System.getProperty("line.separator") + String.valueOf(kill)
                     + System.getProperty("line.separator"));
-            write.write(strSteps + System.getProperty("line.separator") + String.valueOf(steps)
+            write.write(STRSTEPS + System.getProperty("line.separator") + String.valueOf(steps)
                     + System.getProperty("line.separator"));
-            write.write(strProjectile + System.getProperty("line.separator") + String.valueOf(projectile)
+            write.write(STRPROJECTILE + System.getProperty("line.separator") + String.valueOf(projectile)
                     + System.getProperty("line.separator"));
-            write.write(strTime + System.getProperty("line.separator") + String.valueOf(hour)
+            write.write(STRTIME + System.getProperty("line.separator") + String.valueOf(hour)
                     + System.getProperty("line.separator") + String.valueOf(minute)
                     + System.getProperty("line.separator") + String.valueOf(second)
                     + System.getProperty("line.separator"));
-            write.write(strMaxScore + System.getProperty("line.separator") + String.valueOf(maxScore)
+            write.write(STRMAXSCORE + System.getProperty("line.separator") + String.valueOf(maxScore)
                     + System.getProperty("line.separator"));
             write.close();
         } catch (IOException e) {
@@ -67,21 +72,21 @@ public class StatisticsImpl implements Statistics {
         String leggi;
         while ((leggi = read.readLine()) != null) {
             switch (leggi) {
-            case strKill:
+            case STRKILL:
                 this.kill = Integer.parseInt(read.readLine());
                 break;
-            case strSteps:
+            case STRSTEPS:
                 this.steps = Integer.parseInt(read.readLine());
                 break;
-            case strProjectile:
+            case STRPROJECTILE:
                 this.projectile = Integer.parseInt(read.readLine());
                 break;
-            case strTime:
+            case STRTIME:
                 this.hour = Integer.parseInt(read.readLine());
                 this.minute = Integer.parseInt(read.readLine());
                 this.second = Integer.parseInt(read.readLine());
                 break;
-            case strMaxScore:
+            case STRMAXSCORE:
                 this.maxScore = Integer.parseInt(read.readLine());
             default:
                 break;
@@ -102,10 +107,10 @@ public class StatisticsImpl implements Statistics {
 
     @Override
     public void incrementTime(final int second) {
-        int min = second / 60;
-        int hour = min / 60;
-        this.second += second % 60;
-        this.minute += min % 60;
+        int min = second / div;
+        int hour = min / div;
+        this.second += second % div;
+        this.minute += min % div;
         this.hour += hour;
     }
 

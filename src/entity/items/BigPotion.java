@@ -24,7 +24,7 @@ public class BigPotion extends ItemImpl {
             if (mobCollision(new Vector2Impl<Integer>(0,0), false)==level.getPlayer()) {
                 level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
                 setRemove();
-                SoundImpl.potion.play(false);
+                SoundImpl.POTION.play(false);
             }
         }
     }

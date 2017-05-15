@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
 
 import entity.mob.MobImpl;
 import game.Game;
@@ -24,6 +25,7 @@ public class Enemy extends MobImpl {
     private List<Node> path = null;
     private List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
     private int n;
+    private Random random = new Random();
 
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT;
@@ -33,14 +35,17 @@ public class Enemy extends MobImpl {
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
         super.hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        animations.add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
-                new int[] { 5, 5 }, SpriteSheetImpl.ENEMY));
-        animations.add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
-                new int[] { 5, 5 }, SpriteSheetImpl.ENEMY2));
-        animation = animations.get(skin).get(Animation.DOWN.ordinal());
-        super.sprite = animation.getSprite();
+        getAnimations()
+                .add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
+                        new int[] { 5, 5 }, SpriteSheetImpl.ENEMY));
+        getAnimations()
+                .add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
+                        new int[] { 5, 5 }, SpriteSheetImpl.ENEMY2));
+        setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+        
+        sprite = (getAnimation().getSprite());
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
-        super.renderXOffset = (int) sprite.getDimension().getWidth() / 4;
+        setRenderXOffset((int) sprite.getDimension().getWidth() / 4);
     }
 
     // serve per creare una lista di enemy possibili
@@ -50,41 +55,41 @@ public class Enemy extends MobImpl {
 
     @Override
     public Sprite getAnimationSprite() {
-        return this.animation.getSprite();
+        return this.getAnimation().getSprite();
     }
 
     @Override
     public void update() {
 
         if (level.getPlayer() != null && level.getPlayer().getInput() != null) {
-            if (walking || attacking) {
-                animation.update();
-                if (attacking && animation.getCount() == 1) {
-                    animation.resetCount();
-                    attacking = false;
-                    if (dir == Direction.UP) {
-                        animation = animations.get(skin).get(Animation.UP.ordinal());
+            if (getWalking() || getAttacking()) {
+                getAnimation().update();
+                if (getAttacking() && getAnimation().getCount() == 1) {
+                    getAnimation().resetCount();
+                    setAttacking(false);
+                    if (getDirection() == Direction.UP) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
                     }
-                    if (dir == Direction.DOWN) {
-                        animation = animations.get(skin).get(Animation.DOWN.ordinal());
+                    if (getDirection() == Direction.DOWN) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
                     }
-                    if (dir == Direction.LEFT) {
-                        animation = animations.get(skin).get(Animation.LEFT.ordinal());
+                    if (getDirection() == Direction.LEFT) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
                     }
-                    if (dir == Direction.RIGHT) {
-                        animation = animations.get(skin).get(Animation.RIGHT.ordinal());
+                    if (getDirection() == Direction.RIGHT) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
                     }
                 }
             } else {
-                animation.setFrame(0);
+                getAnimation().setFrame(0);
             }
 
             Vector2<Integer> start = tileCoordinate(position, new Vector2Impl<Integer>(0, 0));
             Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(),
                     new Vector2Impl<Integer>(0, 0));
             double distance = Vector2Impl.getDistance(position, level.getPlayer().getPosition());
-            if (time % 4 == 0) {
-                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && hitTimer <= 0
+            if (getTime() % 4 == 0) {
+                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && getHitTimer() <= 0
                         && !level.getPlayer().isSwimming()) {
                     path = findPath(start, destination);
                 } else {
@@ -98,157 +103,157 @@ public class Enemy extends MobImpl {
                 // controllo traite la posizione in pixel la locazione del mob
                 // rispetto al player, in questo caso guardo se sono sopra
                 if (position.getY() < step.getPosition().getY() * TileImpl.TILE_SIZE) {
-                    animation = animations.get(skin).get(Animation.DOWN.ordinal());
-                    if (attacking) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+                    if (getAttacking()) {
                         // attacca verso il baso, ATTACK_MOVING_DOWN
-                        animation = animations.get(skin).get(Animation.ATTACK_DOWN.ordinal());
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_DOWN.ordinal()));
                     }
                     // rallento l'enemy
-                    movement.setY(movement.getX() + (time % 2));
+                    getMovement().setY(getMovement().getX() + (getTime() % 2));
                 }
                 if (position.getY() > step.getPosition().getY() * TileImpl.TILE_SIZE) {
-                    animation = animations.get(skin).get(Animation.UP.ordinal());
-                    if (attacking) {
-                        animation = animations.get(skin).get(Animation.ATTACK_UP.ordinal());
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
+                    if (getAttacking()) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_UP.ordinal()));
                     }
-                    movement.setY(movement.getY() - (time % 2));
+                    getMovement().setY(getMovement().getY() - (getTime() % 2));
                 }
                 if (position.getX() < step.getPosition().getX() * TileImpl.TILE_SIZE) {
-                    animation = animations.get(skin).get(Animation.RIGHT.ordinal());
-                    if (attacking) {
-                        animation = animations.get(skin).get(Animation.ATTACK_RIGHT.ordinal());
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
+                    if (getAttacking()) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_RIGHT.ordinal()));
                     }
-                    movement.setX(movement.getX() + (time % 2));
+                    getMovement().setX(getMovement().getX() + (getTime() % 2));
                 }
                 if (position.getX() > step.getPosition().getX() * TileImpl.TILE_SIZE) {
-                    animation = animations.get(skin).get(Animation.LEFT.ordinal());
-                    if (attacking) {
-                        animation = animations.get(skin).get(Animation.ATTACK_LEFT.ordinal());
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
+                    if (getAttacking()) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_LEFT.ordinal()));
                     }
-                    movement.setX(movement.getX() - (time % 2));
+                    getMovement().setX(getMovement().getX() - (getTime() % 2));
                 }
             } else if (distance >= Enemy.DISTANCE_TO_ATTACK) {
                 // se il player non è a raggio o se sta nuotando, muovo l'enemy
                 // casualmete
-                if (time % 30 == 0) {
+                if (getTime() % 30 == 0) {
                     n = random.nextInt(6);
                 }
 
                 if (n <= 3) {
                     if (n == 0 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSwimmable()) {
-                        animation = animations.get(skin).get(Animation.DOWN.ordinal());
-                        movement.setY(movement.getX() + (time & 1));
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+                        getMovement().setY(getMovement().getX() + (getTime() & 1));
                     }
                     if (n == 1 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1)))
                                     .isSwimmable()) {
-                        animation = animations.get(skin).get(Animation.UP.ordinal());
-                        movement.setY(movement.getX() - (time & 1));
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
+                        getMovement().setY(getMovement().getX() - (getTime() & 1));
                     }
                     if (n == 2 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSwimmable()) {
-                        animation = animations.get(skin).get(Animation.RIGHT.ordinal());
-                        movement.setX(movement.getX() + (time & 1));
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
+                        getMovement().setX(getMovement().getX() + (getTime() & 1));
                     }
                     if (n == 3 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0)))
                                     .isSwimmable()) {
-                        animation = animations.get(skin).get(Animation.LEFT.ordinal());
-                        movement.setX(movement.getX() - (time & 1));
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
+                        getMovement().setX(getMovement().getX() - (getTime() & 1));
                     }
                 }
             } else {
-                if (timer <= 0) {
-                    attacking = true;
-                    timer = 30;
-                    if (dir == Direction.UP && attacking && !walking) {
+                if (getTimer() <= 0) {
+                    setAttacking(true);
+                    setTimer(30);
+                    if (getDirection() == Direction.UP && getAttacking() && !getWalking()) {
                         // ATTACCA VERSO ALTO ATTACK_UP
-                        animation = animations.get(skin).get(Animation.ATTACK_UP.ordinal()); // AGGIUNTE
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_UP.ordinal())); // AGGIUNTE
                         // ATTACK_wd
                     }
-                    if (dir == Direction.DOWN && attacking && !walking) {
-                        animation = animations.get(skin).get(Animation.ATTACK_DOWN.ordinal());
+                    if (getDirection() == Direction.DOWN && getAttacking() && !getWalking()) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_DOWN.ordinal()));
                     }
-                    if (dir == Direction.LEFT && attacking && !walking) {
-                        animation = animations.get(skin).get(Animation.ATTACK_LEFT.ordinal());
+                    if (getDirection() == Direction.LEFT && getAttacking() && !getWalking()) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_LEFT.ordinal()));
                     }
-                    if (dir == Direction.RIGHT && attacking && !walking) {
-                        animation = animations.get(skin).get(Animation.ATTACK_RIGHT.ordinal());
+                    if (getDirection() == Direction.RIGHT && getAttacking() && !getWalking()) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_RIGHT.ordinal()));
                     }
                     int diff;
-                    if (hitTimer <= 0) {
+                    if (getHitTimer() <= 0) {
                         if (!attack()) {
                             if (level.getPlayer().getPosition().getY() < position.getY()) {
                                 diff = Math.abs(level.getPlayer().getPosition().getY() - position.getY());
-                                dir = Direction.UP;
+                                setDirection(Direction.UP);
                                 if (diff == 1) {
-                                    movement.setY(movement.getY() - 1);
+                                    getMovement().setY(getMovement().getY() - 1);
                                 } else {
-                                    movement.setY(movement.getY() - 2);
+                                    getMovement().setY(getMovement().getY() - 2);
                                 }
                             } else if (level.getPlayer().getPosition().getY() > position.getY()) {
                                 diff = Math.abs(level.getPlayer().getPosition().getY() - position.getY());
-                                dir = Direction.DOWN;
+                                setDirection(Direction.DOWN);
                                 if (diff == 1) {
-                                    movement.setY(movement.getY() + 1);
+                                    getMovement().setY(getMovement().getY() + 1);
                                 } else {
-                                    movement.setY(movement.getY() + 2);
+                                    getMovement().setY(getMovement().getY() + 2);
                                 }
                             }
                             if (level.getPlayer().getPosition().getX() < position.getX()) {
                                 diff = Math.abs(level.getPlayer().getPosition().getX() - position.getX());
-                                dir = Direction.LEFT;
+                                setDirection(Direction.LEFT);
                                 if (diff == 1) {
-                                    movement.setX(movement.getX() - 1);
+                                    getMovement().setX(getMovement().getX() - 1);
                                 } else {
-                                    movement.setX(movement.getX() - 2);
+                                    getMovement().setX(getMovement().getX() - 2);
                                 }
                             } else if (level.getPlayer().getPosition().getX() > position.getX()) {
                                 diff = Math.abs(level.getPlayer().getPosition().getX() - position.getX());
-                                dir = Direction.RIGHT;
+                                setDirection(Direction.RIGHT);
                                 if (diff == 1) {
-                                    movement.setX(movement.getX() + 1);
+                                    getMovement().setX(getMovement().getX() + 1);
                                 } else {
-                                    movement.setX(movement.getX() + 2);
+                                    getMovement().setX(getMovement().getX() + 2);
                                 }
                             }
                         } else {
-                            hitTimer = 60;
+                            setHitTimer(60);
                         }
                     } else {
                         if (level.getPlayer().getPosition().getY() < position.getY()) {
                             diff = Math.abs(level.getPlayer().getPosition().getY() - position.getY());
-                            dir = Direction.UP;
+                            setDirection(Direction.UP);
                             if (diff == 1) {
-                                movement.setY(movement.getY() - 1);
+                                getMovement().setY(getMovement().getY() - 1);
                             } else {
-                                movement.setY(movement.getY() - 2);
+                                getMovement().setY(getMovement().getY() - 2);
                             }
                         } else if (level.getPlayer().getPosition().getY() > position.getY()) {
                             diff = Math.abs(level.getPlayer().getPosition().getY() - position.getY());
-                            dir = Direction.DOWN;
+                            setDirection(Direction.DOWN);
                             if (diff == 1) {
-                                movement.setY(movement.getY() + 1);
+                                getMovement().setY(getMovement().getY() + 1);
                             } else {
-                                movement.setY(movement.getY() + 2);
+                                getMovement().setY(getMovement().getY() + 2);
                             }
                         }
                         if (level.getPlayer().getPosition().getX() < position.getX()) {
                             diff = Math.abs(level.getPlayer().getPosition().getX() - position.getX());
-                            dir = Direction.LEFT;
+                            setDirection(Direction.LEFT);
                             if (diff == 1) {
-                                movement.setX(movement.getX() - 1);
+                                getMovement().setX(getMovement().getX() - 1);
                             } else {
-                                movement.setX(movement.getX() - 2);
+                                getMovement().setX(getMovement().getX() - 2);
                             }
                         } else if (level.getPlayer().getPosition().getX() > position.getX()) {
                             diff = Math.abs(level.getPlayer().getPosition().getX() - position.getX());
-                            dir = Direction.RIGHT;
+                            setDirection(Direction.RIGHT);
                             if (diff == 1) {
-                                movement.setX(movement.getX() + 1);
+                                getMovement().setX(getMovement().getX() + 1);
                             } else {
-                                movement.setX(movement.getX() + 2);
+                                getMovement().setX(getMovement().getX() + 2);
                             }
                         }
                     }
@@ -257,12 +262,12 @@ public class Enemy extends MobImpl {
             }
             // INCREMENTA TIMER
             super.update();
-            if (movement.getX() != 0 || movement.getY() != 0) {
-                move(movement, false);
-                movement.set(0, 0);
-                walking = true;
-            } else if ((time & 1) == 0)
-                walking = false;
+            if (getMovement().getX() != 0 || getMovement().getY() != 0) {
+                move(getMovement(), false);
+                getMovement().set(0, 0);
+                setWalking(true);
+            } else if ((getTime() & 1) == 0)
+                setWalking(false);
         }
 
     }

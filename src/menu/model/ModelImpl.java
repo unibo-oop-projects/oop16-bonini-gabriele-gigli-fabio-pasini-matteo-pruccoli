@@ -43,12 +43,33 @@ public class ModelImpl implements Model {
             break;
         case AVVIO:
             System.out.println("avvio");
+           
+        	synchronized (Game.GAME) {
+                    try {
+
+                        Game.GAME.sveglia();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+
+                }
+           
             break;
         case COMANDO:
             System.out.println("comando");
             break;
         case RIPRISTINA:
             System.out.println("ripristina");
+            
+    	synchronized (Game.GAME) {
+                try {
+
+                    Game.GAME.sveglia();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+            }
             break;
         case SELEZIONATO:
             System.out.println("selezionato");

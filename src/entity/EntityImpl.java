@@ -61,13 +61,13 @@ public abstract class EntityImpl implements Entity {
         /* se x < 0 direzione ovest */
         if (movement.getX() < 0) {
             for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
-                if (isSolidTile((int) (movement.getX() + hitbox.getMinX()), (int) movement.getY() + y)) {
+                if (isSolidTile(new Vector2Impl<Integer>((int) hitbox.getMinX(), y), movement)) {
                     return true;
                 }
             }
         } else if (movement.getX() > 0) {
             for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
-                if (isSolidTile((int) (movement.getX() + hitbox.getMaxX()), (int) movement.getY() + y)) {
+                if (isSolidTile(new Vector2Impl<Integer>((int) hitbox.getMaxX(), y), movement)) {
                     return true;
                 }
             }
@@ -75,28 +75,18 @@ public abstract class EntityImpl implements Entity {
         /* se y > 0 direzione nord */
         if (movement.getY() > 0) {
             for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
-                if (isSolidTile((int) movement.getX() + x, (int) (movement.getY() + hitbox.getMaxY()))) {
+                if (isSolidTile(new Vector2Impl<Integer>(x, (int) hitbox.getMaxY()), movement)) {
                     return true;
                 }
             }
         } else if (movement.getY() < 0) {
             for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
-                if (isSolidTile((int) movement.getX() + x, (int) (movement.getY() + hitbox.getMinY()))) {
+                if (isSolidTile(new Vector2Impl<Integer>(x, (int) hitbox.getMinY()), movement)) {
                     return true;
                 }
             }
         }
         return false;
-    }
-
-    /*
-     * position è la posizione in cui si sposterà l'entità, la posizione va
-     * divisa per la grandezza della tile per capire in quale tile si troverà
-     */
-    protected boolean isSolidTile(int positionX, int positionY) {
-        Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(positionX, TileImpl.TILE_SIZE),
-                Math.floorDiv(positionY, TileImpl.TILE_SIZE)));
-        return newTile.isSolid();
     }
 
     @Override
@@ -154,8 +144,8 @@ public abstract class EntityImpl implements Entity {
 
         return false;
     }
-    
-    public Rectangle getHitbox(){
+
+    public Rectangle getHitbox() {
         return hitbox;
     }
 }

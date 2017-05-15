@@ -28,7 +28,7 @@ public class BigAmmo extends ItemImpl {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
                 level.getPlayer().setAmmo(level.getPlayer().getAmmo()[0] + normalAmmo, level.getPlayer().getAmmo()[1] + superAmmo);
                 setRemove();
-                SoundImpl.potion.play(false);
+                SoundImpl.POTION.play(false);
             }
         }
     }

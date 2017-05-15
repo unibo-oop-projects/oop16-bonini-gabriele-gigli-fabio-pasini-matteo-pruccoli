@@ -26,7 +26,7 @@ public class GoldChest extends ItemImpl {
 
                 level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
                 setRemove();
-                SoundImpl.potion.play(false);
+                SoundImpl.POTION.play(false);
             }
         }
     }

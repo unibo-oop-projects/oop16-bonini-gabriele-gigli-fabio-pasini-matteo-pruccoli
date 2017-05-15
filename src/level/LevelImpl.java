@@ -12,8 +12,6 @@ import javax.imageio.ImageIO;
 
 import entity.Entity;
 import entity.Player;
-import entity.items.Ammo;
-import entity.items.BigAmmo;
 import entity.items.BigPotion;
 import entity.items.Door;
 import entity.items.GoldChest;
@@ -74,9 +72,13 @@ public class LevelImpl implements Level {
     public static final MobImpl[] MOBS = new MobImpl[] { new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy") };
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
-    public static final ItemImpl[] ITEMS = new ItemImpl[] { new Potion(0xFF7FEEFF, "Potion"), new BigPotion(0xFF60ECFF, "BigPotion"),
-            new Helm(0xFFC0C0C0, "Helm"),/*new Ammo(0xFFDAD45E, "Ammo")*//* new BigAmmo(0xFFDAD45E, "BigAmmo")*/ new GoldChest(0xFFDAD45E, "GoldChest"), new Door(0xFF854C30, "Door"),
-             new Key(0xFFFFE45E, "Key") };
+    public static final ItemImpl[] ITEMS = new ItemImpl[] { new Potion(0xFF7FEEFF, "Potion"),
+            new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"),
+            /* new Ammo(0xFFDAD45E, "Ammo") *//*
+                                               * new BigAmmo(0xFFDAD45E,
+                                               * "BigAmmo")
+                                               */ new GoldChest(0xFFDAD45E, "GoldChest"), new Door(0xFF854C30, "Door"),
+            new Key(0xFFFFE45E, "Key") };
     /** Livello principale. */
     public static final Level LEVEL = new LevelImpl("/levels/level.png", "/levels/mobs-items/level.png");
     private static final int DAY_DURATION = 4;
@@ -145,7 +147,7 @@ public class LevelImpl implements Level {
     public void addMobs() {
         for (int i = 0; i < mobsItems.length; i++) {
             for (int i2 = 0; i2 < MOBS.length; i2++) {
-                if (mobsItems[i] == MOBS[i2].levelColor) {
+                if (mobsItems[i] == MOBS[i2].getLevelColor()) {
                     if (MOBS[i2] instanceof Player) {
                         playerPos = new Vector2Impl<Integer>((i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
                                 (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE);

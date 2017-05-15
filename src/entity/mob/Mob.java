@@ -2,7 +2,6 @@ package entity.mob;
 
 import entity.Entity;
 import graphics.Sprite;
-import java.awt.Rectangle;
 import util.Vector2;
 
 /**
@@ -20,7 +19,7 @@ public interface Mob extends Entity {
     void move(final Vector2<Integer> pos, final boolean knockback);
 
     /**
-     * . chiama la sprite del corpo del mob in base alla luce e se � colpito
+     * . chiama la sprite del corpo del mob in base alla luce e se è colpito
      * 
      * @param editor
      *            variabile per l'editor
@@ -28,7 +27,7 @@ public interface Mob extends Entity {
     void renderBodies(final boolean editor);
 
     /**
-     * . chiama la sprite della testa del mob in base alla luce e se � colpito
+     * . chiama la sprite della testa del mob in base alla luce e se è colpito
      * 
      * @param editor
      *            variabile per l'editor
@@ -36,14 +35,21 @@ public interface Mob extends Entity {
     void renderHeads(final boolean editor);
 
     /**
-     * .
      * 
-     * @returnritorna la sprite animata del mob
+     * @return la sprite animata
      */
     Sprite getAnimationSprite();
 
+    /**
+     * 
+     * @return il offset della x per il render
+     */
     int getRenderXOffset();
 
+    /**
+     * 
+     * @return la vita del mob
+     */
     int getHealth();
 
     /**
@@ -55,7 +61,7 @@ public interface Mob extends Entity {
     void setHealth(final int health);
 
     /**
-     * . setter se il mob � stato danneggiato
+     * . setter se il mob è stato danneggiato
      * 
      * @param isDamaged
      *            boolean per sapere se danneggiato
@@ -63,7 +69,7 @@ public interface Mob extends Entity {
     void setDamaged(final boolean isDamaged);
 
     /**
-     * . setter per il tempo in cui � danneggiato
+     * . setter per il tempo in cui è danneggiato
      * 
      * @param timer
      *            intero per il tempo di danneggiamento
@@ -79,5 +85,7 @@ public interface Mob extends Entity {
     void setDamage(final int danno);
 
     void setSkin(int skin);
+
+    int getSkin();
 
 }

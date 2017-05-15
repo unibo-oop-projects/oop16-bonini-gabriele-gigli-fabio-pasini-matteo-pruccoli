@@ -28,7 +28,7 @@ public class Potion extends ItemImpl {
                     level.getPlayer().setHealth(level.getPlayer().getHealth() + 30);
                 }
                 setRemove();
-                SoundImpl.potion.play(false);
+                SoundImpl.POTION.play(false);
             }
         }
     }

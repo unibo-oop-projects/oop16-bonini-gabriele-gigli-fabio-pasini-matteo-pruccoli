@@ -25,7 +25,7 @@ public class Key extends ItemImpl {
         
                 level.getPlayer().setGotKey(true);
                 setRemove();
-                SoundImpl.potion.play(false);
+                SoundImpl.POTION.play(false);
             }
         }
     }

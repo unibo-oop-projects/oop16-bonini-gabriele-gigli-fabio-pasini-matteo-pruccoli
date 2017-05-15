@@ -60,8 +60,7 @@ public class Game extends Canvas implements Runnable {
     private static KeyBoardInputImpl keyboard;
     private MenuImpl menuavvio = new MenuBuilderImpl().menuAvvio(frame);
     private MenuImpl menugioco = new MenuBuilderImpl().menuImpostazioni(frame);
-    BufferStrategy bs;
-    MouseInputImpl mouse;
+    private MouseInputImpl mouse;
 
     private Game() {
 
@@ -118,13 +117,13 @@ public class Game extends Canvas implements Runnable {
 
         requestFocus();
 
-        SoundImpl.background.play(true);
+        SoundImpl.BACKGROUND.play(true);
 
-        // openmenu();
+        //openmenu();
 
         while (running) {
 
-            boolean limitFps = false;
+            boolean limitFps = true;
             long now = System.nanoTime();
             delta += (now - lastTime) / ns;
             lastTime = now;
@@ -240,7 +239,13 @@ public class Game extends Canvas implements Runnable {
     }
 
     public void sveglia() {
-        thread.notify();
+        menugioco.setVisible(false);
+        menuavvio.setVisible(false);
+        panelCanvas.setVisible(true);
+        
+        Game.GAME.notifyAll();
+        GAME.frame.setSize(WIDTH*SCALE,HEIGHT*SCALE);
+        GAME.frame.setLocationRelativeTo(null);
     }
 
     private void openmenu() {
