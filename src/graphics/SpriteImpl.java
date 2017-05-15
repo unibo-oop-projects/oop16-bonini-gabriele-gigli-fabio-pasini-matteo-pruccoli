@@ -31,6 +31,8 @@ public class SpriteImpl implements Sprite {
             new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER3);
     public static final List<AnimatedSprite> ENEMY_ANIMATIONS = AnimatedSprite.createAnimation(2,
             new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) }, new int[] { 5, 5 }, SpriteSheetImpl.ENEMY);
+    public static final List<AnimatedSprite> ENEMY2_ANIMATIONS = AnimatedSprite.createAnimation(2,
+            new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) }, new int[] { 5, 5 }, SpriteSheetImpl.ENEMY2);
     public static final List<AnimatedSprite> SHEEP_ANIMATIONS = AnimatedSprite.createAnimation(1,
             new Dimension[] { new Dimension(1, 3), new Dimension(1, 3) }, new int[] { 5 }, SpriteSheetImpl.ENEMY);
 

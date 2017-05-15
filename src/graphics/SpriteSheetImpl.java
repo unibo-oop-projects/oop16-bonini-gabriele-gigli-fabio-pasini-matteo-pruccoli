@@ -31,6 +31,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     // ENEMY
     public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png", new Dimension(64, 112));
+    public static SpriteSheetImpl ENEMY2 = new SpriteSheetImpl("/spritesheets/enemy2.png", new Dimension(64, 112));
     
 
     // SHEEP

@@ -10,9 +10,9 @@ import util.Vector2Impl;
 public class Potion extends ItemImpl {
 
     public Potion(final Vector2<Integer> position) {
-        super(position,false);
+        super(position, false);
         sprite = SpriteImpl.POTION;
-        hitbox=new Rectangle(position.getX(),position.getY(),8,8);
+        hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
     }
 
     public Potion(final int levelColor, final String name) {
@@ -21,8 +21,12 @@ public class Potion extends ItemImpl {
 
     public void update() {
         if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0,0), false)==level.getPlayer()) {
-                level.getPlayer().setHealth(level.getPlayer().getHealth()+30);
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
+                if (level.getPlayer().getHealth() + 30 >= level.getPlayer().getMaxHealth()) {
+                    level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
+                } else {
+                    level.getPlayer().setHealth(level.getPlayer().getHealth() + 30);
+                }
                 setRemove();
                 SoundImpl.potion.play(false);
             }
