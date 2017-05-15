@@ -37,4 +37,12 @@ public abstract class ItemImpl extends EntityImpl implements Item {
         return solid;
     }
 
+    public int getLevelColor() {
+        return levelColor;
+    }
+
+    public String getName() {
+        return name;
+    }
+
 }

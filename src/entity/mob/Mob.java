@@ -86,6 +86,10 @@ public interface Mob extends Entity {
 
     void setSkin(int skin);
 
+    int getLevelColor();
+    
+    String getName();
+
     int getSkin();
 
 }
