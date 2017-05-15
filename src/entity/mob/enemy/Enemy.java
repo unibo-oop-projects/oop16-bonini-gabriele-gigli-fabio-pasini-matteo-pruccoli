@@ -1,5 +1,6 @@
 package entity.mob.enemy;
 
+import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -9,8 +10,10 @@ import java.util.List;
 
 import entity.mob.MobImpl;
 import game.Game;
+import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
+import graphics.SpriteSheetImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
 import util.Node;
@@ -22,6 +25,7 @@ public class Enemy extends MobImpl {
     private List<Node> path = null;
     private List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
     private int n;
+
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT;
     }
@@ -30,7 +34,10 @@ public class Enemy extends MobImpl {
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
         super.hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        animations = SpriteImpl.ENEMY2_ANIMATIONS;
+        animations[0] = AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
+                new int[] { 5, 5 }, SpriteSheetImpl.ENEMY);
+        animations[1] = AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
+                new int[] { 5, 5 }, SpriteSheetImpl.ENEMY2);
         animation = animations.get(Animation.DOWN.ordinal());
         super.sprite = animation.getSprite();
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
@@ -74,10 +81,12 @@ public class Enemy extends MobImpl {
             }
 
             Vector2<Integer> start = tileCoordinate(position, new Vector2Impl<Integer>(0, 0));
-            Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(), new Vector2Impl<Integer>(0, 0));
+            Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(),
+                    new Vector2Impl<Integer>(0, 0));
             double distance = Vector2Impl.getDistance(position, level.getPlayer().getPosition());
             if (time % 4 == 0) {
-                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && hitTimer <= 0 && !level.getPlayer().isSwimming()) {
+                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && hitTimer <= 0
+                        && !level.getPlayer().isSwimming()) {
                     path = findPath(start, destination);
                 } else {
                     path = null;
@@ -133,7 +142,8 @@ public class Enemy extends MobImpl {
                         movement.setY(movement.getX() + (time & 1));
                     }
                     if (n == 1 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSolid()
-                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSwimmable()) {
+                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1)))
+                                    .isSwimmable()) {
                         animation = animations.get(Animation.UP.ordinal());
                         movement.setY(movement.getX() - (time & 1));
                     }
@@ -143,7 +153,8 @@ public class Enemy extends MobImpl {
                         movement.setX(movement.getX() + (time & 1));
                     }
                     if (n == 3 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSolid()
-                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSwimmable()) {
+                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0)))
+                                    .isSwimmable()) {
                         animation = animations.get(Animation.LEFT.ordinal());
                         movement.setX(movement.getX() - (time & 1));
                     }
@@ -304,7 +315,8 @@ public class Enemy extends MobImpl {
                 int xi = (i % 3) - 1;
                 int yi = (i / 3) - 1;
 
-                Vector2<Integer> vect = new Vector2Impl<>(current.getPosition().getX() + xi, current.getPosition().getY() + yi);
+                Vector2<Integer> vect = new Vector2Impl<>(current.getPosition().getX() + xi,
+                        current.getPosition().getY() + yi);
                 // prendo la tile adiacente
                 Tile at = Game.getLevel().getTile(vect);
 
@@ -330,8 +342,8 @@ public class Enemy extends MobImpl {
 
                 // guardo se la tile obliqua è adiacente a una tile solida, in
                 // tal caso non la considero
-                if ((i == 2 && (solid[0] || solid[1])) || (i == 8 && (solid[1] || solid[2])) || (i == 6 && (solid[2] || solid[3]))
-                        || (i == 0 && (solid[3] || solid[0]))) {
+                if ((i == 2 && (solid[0] || solid[1])) || (i == 8 && (solid[1] || solid[2]))
+                        || (i == 6 && (solid[2] || solid[3])) || (i == 0 && (solid[3] || solid[0]))) {
                     continue;
                 }
 

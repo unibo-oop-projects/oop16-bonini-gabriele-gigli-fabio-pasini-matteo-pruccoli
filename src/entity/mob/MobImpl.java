@@ -37,13 +37,14 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     protected int hitTimer;
     protected int timer;
     private int damagedTimer;
-    public List<AnimatedSprite> animations;
     public AnimatedSprite animation;
+    protected List<AnimatedSprite>[] animations = new List<AnimatedSprite>[3]();
+    protected int skin = 1;
 
     protected enum Direction {
         UP, DOWN, LEFT, RIGHT;
     }
-    
+
     protected Direction dir = Direction.DOWN;
 
     /**
@@ -153,20 +154,22 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         if (light != -1) {
             if (damaged) {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light,
-                        true,  false);
+                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light, true,
+                        false);
             } else {
                 ScreenImpl.getScreen().render(
                         new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light,
-                        false,  false);
+                        false, false);
             }
         } else {
             if (damaged) {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, true,  false);
+                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, true,
+                        false);
             } else {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, false, false);
+                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, false,
+                        false);
             }
         }
     }
@@ -180,19 +183,25 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         double light = level.getLightIntensity(this);
         if (light != -1) {
             if (damaged) {
-                ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, true, false);
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
+                                position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, true,
+                                false);
             } else {
-                ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, false, false);
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
+                                position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, false,
+                                false);
             }
         } else {
             if (damaged) {
                 ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
                         position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, true, false);
             } else {
-                ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, false, false);
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
+                                position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, false,
+                                false);
             }
         }
     }
