@@ -173,13 +173,15 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     public static final Sprite GOLDCHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
-    public static final Sprite LITTLECHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(6, 5),
+    public static final Sprite AMMOCHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(6, 5),
             SpriteSheetImpl.TILESET);
-    public static final Sprite CHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(7, 5),
+    public static final Sprite BIGAMMOCHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(7, 5),
             SpriteSheetImpl.TILESET);
     public static final Sprite KEY = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 2),
             SpriteSheetImpl.TILESET);
 
+    public static final Sprite AMMO = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 10),
+            SpriteSheetImpl.TILESET);
     public static final AnimatedSprite HEART = new AnimatedSprite(new Dimension(16, 10), 2, 15,
             SpriteSheetImpl.HEARTBIT);
     public static final Sprite POTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 1),

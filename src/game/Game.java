@@ -1,7 +1,9 @@
 package game;
 
 import java.awt.Canvas;
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
@@ -200,7 +202,9 @@ public class Game extends Canvas implements Runnable {
         Graphics g = bs.getDrawGraphics();
 
         g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
-
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Verdana",0, 30));
+        g.drawString("Ammo:" + player.getAmmo()[0] + ", " + player.getAmmo()[1] , 20, 480);
         // rilascio le grafiche vecchie
         g.dispose();
 

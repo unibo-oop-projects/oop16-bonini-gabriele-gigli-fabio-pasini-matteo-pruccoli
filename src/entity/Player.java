@@ -29,8 +29,7 @@ public class Player extends MobImpl {
     private boolean gotKey = false;
     private boolean injured = false; //HA 1 CUORE
     private boolean blooded = false; //HA 2 CUORI
-    private int numProjectiles = 0;
-    private int numSuperProj = 0;
+    private int[] ammo = new int[2];
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
@@ -59,7 +58,7 @@ public class Player extends MobImpl {
         renderXOffset = (int) sprite.getDimension().getWidth() / 4;
         maxHealth = health;
         setDamage(20);
-
+        setAmmo(40, 15);
     }
 
     /**
@@ -245,14 +244,16 @@ public class Player extends MobImpl {
             double dy = MouseInputImpl.getY() - level.getPlayerOffset().getY();
             double dir = Math.atan2(dy, dx);
             // SE PREMO MOUSE SX NORMALPROJECTILE
-            if (MouseInputImpl.getButton() == 1) {
+            if (MouseInputImpl.getButton() == 1 && ammo[0]>0) {
                 SoundImpl.shot.play(false);
                 shoot(new NormalProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()), dir));
+                ammo[0]--;
                 fireRate = NormalProjectile.FIRE_RATE;
             }
             // SE PREMO MOUSE DX SUPERPROJECTILE
-            if (MouseInputImpl.getButton() == 3) {
+            if (MouseInputImpl.getButton() == 3 && ammo[1]>0) {
                 SoundImpl.Kamehameha.play(false);
+                ammo[1]--;
                 if (skin == 2) {
                     shoot(new RedSuperProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()),
                             dir));
@@ -324,8 +325,18 @@ public class Player extends MobImpl {
         return injured;
     }
 
+    public int[] getAmmo() {
+        return ammo;
+    }
+
+    public void setAmmo(int norm, int sup) {
+        this.ammo[0]= norm;
+        this.ammo[1]= sup;
+    }
+
     public void setInjured(boolean injured) {
         this.injured = injured;
     }
+
 
 }
