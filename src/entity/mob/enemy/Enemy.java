@@ -30,7 +30,7 @@ public class Enemy extends MobImpl {
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
         super.hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        animations = SpriteImpl.ENEMY_ANIMATIONS;
+        animations = SpriteImpl.ENEMY2_ANIMATIONS;
         animation = animations.get(Animation.DOWN.ordinal());
         super.sprite = animation.getSprite();
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
