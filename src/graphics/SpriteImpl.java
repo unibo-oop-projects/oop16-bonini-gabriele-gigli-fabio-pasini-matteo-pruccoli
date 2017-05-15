@@ -58,16 +58,9 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     public static final Sprite SAND4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(3, 2),
             SpriteSheetImpl.TILESET);
-    public static final Sprite SAND1_STEP = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 9),
+    public static final Sprite SAND_STEP = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 9),
             SpriteSheetImpl.TILESET);
-    public static final Sprite SAND2_STEP = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite SAND3_STEP = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(2, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite SAND4_STEP = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(3, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite[] SAND_SPRITES = new Sprite[] { SAND1, SAND2, SAND3, SAND4, SAND1_STEP, SAND2_STEP,
-            SAND3_STEP, SAND4_STEP };
+    public static final Sprite[] SAND_SPRITES = new Sprite[] { SAND1, SAND2, SAND3, SAND4, SAND_STEP };
     public static final Sprite[] SAND_WATER_SPRITES = SpriteSheetImpl.SAND_WATER.getSprites();
     public static final Sprite[][] SAND_TRANSITION_SPRITES = new Sprite[][] { SAND_WATER_SPRITES };
     public static final Sprite PATH1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 7),
@@ -188,11 +181,10 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     public static final Sprite BIGPOTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
-    //BLOODANIMATION
+    // BLOODANIMATION
     public static final AnimatedSprite BLOOD = new AnimatedSprite(new Dimension(300, 168), 2, 15,
             SpriteSheetImpl.BLOOD);
-    
-    
+
     // WATER ANIMATION
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(dim8, 4, 50, SpriteSheetImpl.WATER);
 

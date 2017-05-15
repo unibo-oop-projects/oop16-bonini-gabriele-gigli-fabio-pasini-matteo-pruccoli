@@ -48,6 +48,31 @@ public interface Tile {
     boolean isSwimmable();
 
     /**
+     * Setta lo stato di nuotabilità della tile.
+     * 
+     * @param swimmable
+     *            stato di nuotabilità della tile.
+     */
+    void setSwimmable(boolean swimmable);
+
+    /**
+     * Setta lo stato di solidità della tile.
+     * 
+     * @param solid
+     *            stato di solidità della tile.
+     */
+    void setSolid(boolean solid);
+
+    /**
+     * Setta lo stato di emissivitàtà della tile.
+     * 
+     * @param emitter
+     *            stato di emissività della tile.
+     */
+
+    void setEmitter(boolean emitter);
+
+    /**
      * Ritorna la sprite associata alla tile.
      * 
      * @return sprite che viene visualizzata quando la tile viene renderizzata.
