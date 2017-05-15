@@ -28,8 +28,8 @@ public class Player extends MobImpl {
     private int fireRate = 0;
     private int maxHealth;
     private boolean gotKey = false;
-    private boolean injured = false; //HA 1 CUORE
-    private boolean blooded = false; //HA 2 CUORI
+    private boolean injured = false; // HA 1 CUORE
+    private boolean blooded = false; // HA 2 CUORI
     private int[] ammo = new int[2];
     private int exp = 0;
     private int nextLevel;
@@ -51,16 +51,16 @@ public class Player extends MobImpl {
         super(position, true);
         this.input = input;
         nextLevel = 100;
-        animations[0] = AnimatedSprite.createAnimation(4,
+        animations.add(AnimatedSprite.createAnimation(4,
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER);
-        animations[1] = AnimatedSprite.createAnimation(4,
+                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER));
+        animations.add(AnimatedSprite.createAnimation(4,
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER2);
-        animations[2] = AnimatedSprite.createAnimation(4,
+                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER2));
+        animations.add(AnimatedSprite.createAnimation(4,
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER3);
-        animation = animations[skin].get(Animation.DOWN.ordinal());
+                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER3));
+        animation = animations.get(skin).get(Animation.DOWN.ordinal());
         hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
         sprite = animation.getSprite();
         renderXOffset = (int) sprite.getDimension().getWidth() / 4;
@@ -92,9 +92,9 @@ public class Player extends MobImpl {
         if (skin == 1) {
             if (!blooded && this.getHealth() <= 29) { // 2 CUORI
                 blooded = true;
-                this.setSkin(3);
+                this.setSkin(2);
             } else if (blooded && this.getHealth() > 29) {
-                this.setSkin(1);
+                this.setSkin(0);
             }
         }
 
@@ -120,16 +120,16 @@ public class Player extends MobImpl {
                 .isSwimmable()) {
             swimming = true;
             if (dir == Direction.UP) {
-                animation = animations[skin].get(Animation.SWIMMING_UP.ordinal());
+                animation = animations.get(skin).get(Animation.SWIMMING_UP.ordinal());
             }
             if (dir == Direction.DOWN) {
-                animation = animations[skin].get(Animation.SWIMMING_DOWN.ordinal());
+                animation = animations.get(skin).get(Animation.SWIMMING_DOWN.ordinal());
             }
             if (dir == Direction.LEFT) {
-                animation = animations[skin].get(Animation.SWIMMING_LEFT.ordinal());
+                animation = animations.get(skin).get(Animation.SWIMMING_LEFT.ordinal());
             }
             if (dir == Direction.RIGHT) {
-                animation = animations[skin].get(Animation.SWIMMING_RIGHT.ordinal());
+                animation = animations.get(skin).get(Animation.SWIMMING_RIGHT.ordinal());
             }
         } else {
             swimming = false;
@@ -139,19 +139,19 @@ public class Player extends MobImpl {
 
             if (input.isPressedSpace() && timer <= 0 && !swimming) {
                 attacking = true;
-                timer = 60;
+                timer = 30;
                 SoundImpl.punch.play(false);
                 if (dir == Direction.UP && !walking) {
-                    animation = animations[skin].get(Animation.ATTACK_UP.ordinal());
+                    animation = animations.get(skin).get(Animation.ATTACK_UP.ordinal());
                 }
                 if (dir == Direction.DOWN && !walking) {
-                    animation = animations[skin].get(Animation.ATTACK_DOWN.ordinal());
+                    animation = animations.get(skin).get(Animation.ATTACK_DOWN.ordinal());
                 }
                 if (dir == Direction.LEFT && !walking) {
-                    animation = animations[skin].get(Animation.ATTACK_LEFT.ordinal());
+                    animation = animations.get(skin).get(Animation.ATTACK_LEFT.ordinal());
                 }
                 if (dir == Direction.RIGHT && !walking) {
-                    animation = animations[skin].get(Animation.ATTACK_RIGHT.ordinal());
+                    animation = animations.get(skin).get(Animation.ATTACK_RIGHT.ordinal());
                 }
                 attack();
             }
@@ -162,16 +162,16 @@ public class Player extends MobImpl {
                     animation.resetCount();
                     attacking = false;
                     if (dir == Direction.UP) {
-                        animation = animations[skin].get(Animation.UP.ordinal());
+                        animation = animations.get(skin).get(Animation.UP.ordinal());
                     }
                     if (dir == Direction.DOWN) {
-                        animation = animations[skin].get(Animation.DOWN.ordinal());
+                        animation = animations.get(skin).get(Animation.DOWN.ordinal());
                     }
                     if (dir == Direction.LEFT) {
-                        animation = animations[skin].get(Animation.LEFT.ordinal());
+                        animation = animations.get(skin).get(Animation.LEFT.ordinal());
                     }
                     if (dir == Direction.RIGHT) {
-                        animation = animations[skin].get(Animation.RIGHT.ordinal());
+                        animation = animations.get(skin).get(Animation.RIGHT.ordinal());
                     }
                 }
             } else {
@@ -183,41 +183,41 @@ public class Player extends MobImpl {
             }
 
             if (input.isPressedUp()) {
-                animation = animations[skin].get(Animation.UP.ordinal());
+                animation = animations.get(skin).get(Animation.UP.ordinal());
                 if (swimming) {
-                    animation = animations[skin].get(Animation.SWIMMING_UP.ordinal());
+                    animation = animations.get(skin).get(Animation.SWIMMING_UP.ordinal());
                 }
                 if (attacking) {
-                    animation = animations[skin].get(Animation.ATTACK_MOVING_UP.ordinal());
+                    animation = animations.get(skin).get(Animation.ATTACK_MOVING_UP.ordinal());
                 }
                 movement.setY(movement.getY() - 1);
             } else if (input.isPressedDown()) {
-                animation = animations[skin].get(Animation.DOWN.ordinal());
+                animation = animations.get(skin).get(Animation.DOWN.ordinal());
                 if (swimming) {
-                    animation = animations[skin].get(Animation.SWIMMING_DOWN.ordinal());
+                    animation = animations.get(skin).get(Animation.SWIMMING_DOWN.ordinal());
                 }
                 if (attacking) {
-                    animation = animations[skin].get(Animation.ATTACK_MOVING_DOWN.ordinal());
+                    animation = animations.get(skin).get(Animation.ATTACK_MOVING_DOWN.ordinal());
                 }
                 movement.setY(movement.getY() + 1);
             }
             if (input.isPressedLeft()) {
-                animation = animations[skin].get(Animation.LEFT.ordinal());
+                animation = animations.get(skin).get(Animation.LEFT.ordinal());
                 if (swimming) {
-                    animation = animations[skin].get(Animation.SWIMMING_LEFT.ordinal());
+                    animation = animations.get(skin).get(Animation.SWIMMING_LEFT.ordinal());
                 }
                 if (attacking) {
-                    animation = animations[skin].get(Animation.ATTACK_MOVING_LEFT.ordinal());
+                    animation = animations.get(skin).get(Animation.ATTACK_MOVING_LEFT.ordinal());
                 }
                 movement.setX(movement.getX() - 1);
 
             } else if (input.isPressedRight()) {
-                animation = animations[skin].get(Animation.RIGHT.ordinal());
+                animation = animations.get(skin).get(Animation.RIGHT.ordinal());
                 if (swimming) {
-                    animation = animations[skin].get(Animation.SWIMMING_RIGHT.ordinal());
+                    animation = animations.get(skin).get(Animation.SWIMMING_RIGHT.ordinal());
                 }
                 if (attacking) {
-                    animation = animations[skin].get(Animation.ATTACK_MOVING_RIGHT.ordinal());
+                    animation = animations.get(skin).get(Animation.ATTACK_MOVING_RIGHT.ordinal());
                 }
                 movement.setX(movement.getX() + 1);
             }
@@ -256,15 +256,16 @@ public class Player extends MobImpl {
             double dy = MouseInputImpl.getY() - level.getPlayerOffset().getY();
             double dir = Math.atan2(dy, dx);
             // SE PREMO MOUSE SX NORMALPROJECTILE
-            if (MouseInputImpl.getButton() == 1 && ammo[0]>0) {
+            if (MouseInputImpl.getButton() == 1 && ammo[0] > 0) {
                 SoundImpl.shot.play(false);
 
-                shoot(new NormalProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()), dir));
+                shoot(new NormalProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()),
+                        dir));
                 ammo[0]--;
                 fireRate = NormalProjectile.FIRE_RATE;
             }
             // SE PREMO MOUSE DX SUPERPROJECTILE
-            if (MouseInputImpl.getButton() == 3 && ammo[1]>0) {
+            if (MouseInputImpl.getButton() == 3 && ammo[1] > 0) {
                 SoundImpl.Kamehameha.play(false);
                 ammo[1]--;
                 if (skin == 2) {
@@ -295,10 +296,6 @@ public class Player extends MobImpl {
 
     public KeyBoardInput getInput() {
         return input;
-    }
-
-    public void setSkin(int skin) {
-        this.skin = skin;
     }
 
     public void setExp(int expnem) {
@@ -340,13 +337,12 @@ public class Player extends MobImpl {
     }
 
     public void setAmmo(int norm, int sup) {
-        this.ammo[0]= norm;
-        this.ammo[1]= sup;
+        this.ammo[0] = norm;
+        this.ammo[1] = sup;
     }
 
     public void setInjured(boolean injured) {
         this.injured = injured;
     }
-
 
 }

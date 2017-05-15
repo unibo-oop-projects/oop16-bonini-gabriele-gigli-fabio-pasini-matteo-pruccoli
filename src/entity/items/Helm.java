@@ -22,8 +22,7 @@ public class Helm extends ItemImpl {
     public void update() {
         if (level.getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
-                level.getPlayer().setAnimations(SpriteImpl.PLAYER2_ANIMATIONS);
-                level.getPlayer().setSkin(2);
+                level.getPlayer().setSkin(1);
                 level.getPlayer().setDamage(level.getPlayer().getDamage() + 20);
                 level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
                 setRemove();

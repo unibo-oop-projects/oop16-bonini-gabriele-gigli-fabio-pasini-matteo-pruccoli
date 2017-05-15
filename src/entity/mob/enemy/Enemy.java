@@ -12,7 +12,6 @@ import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
-import graphics.SpriteImpl;
 import graphics.SpriteSheetImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -34,11 +33,11 @@ public class Enemy extends MobImpl {
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
         super.hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        animations[0] = AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
-                new int[] { 5, 5 }, SpriteSheetImpl.ENEMY);
-        animations[1] = AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
-                new int[] { 5, 5 }, SpriteSheetImpl.ENEMY2);
-        animation = animations.get(Animation.DOWN.ordinal());
+        animations.add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
+                new int[] { 5, 5 }, SpriteSheetImpl.ENEMY));
+        animations.add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
+                new int[] { 5, 5 }, SpriteSheetImpl.ENEMY2));
+        animation = animations.get(skin).get(Animation.DOWN.ordinal());
         super.sprite = animation.getSprite();
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
         super.renderXOffset = (int) sprite.getDimension().getWidth() / 4;
@@ -64,16 +63,16 @@ public class Enemy extends MobImpl {
                     animation.resetCount();
                     attacking = false;
                     if (dir == Direction.UP) {
-                        animation = animations.get(Animation.ATTACK_UP.ordinal());
+                        animation = animations.get(skin).get(Animation.UP.ordinal());
                     }
                     if (dir == Direction.DOWN) {
-                        animation = animations.get(Animation.ATTACK_DOWN.ordinal());
+                        animation = animations.get(skin).get(Animation.DOWN.ordinal());
                     }
                     if (dir == Direction.LEFT) {
-                        animation = animations.get(Animation.ATTACK_LEFT.ordinal());
+                        animation = animations.get(skin).get(Animation.LEFT.ordinal());
                     }
                     if (dir == Direction.RIGHT) {
-                        animation = animations.get(Animation.ATTACK_RIGHT.ordinal());
+                        animation = animations.get(skin).get(Animation.RIGHT.ordinal());
                     }
                 }
             } else {
@@ -99,32 +98,32 @@ public class Enemy extends MobImpl {
                 // controllo traite la posizione in pixel la locazione del mob
                 // rispetto al player, in questo caso guardo se sono sopra
                 if (position.getY() < step.getPosition().getY() * TileImpl.TILE_SIZE) {
-                    animation = animations.get(Animation.DOWN.ordinal());
+                    animation = animations.get(skin).get(Animation.DOWN.ordinal());
                     if (attacking) {
                         // attacca verso il baso, ATTACK_MOVING_DOWN
-                        animation = animations.get(Animation.ATTACK_DOWN.ordinal());
+                        animation = animations.get(skin).get(Animation.ATTACK_DOWN.ordinal());
                     }
                     // rallento l'enemy
                     movement.setY(movement.getX() + (time % 2));
                 }
                 if (position.getY() > step.getPosition().getY() * TileImpl.TILE_SIZE) {
-                    animation = animations.get(Animation.UP.ordinal());
+                    animation = animations.get(skin).get(Animation.UP.ordinal());
                     if (attacking) {
-                        animation = animations.get(Animation.ATTACK_UP.ordinal());
+                        animation = animations.get(skin).get(Animation.ATTACK_UP.ordinal());
                     }
                     movement.setY(movement.getY() - (time % 2));
                 }
                 if (position.getX() < step.getPosition().getX() * TileImpl.TILE_SIZE) {
-                    animation = animations.get(Animation.RIGHT.ordinal());
+                    animation = animations.get(skin).get(Animation.RIGHT.ordinal());
                     if (attacking) {
-                        animation = animations.get(Animation.ATTACK_RIGHT.ordinal());
+                        animation = animations.get(skin).get(Animation.ATTACK_RIGHT.ordinal());
                     }
                     movement.setX(movement.getX() + (time % 2));
                 }
                 if (position.getX() > step.getPosition().getX() * TileImpl.TILE_SIZE) {
-                    animation = animations.get(Animation.LEFT.ordinal());
+                    animation = animations.get(skin).get(Animation.LEFT.ordinal());
                     if (attacking) {
-                        animation = animations.get(Animation.ATTACK_LEFT.ordinal());
+                        animation = animations.get(skin).get(Animation.ATTACK_LEFT.ordinal());
                     }
                     movement.setX(movement.getX() - (time % 2));
                 }
@@ -138,24 +137,24 @@ public class Enemy extends MobImpl {
                 if (n <= 3) {
                     if (n == 0 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSwimmable()) {
-                        animation = animations.get(Animation.DOWN.ordinal());
+                        animation = animations.get(skin).get(Animation.DOWN.ordinal());
                         movement.setY(movement.getX() + (time & 1));
                     }
                     if (n == 1 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1)))
                                     .isSwimmable()) {
-                        animation = animations.get(Animation.UP.ordinal());
+                        animation = animations.get(skin).get(Animation.UP.ordinal());
                         movement.setY(movement.getX() - (time & 1));
                     }
                     if (n == 2 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSwimmable()) {
-                        animation = animations.get(Animation.RIGHT.ordinal());
+                        animation = animations.get(skin).get(Animation.RIGHT.ordinal());
                         movement.setX(movement.getX() + (time & 1));
                     }
                     if (n == 3 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0)))
                                     .isSwimmable()) {
-                        animation = animations.get(Animation.LEFT.ordinal());
+                        animation = animations.get(skin).get(Animation.LEFT.ordinal());
                         movement.setX(movement.getX() - (time & 1));
                     }
                 }
@@ -165,17 +164,17 @@ public class Enemy extends MobImpl {
                     timer = 30;
                     if (dir == Direction.UP && attacking && !walking) {
                         // ATTACCA VERSO ALTO ATTACK_UP
-                        animation = animations.get(Animation.ATTACK_UP.ordinal()); // AGGIUNTE
-                                                                                   // ATTACK_wd
+                        animation = animations.get(skin).get(Animation.ATTACK_UP.ordinal()); // AGGIUNTE
+                        // ATTACK_wd
                     }
                     if (dir == Direction.DOWN && attacking && !walking) {
-                        animation = animations.get(Animation.ATTACK_DOWN.ordinal());
+                        animation = animations.get(skin).get(Animation.ATTACK_DOWN.ordinal());
                     }
                     if (dir == Direction.LEFT && attacking && !walking) {
-                        animation = animations.get(Animation.ATTACK_LEFT.ordinal());
+                        animation = animations.get(skin).get(Animation.ATTACK_LEFT.ordinal());
                     }
                     if (dir == Direction.RIGHT && attacking && !walking) {
-                        animation = animations.get(Animation.ATTACK_RIGHT.ordinal());
+                        animation = animations.get(skin).get(Animation.ATTACK_RIGHT.ordinal());
                     }
                     int diff;
                     if (hitTimer <= 0) {

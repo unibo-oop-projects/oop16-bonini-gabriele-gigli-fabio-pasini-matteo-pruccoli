@@ -1,17 +1,18 @@
 package entity.mob;
 
+import java.awt.Dimension;
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 import entity.EntityImpl;
-import entity.Player;
 import entity.items.Item;
 import entity.projectile.Projectile;
 import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
-import java.awt.Dimension;
-import java.awt.Rectangle;
-import java.util.List;
-import java.util.Random;
 import level.tile.SandTile;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -37,8 +38,8 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     protected int hitTimer;
     protected int timer;
     private int damagedTimer;
-    public AnimatedSprite animation;
-    protected List<AnimatedSprite>[] animations = new List<AnimatedSprite>[3]();
+    protected AnimatedSprite animation;
+    protected List<List<AnimatedSprite>> animations = new ArrayList<List<AnimatedSprite>>();
     protected int skin = 1;
 
     protected enum Direction {
@@ -330,6 +331,10 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     public void setDamage(final int danno) {
         damage = danno;
+    }
+    
+    public void setSkin(final int skin) {
+        this.skin = skin;
     }
 
 }
