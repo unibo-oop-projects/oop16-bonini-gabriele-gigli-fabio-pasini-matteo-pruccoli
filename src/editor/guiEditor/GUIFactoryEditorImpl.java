@@ -4,6 +4,7 @@ import java.awt.Component;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.util.Arrays;
+import java.util.List;
 import java.util.function.Consumer;
 import javax.swing.JComboBox;
 import javax.swing.JMenu;
@@ -24,9 +25,9 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
     }
 
     @Override
-    public JComboBox<String> createComboBox(String... value) {
+    public JComboBox<String> createComboBox(List<String> value) {
         JComboBox<String> combo = new JComboBox<>();
-        Arrays.asList(value).forEach(new Consumer<String>() {
+        value.forEach(new Consumer<String>() {
             @Override
             public void accept(String t) {
                 combo.addItem(t);

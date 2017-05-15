@@ -1,6 +1,7 @@
 package editor.guiEditor;
 
 import java.awt.Component;
+import java.util.List;
 
 import javax.swing.JComboBox;
 import javax.swing.JMenu;
@@ -13,7 +14,7 @@ public interface GUIFactoryEditor {
 
     JSlider createJSlider(int minValue, int maxValue, int defaultValue);
 
-    JComboBox<String> createComboBox(String... value);
+    JComboBox<String> createComboBox(List<String> value);
 
     JPanel createPanel(int rows, int colum, Component... components);
 

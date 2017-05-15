@@ -5,9 +5,11 @@ import java.awt.event.WindowEvent;
 
 import javax.swing.JOptionPane;
 
+import editor.EditorImpl;
 import editor.GUIEditor;
 
 public class WindowsListenerFrame extends WindowAdapter {
+    
     @Override
     public void windowClosing(WindowEvent e) {
         if (/* getLevel() != null */ true) {
