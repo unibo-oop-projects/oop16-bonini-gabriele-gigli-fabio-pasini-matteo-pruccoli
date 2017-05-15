@@ -102,51 +102,23 @@ public abstract class TileImpl implements Tile {
         }
     }
 
-    /**
-     * Funzione eseguita 60 volte al secondo, gestisce la ligica delle tile.
-     */
-
+    @Override
     public abstract void update();
 
-    /**
-     * Renderizza le tile in una certa posizione e con una certa luminosità.
-     * 
-     * @param position
-     *            Posizione in cui renderizzare la tile.
-     * @param level
-     *            Livello di apparteneza della tile.
-     * @param luminosity
-     *            Moltiplicatore di luminosità.
-     */
-
+    @Override
     public abstract void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity);
 
-    /**
-     * Ritorna lo stato di solidità della tile.
-     * 
-     * @return True se la tile è solida, false altrimenti.
-     */
-
+    @Override
     public boolean isSolid() {
         return solid;
     }
 
-    /**
-     * Ritorna lo stato di emissione della tile.
-     * 
-     * @return True se la tile emmette luce, false altrimenti.
-     */
-
+    @Override
     public boolean isEmitter() {
         return emitter;
     }
 
-    /**
-     * Ritorna lo stato di nuotabilità della tile.
-     * 
-     * @return True se la tile è nuotabile, false altrimenti.
-     */
-
+    @Override
     public boolean isSwimmable() {
         return swimmable;
     }
@@ -161,44 +133,22 @@ public abstract class TileImpl implements Tile {
         return tiles;
     }
 
-    /**
-     * Ritorna la sprite associata alla tile.
-     * 
-     * @return sprite che viene visualizzata quando la tile viene renderizzata.
-     */
-
+    @Override
     public Sprite getSprite() {
         return sprite;
     }
 
-    /**
-     * Ritorna il nome associato alla tile.
-     * 
-     * @return Denominazione della tile.
-     */
-
+    @Override
     public String getName() {
         return name;
     }
 
-    /**
-     * Setta la sprite della tile.
-     * 
-     * @param sprite
-     *            Sprite da associare alla tile.
-     */
-
+    @Override
     public void setSprite(final Sprite sprite) {
         this.sprite = sprite;
     }
 
-    /**
-     * Ritorna il colore che deve essere usato nel file di creazione del livello
-     * per associare una posizione ad una tile.
-     * 
-     * @return Colore associato alla tile.
-     */
-
+    @Override
     public int getLevelColor() {
         return levelColor;
     }

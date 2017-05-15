@@ -34,68 +34,34 @@ public class Vector2Impl<X extends Number> implements Vector2<X> {
         set(x, y);
     }
 
-    /**
-     * Setta il campo x e y del vettore.
-     * 
-     * @param x
-     *            Coordinata x del vettore.
-     * @param y
-     *            Coordinata y del vettore.
-     */
+    @Override
     public void set(final X x, final X y) {
         this.x = x;
         this.y = y;
     }
 
-    /**
-     * Setta il campo x e y del vettore a partire da un altro vettore.
-     * 
-     * @param v
-     *            Vettore di cui fare la copia.
-     */
+    @Override
     public void set(final Vector2<X> v) {
         this.x = v.getX();
         this.y = v.getY();
     }
 
-    /**
-     * Ritorna il campo x del vettore.
-     * 
-     * @return Coordinata x del vettore.
-     */
-
+    @Override
     public X getX() {
         return x;
     }
 
-    /**
-     * Ritorna il campo y del vettore.
-     * 
-     * @return Coordinata y del vettore.
-     */
-
+    @Override
     public X getY() {
         return y;
     }
 
-    /**
-     * Setta il campo x del vettore.
-     * 
-     * @param x
-     *            Coordinata x.
-     */
-
+    @Override
     public void setX(final X x) {
         this.x = x;
     }
 
-    /**
-     * Setta il campo y del vettore.
-     * 
-     * @param y
-     *            Coordinata y.
-     */
-
+    @Override
     public void setY(final X y) {
         this.y = y;
     }
