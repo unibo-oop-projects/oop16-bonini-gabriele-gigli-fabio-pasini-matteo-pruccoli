@@ -23,6 +23,12 @@ public class TerrainTile extends BasicTile {
             new Vector2Impl<Integer>(1, -1), new Vector2Impl<Integer>(-1, -1), new Vector2Impl<Integer>(1, 1),
             new Vector2Impl<Integer>(-1, 1));
 
+    /** Lista contenete le sprite che la tile può renderizzare. */
+    protected enum SpriteTypes {
+        /** Sprite che la tile può renderizzare. */
+        TYPE1, TYPE2, TYPE3, TYPE4, STEP_TYPE;
+    }
+
     /**
      * Crea una TerrainTile a partire da un nome , una sprite ed un colore
      * associato alla tile.
@@ -68,29 +74,29 @@ public class TerrainTile extends BasicTile {
         } else {
             if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
                 if (this instanceof SandTile && level.getSandSteps().contains(position)) {
-                    setSprite(sprites[4]);
+                    setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
-                    setSprite(sprites[0]);
+                    setSprite(sprites[SpriteTypes.TYPE1.ordinal()]);
                 }
             } else if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
                 if (this instanceof SandTile && level.getSandSteps().contains(position)) {
-                    setSprite(sprites[5]);
+                    setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
-                    setSprite(sprites[1]);
+                    setSprite(sprites[SpriteTypes.TYPE2.ordinal()]);
                 }
 
             } else if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
                 if (this instanceof SandTile && level.getSandSteps().contains(position)) {
-                    setSprite(sprites[6]);
+                    setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
-                    setSprite(sprites[2]);
+                    setSprite(sprites[SpriteTypes.TYPE3.ordinal()]);
                 }
 
             } else if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
                 if (this instanceof SandTile && level.getSandSteps().contains(position)) {
-                    setSprite(sprites[7]);
+                    setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
-                    setSprite(sprites[3]);
+                    setSprite(sprites[SpriteTypes.TYPE4.ordinal()]);
                 }
             }
         }
