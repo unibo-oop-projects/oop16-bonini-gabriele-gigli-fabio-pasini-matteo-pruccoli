@@ -10,17 +10,19 @@ public class ModelImpl implements Model {
     private Menu myMenu;
     private static final int GO_UP = -1;
     private static final int GO_DOWN = 1;
-
+    private boolean showCommand = false;
+    private boolean showStats = false;
+    private boolean showMain = true;
     public ModelImpl(final Menu menu) {
         myMenu = menu;
     }
 
     public void changeSelected(final boolean up) {
         String newString;
-        String oldString = myMenu.getLabel(index).getText().substring(Option.SELEZIONATO.toString().length());
+        String oldString = myMenu.getLabel(index).getText().substring(Option.SELECTED.toString().length());
 
-        if ((index < myMenu.getOptionSize() - 1 && !up) || index > 0 && up) {
-            newString = Option.SELEZIONATO.toString() + myMenu.getLabel(index + (up ? GO_UP : GO_DOWN)).getText();
+        if (((index < myMenu.getOptionSize() - 1 && !up) || index > 0 && up) && (!showCommand && !showStats)) {
+            newString = Option.SELECTED.toString() + myMenu.getLabel(index + (up ? GO_UP : GO_DOWN)).getText();
             myMenu.getLabel(index).setText(oldString);
             myMenu.getLabel(index + (up ? GO_UP : GO_DOWN)).setText(newString);
             if (up) {
@@ -33,37 +35,31 @@ public class ModelImpl implements Model {
     }
 
     public void escMenu() {
-        System.exit(0);
+        if (showCommand) {     
+            myMenu.showCommand(!showCommand);
+            showCommand = !showCommand;
+            showMain = false;
+        }
+        if (showStats) {
+            myMenu.showStats(!showStats);
+            showStats = !showStats;
+            showMain = false;
+        }
+        if (showMain) {
+            Game.GAME.sveglia();
+        }
     }
 
     public void enter() {
         switch (this.myMenu.getOption(index)) {
-        case DIFFICOLTA:
+        case DIFF:
             System.out.println("difficoltà");
             break;
-        case AVVIO:
-            System.out.println("avvio");
-           
-        	synchronized (Game.GAME) {
-                    try {
-
-                        Game.GAME.sveglia();
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-
-                }
-           
-            break;
-        case COMANDO:
-            System.out.println("comando");
-            break;
-        case RIPRISTINA:
-            System.out.println("ripristina");
-            
-    	synchronized (Game.GAME) {
+        case START:
+            System.out.println("sveglia");
+            synchronized (Game.GAME.getThread()) {
                 try {
-
+                    
                     Game.GAME.sveglia();
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -71,15 +67,18 @@ public class ModelImpl implements Model {
 
             }
             break;
-        case SELEZIONATO:
-            System.out.println("selezionato");
+        case COMMAND:
+            showCommand = !showCommand;
+            myMenu.showCommand(showCommand);
             break;
-        case STATISTICHE:
-            System.out.println("statistiche");
+        case STATS:
+            showStats = !showStats;
+            myMenu.showStats(showStats);
             break;
         default:
             break;
 
         }
     }
+
 }

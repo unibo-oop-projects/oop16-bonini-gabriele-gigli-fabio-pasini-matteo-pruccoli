@@ -48,7 +48,6 @@ public class Game extends Canvas implements Runnable {
 
     private JFrame frame = new JFrame();
     public JPanel panelMain = new JPanel();
-    private JPanel panelMenu = new JPanel();
     private JPanel panelCanvas = new JPanel();
 
     // immagine finale da mostrare
@@ -58,8 +57,8 @@ public class Game extends Canvas implements Runnable {
     private static Player player;
     private static Vector2Impl<Integer> playerPos;
     private static KeyBoardInputImpl keyboard;
-    private MenuImpl menuavvio = new MenuBuilderImpl().menuAvvio(frame);
-    private MenuImpl menugioco = new MenuBuilderImpl().menuImpostazioni(frame);
+    private MenuImpl menuavvio = new MenuBuilderImpl().startMenu();
+    private MenuImpl menugioco = new MenuBuilderImpl().stettingsMenu();
     private MouseInputImpl mouse;
 
     private Game() {
@@ -77,16 +76,14 @@ public class Game extends Canvas implements Runnable {
         addMouseMotionListener(mouse);
         menuavvio.enableCommand(true);
         panelCanvas.add(this);
-        panelMenu.add(menuavvio);
-        panelMenu.add(menugioco);
 
         panelMain.add(panelCanvas);
         panelMain.add(menuavvio);
         panelMain.add(menugioco);
 
         menugioco.setVisible(false);
-        menuavvio.setVisible(false);
-        panelCanvas.setVisible(true);
+        menuavvio.setVisible(true);
+        panelCanvas.setVisible(false);
         frame.getContentPane().add(panelMain);
         frame.pack();
     }
@@ -119,7 +116,7 @@ public class Game extends Canvas implements Runnable {
 
         SoundImpl.BACKGROUND.play(true);
 
-        //openmenu();
+        openmenu();
 
         while (running) {
 
@@ -242,10 +239,15 @@ public class Game extends Canvas implements Runnable {
         menugioco.setVisible(false);
         menuavvio.setVisible(false);
         panelCanvas.setVisible(true);
-        
-        Game.GAME.notifyAll();
+        synchronized (thread) {
+            try {
+                thread.notifyAll();
+            } catch (Exception e) {
+                
+            }
         GAME.frame.setSize(WIDTH*SCALE,HEIGHT*SCALE);
         GAME.frame.setLocationRelativeTo(null);
+        }
     }
 
     private void openmenu() {
@@ -264,5 +266,9 @@ public class Game extends Canvas implements Runnable {
 
     public static Game getGame() {
         return GAME;
+    }
+    
+    public Thread getThread() {
+        return this.thread;
     }
 }

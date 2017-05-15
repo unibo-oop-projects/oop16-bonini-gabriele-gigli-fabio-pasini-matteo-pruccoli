@@ -1,7 +1,5 @@
 package menu.menu;
 
-import javax.swing.JFrame;
-
 /**
  * Implementazione interfaccia MenuBuilder.
  *
@@ -9,15 +7,15 @@ import javax.swing.JFrame;
 public class MenuBuilderImpl implements MenuBuilder {
 
     @Override
-    public MenuImpl menuAvvio(final JFrame frame) {
+    public MenuImpl startMenu() {
         // TODO Auto-generated method stub
-        return new MenuImpl(frame, Option.AVVIO, Option.DIFFICOLTA, Option.COMANDO, Option.RIPRISTINA,
-                Option.STATISTICHE);
+        return new MenuImpl(Option.START, Option.DIFF, Option.COMMAND,
+                Option.STATS, Option.EDITOR);
     }
 
     @Override
-    public MenuImpl menuImpostazioni(final JFrame frame) {
-        return new MenuImpl(frame, Option.RIPRISTINA, Option.AVVIO);
+    public MenuImpl stettingsMenu() {
+        return new MenuImpl(Option.START, Option.COMMAND, Option.STATS);
     }
 
 }

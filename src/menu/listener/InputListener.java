@@ -1,7 +1,7 @@
 package menu.listener;
 
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 
 import menu.menu.Menu;
 import menu.model.Model;
@@ -10,7 +10,7 @@ import menu.model.ModelImpl;
 /**
  *
  */
-public class InputListener implements KeyListener {
+public class InputListener extends KeyAdapter {
     private final Model model;
 
     /**
@@ -19,11 +19,6 @@ public class InputListener implements KeyListener {
      */
     public InputListener(Menu menu) {
         this.model = new ModelImpl(menu);
-    }
-
-    @Override
-    public void keyPressed(final KeyEvent e) {
-
     }
 
     @Override
@@ -44,10 +39,6 @@ public class InputListener implements KeyListener {
         default:
             break;
         }
-    }
-
-    @Override
-    public void keyTyped(final KeyEvent e) {
     }
 
 }

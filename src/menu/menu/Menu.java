@@ -21,7 +21,7 @@ public interface Menu {
      *            numero JLabel
      * @return JLabel specificata
      */
-    JLabel getLabel(final int n);
+    JLabel getLabel(int n);
 
     /**
      * Ritorna l'enumerativo corrispondete al comando specificato come
@@ -32,7 +32,11 @@ public interface Menu {
      * @return Enum specificato
      */
 
-    Option getOption(final int n);
+    Option getOption(int n);
 
-    void enableCommand(final boolean enable);
+    void showCommand(boolean show);
+    
+    void showStats(boolean show);
+    
+    void enableCommand(boolean enable);
 }

@@ -5,8 +5,8 @@ package menu.menu;
  */
 public enum Option {
 
-    AVVIO("Avvio"), RIPRISTINA("Ripristina"), SELEZIONATO("-"), COMANDO("Comandi"), DIFFICOLTA(
-            "Imposta difficoltà"), STATISTICHE("Statistiche");
+    START("Start"), SELECTED(">"), COMMAND("Commands"), DIFF(
+            "Difficulty"), STATS("Statistics"), EDITOR("Editor");
 
     private final String opzione;
 
