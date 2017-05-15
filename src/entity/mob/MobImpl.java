@@ -4,6 +4,7 @@ import entity.EntityImpl;
 import entity.Player;
 import entity.items.Item;
 import entity.projectile.Projectile;
+import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -36,11 +37,13 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     protected int hitTimer;
     protected int timer;
     private int damagedTimer;
+    public List<AnimatedSprite> animations;
+    public AnimatedSprite animation;
 
     protected enum Direction {
         UP, DOWN, LEFT, RIGHT;
     }
-
+    
     protected Direction dir = Direction.DOWN;
 
     /**

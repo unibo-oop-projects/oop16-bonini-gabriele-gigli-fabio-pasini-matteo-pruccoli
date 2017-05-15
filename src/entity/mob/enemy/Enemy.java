@@ -1,6 +1,5 @@
 package entity.mob.enemy;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,9 +9,8 @@ import java.util.List;
 
 import entity.mob.MobImpl;
 import game.Game;
-import graphics.AnimatedSprite;
 import graphics.Sprite;
-import graphics.SpriteSheetImpl;
+import graphics.SpriteImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
 import util.Node;
@@ -20,36 +18,21 @@ import util.Vector2;
 import util.Vector2Impl;
 
 public class Enemy extends MobImpl {
-    // sprite provvisorie
-    public static final AnimatedSprite DOWN = new AnimatedSprite(new Dimension(16, 16), 4, 5,
-            SpriteSheetImpl.ENEMY_DOWN);
-    private static final AnimatedSprite UP = new AnimatedSprite(new Dimension(16, 16), 4, 5, SpriteSheetImpl.ENEMY_UP);
-    private static final AnimatedSprite LEFT = new AnimatedSprite(new Dimension(16, 16), 4, 5,
-            SpriteSheetImpl.ENEMY_LEFT);
-    private static final AnimatedSprite RIGHT = new AnimatedSprite(new Dimension(16, 16), 4, 5,
-            SpriteSheetImpl.ENEMY_RIGHT);
-
-    // aggiunte:::
-    public static final AnimatedSprite ATTACK_DOWN = new AnimatedSprite(new Dimension(16, 16), 3, 5,
-            SpriteSheetImpl.ENEMY_ATTACK_DOWN);
-    public static final AnimatedSprite ATTACK_UP = new AnimatedSprite(new Dimension(16, 16), 3, 5,
-            SpriteSheetImpl.ENEMY_ATTACK_UP);
-    public static final AnimatedSprite ATTACK_LEFT = new AnimatedSprite(new Dimension(16, 16), 3, 5,
-            SpriteSheetImpl.ENEMY_ATTACK_LEFT);
-    public static final AnimatedSprite ATTACK_RIGHT = new AnimatedSprite(new Dimension(16, 16), 3, 5,
-            SpriteSheetImpl.ENEMY_ATTACK_RIGHT);
-
     private static final int DISTANCE_TO_ATTACK = 15;
-    private AnimatedSprite enemySprite = DOWN;
     private List<Node> path = null;
     private List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
     private int n;
+    private enum Animation {
+        DOWN, UP, LEFT, RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT;
+    }
 
     // per creare enemy
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
         super.hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        super.sprite = enemySprite.getSprite();
+        animations = SpriteImpl.ENEMY_ANIMATIONS;
+        animation = animations.get(Animation.DOWN.ordinal());
+        super.sprite = animation.getSprite();
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
         super.renderXOffset = (int) sprite.getDimension().getWidth() / 4;
     }
@@ -61,7 +44,7 @@ public class Enemy extends MobImpl {
 
     @Override
     public Sprite getAnimationSprite() {
-        return this.enemySprite.getSprite();
+        return this.animation.getSprite();
     }
 
     @Override
@@ -69,34 +52,32 @@ public class Enemy extends MobImpl {
 
         if (level.getPlayer() != null && level.getPlayer().getInput() != null) {
             if (walking || attacking) {
-                enemySprite.update();
-                if (attacking && enemySprite.getCount() == 1) {
-                    enemySprite.resetCount();
+                animation.update();
+                if (attacking && animation.getCount() == 1) {
+                    animation.resetCount();
                     attacking = false;
                     if (dir == Direction.UP) {
-                        enemySprite = UP;
+                        animation = animations.get(Animation.ATTACK_UP.ordinal());
                     }
                     if (dir == Direction.DOWN) {
-                        enemySprite = DOWN;
+                        animation = animations.get(Animation.ATTACK_DOWN.ordinal());
                     }
                     if (dir == Direction.LEFT) {
-                        enemySprite = LEFT;
+                        animation = animations.get(Animation.ATTACK_LEFT.ordinal());
                     }
                     if (dir == Direction.RIGHT) {
-                        enemySprite = RIGHT;
+                        animation = animations.get(Animation.ATTACK_RIGHT.ordinal());
                     }
                 }
             } else {
-                enemySprite.setFrame(0);
+                animation.setFrame(0);
             }
 
             Vector2<Integer> start = tileCoordinate(position, new Vector2Impl<Integer>(0, 0));
-            Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(),
-                    new Vector2Impl<Integer>(0, 0));
+            Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(), new Vector2Impl<Integer>(0, 0));
             double distance = Vector2Impl.getDistance(position, level.getPlayer().getPosition());
             if (time % 4 == 0) {
-                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && hitTimer <= 0
-                        && !level.getPlayer().isSwimming()) {
+                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && hitTimer <= 0 && !level.getPlayer().isSwimming()) {
                     path = findPath(start, destination);
                 } else {
                     path = null;
@@ -109,32 +90,32 @@ public class Enemy extends MobImpl {
                 // controllo traite la posizione in pixel la locazione del mob
                 // rispetto al player, in questo caso guardo se sono sopra
                 if (position.getY() < step.getPosition().getY() * TileImpl.TILE_SIZE) {
-                    enemySprite = DOWN;
+                    animation = animations.get(Animation.DOWN.ordinal());
                     if (attacking) {
                         // attacca verso il baso, ATTACK_MOVING_DOWN
-                        enemySprite = DOWN;
+                        animation = animations.get(Animation.ATTACK_DOWN.ordinal());
                     }
                     // rallento l'enemy
                     movement.setY(movement.getX() + (time % 2));
                 }
                 if (position.getY() > step.getPosition().getY() * TileImpl.TILE_SIZE) {
-                    enemySprite = UP;
+                    animation = animations.get(Animation.UP.ordinal());
                     if (attacking) {
-                        enemySprite = UP;
+                        animation = animations.get(Animation.ATTACK_UP.ordinal());
                     }
                     movement.setY(movement.getY() - (time % 2));
                 }
                 if (position.getX() < step.getPosition().getX() * TileImpl.TILE_SIZE) {
-                    enemySprite = RIGHT;
+                    animation = animations.get(Animation.RIGHT.ordinal());
                     if (attacking) {
-                        enemySprite = RIGHT;
+                        animation = animations.get(Animation.ATTACK_RIGHT.ordinal());
                     }
                     movement.setX(movement.getX() + (time % 2));
                 }
                 if (position.getX() > step.getPosition().getX() * TileImpl.TILE_SIZE) {
-                    enemySprite = LEFT;
+                    animation = animations.get(Animation.LEFT.ordinal());
                     if (attacking) {
-                        enemySprite = LEFT;
+                        animation = animations.get(Animation.ATTACK_LEFT.ordinal());
                     }
                     movement.setX(movement.getX() - (time % 2));
                 }
@@ -148,24 +129,22 @@ public class Enemy extends MobImpl {
                 if (n <= 3) {
                     if (n == 0 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSwimmable()) {
-                        enemySprite = DOWN;
+                        animation = animations.get(Animation.DOWN.ordinal());
                         movement.setY(movement.getX() + (time & 1));
                     }
                     if (n == 1 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSolid()
-                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1)))
-                                    .isSwimmable()) {
-                        enemySprite = UP;
+                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSwimmable()) {
+                        animation = animations.get(Animation.UP.ordinal());
                         movement.setY(movement.getX() - (time & 1));
                     }
                     if (n == 2 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSolid()
                             && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSwimmable()) {
-                        enemySprite = RIGHT;
+                        animation = animations.get(Animation.RIGHT.ordinal());
                         movement.setX(movement.getX() + (time & 1));
                     }
                     if (n == 3 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSolid()
-                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0)))
-                                    .isSwimmable()) {
-                        enemySprite = LEFT;
+                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSwimmable()) {
+                        animation = animations.get(Animation.LEFT.ordinal());
                         movement.setX(movement.getX() - (time & 1));
                     }
                 }
@@ -175,16 +154,17 @@ public class Enemy extends MobImpl {
                     timer = 30;
                     if (dir == Direction.UP && attacking && !walking) {
                         // ATTACCA VERSO ALTO ATTACK_UP
-                        enemySprite = ATTACK_UP; // AGGIUNTE ATTACK_wd
+                        animation = animations.get(Animation.ATTACK_UP.ordinal()); // AGGIUNTE
+                                                                                   // ATTACK_wd
                     }
                     if (dir == Direction.DOWN && attacking && !walking) {
-                        enemySprite = ATTACK_DOWN;
+                        animation = animations.get(Animation.ATTACK_DOWN.ordinal());
                     }
                     if (dir == Direction.LEFT && attacking && !walking) {
-                        enemySprite = ATTACK_LEFT;
+                        animation = animations.get(Animation.ATTACK_LEFT.ordinal());
                     }
                     if (dir == Direction.RIGHT && attacking && !walking) {
-                        enemySprite = ATTACK_RIGHT;
+                        animation = animations.get(Animation.ATTACK_RIGHT.ordinal());
                     }
                     int diff;
                     if (hitTimer <= 0) {
@@ -324,8 +304,7 @@ public class Enemy extends MobImpl {
                 int xi = (i % 3) - 1;
                 int yi = (i / 3) - 1;
 
-                Vector2<Integer> vect = new Vector2Impl<>(current.getPosition().getX() + xi,
-                        current.getPosition().getY() + yi);
+                Vector2<Integer> vect = new Vector2Impl<>(current.getPosition().getX() + xi, current.getPosition().getY() + yi);
                 // prendo la tile adiacente
                 Tile at = Game.getLevel().getTile(vect);
 
@@ -351,8 +330,8 @@ public class Enemy extends MobImpl {
 
                 // guardo se la tile obliqua è adiacente a una tile solida, in
                 // tal caso non la considero
-                if ((i == 2 && (solid[0] || solid[1])) || (i == 8 && (solid[1] || solid[2]))
-                        || (i == 6 && (solid[2] || solid[3])) || (i == 0 && (solid[3] || solid[0]))) {
+                if ((i == 2 && (solid[0] || solid[1])) || (i == 8 && (solid[1] || solid[2])) || (i == 6 && (solid[2] || solid[3]))
+                        || (i == 0 && (solid[3] || solid[0]))) {
                     continue;
                 }
 

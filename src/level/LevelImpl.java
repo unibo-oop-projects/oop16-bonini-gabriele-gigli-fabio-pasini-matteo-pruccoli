@@ -48,7 +48,7 @@ public class LevelImpl implements Level {
     private int time = 0;
     private static int brightness = 0;
     private static final int MAX_BRIGHTNESS = 210;
-    private static final int STEP_VANISH_TIME = 600;
+    private static final int STEP_VANISH_TIME = 300;
     private boolean day;
     private Player player;
     private List<Mob> mobs = new ArrayList<>();

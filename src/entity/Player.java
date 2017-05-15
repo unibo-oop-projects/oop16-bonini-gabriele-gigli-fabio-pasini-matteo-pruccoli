@@ -23,8 +23,6 @@ import util.Vector2Impl;
  */
 public class Player extends MobImpl {
     private KeyBoardInputImpl input;
-    private List<AnimatedSprite> animations = SpriteImpl.PLAYER_ANIMATIONS;
-    private AnimatedSprite animation = animations.get(Animation.DOWN.ordinal());
     private int fireRate = 0;
     private int maxHealth;
     private int skin = 1; // E' sempre solo o 1 o 2
@@ -52,12 +50,14 @@ public class Player extends MobImpl {
     public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
         super(position, true);
         this.input = input;
+        nextLevel = 100;
+        animations = SpriteImpl.PLAYER_ANIMATIONS;
+        animation = animations.get(Animation.DOWN.ordinal());
         hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
         sprite = animation.getSprite();
         renderXOffset = (int) sprite.getDimension().getWidth() / 4;
         maxHealth = health;
         setDamage(20);
-        nextLevel = 100;
 
     }
 
@@ -84,40 +84,30 @@ public class Player extends MobImpl {
             if (!blooded && this.getHealth() <= 36) { // 2 CUORI
                 blooded = true;
                 this.setAnimations(SpriteImpl.PLAYER3_ANIMATIONS);
-            }
-            else if (blooded && this.getHealth()>36)
-            {
+            } else if (blooded && this.getHealth() > 36) {
                 this.setAnimations(SpriteImpl.PLAYER_ANIMATIONS);
-              }
-        }
-            
-        
-        
-            if (!injured && this.getHealth() <= 23) { // 1 CUORE
-                
-                injured = true; // meglio mettere come controllo dopo che
-                                // subisce un qualsiasi danno?
-               
-
-                SoundImpl.background.stop();
-                SoundImpl.heart.play(true);
-            } else if (injured && this.getHealth() > 23) {
-                SoundImpl.heart.stop();
-                SoundImpl.background.play(true);
-                if (injured) {
-                    SpriteImpl.HEART.setFrame(0);
-
-                    injured = false; 
-                }
             }
-        
+        }
 
-        if (level
-                .getTile(tileCoordinate(
-                        new Vector2Impl<Integer>(position.getX() + renderXOffset,
-                                position.getY() + (int) sprite.getDimension().getHeight() / 2),
-                        new Vector2Impl<Integer>(0, 0)))
-                .isSwimmable()) {
+        if (!injured && this.getHealth() <= 23) { // 1 CUORE
+
+            injured = true; // meglio mettere come controllo dopo che
+                            // subisce un qualsiasi danno?
+
+            SoundImpl.background.stop();
+            SoundImpl.heart.play(true);
+        } else if (injured && this.getHealth() > 23) {
+            SoundImpl.heart.stop();
+            SoundImpl.background.play(true);
+            if (injured) {
+                SpriteImpl.HEART.setFrame(0);
+
+                injured = false;
+            }
+        }
+
+        if (level.getTile(tileCoordinate(new Vector2Impl<Integer>(position.getX() + renderXOffset,
+                position.getY() + (int) sprite.getDimension().getHeight() / 2), new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
             swimming = true;
             if (dir == Direction.UP) {
                 animation = animations.get(Animation.SWIMMING_UP.ordinal());
@@ -258,20 +248,18 @@ public class Player extends MobImpl {
             // SE PREMO MOUSE SX NORMALPROJECTILE
             if (MouseInputImpl.getButton() == 1) {
                 SoundImpl.shot.play(false);
-                shoot(new NormalProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()),
-                        dir));
+                shoot(new NormalProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()), dir));
                 fireRate = NormalProjectile.FIRE_RATE;
             }
             // SE PREMO MOUSE DX SUPERPROJECTILE
             if (MouseInputImpl.getButton() == 3) {
                 SoundImpl.Kamehameha.play(false);
                 if (skin == 2) {
-                    shoot(new RedSuperProjectile(
-                            new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()), dir));
+                    shoot(new RedSuperProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()),
+                            dir));
                     fireRate = RedSuperProjectile.FIRE_RATE;
                 } else {
-                    shoot(new SuperProjectile(
-                            new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()), dir));
+                    shoot(new SuperProjectile(new Vector2Impl<Integer>(position.getX() + renderXOffset, position.getY()), dir));
                     fireRate = SuperProjectile.FIRE_RATE;
                 }
             }

@@ -31,33 +31,11 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     // ENEMY
     public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png", new Dimension(64, 112));
-    public static SpriteSheet ENEMY_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 0),
-            new Dimension(1, 4), new Dimension(16, 16));
-    public static SpriteSheet ENEMY_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 0), new Dimension(1, 4),
-            new Dimension(16, 16));
-    public static SpriteSheet ENEMY_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 0),
-            new Dimension(1, 4), new Dimension(16, 16));
-    public static SpriteSheet ENEMY_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 0),
-            new Dimension(1, 4), new Dimension(16, 16));
-    public static SpriteSheet ENEMY_ATTACK_DOWN = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(0, 4),
-            new Dimension(1, 3), new Dimension(16, 16));
-    public static SpriteSheet ENEMY_ATTACK_UP = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(1, 4),
-            new Dimension(1, 3), new Dimension(16, 16));
-    public static SpriteSheet ENEMY_ATTACK_LEFT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(2, 4),
-            new Dimension(1, 3), new Dimension(16, 16));
-    public static SpriteSheet ENEMY_ATTACK_RIGHT = new SpriteSheetImpl(ENEMY, new Vector2Impl<Integer>(3, 4),
-            new Dimension(1, 3), new Dimension(16, 16));
+    
 
     // SHEEP
     public static SpriteSheetImpl SHEEP = new SpriteSheetImpl("/spritesheets/sheep.png", new Dimension(64, 48));
-    public static SpriteSheet SHEEP_DOWN = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(0, 0),
-            new Dimension(1, 3), new Dimension(16, 16));
-    public static SpriteSheet SHEEP_UP = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(1, 0), new Dimension(1, 3),
-            new Dimension(16, 16));
-    public static SpriteSheet SHEEP_LEFT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(2, 0),
-            new Dimension(1, 3), new Dimension(16, 16));
-    public static SpriteSheet SHEEP_RIGHT = new SpriteSheetImpl(SHEEP, new Vector2Impl<Integer>(3, 0),
-            new Dimension(1, 3), new Dimension(16, 16));
+   
 
     public static SpriteSheet HEARTBIT = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(14, 2),
             new Dimension(2, 1), new Dimension(16, 10));
