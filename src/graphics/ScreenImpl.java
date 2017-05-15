@@ -32,9 +32,11 @@ public class ScreenImpl implements Screen {
     // Render dell'immagine , con intensità e colore bianco(colpito) in caso di
     // danneggiamento Mob
     public void render(final Vector2<Integer> position, final Sprite sprite, final double intensity,
-            final boolean damaged) {
+            final boolean damaged,final boolean fixed) {
         Vector2<Integer> pos = new Vector2Impl<>(position);
-        pos.set(position.getX() - offset.getX(), position.getY() - offset.getY());
+        if(!fixed){
+            pos.set(position.getX() - offset.getX(), position.getY() - offset.getY());
+        }
         Vector2<Integer> p = new Vector2Impl<>(0, 0);
         for (int y = 0; y < sprite.getDimension().getHeight(); y++) {
             p.setY(y + pos.getY());

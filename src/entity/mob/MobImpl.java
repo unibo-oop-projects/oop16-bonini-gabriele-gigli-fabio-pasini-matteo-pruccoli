@@ -151,19 +151,19 @@ public abstract class MobImpl extends EntityImpl implements Mob {
             if (damaged) {
                 ScreenImpl.getScreen().render(
                         new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light,
-                        true);
+                        true,  false);
             } else {
                 ScreenImpl.getScreen().render(
                         new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light,
-                        false);
+                        false,  false);
             }
         } else {
             if (damaged) {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, true);
+                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, true,  false);
             } else {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, false);
+                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, false, false);
             }
         }
     }
@@ -178,18 +178,18 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         if (light != -1) {
             if (damaged) {
                 ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, true);
+                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, true, false);
             } else {
                 ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, false);
+                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, false, false);
             }
         } else {
             if (damaged) {
                 ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, true);
+                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, true, false);
             } else {
                 ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, false);
+                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, false, false);
             }
         }
     }

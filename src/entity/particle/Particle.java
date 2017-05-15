@@ -62,6 +62,6 @@ public class Particle extends EntityImpl {
     public void render() {
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX().intValue(), (int) (position.getY() - zPosition)), sprite, 1.0,
-                false);
+                false, false);
     }
 }

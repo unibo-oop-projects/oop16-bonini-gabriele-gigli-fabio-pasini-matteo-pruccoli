@@ -39,7 +39,7 @@ public class AnimatedTile extends BasicTile {
         sprite = animSprite.getSprite();
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                this.sprite, luminosity.get(), false);
+                this.sprite, luminosity.get(), false, false);
     }
 
 }

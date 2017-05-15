@@ -12,6 +12,7 @@ import javax.swing.JPanel;
 
 import entity.Player;
 import graphics.ScreenImpl;
+import graphics.SpriteImpl;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
 import level.Level;
@@ -175,11 +176,16 @@ public class Game extends Canvas implements Runnable {
                 player.getPosition().getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
 
         level.render(scroll);
+        if(player.isInjured()){
+            ScreenImpl.getScreen().render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
 
+        }
+  
         for (int i = 0; i < pixels.length; i++) {
             pixels[i] = ScreenImpl.getScreen().getPixels()[i];
         }
-
+        
+        
         // creo link tra graphics e buffer
         Graphics g = bs.getDrawGraphics();
 

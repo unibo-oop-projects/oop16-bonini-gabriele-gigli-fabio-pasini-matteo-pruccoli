@@ -33,7 +33,7 @@ public class PathRockTile extends TerrainTile {
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
                 getSprite(position, level, SpriteImpl.PATH_ROCK_SPRITES, SpriteImpl.PATH_ROCK_TRANSITION_SPRITES,
                         new Tile[] { TileImpl.GRASS, TileImpl.SAND, TileImpl.WATER }),
-                luminosity.get(), false);
+                luminosity.get(), false, false);
     }
 
 }

@@ -30,6 +30,7 @@ public class Player extends MobImpl {
     private int skin = 1; // E' sempre solo o 1 o 2
     private boolean gotKey = false;
     private boolean injured = false;
+    private boolean blooded = false;
     private int numProjectiles = 0;
     private int numSuperProj = 0;
     private int exp = 0;
@@ -80,27 +81,36 @@ public class Player extends MobImpl {
             SpriteImpl.HEART.update();
 
         if (skin == 1) {
-            if (!injured && this.getHealth() <= 23) { // QUANTO E' 1 SOLO
-                                                      // CUORE???? definire
-                                                      // damaage
+            if (!blooded && this.getHealth() <= 36) { // 2 CUORI
+                blooded = true;
+                this.setAnimations(SpriteImpl.PLAYER3_ANIMATIONS);
+            }
+            else if (blooded && this.getHealth()>36)
+            {
+                this.setAnimations(SpriteImpl.PLAYER_ANIMATIONS);
+              }
+        }
+            
+        
+        
+            if (!injured && this.getHealth() <= 23) { // 1 CUORE
+                
                 injured = true; // meglio mettere come controllo dopo che
                                 // subisce un qualsiasi danno?
-                this.setAnimations(SpriteImpl.PLAYER3_ANIMATIONS);
+               
 
                 SoundImpl.background.stop();
                 SoundImpl.heart.play(true);
             } else if (injured && this.getHealth() > 23) {
-                this.setAnimations(SpriteImpl.PLAYER_ANIMATIONS);
                 SoundImpl.heart.stop();
                 SoundImpl.background.play(true);
                 if (injured) {
-                    SpriteImpl.HEART.update(); // chiedere a prucco
-                    SpriteImpl.HEART.resetCount();
+                    SpriteImpl.HEART.setFrame(0);
 
-                    injured = false;
+                    injured = false; 
                 }
             }
-        }
+        
 
         if (level
                 .getTile(tileCoordinate(
@@ -321,6 +331,14 @@ public class Player extends MobImpl {
 
     public void setGotKey(boolean gotKey) {
         this.gotKey = gotKey;
+    }
+
+    public boolean isInjured() {
+        return injured;
+    }
+
+    public void setInjured(boolean injured) {
+        this.injured = injured;
     }
 
 }

@@ -192,7 +192,11 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     public static final Sprite BIGPOTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
-
+    //BLOODANIMATION
+    public static final Sprite BLOOD = SpriteImpl.spriteFromSpriteSheet(new Dimension(300, 168), new Vector2Impl<Integer>(0,0),
+            SpriteSheetImpl.BLOOD);
+    
+    
     // WATER ANIMATION
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(dim8, 4, 50, SpriteSheetImpl.WATER);
 

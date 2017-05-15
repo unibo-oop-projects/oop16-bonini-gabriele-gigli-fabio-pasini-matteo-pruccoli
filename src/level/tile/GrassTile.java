@@ -33,7 +33,7 @@ public class GrassTile extends TerrainTile {
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
                 getSprite(position, level, SpriteImpl.GRASS_SPRITES, SpriteImpl.GRASS_TRANSITION_SPRITES,
                         new Tile[] { TileImpl.WATER, TileImpl.SAND }),
-                luminosity.get(), false);
+                luminosity.get(), false, false);
     }
 
 }

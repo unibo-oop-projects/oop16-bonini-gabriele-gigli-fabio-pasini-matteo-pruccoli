@@ -45,7 +45,7 @@ public class WallTile extends BasicSolidTile {
                 o == Orientation.VERTICAL ? sprites[Orientation.VERTICAL.ordinal()]
                         : o == Orientation.HORIZONTAL_DOWN ? sprites[Orientation.HORIZONTAL.ordinal()]
                                 : sprites[Orientation.VERTICAL.ordinal()],
-                luminosity.get(), false);
+                luminosity.get(), false, false);
     }
 
     /**

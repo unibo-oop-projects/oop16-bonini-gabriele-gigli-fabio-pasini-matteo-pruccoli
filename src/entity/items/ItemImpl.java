@@ -30,7 +30,7 @@ public abstract class ItemImpl extends EntityImpl implements Item {
         ScreenImpl.getScreen()
                 .render(new Vector2Impl<Integer>(position.getX(),
                         position.getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE), this.sprite,
-                        1.0, false);
+                        1.0, false, false);
     }
 
     public boolean isSolid() {

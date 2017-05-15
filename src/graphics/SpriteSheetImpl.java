@@ -15,6 +15,8 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png",
             new Dimension(128, 128));
+    public static final SpriteSheetImpl BLOOD = new SpriteSheetImpl("/spritesheets/blood.png",
+            new Dimension(300, 168));
     public static final SpriteSheetImpl PROJECTILES = new SpriteSheetImpl("/spritesheets/projectiles.png",
             new Dimension(48, 48));
 

@@ -6,7 +6,7 @@ import util.Vector2;
 
 public interface Screen {
 
-    void render(Vector2<Integer> position, Sprite sprite, double intensity, boolean damaged);
+    void render(Vector2<Integer> position, Sprite sprite, double intensity, boolean damaged, boolean fixed);
 
     void renderHud(int health, int maxHealth);
 
