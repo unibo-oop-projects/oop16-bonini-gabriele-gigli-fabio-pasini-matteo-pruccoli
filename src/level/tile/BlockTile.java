@@ -48,25 +48,25 @@ public class BlockTile extends BasicTile {
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) != getLevelColor();
 
         if (up && left) {
-            this.sprite = sprites[TerrainTile.Cardinal.NW.ordinal()];
+            setSprite(sprites[TerrainTile.Cardinal.NW.ordinal()]);
         } else if (up && right) {
-            this.sprite = sprites[TerrainTile.Cardinal.NE.ordinal()];
+            setSprite(sprites[TerrainTile.Cardinal.NE.ordinal()]);
         } else if (down && left) {
-            this.sprite = sprites[TerrainTile.Cardinal.SW.ordinal()];
+            setSprite(sprites[TerrainTile.Cardinal.SW.ordinal()]);
         } else if (down && right) {
-            this.sprite = sprites[TerrainTile.Cardinal.SE.ordinal()];
+            setSprite(sprites[TerrainTile.Cardinal.SE.ordinal()]);
         } else if (up) {
-            this.sprite = sprites[TerrainTile.Cardinal.N.ordinal()];
+            setSprite(sprites[TerrainTile.Cardinal.N.ordinal()]);
         } else if (down) {
-            this.sprite = sprites[TerrainTile.Cardinal.S.ordinal()];
+            setSprite(sprites[TerrainTile.Cardinal.S.ordinal()]);
         } else if (left) {
-            this.sprite = sprites[TerrainTile.Cardinal.W.ordinal()];
+            setSprite(sprites[TerrainTile.Cardinal.W.ordinal()]);
         } else if (right) {
-            this.sprite = sprites[TerrainTile.Cardinal.E.ordinal()];
+            setSprite(sprites[TerrainTile.Cardinal.E.ordinal()]);
         } else {
-            this.sprite = sprite;
+            setSprite(sprite);
         }
-        return this.sprite;
+        return getSprite();
     }
 
 }

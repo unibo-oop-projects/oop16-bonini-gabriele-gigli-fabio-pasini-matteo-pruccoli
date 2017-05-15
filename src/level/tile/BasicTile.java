@@ -35,7 +35,7 @@ public class BasicTile extends TileImpl {
     public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                this.sprite, luminosity.get(), false, false);
+                getSprite(), luminosity.get(), false, false);
     }
 
 }

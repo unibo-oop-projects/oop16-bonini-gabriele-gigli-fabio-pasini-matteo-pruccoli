@@ -29,8 +29,8 @@ public class EmitterTile extends BasicTile {
      */
     public EmitterTile(final String name, final int levelColor, final Sprite sprite, final int lightRadius) {
         super(name, levelColor, sprite);
-        this.emitter = true;
-        this.solid = true;
+        setEmitter(true);
+        setSolid(true);
         this.lightRadius = lightRadius;
     }
 

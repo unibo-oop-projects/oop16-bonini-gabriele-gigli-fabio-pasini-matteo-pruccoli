@@ -36,10 +36,10 @@ public class AnimatedTile extends BasicTile {
 
     @Override
     public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
-        sprite = animSprite.getSprite();
+        setSprite(animSprite.getSprite());
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                this.sprite, luminosity.get(), false, false);
+                getSprite(), luminosity.get(), false, false);
     }
 
 }

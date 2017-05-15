@@ -13,19 +13,12 @@ import util.Vector2;
 /** Classe Tile. */
 public abstract class TileImpl implements Tile {
 
-    /** Immagine da renderizzare. */
-    protected Sprite sprite;
-    /** Lista di immagini da renderizzare. */
-    protected List<Sprite> sprites;
+    private Sprite sprite;
     private final int levelColor;
-    /** Nome della tile. */
-    protected String name;
-    /** Solidità della tile. */
-    protected boolean solid;
-    /** Emissività della tile. */
-    protected boolean emitter;
-    /** Nuotabilità della tile. */
-    protected boolean swimmable;
+    private String name;
+    private boolean solid;
+    private boolean emitter;
+    private boolean swimmable;
     private static List<Tile> tiles = new ArrayList<>();
     /** Dimensione delle tiles. */
     public static final int TILE_SIZE = 8;
@@ -121,6 +114,21 @@ public abstract class TileImpl implements Tile {
     @Override
     public boolean isSwimmable() {
         return swimmable;
+    }
+
+    @Override
+    public void setSwimmable(final boolean swimmable) {
+        this.swimmable = swimmable;
+    }
+
+    @Override
+    public void setSolid(final boolean solid) {
+        this.solid = solid;
+    }
+
+    @Override
+    public void setEmitter(final boolean emitter) {
+        this.emitter = emitter;
     }
 
     /**
