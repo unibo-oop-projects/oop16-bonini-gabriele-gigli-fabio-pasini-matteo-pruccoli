@@ -12,12 +12,9 @@ public class MouseListenerFrame extends MouseAdapter{
     @Override
     public void mouseClicked(MouseEvent e) {
           if (/*EditorImpl.getLevel() != null*/ true) {
-              /*
-               * deseleziono tile
-               */
-              GUIEditor.EDITOR.enableCmbTile(true);
               GUIEditor.EDITOR.enableCmbMob(true);
               GUIEditor.EDITOR.enableCmbObjects(false);
+              GUIEditor.EDITOR.setAllSelect(true);
           }
     }
 }
