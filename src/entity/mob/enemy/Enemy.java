@@ -60,7 +60,6 @@ public class Enemy extends MobImpl {
 
     @Override
     public void update() {
-
         if (level.getPlayer() != null && level.getPlayer().getInput() != null) {
             if (getWalking() || getAttacking()) {
                 getAnimation().update();

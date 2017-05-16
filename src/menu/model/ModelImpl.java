@@ -45,9 +45,6 @@ public class ModelImpl implements Model {
             showStats = !showStats;
             showMain = false;
         }
-        if (showMain) {
-            Game.GAME.sveglia();
-        }
     }
 
     public void enter() {
@@ -57,14 +54,12 @@ public class ModelImpl implements Model {
             break;
         case START:
             System.out.println("sveglia");
-            synchronized (Game.GAME.getThread()) {
+            synchronized (Game.GAME) {
                 try {
-                    
                     Game.GAME.sveglia();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
-
             }
             break;
         case COMMAND:

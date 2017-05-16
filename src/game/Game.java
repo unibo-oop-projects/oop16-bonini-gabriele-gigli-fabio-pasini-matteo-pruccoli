@@ -84,6 +84,7 @@ public class Game extends Canvas implements Runnable {
         menugioco.setVisible(false);
         menuavvio.setVisible(true);
         panelCanvas.setVisible(false);
+        frame.addKeyListener(keyboard);
         frame.getContentPane().add(panelMain);
         frame.pack();
     }
@@ -104,7 +105,12 @@ public class Game extends Canvas implements Runnable {
     }
 
     public void run() {
-
+        openmenu();
+        menugioco.setVisible(false);
+        menuavvio.setVisible(false);
+        panelCanvas.setVisible(true);
+        menugioco.enableCommand(false);
+        
         long lastTime = System.nanoTime();
         long timer = System.currentTimeMillis();
         final double ns = 1000000000.0 / 60.0;
@@ -115,24 +121,30 @@ public class Game extends Canvas implements Runnable {
         requestFocus();
 
         SoundImpl.BACKGROUND.play(true);
-
-        openmenu();
-
+        
+        boolean limitFps = true;
+        long now;
         while (running) {
-
-            boolean limitFps = true;
-            long now = System.nanoTime();
+            limitFps = true;
+            now = System.nanoTime();
             delta += (now - lastTime) / ns;
             lastTime = now;
-
+            
             if (keyboard.isPressedEsc()) {
                 menugioco.setVisible(true);
                 panelCanvas.setVisible(false);
-                // mettere qualcosa command false
+                menugioco.enableCommand(true);
                 openmenu();
+                now = System.nanoTime();
+                lastTime = now;
+                menugioco.setVisible(false);
+                panelCanvas.setVisible(true);
+                menugioco.enableCommand(false);
+                keyboard.reset();
             }
-
+            
             while (delta >= 1) {
+
                 update();
                 updates++;
                 delta--;
@@ -236,12 +248,10 @@ public class Game extends Canvas implements Runnable {
     }
 
     public void sveglia() {
-        menugioco.setVisible(false);
-        menuavvio.setVisible(false);
-        panelCanvas.setVisible(true);
-        synchronized (thread) {
+        synchronized (GAME) {
             try {
-                thread.notifyAll();
+                GAME.notifyAll();
+                
             } catch (Exception e) {
                 
             }
@@ -252,10 +262,10 @@ public class Game extends Canvas implements Runnable {
 
     private void openmenu() {
 
-        synchronized (thread) {
+        synchronized (GAME) {
             try {
-
-                thread.wait();
+                
+               GAME.wait();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

@@ -30,6 +30,7 @@ public class KeyBoardInputImpl implements KeyBoardInput, KeyListener {
 
     @Override
     public void keyReleased(KeyEvent e) {
+ 
         update(e, false);
     }
 
@@ -103,6 +104,17 @@ public class KeyBoardInputImpl implements KeyBoardInput, KeyListener {
     @Override
     public boolean isPressedEnter() {
         return this.enter;
+    }
+    
+    @Override
+    public void reset() {
+        this.up = false;
+        this.down = false;
+        this.right = false;
+        this.left = false;
+        this.esc = false;
+        this.enter = false;
+        this.space = false;
     }
 
 }

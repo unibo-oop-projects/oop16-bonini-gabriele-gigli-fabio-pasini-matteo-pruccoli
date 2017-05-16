@@ -15,5 +15,7 @@ public interface KeyBoardInput {
     boolean isPressedSpace();
 
     boolean isPressedEnter();
+    
+    void reset();
 
 }

@@ -33,9 +33,6 @@ public class InputListener extends KeyAdapter {
         case KeyEvent.VK_ENTER:
             model.enter();
             break;
-        case KeyEvent.VK_ESCAPE:
-            model.escMenu();
-            break;
         default:
             break;
         }
