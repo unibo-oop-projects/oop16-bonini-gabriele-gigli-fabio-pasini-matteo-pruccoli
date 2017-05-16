@@ -18,4 +18,8 @@ public interface Item extends Entity {
     void render();
     
     boolean isSolid();
+    
+    int getLevelColor();
+
+    String getName();
 }
