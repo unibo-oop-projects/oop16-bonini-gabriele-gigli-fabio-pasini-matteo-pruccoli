@@ -74,28 +74,20 @@ public class ScreenImpl implements Screen {
                     int col = SpriteImpl.HEART.getPixels()[x + y * (int) SpriteImpl.HEART.getDimension().getWidth()];
                     if (col != BACKCOLOR)
                         pixels[x + y * (int) dimension.getWidth()
-                                + ((int) dimension.getWidth() * 5 + 5 + (10 * i))] = col;
+                                + ((int) dimension.getWidth() * 5 + 5 + (10 * i))] = col; //perchè non render??
                 }
             }
         }
+        
+        
+        render(new Vector2Impl<Integer>(5, 19), SpriteImpl.PROJECTILE_HUD, 1.0, false, true);
+        render(new Vector2Impl<Integer>(5, 29), SpriteImpl.SUPERPROJECTILE_HUD, 1.0, false, true);
+        if(Game.getLevel().getPlayer().isInjured()){
+            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
+        }
+  
     }
 
-    public void renderFont(final Vector2<Integer> position, final Sprite character, final int color) {
-        Vector2<Integer> p = new Vector2Impl<>(0, 0);
-        for (int y = 0; y < character.getDimension().getHeight(); y++) {
-            p.setY(y + position.getY());
-            for (int x = 0; x < character.getDimension().getWidth(); x++) {
-                p.setX(x + position.getX());
-                if (p.getX() < 0 || p.getX() >= dimension.getWidth() || p.getY() < 0
-                        || p.getY() >= dimension.getHeight()) {
-                    break;
-                }
-                int col = character.getPixels()[x + y * (int) character.getDimension().getWidth()];
-                if (col != BACKCOLOR)
-                    pixels[p.getX() + p.getY() * (int) dimension.getWidth()] = color;
-            }
-        }
-    }
 
     public void setOffset(final Vector2<Integer> offset) {
         this.offset.set(offset);

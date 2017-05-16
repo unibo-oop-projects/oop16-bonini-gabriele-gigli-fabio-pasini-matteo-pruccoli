@@ -27,15 +27,6 @@ import util.Vector2Impl;
 
 public class Game extends Canvas implements Runnable {
 
-    /*DANNI;   PLAYER: healt=100 
-     *         ENEMY:  healt=100 damage=10
-     *         PROIETTIL
-     *          -NORMAL PROJECTILE damage = 15        --ce ne vogliono 7 per ammazzar
-     *          -SUPERPROJECTILE damage = 45            ..ce ne vogliono 2
-     *          -RED SUPERPROJECTILEelmo damage = 60
-     *          -PUGNI =damage=20 (+5 ogni livello) (+10 con elmo)
-     */       
-    
     
     private static final long serialVersionUID = 1L;
     public static int WIDTH = 300;
@@ -196,11 +187,7 @@ public class Game extends Canvas implements Runnable {
                 player.getPosition().getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
 
         level.render(scroll);
-        if(player.isInjured()){
-            ScreenImpl.getScreen().render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
-
-        }
-  
+       
         for (int i = 0; i < pixels.length; i++) {
             pixels[i] = ScreenImpl.getScreen().getPixels()[i];
         }
@@ -210,9 +197,10 @@ public class Game extends Canvas implements Runnable {
         Graphics g = bs.getDrawGraphics();
 
         g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("Verdana",0, 30));
-        g.drawString("Ammo:" + player.getAmmo()[0] + ", " + player.getAmmo()[1] , 20, 480);
+        g.setColor(Color.BLACK);
+        g.setFont(new Font("Verdana",0, 25));
+        g.drawString(""+ player.getAmmo()[0], 40, 80);
+        g.drawString(""+ player.getAmmo()[1] , 40, 110);
         // rilascio le grafiche vecchie
         g.dispose();
 

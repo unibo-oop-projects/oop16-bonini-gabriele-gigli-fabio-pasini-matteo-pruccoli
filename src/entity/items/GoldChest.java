@@ -11,7 +11,7 @@ public class GoldChest extends ItemImpl {
 
     public GoldChest(final Vector2<Integer> position) {
         super(position,false);
-        sprite = SpriteImpl.GOLDCHEST;
+        sprite = SpriteImpl.CHEST;
         hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
     }
 
@@ -23,9 +23,11 @@ public class GoldChest extends ItemImpl {
         if (level.getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
                 // boh WIN THE GAME
-
-                level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
-                setRemove();
+            	SpriteImpl.CHEST.update();
+                
+                //Compare un font che dice :  +20 normal + 10 super
+                //Dopo un timer viene rimosso
+                //setRemove();
                 SoundImpl.POTION.play(false);
             }
         }
