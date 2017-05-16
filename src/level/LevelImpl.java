@@ -21,14 +21,12 @@ import entity.items.Item;
 import entity.items.ItemImpl;
 import entity.items.Key;
 import entity.items.Potion;
-//import entity.items.ItemImpl;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
 import entity.mob.enemy.Enemy;
 import entity.particle.Particle;
 import entity.projectile.Projectile;
 import game.Game;
-import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import level.tile.EmitterTile;
@@ -49,7 +47,7 @@ public class LevelImpl implements Level {
     private int time = 0;
     private static int brightness = 0;
     private static final int MAX_BRIGHTNESS = 210;
-    private static final int STEP_VANISH_TIME = 300;
+    private static final int STEP_VANISH_TIME = 80;
     private boolean day;
     private Player player;
     private List<Mob> mobs = new ArrayList<>();
@@ -63,9 +61,6 @@ public class LevelImpl implements Level {
     private List<Vector2<Integer>> wallCoordinatesDown = new ArrayList<>();
     private List<Integer> sandStepsTimers = new ArrayList<>();
     private Vector2<Integer> playerOffset = new Vector2Impl<Integer>(0, 0);
-    // CAMBIATO
-    private AnimatedSprite animTorch = SpriteImpl.TORCHFLAME;
-    private AnimatedSprite animBlueTorch = SpriteImpl.BLUETORCHFLAME;
     private Vector2<Integer> playerPos;
     private boolean editor;
     private int maxRadius = 0;
@@ -80,9 +75,35 @@ public class LevelImpl implements Level {
                                                * "BigAmmo")
                                                */ new GoldChest(0xFFDAD45E, "GoldChest"), new Door(0xFF854C30, "Door"),
             new Key(0xFFFFE45E, "Key"));
-    /** Livello principale. */
-    public static final Level LEVEL = new LevelImpl("/levels/level.png", "/levels/mobs-items/level.png");
+
+    /*
+     * private Level LEVEL = new LevelImpl("/levels/level.png",
+     * "/levels/mobs-items/level.png"); private Level PIT_LEVEL = new
+     * LevelImpl("/levels/pitLevel.png", "/levels/mobs-items/pitLevel.png");
+     */
+
     private static final int DAY_DURATION = 4;
+
+    public enum Level {
+        MAIN("/levels/level.png", "/levels/mobs-items/level.png"), PIT("/levels/pitLevel.png",
+                "/levels/mobs-items/pitLevel.png");
+
+        private String levelPath;
+        private String mobsItemsPath;
+
+        Level(final String levelPath, final String mobsItemsPath) {
+            this.levelPath = levelPath;
+            this.mobsItemsPath = mobsItemsPath;
+        }
+
+        public String getlevelPath() {
+            return levelPath;
+        }
+
+        public String getmobsItemsPath() {
+            return mobsItemsPath;
+        }
+    }
 
     /**
      * Costruttore utilizzto per creare un livello a partire da due file png,
@@ -113,7 +134,6 @@ public class LevelImpl implements Level {
             e.printStackTrace();
         }
         addMobs();
-        Game.addPlayer(playerPos);
         editor = false;
         findMaxRadius();
     }
@@ -260,8 +280,6 @@ public class LevelImpl implements Level {
         if (time++ >= Integer.MAX_VALUE - 1) {
             time = 0;
         }
-        animTorch.update();
-        animBlueTorch.update();
 
         if (time % DAY_DURATION == 0) {
             time(fixedLuminosity);
@@ -394,31 +412,31 @@ public class LevelImpl implements Level {
                 || scroll.getY() < 0 || scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                         - ScreenImpl.getScreen().getDimension().getHeight())) {
             if (scroll.getX() < 0) {
-                playerOffset.setX(Game.getWindowWidth() / 2 + scroll.getX() * Game.SCALE);
+                playerOffset.setX(Game.GAME.getWindowWidth() / 2 + scroll.getX() * Game.SCALE);
                 scroll.setX(0);
             }
             if (scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getWidth())) {
                 playerOffset.setX(
-                        Game.getWindowWidth() / 2 + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
+                        Game.GAME.getWindowWidth() / 2 + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
                                 - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE);
                 scroll.setX((((int) dimension.getWidth() * TileImpl.TILE_SIZE)
                         - (int) ScreenImpl.getScreen().getDimension().getWidth()));
             }
             if (scroll.getY() < 0) {
-                playerOffset.setY(Game.getWindowHeight() / 2 + scroll.getY() * Game.SCALE);
+                playerOffset.setY(Game.GAME.getWindowHeight() / 2 + scroll.getY() * Game.SCALE);
                 scroll.setY(0);
             }
             if (scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getHeight())) {
-                playerOffset.setX(Game.getWindowHeight() / 2
+                playerOffset.setX(Game.GAME.getWindowHeight() / 2
                         + (scroll.getY() - (((int) dimension.getHeight() * TileImpl.TILE_SIZE)
                                 - (int) ScreenImpl.getScreen().getDimension().getHeight())) * Game.SCALE);
                 scroll.setY((((int) dimension.getHeight() * TileImpl.TILE_SIZE)
                         - (int) ScreenImpl.getScreen().getDimension().getHeight()));
             }
         } else {
-            playerOffset.set(Game.getWindowWidth() / 2, Game.getWindowHeight() / 2);
+            playerOffset.set(Game.GAME.getWindowWidth() / 2, Game.GAME.getWindowHeight() / 2);
         }
 
         ScreenImpl.getScreen().setOffset(scroll);
@@ -435,10 +453,10 @@ public class LevelImpl implements Level {
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
                 t = getTile(new Vector2Impl<Integer>(x, y));
-                if (t.equals(TileImpl.TREE)) {
+                if (t.equals(TileImpl.TREE) || t.equals(TileImpl.TREE1)) {
                     treeCoordinates.add(new Vector2Impl<Integer>(x, y));
                 }
-                if (t.equals(TileImpl.TORCH)) {
+                if (t.equals(TileImpl.TORCH) || t.equals(TileImpl.BLUE_TORCH)) {
                     torchCoordinates.add(new Vector2Impl<Integer>(x, y));
                 }
                 if (t instanceof WallTile) {
@@ -506,18 +524,37 @@ public class LevelImpl implements Level {
         }
 
         for (Vector2<Integer> c : treeCoordinates) {
-            ScreenImpl.getScreen()
-                    .render(new Vector2Impl<Integer>(
-                            (c.getX() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP2.getDimension().getWidth() / 4,
-                            (c.getY() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP2.getDimension().getHeight()),
-                            SpriteImpl.TREETOP2, 1.0, false, false);
+            if (getTile(c).equals(TileImpl.TREE)) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(
+                                (c.getX() * TileImpl.TILE_SIZE)
+                                        - (int) SpriteImpl.TREETOP.getDimension().getWidth() / 4,
+                                (c.getY() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP.getDimension().getHeight()),
+                        SpriteImpl.TREETOP, 1.0, false, false);
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(
+                                (c.getX() * TileImpl.TILE_SIZE)
+                                        - (int) SpriteImpl.TREETOP2.getDimension().getWidth() / 4,
+                                (c.getY() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP2.getDimension().getHeight()),
+                        SpriteImpl.TREETOP2, 1.0, false, false);
+            }
         }
         for (Vector2<Integer> c : torchCoordinates) {
-            ScreenImpl.getScreen().render(
-                    new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
-                            (c.getY() * TileImpl.TILE_SIZE)
-                                    - (int) animBlueTorch.getSprite().getDimension().getHeight()),
-                    animBlueTorch.getSprite(), 0.0, false, false);
+            if (getTile(c).equals(TileImpl.TORCH)) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
+                                (c.getY() * TileImpl.TILE_SIZE)
+                                        - (int) SpriteImpl.TORCHFLAME.getSprite().getDimension().getHeight()),
+                        SpriteImpl.TORCHFLAME.getSprite(), 0.0, false, false);
+            } else {
+                ScreenImpl
+                        .getScreen().render(
+                                new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
+                                        (c.getY() * TileImpl.TILE_SIZE) - (int) SpriteImpl.BLUETORCHFLAME.getSprite()
+                                                .getDimension().getHeight()),
+                                SpriteImpl.BLUETORCHFLAME.getSprite(), 0.0, false, false);
+            }
         }
         if (player != null && player.getInput() != null) {
             ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
@@ -527,6 +564,7 @@ public class LevelImpl implements Level {
         torchCoordinates.clear();
         wallCoordinatesUp.clear();
         wallCoordinatesDown.clear();
+        // torchSprites.clear();
     }
 
     @Override
@@ -583,4 +621,9 @@ public class LevelImpl implements Level {
     public static int getBrightness() {
         return brightness;
     }
+    
+    public Vector2<Integer> getPlayerPos(){
+        return playerPos;
+    }
+
 }

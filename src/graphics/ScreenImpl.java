@@ -14,7 +14,7 @@ public class ScreenImpl implements Screen {
     private int[] pixels;
     private int[] originalPixels;
     private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
-    private static final Screen SINGLETON = new ScreenImpl(Game.getDimension());
+    private static final Screen SINGLETON = new ScreenImpl(Game.GAME.getDimension());
 
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;

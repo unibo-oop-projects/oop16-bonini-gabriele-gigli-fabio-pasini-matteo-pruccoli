@@ -25,6 +25,8 @@ public class SpriteImpl implements Sprite {
             new Dimension[] { new Dimension(1, 3), new Dimension(1, 3) }, new int[] { 5 }, SpriteSheetImpl.ENEMY);
 
     public static final Sprite VOID = SpriteImpl.spriteFromColor(dim8, VOIDCOLOR);
+    public static final Sprite CAVE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(14, 0),
+            SpriteSheetImpl.TILESET);
     public static final Sprite GRASS1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 0),
             SpriteSheetImpl.TILESET);
     public static final Sprite GRASS2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 0),
@@ -102,6 +104,17 @@ public class SpriteImpl implements Sprite {
             new Vector2Impl<Integer>(15, 9), SpriteSheetImpl.TILESET);
     public static final Sprite[] RED_WALL_SPRITES = new Sprite[] { RED_WALL_HORIZONTAL, RED_WALL_VERTICAL,
             RED_WALL_TOP_HORIZONTAL_UP, RED_WALL_TOP_HORIZONTAL_DOWN };
+    
+    public static final Sprite CAVE_WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8,
+            new Vector2Impl<Integer>(14, 9), SpriteSheetImpl.TILESET);
+    public static final Sprite CAVE_WALL_TOP_HORIZONTAL_DOWN = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
+            new Vector2Impl<Integer>(14, 5), SpriteSheetImpl.TILESET);
+    public static final Sprite CAVE_WALL_TOP_HORIZONTAL_UP = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
+            new Vector2Impl<Integer>(15, 5), SpriteSheetImpl.TILESET);
+    public static final Sprite CAVE_WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(dim8,
+            new Vector2Impl<Integer>(15, 9), SpriteSheetImpl.TILESET);
+    public static final Sprite[] CAVE_WALL_SPRITES = new Sprite[] { CAVE_WALL_HORIZONTAL, CAVE_WALL_VERTICAL,
+            CAVE_WALL_TOP_HORIZONTAL_UP, CAVE_WALL_TOP_HORIZONTAL_DOWN };
 
     public static final Sprite BRIDGE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(10, 11),
             SpriteSheetImpl.TILESET);

@@ -321,7 +321,7 @@ public class Enemy extends MobImpl {
                 Vector2<Integer> vect = new Vector2Impl<>(current.getPosition().getX() + xi,
                         current.getPosition().getY() + yi);
                 // prendo la tile adiacente
-                Tile at = Game.getLevel().getTile(vect);
+                Tile at = Game.GAME.getLevel().getTile(vect);
 
                 if (at == null) {
                     continue;

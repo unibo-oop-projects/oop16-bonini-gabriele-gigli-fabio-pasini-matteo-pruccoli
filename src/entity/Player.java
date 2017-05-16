@@ -8,6 +8,7 @@ import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
 import entity.projectile.RedSuperProjectile;
 import entity.projectile.SuperProjectile;
+import game.Game;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -15,6 +16,7 @@ import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
+import level.LevelImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -83,7 +85,6 @@ public class Player extends MobImpl {
      * cui si trova
      */
     public void update() {
-
         if (injured)
             SpriteImpl.HEART.update();
         SpriteImpl.BLOOD.update();

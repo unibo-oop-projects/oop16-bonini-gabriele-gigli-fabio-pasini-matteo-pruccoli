@@ -174,5 +174,8 @@ public interface Level {
      */
 
     List<Vector2<Integer>> getSandSteps();
+    
+    public Vector2<Integer> getPlayerPos();
+    
 
 }
