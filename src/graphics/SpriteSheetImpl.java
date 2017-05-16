@@ -14,7 +14,7 @@ public class SpriteSheetImpl implements SpriteSheet {
     private SpriteImpl[] sprites;
 
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png",
-            new Dimension(128, 128));
+            new Dimension(128 , 160));
     public static final SpriteSheetImpl BLOODSET = new SpriteSheetImpl("/spritesheets/blood.png", new Dimension(600, 168));
     public static SpriteSheet BLOOD = new SpriteSheetImpl(BLOODSET, new Vector2Impl<Integer>(0,0),
             new Dimension(2, 1), new Dimension(300,168));
@@ -39,9 +39,15 @@ public class SpriteSheetImpl implements SpriteSheet {
     public static SpriteSheetImpl SHEEP = new SpriteSheetImpl("/spritesheets/sheep.png", new Dimension(64, 48));
    
 
-    public static SpriteSheet HEARTBIT = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(14, 2),
+    public static SpriteSheet HEARTBIT = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(6,2),
             new Dimension(2, 1), new Dimension(16, 10));
     // AMBIENTE
+    public static SpriteSheet DOORSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 5), new Dimension(4, 1),
+            new Dimension(16, 24));
+    public static SpriteSheet CHESTSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 9), new Dimension(4, 1),
+            new Dimension(16, 16));
+    
+    
     public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1),
             new Dimension(8, 8));
     public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 0),

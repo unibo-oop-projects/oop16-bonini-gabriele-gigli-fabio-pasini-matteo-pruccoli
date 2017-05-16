@@ -35,7 +35,7 @@ public class Player extends MobImpl {
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
-
+    private double oneHeart = maxHealth / 10.0;
     private int dannolevelup = 5;
 
     private enum Animation {
@@ -87,22 +87,24 @@ public class Player extends MobImpl {
     public void update() {
         if (injured)
             SpriteImpl.HEART.update();
-        SpriteImpl.BLOOD.update();
+        	SpriteImpl.BLOOD.update();
 
+        	oneHeart = maxHealth /10.0; //VA RICALCCOLATA A CAUSA DEI LEVEL UP E ELMO CHE POSSONO AUMENTARE IL MAXHEALT
         if (getSkin() == 0) {
-            if (!blooded && this.getHealth() <= 29) { // 2 CUORI
+        	
+            if (!blooded && this.getHealth() <= oneHeart*2) { // 2 CUORI
                 blooded = true;
                 this.setSkin(2);
-            } else if (blooded && this.getHealth() > 29) {
+            } else if (blooded && this.getHealth() > oneHeart*2) {
                 this.setSkin(0);
             }
         }
 
-        if (!injured && this.getHealth() <= 19) { // 1 CUORE
+        if (!injured && this.getHealth() <= oneHeart) { // 1 CUORE
             injured = true;
             SoundImpl.BACKGROUND.stop();
             SoundImpl.HEART.play(true);
-        } else if (injured && this.getHealth() > 19) {
+        } else if (injured && this.getHealth() > oneHeart) {
 
             SoundImpl.HEART.stop();
             SoundImpl.BACKGROUND.play(true);

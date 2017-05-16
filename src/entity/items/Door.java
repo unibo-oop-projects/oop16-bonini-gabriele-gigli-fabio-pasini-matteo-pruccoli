@@ -12,7 +12,6 @@ public class Door extends ItemImpl {
         super(position, true);
         sprite = SpriteImpl.DOOR;
         hitbox = new Rectangle(position.getX(), position.getY(), 16, 7);
-        // DA METTERE SOLID
     }
 
     public Door(final int levelColor, final String name) {
@@ -26,7 +25,10 @@ public class Door extends ItemImpl {
                 if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
 
                     if (level.getPlayer().getGotKey()) {
-                        setRemove();
+                        SpriteImpl.DOOR.update(); //non va
+                        
+                    	//setRemove();
+                        
                     }
                     // SoundImpl.potion.play(false);
                 }

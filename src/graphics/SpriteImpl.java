@@ -122,13 +122,20 @@ public class SpriteImpl implements Sprite {
     public static final Sprite FLOOR = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 2),
             SpriteSheetImpl.TILESET);
     public static final Sprite[] FLOOR_SPRITES = SpriteSheetImpl.FLOOR.getSprites();
-
-    // AMBIENTALI
-    public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 2),
+    public static final Sprite FLOO2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 2),
             SpriteSheetImpl.TILESET);
-    public static final Sprite DOOR = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
-            new Vector2Impl<Integer>(7, 2), SpriteSheetImpl.TILESET);
-
+    // AMBIENTALI
+    public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 6),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite SHAFTSAND = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 7),
+            SpriteSheetImpl.TILESET);
+    
+    public static final AnimatedSprite DOOR = new AnimatedSprite(new Dimension(16, 24), 4, 22, SpriteSheetImpl.DOORSET);
+    public static final AnimatedSprite CHEST = new AnimatedSprite(new Dimension(16, 16), 4, 22, SpriteSheetImpl.CHESTSET);
+    public static final Sprite WELL = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(3, 5),
+            SpriteSheetImpl.TILESET);
+    
+    
     public static final Sprite ROCK = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 0),
             SpriteSheetImpl.TILESET);
     public static final Sprite FLOWER = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 0),
@@ -152,6 +159,12 @@ public class SpriteImpl implements Sprite {
     public static final AnimatedSprite BLUETORCHFLAME = new AnimatedSprite(dim8, 2, 15, SpriteSheetImpl.BLUETORCHFLAME);
 
     // PROJECTILES
+    public static final Sprite PROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 10),
+            SpriteSheetImpl.TILESET);   
+    public static final Sprite SUPERPROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 10),
+            SpriteSheetImpl.TILESET);
+    
+    
     public static final Sprite PROJECTILE = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(0, 0),
             SpriteSheetImpl.PROJECTILES);
     public static final AnimatedSprite SUPERPROJECTILE = new AnimatedSprite(dim16, 2, 15,
