@@ -2,7 +2,9 @@ package entity.items;
 
 import java.awt.Rectangle;
 
+import graphics.ScreenImpl;
 import graphics.SpriteImpl;
+import level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -34,5 +36,12 @@ public class Door extends ItemImpl {
                 }
             }
         }
+    }
+    
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(position.getX(),
+                        position.getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE), this.sprite,
+                        1.0, false, false);
     }
 }

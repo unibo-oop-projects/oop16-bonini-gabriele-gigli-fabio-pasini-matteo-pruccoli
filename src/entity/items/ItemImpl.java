@@ -29,7 +29,7 @@ public abstract class ItemImpl extends EntityImpl implements Item {
     public void render() {
         ScreenImpl.getScreen()
                 .render(new Vector2Impl<Integer>(position.getX(),
-                        position.getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE), this.sprite,
+                        position.getY()), this.sprite,
                         1.0, false, false);
     }
 

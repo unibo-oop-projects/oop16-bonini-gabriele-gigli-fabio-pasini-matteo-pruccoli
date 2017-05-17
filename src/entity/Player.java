@@ -8,7 +8,6 @@ import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
 import entity.projectile.RedSuperProjectile;
 import entity.projectile.SuperProjectile;
-import game.Game;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -16,7 +15,6 @@ import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
-import level.LevelImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -87,15 +85,16 @@ public class Player extends MobImpl {
     public void update() {
         if (injured)
             SpriteImpl.HEART.update();
-        	SpriteImpl.BLOOD.update();
+        SpriteImpl.BLOOD.update();
 
-        	oneHeart = maxHealth /10.0; //VA RICALCCOLATA A CAUSA DEI LEVEL UP E ELMO CHE POSSONO AUMENTARE IL MAXHEALT
+        oneHeart = maxHealth / 10.0; // VA RICALCCOLATA A CAUSA DEI LEVEL UP E
+                                     // ELMO CHE POSSONO AUMENTARE IL MAXHEALT
         if (getSkin() == 0) {
-        	
-            if (!blooded && this.getHealth() <= oneHeart*2) { // 2 CUORI
+
+            if (!blooded && this.getHealth() <= oneHeart * 2) { // 2 CUORI
                 blooded = true;
                 this.setSkin(2);
-            } else if (blooded && this.getHealth() > oneHeart*2) {
+            } else if (blooded && this.getHealth() > oneHeart * 2) {
                 this.setSkin(0);
             }
         }

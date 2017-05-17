@@ -23,11 +23,10 @@ public abstract class TileImpl implements Tile {
     /** Dimensione delle tiles. */
     public static final int TILE_SIZE = 8;
 
-
     /** Tile Palo. */
     public static final Tile SHAFT = new BasicSolidTile("Shaft", 0xFFD27D2C, SpriteImpl.SHAFT);
 
-    public static final Tile CAVE = new BasicTile("Cave", 0xFF4C1E00, SpriteImpl.CAVE);
+    public static final Tile CAVE = new CaveTile("Cave", 0xFF4C1E00, null);
     /** Tile Nulla. */
     public static final Tile VOID = new BasicSolidTile("Void", 0xFF000000, SpriteImpl.VOID);
     /** Tile Erba. */
@@ -39,16 +38,19 @@ public abstract class TileImpl implements Tile {
     /** Tile Sentiero di roccia. */
     public static final Tile PATH_ROCK = new PathRockTile("Rock path", 0xFF9D8672, null);
     /** Tile Albero. */
-    public static final Tile TREE = new BasicSolidTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK);
+    public static final Tile TREE = new TreeTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP);
     /** Tile Albero. */
-    public static final Tile TREE1 = new BasicSolidTile("Tree1", 0xFF22B14C, SpriteImpl.TREETRUNK);
+    public static final Tile TREE1 = new TreeTile("Tree1", 0xFF22B14C, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP2);
     /** Tile Roccia. */
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
     /** Tile Muro. */
-    public static final Tile WALL1 = new WallTile("Wall1", 0xFF6DC2CA, null, SpriteImpl.WALL_SPRITES);
+    public static final Tile WALL1 = new BrickTile("Wall1", 0xFF6DC2CA, null, SpriteImpl.WALL_SPRITES,
+            SpriteImpl.WALL_TOP_SPRITES);
     /** Tile Muro rosso. */
-    public static final Tile RED_WALL = new WallTile("Red Wall", 0xFF772D2D, null, SpriteImpl.RED_WALL_SPRITES);
-    public static final Tile CAVE_WALL = new WallTile("Cave Wall", 0xFF7F3300, null, SpriteImpl.CAVE_WALL_SPRITES);
+    public static final Tile RED_WALL = new BrickTile("Red Wall", 0xFF772D2D, null, SpriteImpl.RED_WALL_SPRITES,
+            SpriteImpl.RED_WALL_TOP_SPRITES);
+    public static final Tile CAVE_WALL = new CaveWallTile("Cave Wall", 0xFF7F3300, null, SpriteImpl.CAVE_WALL_SPRITES,
+            SpriteImpl.CAVE_WALL_TOP_SPRITES);
     /** Tile Ponte. */
     public static final Tile BRIDGE = new BridgeTile("Bridge", 0xFF464646, null);
     /** Tile Pavimento. */
@@ -62,10 +64,13 @@ public abstract class TileImpl implements Tile {
     public static final Tile FLOWER3 = new BasicTile("Flower3", 0xFFFFFF88, SpriteImpl.FLOWER3);
     /** Tile Acqua. */
     public static final Tile WATER = new AnimatedSwimmableTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION);
+    public static final Tile DARK_WATER = new AnimatedSwimmableTile("Dark Water", 0xFF154AA8,
+            AnimatedSprite.DARK_WATER_ANIMATION);
     /** Tile Torcia . */
-    public static final Tile TORCH = new EmitterTile("Torch", 0xFFFFFFFF, SpriteImpl.TORCH, 4);
+    public static final Tile TORCH = new TorchTile("Torch", 0xFFFFFFFF, SpriteImpl.TORCH, 4, SpriteImpl.TORCHFLAME);
     /** Tile Torcia blu . */
-    public static final Tile BLUE_TORCH = new EmitterTile("Blue Torch", 0xFFEEEEEE, SpriteImpl.TORCH, 4);
+    public static final Tile BLUE_TORCH = new TorchTile("Blue Torch", 0xFFEEEEEE, SpriteImpl.TORCH, 4,
+            SpriteImpl.BLUETORCHFLAME);
 
     /**
      * Costruttore per creare una tile dato un nome, le proprietà della tile ,

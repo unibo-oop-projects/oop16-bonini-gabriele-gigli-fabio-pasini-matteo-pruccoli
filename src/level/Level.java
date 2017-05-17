@@ -174,8 +174,17 @@ public interface Level {
      */
 
     List<Vector2<Integer>> getSandSteps();
-    
+
     public Vector2<Integer> getPlayerPos();
-    
+
+    void addTorchCoordinate(Vector2<Integer> position);
+
+    void addTreeCoordinate(Vector2<Integer> position);
+
+    void addWallCoordinate(Vector2<Integer> position);
+
+    int getLuminosity();
+
+    void setLuminosity(int luminosity);
 
 }

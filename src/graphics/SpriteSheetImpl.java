@@ -50,12 +50,16 @@ public class SpriteSheetImpl implements SpriteSheet {
     
     public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1),
             new Dimension(8, 8));
+    public static SpriteSheet DARK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 11), new Dimension(4, 1),
+            new Dimension(8, 8));
     public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 0),
             new Dimension(1, 2), new Dimension(8, 8));
     public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(13, 0),
             new Dimension(1, 2), new Dimension(8, 8));
 
     public static SpriteSheet GRASS_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 3),
+            new Dimension(4, 3), new Dimension(8, 8));
+    public static SpriteSheet CAVE_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 15),
             new Dimension(4, 3), new Dimension(8, 8));
     public static SpriteSheet SAND_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 3),
             new Dimension(4, 3), new Dimension(8, 8));

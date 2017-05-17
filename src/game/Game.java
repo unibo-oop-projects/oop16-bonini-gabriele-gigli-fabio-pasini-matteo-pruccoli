@@ -161,7 +161,7 @@ public class Game extends Canvas implements Runnable {
     }
 
     public void update() {
-        level.update(-1);
+        level.update(level.getLuminosity());
     }
 
     public void render() {
@@ -260,7 +260,7 @@ public class Game extends Canvas implements Runnable {
         if (level == LevelImpl.Level.PIT) {
             lastPosition = this.level.getPlayer().getPosition();
         }
-        this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath());
+        this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
         if (level == LevelImpl.Level.PIT) {
             player = new Player(this.level.getPlayerPos(), keyboard);
         } else {
