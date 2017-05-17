@@ -23,6 +23,7 @@ import menu.menu.MenuImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
+
 /**
  * Creazione oggetto statico game e game loop.
  */
@@ -75,6 +76,7 @@ public final class Game extends Canvas implements Runnable {
         frame.getContentPane().add(panelMain);
         frame.pack();
     }
+
     /**
      * start del thread.
      */
@@ -83,6 +85,7 @@ public final class Game extends Canvas implements Runnable {
         thread = new Thread(this, "Display");
         thread.run();
     }
+
     /**
      * stop del thread.
      */
@@ -94,6 +97,7 @@ public final class Game extends Canvas implements Runnable {
             e.printStackTrace();
         }
     }
+
     @Override
     public void run() {
         openmenu();
@@ -157,6 +161,7 @@ public final class Game extends Canvas implements Runnable {
         }
         stop();
     }
+
     /**
      * 
      * @return la lunghezza della finestra
@@ -164,6 +169,7 @@ public final class Game extends Canvas implements Runnable {
     public int getWindowWidth() {
         return WIDTH * SCALE;
     }
+
     /**
      * 
      * @return l altezza della finestra
@@ -171,12 +177,14 @@ public final class Game extends Canvas implements Runnable {
     public int getWindowHeight() {
         return HEIGHT * SCALE;
     }
+
     /**
      * update del gioco.
      */
     public void update() {
-        level.update(-1);
+        level.update(level.getLuminosity());
     }
+
     /**
      * render del gioco.
      */
@@ -213,6 +221,7 @@ public final class Game extends Canvas implements Runnable {
         bs.show();
 
     }
+
     /**
      * 
      * @return del level
@@ -235,6 +244,7 @@ public final class Game extends Canvas implements Runnable {
 
         GAME.start();
     }
+
     /**
      * 
      * @return dimensioni della scermata di gioco
@@ -242,6 +252,7 @@ public final class Game extends Canvas implements Runnable {
     public Dimension getDimension() {
         return new Dimension(WIDTH, HEIGHT);
     }
+
     /**
      * sveglia il game dal wait.
      */
@@ -271,6 +282,7 @@ public final class Game extends Canvas implements Runnable {
         }
 
     }
+
     /**
      * 
      * @return il game statico
@@ -278,6 +290,7 @@ public final class Game extends Canvas implements Runnable {
     public static Game getGame() {
         return GAME;
     }
+
     /**
      * 
      * @return il thread
@@ -285,19 +298,24 @@ public final class Game extends Canvas implements Runnable {
     public Thread getThread() {
         return this.thread;
     }
+
     /**
      *
-     * @param level setta il lever iniziale
+     * @param level
+     *            setta il lever iniziale
      */
     public void setLevel(final LevelImpl.Level level) {
         if (level == LevelImpl.Level.PIT) {
             lastPosition = this.level.getPlayer().getPosition();
         }
-        this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath());
+        this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
         if (level == LevelImpl.Level.PIT) {
             player = new Player(this.level.getPlayerPos(), keyboard);
         } else {
-            player = new Player(lastPosition != null ? lastPosition : this.level.getPlayerPos(), keyboard);
+            player = new Player(
+                    lastPosition != null ? new Vector2Impl<Integer>(lastPosition.getX(), lastPosition.getY() - 10)
+                            : this.level.getPlayerPos(),
+                    keyboard);
         }
         this.level.add(player);
     }

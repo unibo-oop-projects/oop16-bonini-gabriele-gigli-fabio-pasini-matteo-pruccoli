@@ -14,6 +14,7 @@ import javax.imageio.ImageIO;
 import entity.Entity;
 import entity.Player;
 import entity.items.BigPotion;
+import entity.items.CaveDoor;
 import entity.items.Door;
 import entity.items.GoldChest;
 import entity.items.Helm;
@@ -21,6 +22,7 @@ import entity.items.Items;
 import entity.items.ItemImpl;
 import entity.items.Key;
 import entity.items.Potion;
+import entity.items.Well;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
 import entity.mob.enemy.Enemy;
@@ -28,10 +30,11 @@ import entity.particle.Particle;
 import entity.projectile.Projectile;
 import game.Game;
 import graphics.ScreenImpl;
-import graphics.SpriteImpl;
 import level.tile.EmitterTile;
 import level.tile.Tile;
 import level.tile.TileImpl;
+import level.tile.TorchTile;
+import level.tile.TreeTile;
 import level.tile.WallTile;
 import util.LightTile;
 import util.Vector2;
@@ -44,8 +47,8 @@ public class LevelImpl implements Level {
     private Dimension dimension;
     private int[] tiles;
     private int[] mobsItems;
-    private int time = 0;
-    private static int brightness = 0;
+    private int time;
+    private static int brightness;
     private static final int MAX_BRIGHTNESS = 210;
     private static final int STEP_VANISH_TIME = 80;
     private boolean day;
@@ -57,13 +60,13 @@ public class LevelImpl implements Level {
     private List<Projectile> projectiles = new ArrayList<>();
     private List<Particle> particles = new ArrayList<>();
     private List<Vector2<Integer>> sandSteps = new ArrayList<>();
-    private List<Vector2<Integer>> wallCoordinatesUp = new ArrayList<>();
-    private List<Vector2<Integer>> wallCoordinatesDown = new ArrayList<>();
+    private List<Vector2<Integer>> wallCoordinates = new ArrayList<>();
     private List<Integer> sandStepsTimers = new ArrayList<>();
     private Vector2<Integer> playerOffset = new Vector2Impl<Integer>(0, 0);
     private Vector2<Integer> playerPos;
     private boolean editor;
-    private int maxRadius = 0;
+    private int maxRadius;
+    private int luminosity;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
     public static final List<Mob> MOBS = Arrays.asList(new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy"));
@@ -74,26 +77,22 @@ public class LevelImpl implements Level {
                                                * new BigAmmo(0xFFDAD45E,
                                                * "BigAmmo")
                                                */ new GoldChest(0xFFDAD45E, "GoldChest"), new Door(0xFF854C30, "Door"),
-            new Key(0xFFFFE45E, "Key"));
-
-    /*
-     * private Level LEVEL = new LevelImpl("/levels/level.png",
-     * "/levels/mobs-items/level.png"); private Level PIT_LEVEL = new
-     * LevelImpl("/levels/pitLevel.png", "/levels/mobs-items/pitLevel.png");
-     */
+            new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new CaveDoor(0xFF444444, "Cave Door"));
 
     private static final int DAY_DURATION = 4;
 
     public enum Level {
-        MAIN("/levels/level.png", "/levels/mobs-items/level.png"), PIT("/levels/pitLevel.png",
-                "/levels/mobs-items/pitLevel.png");
+        MAIN("/levels/level.png", "/levels/mobs-items/level.png", -1), PIT("/levels/pitLevel.png",
+                "/levels/mobs-items/pitLevel.png", 150);
 
         private String levelPath;
         private String mobsItemsPath;
+        private int luminosity;
 
-        Level(final String levelPath, final String mobsItemsPath) {
+        Level(final String levelPath, final String mobsItemsPath, final int luminosity) {
             this.levelPath = levelPath;
             this.mobsItemsPath = mobsItemsPath;
+            this.luminosity = luminosity;
         }
 
         public String getlevelPath() {
@@ -102,6 +101,10 @@ public class LevelImpl implements Level {
 
         public String getmobsItemsPath() {
             return mobsItemsPath;
+        }
+
+        public int getLuminosity() {
+            return luminosity;
         }
     }
 
@@ -117,7 +120,8 @@ public class LevelImpl implements Level {
      *            oggetti/mobs.
      * 
      */
-    public LevelImpl(final String levelPath, final String mobsItemsPath) {
+    public LevelImpl(final String levelPath, final String mobsItemsPath, int luminosity) {
+        this.luminosity = luminosity;
         BufferedImage image;
         BufferedImage image1;
         try {
@@ -152,7 +156,8 @@ public class LevelImpl implements Level {
      *            Dimensioni de livello da creare.
      */
 
-    public LevelImpl(final int[] tiles, final int[] mobsItems, final Dimension dimension) {
+    public LevelImpl(final int[] tiles, final int[] mobsItems, final Dimension dimension, int luminosity) {
+        this.luminosity = luminosity;
         this.tiles = tiles.clone();
         this.mobsItems = mobsItems.clone();
         this.dimension = new Dimension(dimension);
@@ -417,8 +422,8 @@ public class LevelImpl implements Level {
             }
             if (scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getWidth())) {
-                playerOffset.setX(
-                        Game.GAME.getWindowWidth() / 2 + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
+                playerOffset.setX(Game.GAME.getWindowWidth() / 2
+                        + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
                                 - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE);
                 scroll.setX((((int) dimension.getWidth() * TileImpl.TILE_SIZE)
                         - (int) ScreenImpl.getScreen().getDimension().getWidth()));
@@ -453,21 +458,6 @@ public class LevelImpl implements Level {
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
                 t = getTile(new Vector2Impl<Integer>(x, y));
-                if (t.equals(TileImpl.TREE) || t.equals(TileImpl.TREE1)) {
-                    treeCoordinates.add(new Vector2Impl<Integer>(x, y));
-                }
-                if (t.equals(TileImpl.TORCH) || t.equals(TileImpl.BLUE_TORCH)) {
-                    torchCoordinates.add(new Vector2Impl<Integer>(x, y));
-                }
-                if (t instanceof WallTile) {
-                    if (((WallTile) t).getTileOrientation(new Vector2Impl<Integer>(x, y),
-                            this) == WallTile.Orientation.HORIZONTAL_UP) {
-                        wallCoordinatesUp.add(new Vector2Impl<Integer>(x, y));
-                    } else if (((WallTile) t).getTileOrientation(new Vector2Impl<Integer>(x, y),
-                            this) == WallTile.Orientation.HORIZONTAL_DOWN) {
-                        wallCoordinatesDown.add((new Vector2Impl<Integer>(x, y)));
-                    }
-                }
                 if (!(t instanceof EmitterTile)) {
                     t.render(new Vector2Impl<Integer>(x, y), this, Optional.of(1.0));
                 }
@@ -502,59 +492,16 @@ public class LevelImpl implements Level {
             projectiles.get(i).render();
         }
 
-        for (Vector2<Integer> c : wallCoordinatesUp) {
-            ScreenImpl
-                    .getScreen().render(
-                            new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
-                                    (c.getY() * TileImpl.TILE_SIZE) - (int) ((WallTile) getTile(c))
-                                            .getSprites()[WallTile.Orientation.HORIZONTAL_UP.ordinal()].getDimension()
-                                                    .getHeight()),
-                            ((WallTile) getTile(c)).getSprites()[WallTile.Orientation.HORIZONTAL_UP.ordinal()], 1.0,
-                            false, false);
-        }
-        for (Vector2<Integer> c : wallCoordinatesDown) {
-            ScreenImpl
-                    .getScreen().render(
-                            new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
-                                    (c.getY() * TileImpl.TILE_SIZE) - (int) ((WallTile) getTile(c))
-                                            .getSprites()[WallTile.Orientation.HORIZONTAL_DOWN.ordinal()].getDimension()
-                                                    .getHeight()),
-                            ((WallTile) getTile(c)).getSprites()[WallTile.Orientation.HORIZONTAL_DOWN.ordinal()], 1.0,
-                            false, false);
+        for (Vector2<Integer> c : wallCoordinates) {
+            ((WallTile) getTile(c)).renderTopSprite(c, this, Optional.of(1.0));
         }
 
         for (Vector2<Integer> c : treeCoordinates) {
-            if (getTile(c).equals(TileImpl.TREE)) {
-                ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(
-                                (c.getX() * TileImpl.TILE_SIZE)
-                                        - (int) SpriteImpl.TREETOP.getDimension().getWidth() / 4,
-                                (c.getY() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP.getDimension().getHeight()),
-                        SpriteImpl.TREETOP, 1.0, false, false);
-            } else {
-                ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(
-                                (c.getX() * TileImpl.TILE_SIZE)
-                                        - (int) SpriteImpl.TREETOP2.getDimension().getWidth() / 4,
-                                (c.getY() * TileImpl.TILE_SIZE) - (int) SpriteImpl.TREETOP2.getDimension().getHeight()),
-                        SpriteImpl.TREETOP2, 1.0, false, false);
-            }
+            ((TreeTile) getTile(c)).renderTopSprite(c, this, Optional.of(1.0));
         }
+
         for (Vector2<Integer> c : torchCoordinates) {
-            if (getTile(c).equals(TileImpl.TORCH)) {
-                ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
-                                (c.getY() * TileImpl.TILE_SIZE)
-                                        - (int) SpriteImpl.TORCHFLAME.getSprite().getDimension().getHeight()),
-                        SpriteImpl.TORCHFLAME.getSprite(), 0.0, false, false);
-            } else {
-                ScreenImpl
-                        .getScreen().render(
-                                new Vector2Impl<Integer>((c.getX() * TileImpl.TILE_SIZE),
-                                        (c.getY() * TileImpl.TILE_SIZE) - (int) SpriteImpl.BLUETORCHFLAME.getSprite()
-                                                .getDimension().getHeight()),
-                                SpriteImpl.BLUETORCHFLAME.getSprite(), 0.0, false, false);
-            }
+            ((TorchTile) getTile(c)).renderTopSprite(c, this);
         }
         if (player != null && player.getInput() != null) {
             ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
@@ -562,9 +509,7 @@ public class LevelImpl implements Level {
         LightTile.getLightTiles().clear();
         treeCoordinates.clear();
         torchCoordinates.clear();
-        wallCoordinatesUp.clear();
-        wallCoordinatesDown.clear();
-        // torchSprites.clear();
+        wallCoordinates.clear();
     }
 
     @Override
@@ -613,7 +558,7 @@ public class LevelImpl implements Level {
     }
 
     /**
-     * Ritorna la luminosità del livello..
+     * Ritorna la luminosità del livello.
      * 
      * @return Intensità luminosa del livello.
      */
@@ -621,9 +566,29 @@ public class LevelImpl implements Level {
     public static int getBrightness() {
         return brightness;
     }
-    
-    public Vector2<Integer> getPlayerPos(){
+
+    public Vector2<Integer> getPlayerPos() {
         return playerPos;
+    }
+
+    public void addTorchCoordinate(Vector2<Integer> position) {
+        torchCoordinates.add(position);
+    }
+
+    public void addTreeCoordinate(Vector2<Integer> position) {
+        treeCoordinates.add(position);
+    }
+
+    public void addWallCoordinate(Vector2<Integer> position) {
+        wallCoordinates.add(position);
+    }
+
+    public int getLuminosity() {
+        return luminosity;
+    }
+
+    public void setLuminosity(int luminosity) {
+        this.luminosity = luminosity;
     }
 
 }

@@ -2,7 +2,9 @@ package entity.items;
 
 import java.awt.Rectangle;
 
+import game.Game;
 import graphics.SpriteImpl;
+import level.LevelImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -18,11 +20,12 @@ public class Well extends ItemImpl {
      *            posizione di spawn
      */
     public Well(final Vector2<Integer> position) {
-        super(position, true);
+
+        super(position, false);
         sprite = SpriteImpl.WELL;
         final int cost14 = 14;
-        final int cost6 = 6;
-        hitbox = new Rectangle(position.getX(), position.getY(), cost14, cost6);
+        final int cost10 = 10;
+        hitbox = new Rectangle(position.getX(), position.getY() + 2, cost14, cost10);
     }
 
     /**
@@ -40,12 +43,10 @@ public class Well extends ItemImpl {
     @Override
     public void update() {
         if (level.getPlayer() != null) {
-
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
-
-                setSolid(false);
                 SoundImpl.POTION.play(false);
-                // GO TO CAVERNA
+                Game.GAME.setLevel(LevelImpl.Level.PIT);
+
             }
         }
     }
