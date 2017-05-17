@@ -55,6 +55,8 @@ public abstract class TileImpl implements Tile {
     public static final Tile BRIDGE = new BridgeTile("Bridge", 0xFF464646, null);
     /** Tile Pavimento. */
     public static final Tile FLOOR = new FloorTile("Floor", 0xFFD04648, null);
+    
+    public static final Tile WOOD_FLOOR = new WoodFloorTile("Wood Floor", 0xFFD8A068, null);
 
     /** Tile Fiore. */
     public static final Tile FLOWER = new BasicTile("Flower", 0xFFFFFF33, SpriteImpl.FLOWER);

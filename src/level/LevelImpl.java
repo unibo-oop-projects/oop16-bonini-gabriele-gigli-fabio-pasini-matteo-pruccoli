@@ -50,7 +50,7 @@ public class LevelImpl implements Level {
     private int[] tiles;
     private int[] mobsItems;
     private int time;
-    private static int brightness;
+    private int brightness;
     private static final int MAX_BRIGHTNESS = 210;
     private static final int STEP_VANISH_TIME = 80;
     private boolean day;
@@ -87,7 +87,7 @@ public class LevelImpl implements Level {
     public enum Level {
         MAIN("/levels/level.png", "/levels/mobs-items/level.png", -1), PIT("/levels/pitLevel.png",
                 "/levels/mobs-items/pitLevel.png", 150),HOUSE("/levels/house.png",
-                "/levels/mobs-items/house.png", 50);
+                "/levels/mobs-items/house.png", 0);
 
         private String levelPath;
         private String mobsItemsPath;
@@ -567,7 +567,7 @@ public class LevelImpl implements Level {
      * @return Intensità luminosa del livello.
      */
 
-    public static int getBrightness() {
+    public int getBrightness() {
         return brightness;
     }
 
