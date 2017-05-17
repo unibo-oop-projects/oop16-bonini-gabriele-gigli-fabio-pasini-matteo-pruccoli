@@ -56,6 +56,7 @@ public class GoldChest extends ItemImpl {
         }
     }
 
+    @Override
     public void render() {
         ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX(), position.getY()),
                 this.sprite.getSprite(), 1.0, false, false);

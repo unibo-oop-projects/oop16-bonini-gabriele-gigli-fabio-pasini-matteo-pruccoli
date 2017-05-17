@@ -38,6 +38,9 @@ public final class Game extends Canvas implements Runnable {
 	private final int xHud = 40;
 	private final int yHud = 80;
 	private final int yHud2 = 110;
+	private long time;
+	private long time2;
+	
 
 	private Thread thread;
 	private boolean running = false;
@@ -46,7 +49,7 @@ public final class Game extends Canvas implements Runnable {
 	public JPanel panelMain = new JPanel();
 
 	// immagine finale da mostrare
-	private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
+	public BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
 	private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
 	private Level level;
 	private Player player;
@@ -55,6 +58,7 @@ public final class Game extends Canvas implements Runnable {
 	private MenuImpl menugioco = new MenuBuilderImpl().stettingsMenu();
 	private MouseInputImpl mouse;
 	private Vector2<Integer> lastPosition;
+	
 
 	private Game() {
 
@@ -222,6 +226,20 @@ public final class Game extends Canvas implements Runnable {
 		g.setFont(new Font("Verdana", 0, fontsize));
 		g.drawString("" + player.getAmmo()[0], xHud, yHud);
 		g.drawString("" + player.getAmmo()[1], xHud, yHud2);
+		
+		if (!player.isLevelUpAnimation()) {
+			 time = System.nanoTime();
+		}
+		
+		if (player.isLevelUpAnimation())
+		{	
+			time2 = System.nanoTime();
+			g.drawString("LEVEL UP!", 400, 210); //da mettere relativa
+			if (time2-time < 3000){  //CHIEDERE A PRUCCO COME FARE IL TIMER
+				player.setLevelUpAnimation(false);
+
+			}
+		}
 
 		// rilascio le grafiche vecchie
 		g.dispose();
