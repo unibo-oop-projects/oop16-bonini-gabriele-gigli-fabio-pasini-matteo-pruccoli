@@ -1,7 +1,10 @@
 package graphics;
 
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
 
+import entity.Player;
 import game.Game;
 import level.LevelImpl;
 import util.Color;
@@ -69,6 +72,8 @@ public class ScreenImpl implements Screen {
 
 	@Override
 	public void renderHud(final int health, final int maxHealth) {
+		Player player = Game.GAME.getLevel().getPlayer();
+
 		for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
 			for (int y = 0; y < SpriteImpl.HEART.getDimension().getHeight(); y++) {
 				for (int x = 0; x < SpriteImpl.HEART.getDimension().getWidth(); x++) {
@@ -80,13 +85,19 @@ public class ScreenImpl implements Screen {
 				}
 			}
 		}
-
-		if (Game.GAME.getLevel().getPlayer().getGotKey()) {
+		//Render Hud della chiave se raccolta
+		if (player.getGotKey()) {
 			render(new Vector2Impl<Integer>(4, 40), SpriteImpl.KEY, 1.0, false, true);
 		}
+		
+		//Render Hud dei proiettili, con controllo con skin 1 o skin 2
 		render(new Vector2Impl<Integer>(5, 19), SpriteImpl.PROJECTILE_HUD, 1.0, false, true);
-		render(new Vector2Impl<Integer>(5, 29), SpriteImpl.SUPERPROJECTILE_HUD, 1.0, false, true);
-		if (Game.GAME.getLevel().getPlayer().isInjured()) {
+		if (player.getSkin() == 0)
+			render(new Vector2Impl<Integer>(5, 29), SpriteImpl.SUPERPROJECTILE_HUD, 1.0, false, true);
+		else if (player.getSkin() == 1)
+			render(new Vector2Impl<Integer>(5, 29), SpriteImpl.REDSUPERPROJECTILE_HUD, 1.0, false, true);
+
+		if (player.isInjured()) {
 			render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
 		}
 
@@ -116,6 +127,5 @@ public class ScreenImpl implements Screen {
 	public Dimension getDimension() {
 		return new Dimension(dimension);
 	}
-
 
 }

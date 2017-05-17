@@ -178,7 +178,9 @@ public class SpriteImpl implements Sprite {
 	public static final Sprite SHAFTSAND = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 7),
 			SpriteSheetImpl.TILESET);
 
-
+	public static final Sprite LADDER = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24), new Vector2Impl<Integer>(7,2),
+			SpriteSheetImpl.TILESET);
+	
 	/** Sprite del pozzo. */
 	public static final Sprite WELL = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(3, 5),
 			SpriteSheetImpl.TILESET);
@@ -211,6 +213,9 @@ public class SpriteImpl implements Sprite {
 			SpriteSheetImpl.TILESET);
 	public static final Sprite SUPERPROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8,
 			new Vector2Impl<Integer>(1, 10), SpriteSheetImpl.TILESET);
+	
+	public static final Sprite REDSUPERPROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8,
+			new Vector2Impl<Integer>(2, 10), SpriteSheetImpl.TILESET);
 
 	/** Sprite proiettile normale. */
 	public static final Sprite PROJECTILE = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(0, 0),

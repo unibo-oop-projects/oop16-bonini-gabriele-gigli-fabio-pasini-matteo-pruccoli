@@ -15,12 +15,13 @@ import entity.Entity;
 import entity.Player;
 import entity.items.BigPotion;
 import entity.items.CaveDoor;
-import entity.items.KeyDoor;
 import entity.items.GoldChest;
 import entity.items.Helm;
-import entity.items.Items;
 import entity.items.ItemImpl;
+import entity.items.Items;
 import entity.items.Key;
+import entity.items.KeyDoor;
+import entity.items.Ladder;
 import entity.items.Potion;
 import entity.items.Well;
 import entity.mob.Mob;
@@ -77,7 +78,8 @@ public class LevelImpl implements Level {
                                                * new BigAmmo(0xFFDAD45E,
                                                * "BigAmmo")
                                                */ new GoldChest(0xFFDAD45E, "GoldChest"), new KeyDoor(0xFF854C30, "Key Door"),
-            new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new CaveDoor(0xFF444444, "Cave Door"));
+            new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new CaveDoor(0xFF444444, "Cave Door"),new Ladder(0xFF444444, "Ladder"));
+
 
     private static final int DAY_DURATION = 4;
 
