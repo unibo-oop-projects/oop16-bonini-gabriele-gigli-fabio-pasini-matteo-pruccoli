@@ -19,7 +19,7 @@ public interface Items extends Entity {
 
     /**
      * 
-     * @return se è solido
+     * @return se Ã¨ solido
      */
     boolean isSolid();
     /**

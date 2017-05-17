@@ -8,7 +8,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /**
- * Implementazione well.
+ * Implementazione Pozzo.
  */
 public class Well extends ItemImpl {
     /**

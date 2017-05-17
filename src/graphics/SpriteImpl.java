@@ -68,41 +68,41 @@ public class SpriteImpl implements Sprite {
 			SpriteSheetImpl.TILESET);
 	public static final Sprite PATH3 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 8),
 			SpriteSheetImpl.TILESET);
-    public static final Sprite PATH4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 8),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite[] PATH_SPRITES = new Sprite[] { PATH1, PATH2, PATH3, PATH4 };
-    public static final Sprite[] PATH_GRASS_SPRITES = SpriteSheetImpl.PATH_GRASS.getSprites();
-    public static final Sprite[] PATH_WATER_SPRITES = SpriteSheetImpl.PATH_WATER.getSprites();
-    public static final Sprite[] PATH_SAND_SPRITES = SpriteSheetImpl.PATH_SAND.getSprites();
-    public static final Sprite[][] PATH_TRANSITION_SPRITES = new Sprite[][] { PATH_GRASS_SPRITES, PATH_SAND_SPRITES,
-            PATH_WATER_SPRITES };
+	public static final Sprite PATH4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 8),
+			SpriteSheetImpl.TILESET);
+	public static final Sprite[] PATH_SPRITES = new Sprite[] { PATH1, PATH2, PATH3, PATH4 };
+	public static final Sprite[] PATH_GRASS_SPRITES = SpriteSheetImpl.PATH_GRASS.getSprites();
+	public static final Sprite[] PATH_WATER_SPRITES = SpriteSheetImpl.PATH_WATER.getSprites();
+	public static final Sprite[] PATH_SAND_SPRITES = SpriteSheetImpl.PATH_SAND.getSprites();
+	public static final Sprite[][] PATH_TRANSITION_SPRITES = new Sprite[][] { PATH_GRASS_SPRITES, PATH_SAND_SPRITES,
+			PATH_WATER_SPRITES };
 
-    public static final Sprite PATH_ROCK1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite PATH_ROCK2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite PATH_ROCK3 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(6, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite PATH_ROCK4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(7, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite[] PATH_ROCK_SPRITES = new Sprite[] { PATH_ROCK1, PATH_ROCK2, PATH_ROCK3, PATH_ROCK4 };
-    public static final Sprite[] PATH_ROCK_GRASS_SPRITES = SpriteSheetImpl.PATH_ROCK_GRASS.getSprites();
-    public static final Sprite[] PATH_ROCK_WATER_SPRITES = SpriteSheetImpl.PATH_ROCK_WATER.getSprites();
-    public static final Sprite[] PATH_ROCK_SAND_SPRITES = SpriteSheetImpl.PATH_ROCK_SAND.getSprites();
-    public static final Sprite[][] PATH_ROCK_TRANSITION_SPRITES = new Sprite[][] { PATH_ROCK_GRASS_SPRITES,
-            PATH_ROCK_SAND_SPRITES, PATH_ROCK_WATER_SPRITES };
+	public static final Sprite PATH_ROCK1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 9),
+			SpriteSheetImpl.TILESET);
+	public static final Sprite PATH_ROCK2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 9),
+			SpriteSheetImpl.TILESET);
+	public static final Sprite PATH_ROCK3 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(6, 9),
+			SpriteSheetImpl.TILESET);
+	public static final Sprite PATH_ROCK4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(7, 9),
+			SpriteSheetImpl.TILESET);
+	public static final Sprite[] PATH_ROCK_SPRITES = new Sprite[] { PATH_ROCK1, PATH_ROCK2, PATH_ROCK3, PATH_ROCK4 };
+	public static final Sprite[] PATH_ROCK_GRASS_SPRITES = SpriteSheetImpl.PATH_ROCK_GRASS.getSprites();
+	public static final Sprite[] PATH_ROCK_WATER_SPRITES = SpriteSheetImpl.PATH_ROCK_WATER.getSprites();
+	public static final Sprite[] PATH_ROCK_SAND_SPRITES = SpriteSheetImpl.PATH_ROCK_SAND.getSprites();
+	public static final Sprite[][] PATH_ROCK_TRANSITION_SPRITES = new Sprite[][] { PATH_ROCK_GRASS_SPRITES,
+			PATH_ROCK_SAND_SPRITES, PATH_ROCK_WATER_SPRITES };
 
-    public static final Sprite WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite WALL_TOP_HORIZONTAL_DOWN = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
-            new Vector2Impl<Integer>(8, 5), SpriteSheetImpl.TILESET);
-    public static final Sprite WALL_TOP_HORIZONTAL_UP = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
-            new Vector2Impl<Integer>(9, 5), SpriteSheetImpl.TILESET);
-    public static final Sprite WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 9),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite[] WALL_SPRITES = new Sprite[] { WALL_HORIZONTAL, WALL_VERTICAL, WALL_TOP_HORIZONTAL_UP,
-            WALL_TOP_HORIZONTAL_DOWN };
-    public static final Sprite RED_WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8,
+	public static final Sprite WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 9),
+			SpriteSheetImpl.TILESET);
+	public static final Sprite WALL_TOP_HORIZONTAL_DOWN = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
+			new Vector2Impl<Integer>(8, 5), SpriteSheetImpl.TILESET);
+	public static final Sprite WALL_TOP_HORIZONTAL_UP = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
+			new Vector2Impl<Integer>(9, 5), SpriteSheetImpl.TILESET);
+	public static final Sprite WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 9),
+			SpriteSheetImpl.TILESET);
+	public static final Sprite[] WALL_SPRITES = new Sprite[] { WALL_HORIZONTAL, WALL_VERTICAL, WALL_TOP_HORIZONTAL_UP,
+			WALL_TOP_HORIZONTAL_DOWN };
+	public static final Sprite RED_WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8,
 			new Vector2Impl<Integer>(14, 9), SpriteSheetImpl.TILESET);
 	public static final Sprite RED_WALL_TOP_HORIZONTAL_DOWN = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
 			new Vector2Impl<Integer>(14, 5), SpriteSheetImpl.TILESET);
@@ -123,13 +123,12 @@ public class SpriteImpl implements Sprite {
 	public static final Sprite[] CAVE_WALL_SPRITES = new Sprite[] { CAVE_WALL_HORIZONTAL, CAVE_WALL_VERTICAL,
 			CAVE_WALL_TOP_HORIZONTAL_UP, CAVE_WALL_TOP_HORIZONTAL_DOWN };
 	public static final Sprite BRIDGE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(10, 11),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite[] BRIDGE_SPRITES = SpriteSheetImpl.BRIDGE.getSprites();
-    public static final Sprite FLOOR = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 2),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite[] FLOOR_SPRITES = SpriteSheetImpl.FLOOR.getSprites();
+			SpriteSheetImpl.TILESET);
+	public static final Sprite[] BRIDGE_SPRITES = SpriteSheetImpl.BRIDGE.getSprites();
+	public static final Sprite FLOOR = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 2),
+			SpriteSheetImpl.TILESET);
+	public static final Sprite[] FLOOR_SPRITES = SpriteSheetImpl.FLOOR.getSprites();
 
-    
 	/** Sprites dei bastoni(oggetto ambientale). */
 	public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 6),
 			SpriteSheetImpl.TILESET);
@@ -168,7 +167,6 @@ public class SpriteImpl implements Sprite {
 	/** Sprite animata di BlueTorchflame. */
 	public static final AnimatedSprite BLUETORCHFLAME = new AnimatedSprite(dim8, 2, 15, SpriteSheetImpl.BLUETORCHFLAME);
 
-	
 	/** Sprites dei proiettili nell'Hud. */
 	public static final Sprite PROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 10),
 			SpriteSheetImpl.TILESET);
@@ -227,11 +225,26 @@ public class SpriteImpl implements Sprite {
 	/** Sprite animato dello scorrere dell'acqua. */
 	public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(dim8, 4, 50, SpriteSheetImpl.WATER);
 
-	/** Costruttore........... */
+	/** Costruttore iniziale che prende come param la dimensione. */
+	/**
+	 * @param dimension
+	 *            Dimensione dello sprite.
+	 */
 	public SpriteImpl(final Dimension dimension) {
 		this.dimension = new Dimension(dimension);
 	}
 
+	/**
+	 * Costruttore per sprite da uno SpriteSheet.
+	 * 
+	 * @param dimension
+	 *            dimensione sprite.
+	 * @param position
+	 *            posizione nello sheet.
+	 * @param sheet
+	 *            sheet da cui prenderlo.
+	 * @return
+	 */
 	public static Sprite spriteFromSpriteSheet(final Dimension dimension, final Vector2<Integer> position,
 			final SpriteSheet sheet) {
 		SpriteImpl s = new SpriteImpl(dimension);
@@ -242,6 +255,15 @@ public class SpriteImpl implements Sprite {
 		return s;
 	}
 
+	/**
+	 * Costruttore da un colore.
+	 * 
+	 * @param dimension
+	 *            dimensione sprite.
+	 * @param color
+	 *            colore.
+	 * @return
+	 */
 	public static Sprite spriteFromColor(final Dimension dimension, final int color) {
 		SpriteImpl s = new SpriteImpl(dimension);
 		s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
@@ -251,12 +273,32 @@ public class SpriteImpl implements Sprite {
 		return s;
 	}
 
+	/**
+	 * Costruttore sprite da pixels
+	 * 
+	 * @param dimension
+	 *            dimensione
+	 * @param pixels
+	 *            vettore di pixels
+	 * @return
+	 */
 	public static SpriteImpl spriteFromPixels(final Dimension dimension, final int[] pixels) {
 		SpriteImpl s = new SpriteImpl(dimension);
 		s.pixels = pixels.clone();
 		return s;
 	}
 
+	/**
+	 * Costruttore sprite da un altro sprite
+	 * 
+	 * @param dimension
+	 *            dimensione sprite
+	 * @param position
+	 *            posizione da cui "ritagliarlo"
+	 * @param sprite
+	 *            sprite da cui "ritagliarlo"
+	 * @return
+	 */
 	public static Sprite spriteFromSprite(final Dimension dimension, final Vector2<Integer> position,
 			final Sprite sprite) {
 		SpriteImpl s = new SpriteImpl(dimension);
@@ -284,14 +326,17 @@ public class SpriteImpl implements Sprite {
 		}
 	}
 
+	@Override
 	public int[] getPixels() {
 		return pixels;
 	}
 
+	@Override
 	public void setPixels(int[] pixels) {
 		this.pixels = pixels;
 	}
 
+	@Override
 	public Dimension getDimension() {
 		return new Dimension(dimension);
 	}

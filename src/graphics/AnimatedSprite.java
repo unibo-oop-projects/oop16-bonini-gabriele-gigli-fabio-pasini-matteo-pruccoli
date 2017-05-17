@@ -6,84 +6,149 @@ import java.util.List;
 
 import util.Vector2Impl;
 
+/** Classe AnimatedSprite.*/
+/**
+ * @author Hp
+ *
+ */
 public class AnimatedSprite extends SpriteImpl {
 
-    private int frame = 0;
-    private Sprite sprite;
-    private int rate;
-    private int time = 0;
-    private int length;
-    private int count;
+	private int frame = 0;
+	private Sprite sprite;
+	private int rate;
+	private int time = 0;
+	private int length;
+	private int count;
 
-    public AnimatedSprite(final Dimension dimension, final int length, final int rate, final SpriteSheet sheet) {
-        super(dimension);
-        this.sheet = sheet;
-        this.length = length;
-        this.rate = rate;
-        sprite = sheet.getSprites()[0];
-    }
+	/**
+	 * Costruttore per sprite animati.
+	 * 
+	 * @param dimension
+	 *            dimensione sprite.
+	 * @param length
+	 *            lunghezza del vettore di sprite.
+	 * @param rate
+	 *            frequenza di update dello sprite animato.
+	 * @param sheet
+	 *            SpriteSheet dello sprite animato.
+	 */
+	public AnimatedSprite(final Dimension dimension, final int length, final int rate, final SpriteSheet sheet) {
+		super(dimension);
+		this.sheet = sheet;
+		this.length = length;
+		this.rate = rate;
+		sprite = sheet.getSprites()[0];
+	}
 
-    public void update() {
-        time++;
-        if (time % rate == 0) {
-            if (frame >= length - 1) {
-                count++;
-                frame = 0;
-            } else {
-                frame++;
-            }
-            sprite = sheet.getSprites()[frame];
-        }
-    }
+	/**
+	 * Aggiornamento dell' animazione dello sprite animato.
+	 * 
+	 */
+	public void update() {
+		time++;
+		if (time % rate == 0) {
+			if (frame >= length - 1) {
+				count++;
+				frame = 0;
+			} else {
+				frame++;
+			}
+			sprite = sheet.getSprites()[frame];
+		}
+	}
 
-    public static List<AnimatedSprite> createAnimation(int animationTypeCount, Dimension[] dimensions, int[] rates,
-            SpriteSheet sheet) {
-        List<AnimatedSprite> animation = new ArrayList<>();
-        for (int i = 0; i < animationTypeCount; i++) {
-            for (int i2 = 0; i2 < 4; i2++) {
-                animation.add(new AnimatedSprite(new Dimension(16, 16), (int) dimensions[i].getHeight(), rates[i],
-                        new SpriteSheetImpl(sheet, new Vector2Impl<Integer>(i2, getAnimationIndex(i, dimensions)),
-                                dimensions[i], new Dimension(16, 16))));
-            }
-        }
-        return animation;
-    }
+	/**
+	 * Crea una lista di Animated Sprite.
+	 * 
+	 * @param animationTypeCount
+	 *            numero di tipi di animazioni.
+	 * @param dimensions
+	 *            dimensioni dei vettori degli sprite animati.
+	 * @param rates
+	 *            rates dei vettori degli sprite animati.
+	 * @param sheet
+	 *            sheet da cui crea la lista.
+	 * @return la lista di sprite animati.
+	 */
+	public static List<AnimatedSprite> createAnimation(final int animationTypeCount, final Dimension[] dimensions,
+			final int[] rates, final SpriteSheet sheet) {
+		List<AnimatedSprite> animation = new ArrayList<>();
+		for (int i = 0; i < animationTypeCount; i++) {
+			for (int i2 = 0; i2 < 4; i2++) {
+				animation.add(new AnimatedSprite(new Dimension(16, 16), (int) dimensions[i].getHeight(), rates[i],
+						new SpriteSheetImpl(sheet, new Vector2Impl<Integer>(i2, getAnimationIndex(i, dimensions)),
+								dimensions[i], new Dimension(16, 16))));
+			}
+		}
+		return animation;
+	}
 
-    private static int getAnimationIndex(int index, Dimension[] dimensions) {
-        int ind = 0;
-        for (int i = 0; i < index; i++) {
-            ind += dimensions[i].getHeight();
-        }
-        return ind;
-    }
+	private static int getAnimationIndex(final int index,final Dimension[] dimensions) {
+		int ind = 0;
+		for (int i = 0; i < index; i++) {
+			ind += dimensions[i].getHeight();
+		}
+		return ind;
+	}
 
-    public Sprite getSprite() {
-        return sprite;
-    }
+	/**
+	 * Ritorna la sprite.
+	 * 
+	 * @return la sprite.
+	 */
+	public Sprite getSprite() {
+		return sprite;
+	}
 
-    public int getCount() {
-        return count;
-    }
+	/**
+	 * Ritorna il conteggio di quante volte ha fatto l'update.
+	 * 
+	 * @return l'intero count.
+	 */
+	public int getCount() {
+		return count;
+	}
 
-    public void resetCount() {
-        count = 0;
-    }
+	/**
+	 * Resetta il conteggio di quante volte ha fatto l'update.
+	 * 
+	 */
+	public void resetCount() {
+		count = 0;
+	}
 
-    public void setFrameRate(final int frames) {
-        rate = frames;
-    }
+	/**
+	 * Imposta la frequenza di aggiornamento.
+	 * 
+	 * @param frames
+	 *            Frequenza.
+	 */
+	public void setFrameRate(final int frames) {
+		rate = frames;
+	}
 
-    public int getFrame() {
-        return frame;
-    }
+	/**
+	 * Ritorna l'indice dell'animazione attuale.
+	 * 
+	 * @return l'intero frame.
+	 */
+	public int getFrame() {
+		return frame;
+	}
 
-    public void setFrame(final int index) {
-        sprite = sheet.getSprites()[index];
-    }
+	/**
+	 * Imposta a un indice del vettore degli sprite animati.
+	 * 
+	 * @param index
+	 *            indice
+	 */
+	public void setFrame(final int index) {
+		sprite = sheet.getSprites()[index];
+	}
 
-    @Override
-    public int[] getPixels() {
-        return sprite.getPixels();
-    }
+	@Override
+	public int[] getPixels() {
+		return sprite.getPixels();
+	}
 
 }

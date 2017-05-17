@@ -23,387 +23,390 @@ import util.Vector2Impl;
  * Classe del Player.
  */
 public class Player extends MobImpl {
-    private KeyBoardInputImpl input;
-    private int fireRate = 0;
-    private int maxHealth;
-    private boolean gotKey = false;
-    private boolean injured = false; // HA 1 CUORE
-    private boolean blooded = false; // HA 2 CUORI
-    private int[] ammo = new int[2];
-    private int exp = 0;
-    private int nextLevel;
-    private int levelPlayer = 0;
-    private double oneHeart = maxHealth / 10.0;
-    private final int cost5 = 5;
-    private int dannolevelup = cost5;
+	private KeyBoardInputImpl input;
+	private int fireRate = 0;
+	private int maxHealth;
+	private boolean gotKey = false;
+	private boolean injured = false; // HA 1 CUORE
+	private boolean blooded = false; // HA 2 CUORI
+	private int[] ammo = new int[2];
+	private int exp = 0;
+	private int nextLevel;
+	private int levelPlayer = 0;
+	private double oneHeart = maxHealth / 10.0;
+	private final int cost5 = 5;
+	private int dannolevelup = cost5;
+	private int costlevel = 300;
 
-    private enum Animation {
-        DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
-    }
+	private enum Animation {
+		DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
+	}
 
-    /**
-     * costruttore del player per il gioco.
-     * 
-     * @param position
-     *            posizione
-     * @param input
-     *            input da tastiera associato a player
-     */
-    public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
-        super(position, true);
-        this.input = input;
-        nextLevel = 100;
-        final int cost6 = 6;
-        final int cost15 = 15;
-        final int cost20 = 20;
-        final int cost40 = 40;
-        getAnimations().add(AnimatedSprite.createAnimation(4,
-                new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
-        getAnimations().add(AnimatedSprite.createAnimation(4,
-                new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER2));
-        getAnimations().add(AnimatedSprite.createAnimation(4,
-                new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER3));
-        setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
-        hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        sprite = getAnimation().getSprite();
-        setRenderXOffset((int) sprite.getDimension().getWidth() / 4);
-        maxHealth = getHealth();
-        setDamage(cost20);
-        setAmmo(cost40, cost15);
-    }
+	/**
+	 * costruttore del player per il gioco.
+	 * 
+	 * @param position
+	 *            posizione
+	 * @param input
+	 *            input da tastiera associato a player
+	 */
+	public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
+		super(position, true);
+		this.input = input;
+		nextLevel = costlevel;
+		final int cost6 = 6;
+		final int cost15 = 15;
+		final int cost20 = 20;
+		final int cost40 = 40;
+		getAnimations().add(AnimatedSprite.createAnimation(4,
+				new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
+				new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
+		getAnimations().add(AnimatedSprite.createAnimation(4,
+				new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
+				new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER2));
+		getAnimations().add(AnimatedSprite.createAnimation(4,
+				new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
+				new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER3));
+		setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+		hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
+		sprite = getAnimation().getSprite();
+		setRenderXOffset((int) sprite.getDimension().getWidth() / 4);
+		maxHealth = getHealth();
+		setDamage(cost20);
+		setAmmo(cost40, cost15);
+	}
 
-    /**
-     * costruttore del player per l' editor.
-     * 
-     * @param levelColor colore associato
-     * @param name nome
-     */
-    public Player(final int levelColor, final String name) {
-        super(levelColor, name);
-    }
+	/**
+	 * costruttore del player per l' editor.
+	 * 
+	 * @param levelColor
+	 *            colore associato
+	 * @param name
+	 *            nome
+	 */
+	public Player(final int levelColor, final String name) {
+		super(levelColor, name);
+	}
 
-    /**
-     * controlla cosa deve fare il player in base all'input dato e alla tile in
-     * cui si trova.
-     */
-    public void update() {
-        final int cost30 = 30;
-        if (injured) {
-            SpriteImpl.HEART.update();
-            SpriteImpl.BLOOD.update();
+	/**
+	 * controlla cosa deve fare il player in base all'input dato e alla tile in
+	 * cui si trova.
+	 */
+	public void update() {
+		final int cost30 = 30;
+		if (injured) {
+			SpriteImpl.HEART.update();
+			SpriteImpl.BLOOD.update();
 
-            oneHeart = maxHealth / 10.0; // VA RICALCCOLATA A CAUSA DEI LEVEL UP
-                                         // E ELMO CHE POSSONO AUMENTARE IL
-                                         // MAXHEALT
-        }
-        if (getSkin() == 0) {
+			oneHeart = maxHealth / 10.0; // VA RICALCCOLATA A CAUSA DEI LEVEL UP
+											// E ELMO CHE POSSONO AUMENTARE IL
+											// MAXHEALT
+		}
+		if (getSkin() == 0) {
 
-            if (!blooded && this.getHealth() <= oneHeart * 2) { // 2 CUORI
-                blooded = true;
-                this.setSkin(2);
-            } else if (blooded && this.getHealth() > oneHeart * 2) {
-                this.setSkin(0);
-            }
-        }
+			if (!blooded && this.getHealth() <= oneHeart * 2) { // 2 CUORI
+				blooded = true;
+				this.setSkin(2);
+			} else if (blooded && this.getHealth() > oneHeart * 2) {
+				this.setSkin(0);
+			}
+		}
 
-        if (!injured && this.getHealth() <= oneHeart) { // 1 CUORE
-            injured = true;
-            SoundImpl.BACKGROUND.stop();
-            SoundImpl.HEART.play(true);
-        } else if (injured && this.getHealth() > oneHeart) {
+		if (!injured && this.getHealth() <= oneHeart) { // 1 CUORE
+			injured = true;
+			SoundImpl.BACKGROUND.stop();
+			SoundImpl.HEART.play(true);
+		} else if (injured && this.getHealth() > oneHeart) {
 
-            SoundImpl.HEART.stop();
-            SoundImpl.BACKGROUND.play(true);
-            if (injured) {
-                SpriteImpl.HEART.setFrame(0);
-                injured = false;
-            }
-        }
+			SoundImpl.HEART.stop();
+			SoundImpl.BACKGROUND.play(true);
+			if (injured) {
+				SpriteImpl.HEART.setFrame(0);
+				injured = false;
+			}
+		}
 
-        if (level
-                .getTile(tileCoordinate(
-                        new Vector2Impl<Integer>(position.getX() + getRenderXOffset(),
-                                position.getY() + (int) sprite.getDimension().getHeight() / 2),
-                        new Vector2Impl<Integer>(0, 0)))
-                .isSwimmable()) {
-            setSwimming(true);
-            if (getDirection() == Direction.UP) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
-            }
-            if (getDirection() == Direction.DOWN) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_DOWN.ordinal()));
-            }
-            if (getDirection() == Direction.LEFT) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_LEFT.ordinal()));
-            }
-            if (getDirection() == Direction.RIGHT) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_RIGHT.ordinal()));
-            }
-        } else {
-            setSwimming(false);
-        }
+		if (level
+				.getTile(tileCoordinate(
+						new Vector2Impl<Integer>(position.getX() + getRenderXOffset(),
+								position.getY() + (int) sprite.getDimension().getHeight() / 2),
+						new Vector2Impl<Integer>(0, 0)))
+				.isSwimmable()) {
+			setSwimming(true);
+			if (getDirection() == Direction.UP) {
+				setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
+			}
+			if (getDirection() == Direction.DOWN) {
+				setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_DOWN.ordinal()));
+			}
+			if (getDirection() == Direction.LEFT) {
+				setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_LEFT.ordinal()));
+			}
+			if (getDirection() == Direction.RIGHT) {
+				setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_RIGHT.ordinal()));
+			}
+		} else {
+			setSwimming(false);
+		}
 
-        if (input != null) {
+		if (input != null) {
 
-            if (input.isPressedSpace() && getTimer() <= 0 && !getSwimming()) {
-                setAttacking(true);
-                setTimer(cost30);
-                SoundImpl.PUNCH.play(false);
-                if (getDirection() == Direction.UP && !getWalking()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_UP.ordinal()));
-                }
-                if (getDirection() == Direction.DOWN && !getWalking()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_DOWN.ordinal()));
-                }
-                if (getDirection() == Direction.LEFT && !getWalking()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_LEFT.ordinal()));
-                }
-                if (getDirection() == Direction.RIGHT && !getWalking()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_RIGHT.ordinal()));
-                }
-                attack();
-            }
+			if (input.isPressedSpace() && getTimer() <= 0 && !getSwimming()) {
+				setAttacking(true);
+				setTimer(cost30);
+				SoundImpl.PUNCH.play(false);
+				if (getDirection() == Direction.UP && !getWalking()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_UP.ordinal()));
+				}
+				if (getDirection() == Direction.DOWN && !getWalking()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_DOWN.ordinal()));
+				}
+				if (getDirection() == Direction.LEFT && !getWalking()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_LEFT.ordinal()));
+				}
+				if (getDirection() == Direction.RIGHT && !getWalking()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_RIGHT.ordinal()));
+				}
+				attack();
+			}
 
-            if (getWalking() || getSwimming() || getAttacking()) {
-                getAnimation().update();
-                if (getAttacking() && getAnimation().getCount() == 1) {
-                    getAnimation().resetCount();
-                    setAttacking(false);
-                    if (getDirection() == Direction.UP) {
-                        setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
-                    }
-                    if (getDirection() == Direction.DOWN) {
-                        setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
-                    }
-                    if (getDirection() == Direction.LEFT) {
-                        setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
-                    }
-                    if (getDirection() == Direction.RIGHT) {
-                        setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
-                    }
-                }
-            } else {
-                getAnimation().setFrame(0);
-            }
+			if (getWalking() || getSwimming() || getAttacking()) {
+				getAnimation().update();
+				if (getAttacking() && getAnimation().getCount() == 1) {
+					getAnimation().resetCount();
+					setAttacking(false);
+					if (getDirection() == Direction.UP) {
+						setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
+					}
+					if (getDirection() == Direction.DOWN) {
+						setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+					}
+					if (getDirection() == Direction.LEFT) {
+						setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
+					}
+					if (getDirection() == Direction.RIGHT) {
+						setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
+					}
+				}
+			} else {
+				getAnimation().setFrame(0);
+			}
 
-            if (fireRate > 0) {
-                fireRate--;
-            }
+			if (fireRate > 0) {
+				fireRate--;
+			}
 
-            if (input.isPressedUp()) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
-                if (getSwimming()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
-                }
-                if (getAttacking()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_UP.ordinal()));
-                }
-                getMovement().setY(getMovement().getY() - 1);
-            } else if (input.isPressedDown()) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
-                if (getSwimming()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_DOWN.ordinal()));
-                }
-                if (getAttacking()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_DOWN.ordinal()));
-                }
-                getMovement().setY(getMovement().getY() + 1);
-            }
-            if (input.isPressedLeft()) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
-                if (getSwimming()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_LEFT.ordinal()));
-                }
-                if (getAttacking()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_LEFT.ordinal()));
-                }
-                getMovement().setX(getMovement().getX() - 1);
+			if (input.isPressedUp()) {
+				setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
+				if (getSwimming()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
+				}
+				if (getAttacking()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_UP.ordinal()));
+				}
+				getMovement().setY(getMovement().getY() - 1);
+			} else if (input.isPressedDown()) {
+				setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+				if (getSwimming()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_DOWN.ordinal()));
+				}
+				if (getAttacking()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_DOWN.ordinal()));
+				}
+				getMovement().setY(getMovement().getY() + 1);
+			}
+			if (input.isPressedLeft()) {
+				setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
+				if (getSwimming()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_LEFT.ordinal()));
+				}
+				if (getAttacking()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_LEFT.ordinal()));
+				}
+				getMovement().setX(getMovement().getX() - 1);
 
-            } else if (input.isPressedRight()) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
-                if (getSwimming()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_RIGHT.ordinal()));
-                }
-                if (getAttacking()) {
-                    setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_RIGHT.ordinal()));
-                }
-                getMovement().setX(getMovement().getX() + 1);
-            }
-            super.update();
-            hitbox.setLocation(position.getX(), position.getY());
+			} else if (input.isPressedRight()) {
+				setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
+				if (getSwimming()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_RIGHT.ordinal()));
+				}
+				if (getAttacking()) {
+					setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_RIGHT.ordinal()));
+				}
+				getMovement().setX(getMovement().getX() + 1);
+			}
+			super.update();
+			hitbox.setLocation(position.getX(), position.getY());
 
-            if (getMovement().getX() != 0 || getMovement().getY() != 0) {
-                move(getMovement(), false);
-                getMovement().set(0, 0);
-                setWalking(true);
-            } else {
-                setWalking(false);
+			if (getMovement().getX() != 0 || getMovement().getY() != 0) {
+				move(getMovement(), false);
+				getMovement().set(0, 0);
+				setWalking(true);
+			} else {
+				setWalking(false);
 
-            }
+			}
 
-            clear();
-            updateShooting();
-        }
-    }
+			clear();
+			updateShooting();
+		}
+	}
 
-    private void clear() {
-        for (int i = 0; i < level.getProjectiles().size(); i++) {
-            Projectile p = level.getProjectiles().get(i);
-            if (p.isRemoved()) {
-                level.getProjectiles().remove(i);
-            }
-        }
-    }
+	private void clear() {
+		for (int i = 0; i < level.getProjectiles().size(); i++) {
+			Projectile p = level.getProjectiles().get(i);
+			if (p.isRemoved()) {
+				level.getProjectiles().remove(i);
+			}
+		}
+	}
 
-    /**
-     * funzione per sparare premendo i tasti del mouse
-     */
-    private void updateShooting() {
-        if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !getSwimming()) {
-            double dx = MouseInputImpl.getX() - level.getPlayerOffset().getX();
-            double dy = MouseInputImpl.getY() - level.getPlayerOffset().getY();
-            double dir = Math.atan2(dy, dx);
-            // SE PREMO MOUSE SX NORMALPROJECTILE
-            if (MouseInputImpl.getButton() == 1 && ammo[0] > 0) {
-                SoundImpl.SHOT.play(false);
+	/**
+	 * funzione per sparare premendo i tasti del mouse
+	 */
+	private void updateShooting() {
+		if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !getSwimming()) {
+			double dx = MouseInputImpl.getX() - level.getPlayerOffset().getX();
+			double dy = MouseInputImpl.getY() - level.getPlayerOffset().getY();
+			double dir = Math.atan2(dy, dx);
+			// SE PREMO MOUSE SX NORMALPROJECTILE
+			if (MouseInputImpl.getButton() == 1 && ammo[0] > 0) {
+				SoundImpl.SHOT.play(false);
 
-                shoot(new NormalProjectile(
-                        new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
-                ammo[0]--;
-                fireRate = NormalProjectile.FIRE_RATE;
-            }
-            // SE PREMO MOUSE DX SUPERPROJECTILE
-            if (MouseInputImpl.getButton() == 3 && ammo[1] > 0) {
-                SoundImpl.KAMEHAMEHA.play(false);
-                ammo[1]--;
-                if (getSkin() == 1) {
-                    shoot(new RedSuperProjectile(
-                            new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
-                    fireRate = RedSuperProjectile.FIRE_RATE;
-                } else {
-                    shoot(new SuperProjectile(
-                            new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
-                    fireRate = SuperProjectile.FIRE_RATE;
-                }
-            }
+				shoot(new NormalProjectile(
+						new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
+				ammo[0]--;
+				fireRate = NormalProjectile.FIRE_RATE;
+			}
+			// SE PREMO MOUSE DX SUPERPROJECTILE
+			if (MouseInputImpl.getButton() == 3 && ammo[1] > 0) {
+				SoundImpl.KAMEHAMEHA.play(false);
+				ammo[1]--;
+				if (getSkin() == 1) {
+					shoot(new RedSuperProjectile(
+							new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
+					fireRate = RedSuperProjectile.FIRE_RATE;
+				} else {
+					shoot(new SuperProjectile(
+							new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
+					fireRate = SuperProjectile.FIRE_RATE;
+				}
+			}
 
-        }
-    }
+		}
+	}
 
-    @Override
-    public Sprite getAnimationSprite() {
-        return getAnimation().getSprite();
-    }
+	@Override
+	public Sprite getAnimationSprite() {
+		return getAnimation().getSprite();
+	}
 
-    /**
-     * 
-     * @return vita massima del player
-     */
-    public int getMaxHealth() {
-        return maxHealth;
-    }
+	/**
+	 * 
+	 * @return vita massima del player
+	 */
+	public int getMaxHealth() {
+		return maxHealth;
+	}
 
-    /**
-     * 
-     * @return se sta nuotando
-     */
-    public boolean isSwimming() {
-        return super.getSwimming();
-    }
+	/**
+	 * 
+	 * @return se sta nuotando
+	 */
+	public boolean isSwimming() {
+		return super.getSwimming();
+	}
 
-    /**
-     * 
-     * @return la tastiera per l'input
-     */
-    public KeyBoardInput getInput() {
-        return input;
-    }
+	/**
+	 * 
+	 * @return la tastiera per l'input
+	 */
+	public KeyBoardInput getInput() {
+		return input;
+	}
 
-    /**
-     * chiamata per aumentare l'esperienza del player.
-     * 
-     * @param expnem
-     *            esperienza da aumetare
-     */
-    public void setExp(final int expnem) {
-        exp = exp + expnem;
-        levelup();
-    }
+	/**
+	 * chiamata per aumentare l'esperienza del player.
+	 * 
+	 * @param expnem
+	 *            esperienza da aumetare
+	 */
+	public void setExp(final int expnem) {
+		exp = exp + expnem;
+		levelup();
+	}
 
-    /**
-     * funzione che controlla se il player � superato di livello Se il livello
-     * >1, aumenta il danno corpo a corpo
-     */
-    private void levelup() {
-        if (exp >= nextLevel) {
-            levelPlayer = levelPlayer + 1;
-            nextLevel = nextLevel + levelPlayer * 100;
-            SoundImpl.LEVELUP.play(false);
-            level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
+	/**
+	 * funzione che controlla se il player � superato di livello Se il livello
+	 * >1, aumenta il danno corpo a corpo
+	 */
+	private void levelup() {
+		if (exp >= nextLevel) {
+			levelPlayer = levelPlayer + 1;
+			nextLevel = nextLevel + levelPlayer * costlevel;
+			SoundImpl.LEVELUP.play(false);
+			level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
 
-            if (levelPlayer > 1) {
-                level.getPlayer().setDamage(level.getPlayer().getDamage() + dannolevelup);
-            }
-        }
-    }
+			if (levelPlayer > 1) {
+				level.getPlayer().setDamage(level.getPlayer().getDamage() + dannolevelup);
+			}
+		}
+	}
 
-    /**
-     * 
-     * @return se ha la chiave
-     */
-    public boolean getGotKey() {
-        return gotKey;
-    }
+	/**
+	 * 
+	 * @return se ha la chiave
+	 */
+	public boolean getGotKey() {
+		return gotKey;
+	}
 
-    /**
-     * setta se ha raccolto la chiave.
-     * 
-     * @param gotKey
-     *            se ha raccolta la chiave
-     */
-    public void setGotKey(final boolean gotKey) {
-        this.gotKey = gotKey;
-    }
+	/**
+	 * setta se ha raccolto la chiave.
+	 * 
+	 * @param gotKey
+	 *            se ha raccolta la chiave
+	 */
+	public void setGotKey(final boolean gotKey) {
+		this.gotKey = gotKey;
+	}
 
-    /**
-     * 
-     * @return se sta sanguinando
-     */
-    public boolean isInjured() {
-        return injured;
-    }
+	/**
+	 * 
+	 * @return se sta sanguinando
+	 */
+	public boolean isInjured() {
+		return injured;
+	}
 
-    /**
-     * 
-     * @return le munizione che ha
-     */
-    public int[] getAmmo() {
-        return ammo;
-    }
+	/**
+	 * 
+	 * @return le munizione che ha
+	 */
+	public int[] getAmmo() {
+		return ammo;
+	}
 
-    /**
-     * aggiunge munuzioni.
-     * 
-     * @param norm
-     *            munizione normali
-     * @param sup
-     *            munizioni speciali
-     */
-    public void setAmmo(final int norm, final int sup) {
-        this.ammo[0] = norm;
-        this.ammo[1] = sup;
-    }
+	/**
+	 * aggiunge munuzioni.
+	 * 
+	 * @param norm
+	 *            munizione normali
+	 * @param sup
+	 *            munizioni speciali
+	 */
+	public void setAmmo(final int norm, final int sup) {
+		this.ammo[0] = norm;
+		this.ammo[1] = sup;
+	}
 
-    /**
-     * 
-     * @param injured
-     *            setta se sta sanguinando
-     */
-    public void setInjured(final boolean injured) {
-        this.injured = injured;
-    }
+	/**
+	 * 
+	 * @param injured
+	 *            setta se sta sanguinando
+	 */
+	public void setInjured(final boolean injured) {
+		this.injured = injured;
+	}
 
 }
