@@ -1,10 +1,7 @@
 package entity.items;
 
-import java.awt.Rectangle;
-
 import game.Game;
 import graphics.ScreenImpl;
-import graphics.SpriteImpl;
 import level.LevelImpl;
 import level.tile.TileImpl;
 import util.Vector2;
@@ -13,7 +10,7 @@ import util.Vector2Impl;
 /**
  * Implementazione porta.
  */
-public class CaveDoor extends ItemImpl {
+public class CaveDoor extends Door {
     /**
      * costruttore per gioco.
      * 
@@ -21,10 +18,7 @@ public class CaveDoor extends ItemImpl {
      *            posizione di spawn
      */
     public CaveDoor(final Vector2<Integer> position) {
-        super(position, false);
-        final int cost7 = 7;
-        sprite = SpriteImpl.DOOR;
-        hitbox = new Rectangle(position.getX(), position.getY(), 16, cost7);
+        super(position);
     }
 
     /**
@@ -43,7 +37,15 @@ public class CaveDoor extends ItemImpl {
     public void update() {
         if (level.getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
-                Game.GAME.setLevel(LevelImpl.Level.MAIN);
+                setSolid(true);
+                setAnimationStarted(true);
+            }
+            if (getAnimationStarted()) {
+                getSprite().update();
+                if (getSprite().getCount() == 1) {
+                    setRemove();
+                    Game.GAME.setLevel(LevelImpl.Level.MAIN);
+                }
             }
         }
 
@@ -52,7 +54,7 @@ public class CaveDoor extends ItemImpl {
     public void render() {
         ScreenImpl.getScreen()
                 .render(new Vector2Impl<Integer>(position.getX(),
-                        position.getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE-2), this.sprite,
-                        1.0, false, false);
+                        position.getY() - (int) getSprite().getDimension().getHeight() + TileImpl.TILE_SIZE - 2),
+                        getSprite(), 1.0, false, false);
     }
 }

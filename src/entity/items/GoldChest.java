@@ -1,9 +1,11 @@
 package entity.items;
 
+import java.awt.Dimension;
 import java.awt.Rectangle;
 
-import graphics.SpriteImpl;
-import sound.SoundImpl;
+import graphics.AnimatedSprite;
+import graphics.ScreenImpl;
+import graphics.SpriteSheetImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -11,6 +13,9 @@ import util.Vector2Impl;
  * Implementazione Gold chest.
  */
 public class GoldChest extends ItemImpl {
+    private AnimatedSprite sprite;
+    private boolean animationStarted;
+
     /**
      * costruttore per gioco.
      * 
@@ -19,8 +24,8 @@ public class GoldChest extends ItemImpl {
      */
     public GoldChest(final Vector2<Integer> position) {
         super(position, false);
-        sprite = SpriteImpl.CHEST;
-        hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
+        sprite = new AnimatedSprite(new Dimension(16, 16), 4, 8, SpriteSheetImpl.CHESTSET);
+        hitbox = new Rectangle(position.getX(), position.getY(), 16, 15);
     }
 
     /**
@@ -39,14 +44,20 @@ public class GoldChest extends ItemImpl {
     public void update() {
         if (level.getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
-                // boh WIN THE GAME
-                SpriteImpl.CHEST.update();
-
-                // Compare un font che dice : +20 normal + 10 super
-                // Dopo un timer viene rimosso
-                // setRemove();
-                SoundImpl.POTION.play(false);
+                setSolid(true);
+                animationStarted = true;
+            }
+            if (animationStarted) {
+                sprite.update();
+                if (sprite.getCount() == 1) {
+                    setRemove();
+                }
             }
         }
+    }
+
+    public void render() {
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX(), position.getY()),
+                this.sprite.getSprite(), 1.0, false, false);
     }
 }

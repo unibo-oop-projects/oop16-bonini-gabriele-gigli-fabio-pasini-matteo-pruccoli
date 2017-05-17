@@ -178,11 +178,7 @@ public class SpriteImpl implements Sprite {
 	public static final Sprite SHAFTSAND = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 7),
 			SpriteSheetImpl.TILESET);
 
-	/** Sprite animata di Door. */
-	public static final AnimatedSprite DOOR = new AnimatedSprite(new Dimension(16, 24), 4, 22, SpriteSheetImpl.DOORSET);
-	/** Sprite animata di Chest. */
-	public static final AnimatedSprite CHEST = new AnimatedSprite(new Dimension(16, 16), 4, 22,
-			SpriteSheetImpl.CHESTSET);
+
 	/** Sprite del pozzo. */
 	public static final Sprite WELL = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(3, 5),
 			SpriteSheetImpl.TILESET);

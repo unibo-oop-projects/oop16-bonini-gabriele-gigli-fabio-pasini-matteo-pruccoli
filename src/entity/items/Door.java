@@ -1,9 +1,11 @@
 package entity.items;
 
+import java.awt.Dimension;
 import java.awt.Rectangle;
 
+import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
-import graphics.SpriteImpl;
+import graphics.SpriteSheetImpl;
 import level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -11,7 +13,11 @@ import util.Vector2Impl;
 /**
  * Implementazione porta.
  */
-public class Door extends ItemImpl {
+public abstract class Door extends ItemImpl {
+
+    private AnimatedSprite sprite;
+    private boolean animationStarted;
+
     /**
      * costruttore per gioco.
      * 
@@ -19,9 +25,9 @@ public class Door extends ItemImpl {
      *            posizione di spawn
      */
     public Door(final Vector2<Integer> position) {
-        super(position, true);
+        super(position, false);
         final int cost7 = 7;
-        sprite = SpriteImpl.DOOR;
+        sprite = new AnimatedSprite(new Dimension(16, 24), 4, 8, SpriteSheetImpl.DOORSET);
         hitbox = new Rectangle(position.getX(), position.getY(), 16, cost7);
     }
 
@@ -39,27 +45,25 @@ public class Door extends ItemImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (level.getPlayer().getGotKey()) {
-                setSolid(false);
-                if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
 
-                    if (level.getPlayer().getGotKey()) {
-                        SpriteImpl.DOOR.update(); // non va
-
-                        // setRemove();
-
-                    }
-                    // SoundImpl.potion.play(false);
-                }
-            }
-        }
     }
-    
+
     public void render() {
         ScreenImpl.getScreen()
                 .render(new Vector2Impl<Integer>(position.getX(),
                         position.getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE), this.sprite,
                         1.0, false, false);
+    }
+
+    public AnimatedSprite getSprite() {
+        return sprite;
+    }
+
+    public boolean getAnimationStarted() {
+        return animationStarted;
+    }
+
+    public void setAnimationStarted(final boolean animationStarted) {
+        this.animationStarted = animationStarted;
     }
 }
