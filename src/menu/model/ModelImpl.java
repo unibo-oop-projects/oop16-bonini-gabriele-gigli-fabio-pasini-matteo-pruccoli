@@ -1,5 +1,6 @@
 package menu.model;
 
+import editor.GUIEditor;
 import game.Game;
 import menu.menu.Menu;
 import menu.menu.Option;
@@ -12,7 +13,6 @@ public class ModelImpl implements Model {
     private static final int GO_DOWN = 1;
     private boolean showCommand = false;
     private boolean showStats = false;
-    private boolean showMain = true;
     public ModelImpl(final Menu menu) {
         myMenu = menu;
     }
@@ -38,12 +38,10 @@ public class ModelImpl implements Model {
         if (showCommand) {     
             myMenu.showCommand(!showCommand);
             showCommand = !showCommand;
-            showMain = false;
         }
         if (showStats) {
             myMenu.showStats(!showStats);
             showStats = !showStats;
-            showMain = false;
         }
     }
 
@@ -70,6 +68,8 @@ public class ModelImpl implements Model {
             showStats = !showStats;
             myMenu.showStats(showStats);
             break;
+        case EDITOR:
+            GUIEditor.EDITOR.open();
         default:
             break;
 

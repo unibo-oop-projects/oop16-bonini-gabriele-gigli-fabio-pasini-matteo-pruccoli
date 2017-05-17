@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import javax.swing.ButtonGroup;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -25,6 +26,9 @@ import static editor.listener.ActionListenerMenuItem.listener;
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
 import editor.listener.WindowsListenerFrame;
+import entity.Entity;
+import entity.items.Items;
+import entity.mob.Mob;
 import entity.mob.MobImpl;
 import level.LevelImpl;
 import level.tile.Tile;
@@ -41,6 +45,9 @@ public class GUIEditor {
     public static final String menuCommnadSelectAll = "Select all";
     public static final String rdbCommandClear = "Clear";
     public static final String rdbCommandDraw = "Draw";
+    public static final String cmbCommandMob = "cmbMob";
+    public static final String cmbCommandItem = "cmbItem";
+    public static final String cmbCommandTile = "cmbTile";
     
     private JPanel option;
     private JPanel mappa = new JPanel();
@@ -65,11 +72,12 @@ public class GUIEditor {
     private JComboBox<String> cmbTile;
     private JComboBox<String> cmbMob;
     private JComboBox<String> cmbObject;
+    private Checkbox chkBox;
     private boolean exit = false;
     private GUIFactoryEditor factory = new GUIFactoryEditorImpl();
     private Tool tool = null;
     private CMB selectedCMB = null;
-    
+    private boolean deselectCMB = true;
     public enum Tool {
         DRAW, CLEAR;
     }
@@ -80,26 +88,39 @@ public class GUIEditor {
     
     public GUIEditor() {
 
-        JFrame frame = new JFrame();
-        frame.setSize(300 * 3, 300 * 3 * 9 / 16);
-
-        frame.addWindowListener(new WindowsListenerFrame());
-
-        frame.setJMenuBar(createJMenuBar());
-        frame.setResizable(false);
+        
         main.setLayout(new BorderLayout());
 
         option = createOpzioni();
         main.add(option, BorderLayout.WEST);
         main.add(mappa, BorderLayout.EAST);
-        int width = (int) frame.getSize().getWidth(), height = (int) frame.getSize().getHeight();
-        mappa.setPreferredSize(new Dimension(width * 70 / 100, height * 70 / 100));
+        
         mappa.setBackground(new Color(0xffffff));
         mappa.add(canvas);
         mappa.setVisible(false);
-        frame.setVisible(true);
-        frame.setContentPane(main);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+    }
+    
+    public void addPlayer() {
+        ArrayList<String> options = new ArrayList<>();
+        for (int i = 0; i < cmbMob.getItemCount(); i++) {
+            options.add(cmbMob.getItemAt(i));
+        }
+        cmbMob.removeAllItems();
+        cmbMob.addItem("Player");
+        for (String s : options) {
+            cmbMob.addItem(s);
+        }
+        cmbMob.setSelectedIndex(-1);
+    }
+    
+    public void removePlayer() {
+        cmbMob.removeItemAt(0);
+        cmbMob.setSelectedIndex(-1);
+    }
+    
+    public void RemoveFromCmbMob(int index) {
+        cmbMob.remove(index);
     }
     
     public int getCmbMobIndex() {
@@ -134,12 +155,29 @@ public class GUIEditor {
         return this.tool;
     }
     
+    public boolean getDeselectCMB() {
+        return this.deselectCMB;
+    }
+    
     public boolean setAllSelected () {
         return this.allSelected;
     }
     
     public void setSelectedCMB(CMB cmb) {
         this.selectedCMB = cmb;
+        deselectCMB = false;
+        if (selectedCMB.equals(CMB.MOB)) {
+            setCmbItemsSelectedIndex(-1);
+            setCmbTilesSelectedIndex(-1);
+        } else if (selectedCMB.equals(CMB.TILE)) {
+            setCmbItemsSelectedIndex(-1);
+            setCmbMobsSelectedIndex(-1);
+        } else {
+            setCmbMobsSelectedIndex(-1);
+            setCmbTilesSelectedIndex(-1);
+        }
+        deselectCMB = true;
+
     }
     
     public void setUsigTool(Tool usingTool){
@@ -152,6 +190,10 @@ public class GUIEditor {
     
     public void setCmbTilesSelectedIndex(final int index) {
         this.cmbTile.setSelectedIndex(index);
+    }
+    
+    public void setCmbItemsSelectedIndex(final int index) {
+        this.cmbObject.setSelectedIndex(index);
     }
     
     public void setAllSelect(final boolean selected) {
@@ -219,10 +261,26 @@ public class GUIEditor {
     public boolean getExit() {
         return this.exit;
     }
+    
+    public Canvas getCanvas() {
+        return this.canvas;
+    }
+    
+    public boolean getChkGridSelected() {
+        return this.chkBox.getState();
+    }
 
     public void setExit(boolean exit) {
         this.exit = exit;
     }
+    
+    public void deselect() {
+        enableCmbMob(true);
+        enableCmbObjects(true);
+        enableCmbTile(true);
+        setAllSelect(false);
+    }
+
 
     private JMenuBar createJMenuBar() {
 
@@ -244,9 +302,9 @@ public class GUIEditor {
 
         option.add(factory.createPanel(2, 1, new JLabel("Velocità scorrimento"), sco));
 
-        Checkbox griglia = new Checkbox("Griglia", false);
+        chkBox = new Checkbox("Griglia", false);
 
-        option.add(griglia);
+        option.add(chkBox);
         List<String> name = new ArrayList<>();
         TileImpl.getTiles().forEach(new Consumer<Tile>() {
             @Override
@@ -256,14 +314,30 @@ public class GUIEditor {
         });
         option.add(factory.createPanel(0, 0, new JLabel("Tiles:"),
                 cmbTile = factory.createComboBox(name)));
+        cmbTile.setActionCommand(cmbCommandTile);
+        cmbTile.addActionListener(listener);
         name.clear();
-
+        LevelImpl.MOBS.forEach(new Consumer<Mob>() {
+            @Override
+            public void accept(Mob t) {
+               name.add(t.getName()); 
+            }
+        });
         option.add(factory.createPanel(0, 0, new JLabel("Mobs:"),
-                cmbMob = factory.createComboBox(new ArrayList<>())));
-
+                cmbMob = factory.createComboBox(name)));
+        cmbMob.setActionCommand(cmbCommandMob);
+        cmbMob.addActionListener(listener);
+        name.clear();
+        LevelImpl.ITEMS.forEach(new Consumer<Items>() {
+            @Override
+            public void accept(Items t) {
+                name.add(t.getName());
+            }
+        });
         option.add(factory.createPanel(0, 0, new JLabel("Items:"),
-                cmbObject = factory.createComboBox(new ArrayList<>())));
-
+                cmbObject = factory.createComboBox(name)));
+        cmbObject.setActionCommand(cmbCommandItem);
+        cmbObject.addActionListener(listener);
         return option;
     }
 
@@ -317,7 +391,17 @@ public class GUIEditor {
         return factory.createJMenu("Tools", draw, clear);
     }
 
+    public void open () {
+        JFrame frame = new JFrame();
+        frame.setSize(300 * 3, 300 * 3 * 9 / 16);
+        frame.addWindowListener(new WindowsListenerFrame());
+        frame.setJMenuBar(createJMenuBar());
+        frame.setResizable(false);
+        frame.setVisible(true);
+        frame.setContentPane(main);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
     public static void main(String[] agrv) {
-
+       GUIEditor.EDITOR.open();
     }
 }

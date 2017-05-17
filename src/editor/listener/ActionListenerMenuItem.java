@@ -33,7 +33,7 @@ public class ActionListenerMenuItem implements ActionListener {
             this.load();
             break;
         case menuCommnadSave:
-            editor.save();
+            this.save();
             break;
 
         case menuCommandNew:
@@ -53,6 +53,21 @@ public class ActionListenerMenuItem implements ActionListener {
             break;
         case rdbCommandDraw:
             EDITOR.setUsigTool(GUIEditor.Tool.DRAW);
+            break;
+        case cmbCommandItem:
+            if (EDITOR.getDeselectCMB()) {
+                EDITOR.setSelectedCMB(GUIEditor.CMB.OBJ);
+            }
+            break;
+        case cmbCommandMob:
+            if (EDITOR.getDeselectCMB()) {
+                EDITOR.setSelectedCMB(GUIEditor.CMB.MOB);
+            }
+            break;
+        case cmbCommandTile:
+            if (EDITOR.getDeselectCMB()) {
+                EDITOR.setSelectedCMB(GUIEditor.CMB.TILE);
+            }
             break;
         }
 
@@ -93,7 +108,6 @@ public class ActionListenerMenuItem implements ActionListener {
                 JOptionPane.PLAIN_MESSAGE);
         if (input == JOptionPane.OK_OPTION) {
             editor.newLevel(new Dimension((int) width.getValue(), (int) height.getValue()));
-            editor.updateHistory();
             enableComponents();
         }
     }
@@ -104,6 +118,19 @@ public class ActionListenerMenuItem implements ActionListener {
         EDITOR.setCmbTilesSelectedIndex(-1);
         EDITOR.enableCmbMob(false);
         EDITOR.enableCmbTile(false);
+    }
+    
+    private void save(){
+        if (editor.getLevel().getPlayer() == null) {
+            JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
+                    "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
+        } else {
+            JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
+            int input = j.showSaveDialog(null);
+            if (input == JFileChooser.APPROVE_OPTION) {
+                editor.save(j.getSelectedFile());
+            }
+        }
     }
 
 }
