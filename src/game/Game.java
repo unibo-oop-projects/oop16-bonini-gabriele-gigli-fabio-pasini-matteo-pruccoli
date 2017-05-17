@@ -2,13 +2,13 @@ package game;
 
 import java.awt.Canvas;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -29,295 +29,302 @@ import util.Vector2Impl;
  */
 public final class Game extends Canvas implements Runnable {
 
-    private static final long serialVersionUID = 1L;
-    public static int WIDTH = 300;
-    public static int HEIGHT = WIDTH * 9 / 16;
-    public static int SCALE = 3;
-    public static final Game GAME = new Game();
+	private static final long serialVersionUID = 1L;
+	public static int WIDTH = 300;
+	public static int HEIGHT = WIDTH * 9 / 16;
+	public static int SCALE = 3;
+	public static final Game GAME = new Game();
+	private final int fontsize = 25;
+	private final int xHud = 40;
+	private final int yHud = 80;
+	private final int yHud2 = 110;
 
-    private Thread thread;
-    private boolean running = false;
+	private Thread thread;
+	private boolean running = false;
 
-    private JFrame frame = new JFrame();
-    public JPanel panelMain = new JPanel();
+	private JFrame frame = new JFrame();
+	public JPanel panelMain = new JPanel();
 
-    // immagine finale da mostrare
-    private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
-    private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-    private Level level;
-    private Player player;
-    private KeyBoardInputImpl keyboard;
-    private MenuImpl menuavvio = new MenuBuilderImpl().startMenu();
-    private MenuImpl menugioco = new MenuBuilderImpl().stettingsMenu();
-    private MouseInputImpl mouse;
-    private Vector2<Integer> lastPosition;
+	// immagine finale da mostrare
+	private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
+	private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
+	private Level level;
+	private Player player;
+	private KeyBoardInputImpl keyboard;
+	private MenuImpl menuavvio = new MenuBuilderImpl().startMenu();
+	private MenuImpl menugioco = new MenuBuilderImpl().stettingsMenu();
+	private MouseInputImpl mouse;
+	private Vector2<Integer> lastPosition;
 
-    private Game() {
+	private Game() {
 
-        Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
-        setPreferredSize(size);
-        keyboard = new KeyBoardInputImpl();
-        addKeyListener(keyboard);
-        setLevel(LevelImpl.Level.MAIN);
+		Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
+		setPreferredSize(size);
+		keyboard = new KeyBoardInputImpl();
+		addKeyListener(keyboard);
+		setLevel(LevelImpl.Level.MAIN);
 
-        mouse = new MouseInputImpl();
-        addMouseListener(mouse);
-        addMouseMotionListener(mouse);
-        menuavvio.enableCommand(true);
+		mouse = new MouseInputImpl();
+		addMouseListener(mouse);
+		addMouseMotionListener(mouse);
+		menuavvio.enableCommand(true);
 
-        panelMain.add(this);
-        panelMain.add(menuavvio);
-        panelMain.add(menugioco);
+		panelMain.add(this);
+		panelMain.add(menuavvio);
+		panelMain.add(menugioco);
 
-        menugioco.setVisible(false);
-        menuavvio.setVisible(true);
-        setVisible(false);
-        frame.addKeyListener(keyboard);
-        frame.getContentPane().add(panelMain);
-        frame.pack();
-    }
+		menugioco.setVisible(false);
+		menuavvio.setVisible(true);
+		setVisible(false);
+		frame.addKeyListener(keyboard);
+		frame.getContentPane().add(panelMain);
+		frame.pack();
+	}
 
-    /**
-     * start del thread.
-     */
-    public synchronized void start() {
-        running = true;
-        thread = new Thread(this, "Display");
-        thread.run();
-    }
+	/**
+	 * start del thread.
+	 */
+	public synchronized void start() {
+		running = true;
+		thread = new Thread(this, "Display");
+		thread.run();
+	}
 
-    /**
-     * stop del thread.
-     */
-    public synchronized void stop() {
-        try {
-            running = false;
-            thread.join();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-    }
+	/**
+	 * stop del thread.
+	 */
+	public synchronized void stop() {
+		try {
+			running = false;
+			thread.join();
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
 
-    @Override
-    public void run() {
-        openmenu();
-        menugioco.setVisible(false);
-        menuavvio.setVisible(false);
-        setVisible(true);
-        menugioco.enableCommand(false);
+	@Override
+	public void run() {
+		openmenu();
+		menugioco.setVisible(false);
+		menuavvio.setVisible(false);
+		setVisible(true);
+		menugioco.enableCommand(false);
 
-        long lastTime = System.nanoTime();
-        long timer = System.currentTimeMillis();
-        final double ns = 1000000000.0 / 60.0;
-        double delta = 0;
-        int frames = 0;
-        int updates = 0;
+		long lastTime = System.nanoTime();
+		long timer = System.currentTimeMillis();
+		final double ns = 1000000000.0 / 60.0;
+		double delta = 0;
+		int frames = 0;
+		int updates = 0;
 
-        requestFocus();
+		requestFocus();
 
-        SoundImpl.BACKGROUND.play(true);
+		SoundImpl.BACKGROUND.play(true);
 
-        boolean limitFps;
-        long now;
-        while (running) {
-            limitFps = true;
-            now = System.nanoTime();
-            delta += (now - lastTime) / ns;
-            lastTime = now;
+		boolean limitFps;
+		long now;
+		while (running) {
+			limitFps = true;
+			now = System.nanoTime();
+			delta += (now - lastTime) / ns;
+			lastTime = now;
 
-            if (keyboard.isPressedEsc()) {
-                menugioco.setVisible(true);
-                setVisible(false);
-                menugioco.enableCommand(true);
-                openmenu();
-                now = System.nanoTime();
-                lastTime = now;
-                menugioco.setVisible(false);
-                setVisible(true);
-                menugioco.enableCommand(false);
-                keyboard.reset();
-            }
+			if (keyboard.isPressedEsc()) {
+				menugioco.setVisible(true);
+				setVisible(false);
+				menugioco.enableCommand(true);
+				openmenu();
+				now = System.nanoTime();
+				lastTime = now;
+				menugioco.setVisible(false);
+				setVisible(true);
+				menugioco.enableCommand(false);
+				keyboard.reset();
+			}
 
-            while (delta >= 1) {
+			while (delta >= 1) {
 
-                update();
-                updates++;
-                delta--;
-                limitFps = false;
-            }
+				update();
+				updates++;
+				delta--;
+				limitFps = false;
+			}
 
-            if (!limitFps) {
-                render();
-                frames++;
-            }
+			if (!limitFps) {
+				render();
+				frames++;
+			}
 
-            if (System.currentTimeMillis() - timer > 1000) {
-                timer = timer + 1000;
-                System.out.println(updates + " ups, " + frames + " fps");
-                frame.setTitle("Jgame ups " + updates + "| frame " + frames);
-                updates = 0;
-                frames = 0;
-            }
-        }
-        stop();
-    }
+			if (System.currentTimeMillis() - timer > 1000) {
+				timer = timer + 1000;
+				System.out.println(updates + " ups, " + frames + " fps");
+				frame.setTitle("Jgame ups " + updates + "| frame " + frames);
+				updates = 0;
+				frames = 0;
+			}
+		}
+		stop();
+	}
 
-    /**
-     * 
-     * @return la lunghezza della finestra
-     */
-    public int getWindowWidth() {
-        return WIDTH * SCALE;
-    }
+	/**
+	 * 
+	 * @return la lunghezza della finestra
+	 */
+	public int getWindowWidth() {
+		return WIDTH * SCALE;
+	}
 
-    /**
-     * 
-     * @return l altezza della finestra
-     */
-    public int getWindowHeight() {
-        return HEIGHT * SCALE;
-    }
+	/**
+	 * 
+	 * @return l altezza della finestra
+	 */
+	public int getWindowHeight() {
+		return HEIGHT * SCALE;
+	}
 
-    /**
-     * update del gioco.
-     */
-    public void update() {
-        level.update(level.getLuminosity());
-    }
+	/**
+	 * update del gioco.
+	 */
+	public void update() {
+		level.update(level.getLuminosity());
+	}
 
-    /**
-     * render del gioco.
-     */
-    public void render() {
+	/**
+	 * render del gioco.
+	 */
+	public void render() {
 
-        BufferStrategy bs = getBufferStrategy();
-        if (bs == null) {
-            requestFocus();
-            createBufferStrategy(3);
-            return;
-        }
+		BufferStrategy bs = getBufferStrategy();
+		if (bs == null) {
+			requestFocus();
+			createBufferStrategy(3);
+			return;
+		}
 
-        Vector2<Integer> scroll = new Vector2Impl<>(
-                player.getPosition().getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
-                player.getPosition().getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
+		Vector2<Integer> scroll = new Vector2Impl<>(
+				player.getPosition().getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
+				player.getPosition().getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
 
-        level.render(scroll);
+		level.render(scroll);
 
-        for (int i = 0; i < pixels.length; i++) {
-            pixels[i] = ScreenImpl.getScreen().getPixels()[i];
-        }
+		for (int i = 0; i < pixels.length; i++) {
+			pixels[i] = ScreenImpl.getScreen().getPixels()[i];
+		}
 
-        // creo link tra graphics e buffer
-        Graphics g = bs.getDrawGraphics();
+		// creo link tra graphics e buffer
+		Graphics g = bs.getDrawGraphics();
 
-        g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
-       
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("Verdana", 0, 25));
-        g.drawString("" + player.getAmmo()[0], 40, 80);
-        g.drawString("" + player.getAmmo()[1], 40, 110);
-        // rilascio le grafiche vecchie
-        g.dispose();
+		g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
 
-        bs.show();
+		setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-    }
+		g.setColor(Color.WHITE);
+		g.setFont(new Font("Verdana", 0, fontsize));
+		g.drawString("" + player.getAmmo()[0], xHud, yHud);
+		g.drawString("" + player.getAmmo()[1], xHud, yHud2);
 
-    /**
-     * 
-     * @return del level
-     */
-    public Level getLevel() {
-        return level;
-    }
+		// rilascio le grafiche vecchie
+		g.dispose();
 
-    public static void main(String[] args) {
-        // non ridimensionabile dall'utente
-        GAME.frame.setResizable(false);
-        GAME.frame.setTitle("Jgame");
-        // schermata impostata a valori preferiti
+		bs.show();
 
-        GAME.frame.pack();
-        GAME.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        // centro la schermata
-        GAME.frame.setLocationRelativeTo(null);
-        GAME.frame.setVisible(true);
+	}
 
-        GAME.start();
-    }
+	/**
+	 * 
+	 * @return del level
+	 */
+	public Level getLevel() {
+		return level;
+	}
 
-    /**
-     * 
-     * @return dimensioni della scermata di gioco
-     */
-    public Dimension getDimension() {
-        return new Dimension(WIDTH, HEIGHT);
-    }
+	public static void main(String[] args) {
+		// non ridimensionabile dall'utente
+		GAME.frame.setResizable(false);
+		GAME.frame.setTitle("Jgame");
+		// schermata impostata a valori preferiti
 
-    /**
-     * sveglia il game dal wait.
-     */
-    public void wakeUp() {
-        synchronized (GAME) {
-            try {
-                GAME.notifyAll();
+		GAME.frame.pack();
+		GAME.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		// centro la schermata
+		GAME.frame.setLocationRelativeTo(null);
+		GAME.frame.setVisible(true);
 
-            } catch (Exception e) {
+		GAME.start();
+	}
 
-            }
-            GAME.frame.setSize(WIDTH * SCALE, HEIGHT * SCALE);
-            GAME.frame.setLocationRelativeTo(null);
-        }
-    }
+	/**
+	 * 
+	 * @return dimensioni della scermata di gioco
+	 */
+	public Dimension getDimension() {
+		return new Dimension(WIDTH, HEIGHT);
+	}
 
-    private void openmenu() {
+	/**
+	 * sveglia il game dal wait.
+	 */
+	public void wakeUp() {
+		synchronized (GAME) {
+			try {
+				GAME.notifyAll();
 
-        synchronized (GAME) {
-            try {
+			} catch (Exception e) {
 
-                GAME.wait();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+			}
+			GAME.frame.setSize(WIDTH * SCALE, HEIGHT * SCALE);
+			GAME.frame.setLocationRelativeTo(null);
+		}
+	}
 
-        }
+	private void openmenu() {
 
-    }
+		synchronized (GAME) {
+			try {
 
-    /**
-     * 
-     * @return il game statico
-     */
-    public static Game getGame() {
-        return GAME;
-    }
+				GAME.wait();
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
 
-    /**
-     * 
-     * @return il thread
-     */
-    public Thread getThread() {
-        return this.thread;
-    }
+		}
 
-    /**
-     *
-     * @param level
-     *            setta il lever iniziale
-     */
-    public void setLevel(final LevelImpl.Level level) {
-        if (level == LevelImpl.Level.PIT) {
-            lastPosition = this.level.getPlayer().getPosition();
-        }
-        this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
-        if (level == LevelImpl.Level.PIT) {
-            player = new Player(this.level.getPlayerPos(), keyboard);
-        } else {
-            player = new Player(
-                    lastPosition != null ? new Vector2Impl<Integer>(lastPosition.getX(), lastPosition.getY() - 10)
-                            : this.level.getPlayerPos(),
-                    keyboard);
-        }
-        this.level.add(player);
-    }
+	}
+
+	/**
+	 * 
+	 * @return il game statico
+	 */
+	public static Game getGame() {
+		return GAME;
+	}
+
+	/**
+	 * 
+	 * @return il thread
+	 */
+	public Thread getThread() {
+		return this.thread;
+	}
+
+	/**
+	 *
+	 * @param level
+	 *            setta il lever iniziale
+	 */
+	public void setLevel(final LevelImpl.Level level) {
+		if (level == LevelImpl.Level.PIT) {
+			lastPosition = this.level.getPlayer().getPosition();
+		}
+		this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
+		if (level == LevelImpl.Level.PIT) {
+			player = new Player(this.level.getPlayerPos(), keyboard);
+		} else {
+			player = new Player(
+					lastPosition != null ? new Vector2Impl<Integer>(lastPosition.getX(), lastPosition.getY() - 10)
+							: this.level.getPlayerPos(),
+					keyboard);
+		}
+		this.level.add(player);
+	}
 }

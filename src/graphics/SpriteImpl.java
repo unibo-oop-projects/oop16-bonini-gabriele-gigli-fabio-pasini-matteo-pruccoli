@@ -215,6 +215,9 @@ public class SpriteImpl implements Sprite {
 			SpriteSheetImpl.TILESET);
 	public static final Sprite SUPERPROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8,
 			new Vector2Impl<Integer>(1, 10), SpriteSheetImpl.TILESET);
+	
+	public static final Sprite REDSUPERPROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8,
+			new Vector2Impl<Integer>(2, 10), SpriteSheetImpl.TILESET);
 
 	/** Sprite proiettile normale. */
 	public static final Sprite PROJECTILE = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(0, 0),
