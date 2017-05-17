@@ -20,7 +20,15 @@ public class Particle extends EntityImpl {
 	private Vector2<Double> movement;
 	private double zMovement;
 	private Random random = new Random();
-
+	private static final  int cost20 = 20;
+	private static final int cost10 = 10;
+	private static final int partsize = 2;
+	private static final double cost3 = 3.0;
+	private static final double cost08 = 0.8;
+	private static final double cost05 = 0.5;
+	private static final double cost03 = 0.3;
+	private static final double cost02 = 0.2;
+	private static final double cost01 = 0.1;
 	/**
 	 * Costruttore di particle.
 	 * 
@@ -33,11 +41,11 @@ public class Particle extends EntityImpl {
 	 */
 	public Particle(final Vector2<Integer> position, final int life, final Sprite spriteparticle) {
 		this.position = new Vector2Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue());
-		zPosition = random.nextFloat() + 3.0;
-		this.life = life + (random.nextInt(20) - 10);
+		zPosition = random.nextFloat() + cost3;
+		this.life = life + (random.nextInt(cost20) - cost10);
 		sprite = spriteparticle;
-		hitbox = new Rectangle(position.getX().intValue(), position.getY().intValue(), 2, 2);
-		movement = new Vector2Impl<Double>(random.nextGaussian() * 0.8, random.nextGaussian() * 0.8);
+		hitbox = new Rectangle(position.getX().intValue(), position.getY().intValue(), partsize, partsize);
+		movement = new Vector2Impl<Double>(random.nextGaussian() * cost08, random.nextGaussian() * cost08);
 		zMovement = 0;
 	}
 
@@ -50,18 +58,18 @@ public class Particle extends EntityImpl {
 			setRemove();
 		}
 
-		zMovement -= 0.1;
+		zMovement -= cost01;
 
 		if (zPosition < 0) {
 			zPosition = 0;
-			movement.set(movement.getX() * -0.2, movement.getY() * -0.2);
-			zMovement *= -0.3;
+			movement.set(movement.getX() * -cost02, movement.getY() * -cost02);
+			zMovement *= -cost03;
 		}
 
 		if (tileCollision(new Vector2Impl<Integer>((int) Math.floor(movement.getX()),
 				(int) Math.floor(movement.getY() - zMovement)))) {
-			movement.set(movement.getX() * -0.5, movement.getY() * -0.5);
-			zMovement *= -0.5;
+			movement.set(movement.getX() * -cost05, movement.getY() * -cost05);
+			zMovement *= -cost05;
 		}
 
 		position.set(position.getX() + movement.getX(), position.getY() + movement.getY());

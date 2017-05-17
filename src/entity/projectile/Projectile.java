@@ -22,7 +22,10 @@ public abstract class Projectile extends EntityImpl {
 	protected double angle;
 	protected double speed, range;
 	protected int damage;
-	protected Sprite particle;
+	protected Sprite particleSprite;
+	private static final int particleLife = 30;
+	private static final int particlesN = 50;
+	private static final int cost3 = 3;
 
 	protected final Random random = new Random();
 
@@ -56,9 +59,9 @@ public abstract class Projectile extends EntityImpl {
 	@Override
 	public void update() {
 		if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))) {
-			for (int i = 0; i < 50; i++) {
+			for (int i = 0; i < particlesN; i++) {
 				level.add(new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()),
-						30, particle));
+						particleLife, particleSprite));
 			}
 			setRemove();
 		}
@@ -67,7 +70,8 @@ public abstract class Projectile extends EntityImpl {
 			mob.setHealth(mob.getHealth() - damage);
 			mob.setDamaged(true);
 			mob.setDamagedTimer(10);
-			mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? 3 : -3, movement.getY() > 0 ? 3 : -3), true);
+			mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? cost3 : -cost3,
+					movement.getY() > 0 ? cost3 : -cost3), true);
 			setRemove();
 		}
 		move();
