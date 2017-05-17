@@ -4,7 +4,6 @@ import java.awt.Dimension;
 
 import entity.Player;
 import game.Game;
-import level.LevelImpl;
 import util.Color;
 import util.Vector2;
 import util.Vector2Impl;
@@ -58,7 +57,7 @@ public class ScreenImpl implements Screen {
                 if (col != BACKCOLOR) {
                     originalPixels[p.getX() + p.getY() * (int) dimension.getWidth()] = col;
                     if (!damaged) {
-                        col = Color.alphaBlending(col, LevelImpl.getBrightness(), intensity);
+                        col = Color.alphaBlending(col, Game.GAME.getLevel().getBrightness(), intensity);
                     } else {
                         col = WHITECOLOR;
                     }

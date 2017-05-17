@@ -51,10 +51,14 @@ public abstract class TileImpl implements Tile {
             SpriteImpl.RED_WALL_TOP_SPRITES);
     public static final Tile CAVE_WALL = new CaveWallTile("Cave Wall", 0xFF7F3300, null, SpriteImpl.CAVE_WALL_SPRITES,
             SpriteImpl.CAVE_WALL_TOP_SPRITES);
+    public static final Tile HOUSE_WALL = new BrickTile("House Wall", 0xFFF8C888, null, SpriteImpl.HOUSE_WALL_SPRITES,
+            SpriteImpl.HOUSE_WALL_TOP_SPRITES);
     /** Tile Ponte. */
     public static final Tile BRIDGE = new BridgeTile("Bridge", 0xFF464646, null);
     /** Tile Pavimento. */
     public static final Tile FLOOR = new FloorTile("Floor", 0xFFD04648, null);
+    
+    public static final Tile WOOD_FLOOR = new WoodFloorTile("Wood Floor", 0xFFD8A068, null);
 
     /** Tile Fiore. */
     public static final Tile FLOWER = new BasicTile("Flower", 0xFFFFFF33, SpriteImpl.FLOWER);

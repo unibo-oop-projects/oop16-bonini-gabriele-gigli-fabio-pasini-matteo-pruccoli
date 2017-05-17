@@ -187,5 +187,7 @@ public interface Level {
     int getLuminosity();
 
     void setLuminosity(int luminosity);
+    
+    int getBrightness();
 
 }

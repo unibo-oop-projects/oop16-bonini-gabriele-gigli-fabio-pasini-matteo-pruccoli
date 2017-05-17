@@ -128,6 +128,20 @@ public class SpriteImpl implements Sprite {
 
 	public static final Sprite[] RED_WALL_TOP_SPRITES = new Sprite[] { RED_WALL_VERTICAL, RED_WALL_ANGLE_UP,
 			RED_WALL_ANGLE_DOWN };
+	
+	public static final Sprite HOUSE_WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8,
+                new Vector2Impl<Integer>(8, 19), SpriteSheetImpl.TILESET);
+public static final Sprite HOUSE_WALL_ANGLE_DOWN = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
+                new Vector2Impl<Integer>(8, 10), SpriteSheetImpl.TILESET);
+public static final Sprite HOUSE_WALL_ANGLE_UP = SpriteImpl.spriteFromSpriteSheet(new Dimension(8, 16),
+                new Vector2Impl<Integer>(9, 10), SpriteSheetImpl.TILESET);
+public static final Sprite HOUSE_WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(dim8,
+                new Vector2Impl<Integer>(9, 19), SpriteSheetImpl.TILESET);
+public static final Sprite[] HOUSE_WALL_SPRITES = new Sprite[] { HOUSE_WALL_HORIZONTAL, HOUSE_WALL_VERTICAL };
+
+public static final Sprite[] HOUSE_WALL_TOP_SPRITES = new Sprite[] { HOUSE_WALL_VERTICAL, HOUSE_WALL_ANGLE_UP,
+        HOUSE_WALL_ANGLE_DOWN };
+
 
 	public static final Sprite CAVE_WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8,
 			new Vector2Impl<Integer>(14, 16), SpriteSheetImpl.TILESET);
@@ -183,6 +197,16 @@ public class SpriteImpl implements Sprite {
 
 	public static final Sprite LADDER = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24), new Vector2Impl<Integer>(7,2),
 			SpriteSheetImpl.TILESET);
+
+	public static final Sprite WOOD_FLOOR1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4,10),
+                SpriteSheetImpl.TILESET);
+	public static final Sprite WOOD_FLOOR2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5,10),
+                SpriteSheetImpl.TILESET);
+	public static final Sprite WOOD_FLOOR3 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4,11),
+                SpriteSheetImpl.TILESET);
+	public static final Sprite WOOD_FLOOR4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5,11),
+                SpriteSheetImpl.TILESET);
+	public static final Sprite[] WOOD_FLOOR_SPRITES = new Sprite[] { WOOD_FLOOR1, WOOD_FLOOR2, WOOD_FLOOR3, WOOD_FLOOR4 };
 	
 	/** Sprite del pozzo. */
 	public static final Sprite WELL = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(3, 5),
