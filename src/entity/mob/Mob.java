@@ -16,7 +16,7 @@ public interface Mob extends Entity {
      * @param knockback
      *            contraccolpo
      */
-    void move(final Vector2<Integer> pos, final boolean knockback);
+    void move(Vector2<Integer> pos, boolean knockback);
 
     /**
      * . chiama la sprite del corpo del mob in base alla luce e se è colpito
@@ -24,7 +24,7 @@ public interface Mob extends Entity {
      * @param editor
      *            variabile per l'editor
      */
-    void renderBodies(final boolean editor);
+    void renderBodies(boolean editor);
 
     /**
      * . chiama la sprite della testa del mob in base alla luce e se è colpito
@@ -32,7 +32,7 @@ public interface Mob extends Entity {
      * @param editor
      *            variabile per l'editor
      */
-    void renderHeads(final boolean editor);
+    void renderHeads(boolean editor);
 
     /**
      * 
@@ -58,7 +58,7 @@ public interface Mob extends Entity {
      * @param health
      *            intero per la vita
      */
-    void setHealth(final int health);
+    void setHealth(int health);
 
     /**
      * . setter se il mob è stato danneggiato
@@ -66,7 +66,7 @@ public interface Mob extends Entity {
      * @param isDamaged
      *            boolean per sapere se danneggiato
      */
-    void setDamaged(final boolean isDamaged);
+    void setDamaged(boolean isDamaged);
 
     /**
      * . setter per il tempo in cui è danneggiato
@@ -74,7 +74,7 @@ public interface Mob extends Entity {
      * @param timer
      *            intero per il tempo di danneggiamento
      */
-    void setDamagedTimer(final int timer);
+    void setDamagedTimer(int timer);
 
     /**
      * . setter per il danno corpo a corpo del mob
@@ -82,14 +82,32 @@ public interface Mob extends Entity {
      * @param danno
      *            intero del danno
      */
-    void setDamage(final int danno);
+    void setDamage(int danno);
 
+    /**
+     * setter della skin del player.
+     * 
+     * @param skin
+     *            skin da usare
+     */
     void setSkin(int skin);
 
+    /**
+     * 
+     * @return ritorna il colore per spawn
+     */
     int getLevelColor();
-    
+
+    /**
+     * 
+     * @return il nome player per level e editor
+     */
     String getName();
 
+    /**
+     * 
+     * @return la skin del player
+     */
     int getSkin();
 
 }

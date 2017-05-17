@@ -5,7 +5,7 @@ import java.util.List;
 
 import entity.Entity;
 import entity.Player;
-import entity.items.Item;
+import entity.items.Items;
 import entity.mob.Mob;
 import entity.projectile.Projectile;
 import level.tile.Tile;
@@ -96,7 +96,7 @@ public interface Level {
      * @return Lista di Items ad un certo raggio dal Mob.
      */
 
-    List<Item> getItems(Mob e, int radius);
+    List<Items> getItems(Mob e, int radius);
 
     /**
      * Renderizza il livello in base ad un'offset passato come parametro.
