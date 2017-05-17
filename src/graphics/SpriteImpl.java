@@ -180,6 +180,9 @@ public class SpriteImpl implements Sprite {
 
 	/** Sprite animata di Door. */
 	public static final AnimatedSprite DOOR = new AnimatedSprite(new Dimension(16, 24), 4, 22, SpriteSheetImpl.DOORSET);
+	public static final Sprite LADDER = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24), new Vector2Impl<Integer>(7,2),
+			SpriteSheetImpl.TILESET);
+	
 	/** Sprite animata di Chest. */
 	public static final AnimatedSprite CHEST = new AnimatedSprite(new Dimension(16, 16), 4, 22,
 			SpriteSheetImpl.CHESTSET);

@@ -11,19 +11,19 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /**
- * Implementazione porta.
+ * Implementazione scala a pioli.
  */
-public class CaveDoor extends ItemImpl {
+public class Ladder extends ItemImpl {
     /**
      * costruttore per gioco.
      * 
      * @param position
      *            posizione di spawn
      */
-    public CaveDoor(final Vector2<Integer> position) {
+    public Ladder(final Vector2<Integer> position) {
         super(position, false);
         final int cost7 = 7;
-        sprite = SpriteImpl.DOOR;
+        sprite = SpriteImpl.LADDER;
         hitbox = new Rectangle(position.getX(), position.getY(), 16, cost7);
     }
 
@@ -35,7 +35,7 @@ public class CaveDoor extends ItemImpl {
      * @param name
      *            nome dell'oggetto
      */
-    public CaveDoor(final int levelColor, final String name) {
+    public Ladder(final int levelColor, final String name) {
         super(levelColor, name);
     }
 

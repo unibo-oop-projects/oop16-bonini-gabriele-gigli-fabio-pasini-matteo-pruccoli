@@ -14,7 +14,7 @@ import javax.imageio.ImageIO;
 import entity.Entity;
 import entity.Player;
 import entity.items.BigPotion;
-import entity.items.CaveDoor;
+import entity.items.Ladder;
 import entity.items.Door;
 import entity.items.GoldChest;
 import entity.items.Helm;
@@ -77,7 +77,7 @@ public class LevelImpl implements Level {
                                                * new BigAmmo(0xFFDAD45E,
                                                * "BigAmmo")
                                                */ new GoldChest(0xFFDAD45E, "GoldChest"), new Door(0xFF854C30, "Door"),
-            new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new CaveDoor(0xFF444444, "Cave Door"));
+            new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new Ladder(0xFF444444, "Ladder"));
 
     private static final int DAY_DURATION = 4;
 
