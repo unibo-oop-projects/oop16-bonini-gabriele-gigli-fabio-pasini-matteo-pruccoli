@@ -171,6 +171,9 @@ public class SpriteImpl implements Sprite {
 	public static final Sprite FLOOR = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 2),
 			SpriteSheetImpl.TILESET);
 	public static final Sprite[] FLOOR_SPRITES = SpriteSheetImpl.FLOOR.getSprites();
+	
+	public static final Sprite HOUSE = SpriteImpl.spriteFromSpriteSheet(new Dimension(36,42), new Vector2Impl<Integer>(0, 4),
+                SpriteSheetImpl.TILESET);
 
 	/** Sprites dei bastoni(oggetto ambientale). */
 	public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 6),

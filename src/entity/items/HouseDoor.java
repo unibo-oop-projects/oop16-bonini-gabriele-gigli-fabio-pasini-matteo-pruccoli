@@ -10,14 +10,14 @@ import util.Vector2Impl;
 /**
  * Implementazione porta.
  */
-public class CaveDoor extends Door {
+public class HouseDoor extends Door {
     /**
      * costruttore per gioco.
      * 
      * @param position
      *            posizione di spawn
      */
-    public CaveDoor(final Vector2<Integer> position) {
+    public HouseDoor(final Vector2<Integer> position) {
         super(position);
     }
 
@@ -29,7 +29,7 @@ public class CaveDoor extends Door {
      * @param name
      *            nome dell'oggetto
      */
-    public CaveDoor(final int levelColor, final String name) {
+    public HouseDoor(final int levelColor, final String name) {
         super(levelColor, name);
     }
 
@@ -54,7 +54,7 @@ public class CaveDoor extends Door {
     public void render() {
         ScreenImpl.getScreen()
                 .render(new Vector2Impl<Integer>(position.getX(),
-                        position.getY() - (int) getSprite().getDimension().getHeight() + TileImpl.TILE_SIZE - 2),
+                        position.getY() - (int) getSprite().getDimension().getHeight() + TileImpl.TILE_SIZE),
                         getSprite(), 1.0, false, false);
     }
 }

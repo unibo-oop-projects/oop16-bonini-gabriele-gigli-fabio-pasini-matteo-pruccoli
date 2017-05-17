@@ -25,7 +25,7 @@ public class Well extends ItemImpl {
         sprite = SpriteImpl.WELL;
         final int cost14 = 14;
         final int cost10 = 10;
-        hitbox = new Rectangle(position.getX(), position.getY() + 2, cost14, cost10);
+        hitbox = new Rectangle(position.getX(), position.getY() + 6, cost14, cost10);
     }
 
     /**

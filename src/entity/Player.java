@@ -8,7 +8,6 @@ import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
 import entity.projectile.RedSuperProjectile;
 import entity.projectile.SuperProjectile;
-import game.Game;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -30,7 +29,6 @@ public class Player extends MobImpl {
     private int maxHealth;
     private boolean gotKey = false;
     private boolean injured = false; // HA 1 CUORE
-    private boolean blooded = false; // HA 2 CUORI
     private int[] ammo = new int[2];
     private int exp = 0;
     private int nextLevel;
@@ -95,38 +93,30 @@ public class Player extends MobImpl {
      */
     public void update() {
         final int cost30 = 30;
-        
-        
+        oneHeart = maxHealth / 10.0;
+
         if (injured) {
             SpriteImpl.HEART.update();
             SpriteImpl.BLOOD.update();
-
-            oneHeart = maxHealth / 10.0; // VA RICALCCOLATA A CAUSA DEI LEVEL UP
-                                         // E
-        } // ELMO CHE POSSONO AUMENTARE IL MAXHEALT
+        }
 
         if (getSkin() == 0) {
-
-            if (!blooded && this.getHealth() <= oneHeart * 2) { // 2 CUORI
-                blooded = true;
+            if (this.getHealth() <= oneHeart * 2) { // 2 CUORI
                 this.setSkin(2);
-            } else if (blooded && this.getHealth() > oneHeart * 2) {
+            } else {
                 this.setSkin(0);
             }
         }
 
-        if (!injured && this.getHealth() <= oneHeart) { // 1 CUORE
+        if (this.getHealth() <= oneHeart) { // 1 CUORE
             injured = true;
             SoundImpl.BACKGROUND.stop();
             SoundImpl.HEART.play(true);
-        } else if (injured && this.getHealth() > oneHeart) {
-
+        } else {
             SoundImpl.HEART.stop();
             SoundImpl.BACKGROUND.play(true);
-            if (injured) {
-                SpriteImpl.HEART.setFrame(0);
-                injured = false;
-            }
+            SpriteImpl.HEART.setFrame(0);
+            injured = false;
         }
 
         if (level

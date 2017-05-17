@@ -313,15 +313,15 @@ public final class Game extends Canvas implements Runnable {
 	 *            setta il lever iniziale
 	 */
 	public void setLevel(final LevelImpl.Level level) {
-		if (level == LevelImpl.Level.PIT) {
+		if (level != LevelImpl.Level.MAIN) {
 			lastPosition = this.level.getPlayer().getPosition();
 		}
 		this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
-		if (level == LevelImpl.Level.PIT) {
+		if (level != LevelImpl.Level.MAIN) {
 			player = new Player(this.level.getPlayerPos(), keyboard);
 		} else {
 			player = new Player(
-					lastPosition != null ? new Vector2Impl<Integer>(lastPosition.getX(), lastPosition.getY() - 10)
+					lastPosition != null ? new Vector2Impl<Integer>(lastPosition.getX(), lastPosition.getY() + 20)
 							: this.level.getPlayerPos(),
 					keyboard);
 		}

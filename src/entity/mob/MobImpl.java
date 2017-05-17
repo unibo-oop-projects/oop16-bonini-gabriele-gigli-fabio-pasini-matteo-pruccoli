@@ -46,7 +46,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     /**
      * . enum per la direzione
      */
-    protected enum Direction {
+    public enum Direction {
         /**
          * . direzione su
          */
@@ -244,9 +244,9 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      * @return l'oggetto con cui si scontra
      */
     public Items itemCollision(final Vector2<Integer> movement) {
-         final int cost20 = 20;
+         final int cost60 = 60;
 
-        List<Items> items = level.getItems(this, cost20);
+        List<Items> items = level.getItems(this, cost60);
 
         Rectangle nextHitbox = new Rectangle((int) hitbox.getMinX() + movement.getX(),
                 (int) hitbox.getMinY() + movement.getY(), hitbox.width, hitbox.height);
@@ -529,7 +529,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      * 
      * @return direzione
      */
-    protected Direction getDirection() {
+    public Direction getDirection() {
         return dir;
     }
 

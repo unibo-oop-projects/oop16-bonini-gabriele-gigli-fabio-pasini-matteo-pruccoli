@@ -14,9 +14,10 @@ import javax.imageio.ImageIO;
 import entity.Entity;
 import entity.Player;
 import entity.items.BigPotion;
-import entity.items.CaveDoor;
+import entity.items.HouseDoor;
 import entity.items.GoldChest;
 import entity.items.Helm;
+import entity.items.House;
 import entity.items.ItemImpl;
 import entity.items.Items;
 import entity.items.Key;
@@ -77,15 +78,16 @@ public class LevelImpl implements Level {
             /* new Ammo(0xFFDAD45E, "Ammo") *//*
                                                * new BigAmmo(0xFFDAD45E,
                                                * "BigAmmo")
-                                               */ new GoldChest(0xFFDAD45E, "GoldChest"), new KeyDoor(0xFF854C30, "Key Door"),
-            new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new CaveDoor(0xFF444444, "Cave Door"),new Ladder(0xFF444444, "Ladder"));
-
+                                               */ new GoldChest(0xFFDAD45E, "GoldChest"),
+            new KeyDoor(0xFF854C30, "Key Door"), new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"),
+            new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"));
 
     private static final int DAY_DURATION = 4;
 
     public enum Level {
         MAIN("/levels/level.png", "/levels/mobs-items/level.png", -1), PIT("/levels/pitLevel.png",
-                "/levels/mobs-items/pitLevel.png", 150);
+                "/levels/mobs-items/pitLevel.png", 150),HOUSE("/levels/house.png",
+                "/levels/mobs-items/house.png", 50);
 
         private String levelPath;
         private String mobsItemsPath;
@@ -481,11 +483,11 @@ public class LevelImpl implements Level {
         for (int i = 0; i < particles.size(); i++) {
             particles.get(i).render();
         }
-        for (int i = 0; i < items.size(); i++) {
-            items.get(i).render();
-        }
         for (int i = 0; i < mobs.size(); i++) {
             mobs.get(i).renderBodies(editor);
+        }
+        for (int i = 0; i < items.size(); i++) {
+            items.get(i).render();
         }
         for (int i = 0; i < mobs.size(); i++) {
             mobs.get(i).renderHeads(editor);
