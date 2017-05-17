@@ -8,61 +8,65 @@ import java.applet.AudioClip;
  */
 public final class SoundImpl implements Sound {
 
-    /**.
-     * suono di sottofondo
+    /**
+     * . suono di sottofondo
      */
     public static final Sound BACKGROUND = new SoundImpl("/sound/sfondo.wav");
-    /**.
-     * suono di morte
+    /**
+     * . suono di morte
      */
     public static final Sound DEAD = new SoundImpl("/sound/mortezombi.wav");
-    /**.
-     * souno di danno agli zombi
+    /**
+     * . souno di danno agli zombi
      */
     public static final Sound DAMAGEZOMBI = new SoundImpl("/sound/dannoazombi.wav");
-    /**.
-     * suono del pugno corpo a corpo
+    /**
+     * . suono del pugno corpo a corpo
      */
     public static final Sound PUNCH = new SoundImpl("/sound/punch.wav");
-    /**.
-     * suono della pozione
+    /**
+     * . suono della pozione
      */
     public static final Sound POTION = new SoundImpl("/sound/potion.wav");
-    /**.
-     * suono dello sparo sinistro
+    /**
+     * . suono dello sparo sinistro
      */
     public static final Sound SHOT = new SoundImpl("/sound/shot.wav");
-    /**.
-     * suono dello sparo destro
+    /**
+     * . suono dello sparo destro
      */
     public static final Sound KAMEHAMEHA = new SoundImpl("/sound/Kamehameha.wav");
-    /**.
-     * suono del livello aggiuntivo
+    /**
+     * . suono del livello aggiuntivo
      */
     public static final Sound LEVELUP = new SoundImpl("/sound/levelup.wav");
-    /**.
-     * suono di bassa vita
+    /**
+     * . suono di bassa vita
      */
     public static final Sound HEART = new SoundImpl("/sound/heart.wav");
+    /**
+     * . suono per pecora
+     */
+    public static final Sound SHEEP = new SoundImpl("/sound/sheep.wav");
 
     private AudioClip sound;
 
     private SoundImpl(final String name) {
-sound = Applet.newAudioClip(SoundImpl.class.getResource(name));
+        sound = Applet.newAudioClip(SoundImpl.class.getResource(name));
     }
 
     @Override
     public void play(final boolean loop) {
-if (loop) {
- sound.loop();
-} else {
- sound.play();
-}
+        if (loop) {
+            sound.loop();
+        } else {
+            sound.play();
+        }
     }
 
     @Override
     public void stop() {
-sound.stop();
+        sound.stop();
     }
 
 }

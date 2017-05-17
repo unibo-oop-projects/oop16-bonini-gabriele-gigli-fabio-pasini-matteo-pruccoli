@@ -14,10 +14,11 @@ import javax.imageio.ImageIO;
 import entity.Entity;
 import entity.Player;
 import entity.items.BigPotion;
+import entity.items.CaveDoor;
 import entity.items.Door;
 import entity.items.GoldChest;
 import entity.items.Helm;
-import entity.items.Item;
+import entity.items.Items;
 import entity.items.ItemImpl;
 import entity.items.Key;
 import entity.items.Potion;
@@ -53,7 +54,7 @@ public class LevelImpl implements Level {
     private boolean day;
     private Player player;
     private List<Mob> mobs = new ArrayList<>();
-    private List<Item> items = new ArrayList<>();
+    private List<Items> items = new ArrayList<>();
     private List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
     private List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
     private List<Projectile> projectiles = new ArrayList<>();
@@ -70,13 +71,13 @@ public class LevelImpl implements Level {
     public static final List<Mob> MOBS = Arrays.asList(new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy"));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
-    public static final List<Item> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
+    public static final List<Items> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
             new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"),
             /* new Ammo(0xFFDAD45E, "Ammo") *//*
                                                * new BigAmmo(0xFFDAD45E,
                                                * "BigAmmo")
                                                */ new GoldChest(0xFFDAD45E, "GoldChest"), new Door(0xFF854C30, "Door"),
-            new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"));
+            new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new CaveDoor(0xFF444444, "Cave Door"));
 
     private static final int DAY_DURATION = 4;
 
@@ -393,10 +394,10 @@ public class LevelImpl implements Level {
     }
 
     @Override
-    public List<Item> getItems(final Mob e, final int radius) {
-        List<Item> result = new ArrayList<>();
+    public List<Items> getItems(final Mob e, final int radius) {
+        List<Items> result = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
-            Item m = items.get(i);
+            Items m = items.get(i);
             if (m.equals(e)) {
                 continue;
             }

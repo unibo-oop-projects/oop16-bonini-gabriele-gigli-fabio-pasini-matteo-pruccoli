@@ -100,9 +100,19 @@ public abstract class WallTile extends BasicSolidTile {
         if (down && right) {
             return SpriteTypeCave.ANGLE_UP_LEFT;
         }
+        if (down && left) {
             return SpriteTypeCave.ANGLE_UP_RIGHT;
+        }
+        if (!right || !left) {
+            return SpriteTypeCave.HORIZONTAL;
+        }
+        if (!up || !down) {
+            return SpriteTypeCave.VERTICAL;
+        }
+        return null;
+
     }
-    
+
     public TopSpriteTypeCave getSpriteCaveTop(final Vector2<Integer> position, final Level level) {
         boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
@@ -127,7 +137,16 @@ public abstract class WallTile extends BasicSolidTile {
         if (down && right) {
             return TopSpriteTypeCave.ANGLE_UP_LEFT;
         }
+        if (down && left) {
             return TopSpriteTypeCave.ANGLE_UP_RIGHT;
+        }
+        if (!right || !left) {
+            return TopSpriteTypeCave.HORIZONTAL;
+        }
+        if (!up || !down) {
+            return TopSpriteTypeCave.VERTICAL;
+        }
+        return null;
     }
 
     public SpriteType getSprite(final Vector2<Integer> position, final Level level) {
@@ -140,7 +159,7 @@ public abstract class WallTile extends BasicSolidTile {
         }
         return SpriteType.HORIZONTAL;
     }
-    
+
     public TopSpriteType getTopSprite(final Vector2<Integer> position, final Level level) {
         boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
