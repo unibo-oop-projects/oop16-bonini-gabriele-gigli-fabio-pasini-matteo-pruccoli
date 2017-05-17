@@ -8,6 +8,7 @@ import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
 import entity.projectile.RedSuperProjectile;
 import entity.projectile.SuperProjectile;
+import game.Game;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
@@ -94,6 +95,8 @@ public class Player extends MobImpl {
      */
     public void update() {
         final int cost30 = 30;
+        
+        
         if (injured) {
             SpriteImpl.HEART.update();
             SpriteImpl.BLOOD.update();

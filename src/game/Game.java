@@ -211,7 +211,8 @@ public final class Game extends Canvas implements Runnable {
         Graphics g = bs.getDrawGraphics();
 
         g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
-        g.setColor(Color.BLACK);
+       
+        g.setColor(Color.WHITE);
         g.setFont(new Font("Verdana", 0, 25));
         g.drawString("" + player.getAmmo()[0], 40, 80);
         g.drawString("" + player.getAmmo()[1], 40, 110);
