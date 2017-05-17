@@ -8,12 +8,14 @@ import util.Vector2;
 /** Classe Normal Projectile. */
 
 public class NormalProjectile extends Projectile {
-	private final int costRange= 200;
-	
-	
-	
+
 	/** Tempo di frequenza di sparo del Normal Projectile. */
 	public static final int FIRE_RATE = 10;
+	private static final int costRange = 200;
+	private static final int costSpeed = 4;
+	private static final int costDamage = 15;
+	private static final int costHitbox = 2;
+	private static final int cost5 = 5;
 
 	/**
 	 * Costruttore di normal projectile.
@@ -26,13 +28,14 @@ public class NormalProjectile extends Projectile {
 	public NormalProjectile(final Vector2<Integer> position, final double dir) {
 		super(position, dir);
 		range = costRange;
-		speed = 4;
-		damage = 15;
+		speed = costSpeed;
+		damage = costDamage;
 		sprite = SpriteImpl.PROJECTILE;
-		particle = SpriteImpl.PARTICLE;
+		particleSprite = SpriteImpl.PARTICLE;
 		movement.set(speed * Math.cos(angle), speed * Math.sin(angle));
-		hitboxOffset.set(-2, -2);
-		hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 5, 5);
+		hitboxOffset.set(-costHitbox, -costHitbox);
+		hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), cost5,
+				cost5);
 	}
 
 	@Override

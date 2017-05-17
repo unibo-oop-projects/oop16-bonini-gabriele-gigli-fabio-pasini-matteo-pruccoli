@@ -10,6 +10,11 @@ public class RedSuperProjectile extends Projectile {
 	/** Tempo di frequenza di sparo del Normal Projectile. */
 	public static final int FIRE_RATE = 35;
 	private AnimatedSprite animProj = SpriteImpl.REDSUPERPROJECTILE;
+	private static final int costRange = 400;
+	private static final int costSpeed = 3;
+	private static final int costDamage = 60;
+	private static final int costHitbox = 6;
+	private static final int cost12 = 12;
 
 	/**
 	 * Costruttore del super proiettile rosso (per la skin 2).
@@ -21,14 +26,15 @@ public class RedSuperProjectile extends Projectile {
 	 */
 	public RedSuperProjectile(final Vector2<Integer> position, final double dir) {
 		super(position, dir);
-		range = 400;
-		speed = 3;
-		damage = 60;
-		particle = SpriteImpl.REDSUPERPARTICLE;
+		range = costRange;
+		speed = costSpeed;
+		damage = costDamage;
+		particleSprite = SpriteImpl.REDSUPERPARTICLE;
 		sprite = animProj;
 		movement.set(speed * Math.cos(angle), speed * Math.sin(angle));
-		hitboxOffset.set(-6, -6);
-		hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), 12, 12);
+		hitboxOffset.set(-costHitbox, -costHitbox);
+		hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), cost12,
+				cost12);
 	}
 
 	@Override
