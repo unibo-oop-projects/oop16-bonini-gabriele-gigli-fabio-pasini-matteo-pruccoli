@@ -55,14 +55,21 @@ public abstract class Door extends ItemImpl {
                         1.0, false, false);
     }
 
+@Override
     public AnimatedSprite getSprite() {
         return sprite;
     }
 
+    /**
+     * @return
+     */
     public boolean getAnimationStarted() {
         return animationStarted;
     }
 
+    /**
+     * @param animationStarted
+     */
     public void setAnimationStarted(final boolean animationStarted) {
         this.animationStarted = animationStarted;
     }

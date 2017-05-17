@@ -2,7 +2,6 @@ package entity;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;
-
 import entity.mob.MobImpl;
 import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
@@ -33,6 +32,7 @@ public class Player extends MobImpl {
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
+    private boolean levelUpAnimation = false;
     private double oneHeart = maxHealth / 10.0;
     private final int cost5 = 5;
     private int dannolevelup = cost5;
@@ -94,7 +94,6 @@ public class Player extends MobImpl {
     public void update() {
         final int cost30 = 30;
         oneHeart = maxHealth / 10.0;
-
         if (injured) {
             SpriteImpl.HEART.update();
             SpriteImpl.BLOOD.update();
@@ -344,11 +343,28 @@ public class Player extends MobImpl {
                 level.getPlayer().setDamage(level.getPlayer().getDamage() + dannolevelup);
             }
         }
+        
+        levelUpAnimation = true;
     }
 
     /**
+     * @return se è salito di livello, per animazione.
+     */
+    public boolean isLevelUpAnimation() {
+		return levelUpAnimation;
+	}
+
+	/**Setta l' attivazione dell'animazione da fuori.
+	 * @param levelUpAnimation
+	 * booleano di levelupAnimation.
+	 */
+	public void setLevelUpAnimation(boolean levelUpAnimation) {
+		this.levelUpAnimation = levelUpAnimation;
+	}
+
+	/**
      * 
-     * @return se ha la chiave
+     * @return se ha la chiave.
      */
     public boolean getGotKey() {
         return gotKey;

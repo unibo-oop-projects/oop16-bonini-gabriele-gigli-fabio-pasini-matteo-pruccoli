@@ -21,7 +21,7 @@ public abstract class ItemImpl extends EntityImpl implements Items {
      * @param position
      *            posizione di spawn
      * @param solid
-     *            se è solido
+     *            se ï¿½ solido
      */
     public ItemImpl(final Vector2<Integer> position, final boolean solid) {
         super(position);
@@ -69,9 +69,9 @@ public abstract class ItemImpl extends EntityImpl implements Items {
         return name;
     }
 
-    /**
+    /**Imposta l'oggetto a solito
      * @param sol
-     *            setta se è solido
+     *            setta se Ã¨ solido
      */
     public void setSolid(final boolean sol) {
         solid = sol;
