@@ -56,7 +56,7 @@ public class ModelImpl implements Model {
             System.out.println("sveglia");
             synchronized (Game.GAME) {
                 try {
-                    Game.GAME.sveglia();
+                    Game.GAME.wakeUp();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }

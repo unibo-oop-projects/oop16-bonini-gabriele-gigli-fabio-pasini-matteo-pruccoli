@@ -7,7 +7,7 @@ import java.util.List;
 
 import entity.EntityImpl;
 import entity.Player;
-import entity.items.Item;
+import entity.items.Items;
 import entity.projectile.Projectile;
 import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
@@ -18,7 +18,9 @@ import level.tile.TileImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
-
+/**
+ * Implementazione di mob.
+ */
 public abstract class MobImpl extends EntityImpl implements Mob {
 
     private boolean walking = false;
@@ -158,6 +160,9 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         if (health <= 0) {
             SoundImpl.DEAD.play(false);
             setRemove();
+            if (level.getPlayer().getHealth() >= 0) {
+                level.getPlayer().setExp(100);
+            }
         }
         if (level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 0))) instanceof SandTile) {
             level.addSandStep(tileCoordinate(
@@ -238,14 +243,15 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      *            posizione
      * @return l'oggetto con cui si scontra
      */
-    public Item itemCollision(final Vector2<Integer> movement) {
+    public Items itemCollision(final Vector2<Integer> movement) {
+         final int cost20 = 20;
 
-        List<Item> items = level.getItems(this, 20);
+        List<Items> items = level.getItems(this, cost20);
 
         Rectangle nextHitbox = new Rectangle((int) hitbox.getMinX() + movement.getX(),
                 (int) hitbox.getMinY() + movement.getY(), hitbox.width, hitbox.height);
 
-        for (Item e : items) {
+        for (Items e : items) {
             if (movement.getX() < 0) {
                 if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
                         e.getHitbox().getMaxY())) {
@@ -277,39 +283,43 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     public abstract Sprite getAnimationSprite();
 
-    private boolean hit(Mob m) {
+    private boolean hit(final Mob m) {
+        final int cost12 = 12;
+        final int cost4 = 4;
+        final int cost3 = 3;
+        final int cost5 = 5;
         if (dir == Direction.UP && m.getPosition().getY() < position.getY()
-                && position.getX() < m.getPosition().getX() + 4 && position.getX() > m.getPosition().getX() - 12) {
+                && position.getX() < m.getPosition().getX() + cost4 && position.getX() > m.getPosition().getX() - cost12) {
 
-            damage(new Vector2Impl<Integer>(0, -3), m);
+            damage(new Vector2Impl<Integer>(0, -cost3), m);
             return true;
         }
         if (dir == Direction.DOWN && m.getPosition().getY() > position.getY()
-                && position.getX() < m.getPosition().getX() + 12 && position.getX() > m.getPosition().getX() - 4) {
-            damage(new Vector2Impl<Integer>(0, 3), m);
+                && position.getX() < m.getPosition().getX() + cost12 && position.getX() > m.getPosition().getX() - cost4) {
+            damage(new Vector2Impl<Integer>(0, cost3), m);
             return true;
         }
         if (dir == Direction.LEFT && m.getPosition().getX() < position.getX()
-                && position.getY() < m.getPosition().getY() + 5 && position.getY() > m.getPosition().getY() - 2) {
-            damage(new Vector2Impl<Integer>(-3, 0), m);
+                && position.getY() < m.getPosition().getY() + cost5 && position.getY() > m.getPosition().getY() - 2) {
+            damage(new Vector2Impl<Integer>(-cost3, 0), m);
             return true;
         }
         if (dir == Direction.RIGHT && m.getPosition().getX() > position.getX()
-                && position.getY() < m.getPosition().getY() + 2 && position.getY() > m.getPosition().getY() - 5) {
-            damage(new Vector2Impl<Integer>(3, 0), m);
+                && position.getY() < m.getPosition().getY() + 2 && position.getY() > m.getPosition().getY() - cost5) {
+            damage(new Vector2Impl<Integer>(cost3, 0), m);
             return true;
         }
         return false;
     }
 
     /**
-     * funzione che controlla se un mob � nella giusta posizione per colpirne un
-     * altro
-     * 
-     * @return
+     *  funzione che controlla se un mob � nella giusta posizione per colpirne un
+     * altro.
+     * @return se colpito
      */
     protected boolean attack() {
-        List<Mob> mobs = level.getMobs(this, 20);
+        final int cost20 = 20;
+        List<Mob> mobs = level.getMobs(this, cost20);
         if (this instanceof Player) {
             for (Mob e : mobs) {
                 if (hit(e)) {
@@ -343,21 +353,19 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      * @param projectile
      *            proiettile che spara
      */
-    protected void shoot(Projectile projectile) {
+    protected void shoot(final Projectile projectile) {
         Projectile p = projectile;
         level.add(p);
     }
 
-    /**
-     * 
-     * @param xrender
-     *            setter del renderx
-     */
+    @Override
     public int getRenderXOffset() {
         return renderXOffset;
     }
-
-    public void setRenderXOffset(int offset) {
+    /** 
+     * @param offset setta la Offset del render.
+     */
+    public void setRenderXOffset(final int offset) {
         renderXOffset = offset;
     }
 
@@ -550,28 +558,41 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     protected void setHitTimer(final int setterhittimer) {
         hitTimer = setterhittimer;
     }
-
+    /**
+     * @return se si puo nuotare sopra
+     */
     protected boolean isCanSwim() {
         return canSwim;
     }
-
-    protected void setCanSwim(boolean canSwim) {
+    /**
+     *setta se si puo nuotare sopra.
+     * @param canSwim se si puo nuotare sopra.
+     */
+    protected void setCanSwim(final boolean canSwim) {
         this.canSwim = canSwim;
     }
-
+    /**
+     * @return l'animation
+     */
     protected AnimatedSprite getAnimation() {
         return animation;
     }
-
-    protected void setAnimation(AnimatedSprite animation) {
+    /**
+     * @param animation setta l'animation con quella passata
+     */
+    protected void setAnimation(final AnimatedSprite animation) {
         this.animation = animation;
     }
-
+    /**
+     * @return ritorna la lista della animations.
+     */
     protected List<List<AnimatedSprite>> getAnimations() {
         return animations;
     }
-
-    protected void setAnimations(List<List<AnimatedSprite>> animations) {
+    /**
+     * @param animations setta l'animations con quella passata
+     */
+    protected void setAnimations(final List<List<AnimatedSprite>> animations) {
         this.animations = animations;
     }
 

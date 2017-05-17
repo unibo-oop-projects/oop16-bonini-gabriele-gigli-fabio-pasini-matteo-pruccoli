@@ -15,7 +15,7 @@ public class ScreenImpl implements Screen {
 	private int[] pixels;
 	private int[] originalPixels;
 	private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
-	private static final Screen SINGLETON = new ScreenImpl(Game.getDimension());
+	private static final Screen SINGLETON = new ScreenImpl(Game.GAME.getDimension());
 
 	private static final int BACKCOLOR = 0xFFFF00FF;
 	private static final int WHITECOLOR = 0xFFFFFF;
@@ -81,12 +81,12 @@ public class ScreenImpl implements Screen {
 			}
 		}
 
-		if (Game.getLevel().getPlayer().getGotKey()) {
+		if (Game.GAME.getLevel().getPlayer().getGotKey()) {
 			render(new Vector2Impl<Integer>(4, 40), SpriteImpl.KEY, 1.0, false, true);
 		}
 		render(new Vector2Impl<Integer>(5, 19), SpriteImpl.PROJECTILE_HUD, 1.0, false, true);
 		render(new Vector2Impl<Integer>(5, 29), SpriteImpl.SUPERPROJECTILE_HUD, 1.0, false, true);
-		if (Game.getLevel().getPlayer().isInjured()) {
+		if (Game.GAME.getLevel().getPlayer().isInjured()) {
 			render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
 		}
 
@@ -116,5 +116,6 @@ public class ScreenImpl implements Screen {
 	public Dimension getDimension() {
 		return new Dimension(dimension);
 	}
+
 
 }

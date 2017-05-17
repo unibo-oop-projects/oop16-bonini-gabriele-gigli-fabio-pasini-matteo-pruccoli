@@ -5,7 +5,7 @@ import java.util.List;
 
 import entity.Entity;
 import entity.Player;
-import entity.items.Item;
+import entity.items.Items;
 import entity.mob.Mob;
 import entity.projectile.Projectile;
 import level.tile.Tile;
@@ -15,164 +15,168 @@ import util.Vector2;
 
 public interface Level {
 
-	/** Aggiunge mob ed oggetti nel livello a partire da un file png. */
-	void addMobs();
 
-	/**
-	 * Trova il maggior raggio luminoso tra tutte le EmitterTile presenti nel
-	 * livello.
-	 */
-	void findMaxRadius();
+    /** Aggiunge mob ed oggetti nel livello a partire da un file png. */
+    void addMobs();
 
-	/**
-	 * Ritorna la tile presente nel livello alla data posizione.
-	 * 
-	 * @param position
-	 *            posizione della tile nel livello in precisione tile.
-	 * @return Tile alla data posizione.
-	 */
-	Tile getTile(Vector2<Integer> position);
+    /**
+     * Trova il maggior raggio luminoso tra tutte le EmitterTile presenti nel
+     * livello.
+     */
+    void findMaxRadius();
 
-	/**
-	 * Ritorna la tile presente nel livello alla data posizione sommando un dato
-	 * offset.
-	 * 
-	 * @param position
-	 *            posizione della tile nel livello in precisione tile.
-	 * @param offset
-	 *            offset a partire dalla posizione data.
-	 * @return Colore assegnato alla Tile alla data posizione.
-	 */
-	int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
+    /**
+     * Ritorna la tile presente nel livello alla data posizione.
+     * 
+     * @param position
+     *            posizione della tile nel livello in precisione tile.
+     * @return Tile alla data posizione.
+     */
+    Tile getTile(Vector2<Integer> position);
 
-	/**
-	 * Ritorna l'illuminazione di un mob in base a distanza da fonte luminosa.
-	 * 
-	 * @param m
-	 *            Mob del quale deve essere calcolata l'illuminazione.
-	 * @return Intensità dell'illuminazione.
-	 */
-	double getLightIntensity(Mob m);
+    /**
+     * Ritorna la tile presente nel livello alla data posizione sommando un dato
+     * offset.
+     * 
+     * @param position
+     *            posizione della tile nel livello in precisione tile.
+     * @param offset
+     *            offset a partire dalla posizione data.
+     * @return Colore assegnato alla Tile alla data posizione.
+     */
+    int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
 
-	/**
-	 * Funziona chiamata 60 volte al secondo, gestisce la logica di level.
-	 * 
-	 * @param fixedLuminosity
-	 *            Se diverso da -1 il livello viene renderizzato con una
-	 *            luminosità predefinita, il ciclo notte/giorno è disattivato.
-	 */
+    /**
+     * Ritorna l'illuminazione di un mob in base a distanza da fonte luminosa.
+     * 
+     * @param m
+     *            Mob del quale deve essere calcolata l'illuminazione.
+     * @return Intensità dell'illuminazione.
+     */
+    double getLightIntensity(Mob m);
 
-	void update(int fixedLuminosity);
+    /**
+     * Funziona chiamata 60 volte al secondo, gestisce la logica di level.
+     * 
+     * @param fixedLuminosity
+     *            Se diverso da -1 il livello viene renderizzato con una
+     *            luminosità predefinita, il ciclo notte/giorno è disattivato.
+     */
 
-	/**
-	 * Aggiunge un entità al livello.
-	 * 
-	 * @param e
-	 *            Entità da aggiungere.
-	 */
+    void update(int fixedLuminosity);
 
-	void add(Entity e);
+    /**
+     * Aggiunge un entità al livello.
+     * 
+     * @param e
+     *            Entità da aggiungere.
+     */
 
-	/**
-	 * Ritorna una lista do Mob presenti nel livello ad un certo raggio
-	 * dall'entità passata come parametro.
-	 * 
-	 * @param e
-	 *            Entità dalla quale si calcola la distanza.
-	 * @param radius
-	 *            raggio di ricerca dei mobs.
-	 * @return Lista di Mob ad un certo raggio dall'entità.
-	 */
-	List<Mob> getMobs(Entity e, int radius);
+    void add(Entity e);
 
-	/**
-	 * Ritorna una lista do Item presenti nel livello ad un certo raggio dal Mob
-	 * passata come parametro.
-	 * 
-	 * @param e
-	 *            Mob dal quale si calcola la distanza.
-	 * @param radius
-	 *            raggio di ricerca degli Items.
-	 * @return Lista di Items ad un certo raggio dal Mob.
-	 */
+    /**
+     * Ritorna una lista do Mob presenti nel livello ad un certo raggio
+     * dall'entità passata come parametro.
+     * 
+     * @param e
+     *            Entità dalla quale si calcola la distanza.
+     * @param radius
+     *            raggio di ricerca dei mobs.
+     * @return Lista di Mob ad un certo raggio dall'entità.
+     */
+    List<Mob> getMobs(Entity e, int radius);
 
-	List<Item> getItems(Mob e, int radius);
+    /**
+     * Ritorna una lista do Item presenti nel livello ad un certo raggio dal Mob
+     * passata come parametro.
+     * 
+     * @param e
+     *            Mob dal quale si calcola la distanza.
+     * @param radius
+     *            raggio di ricerca degli Items.
+     * @return Lista di Items ad un certo raggio dal Mob.
+     */
 
-	/**
-	 * Renderizza il livello in base ad un'offset passato come parametro.
-	 * 
-	 * @param scroll
-	 *            Offset di renderizzazione del livello.
-	 */
+    List<Items> getItems(Mob e, int radius);
 
-	void render(Vector2<Integer> scroll);
+    /**
+     * Renderizza il livello in base ad un'offset passato come parametro.
+     * 
+     * @param scroll
+     *            Offset di renderizzazione del livello.
+     */
 
-	/**
-	 * Ritorna il player appartenente al livello.
-	 * 
-	 * @return Player del livello.
-	 */
+    void render(Vector2<Integer> scroll);
 
-	Player getPlayer();
+    /**
+     * Ritorna il player appartenente al livello.
+     * 
+     * @return Player del livello.
+     */
 
-	/**
-	 * Ritorna tutti i proiettili presenti nel livello.
-	 * 
-	 * @return Una lista contenente i proiettili presenti nel livello.
-	 */
+    Player getPlayer();
 
-	List<Projectile> getProjectiles();
+    /**
+     * Ritorna tutti i proiettili presenti nel livello.
+     * 
+     * @return Una lista contenente i proiettili presenti nel livello.
+     */
 
-	/**
-	 * Ritorna la posizione del Player sullo schermo.
-	 * 
-	 * @return Posizione del Player sullo schermo.
-	 */
+    List<Projectile> getProjectiles();
 
-	Vector2<Integer> getPlayerOffset();
+    /**
+     * Ritorna la posizione del Player sullo schermo.
+     * 
+     * @return Posizione del Player sullo schermo.
+     */
 
-	/**
-	 * Setta le tile del livello.
-	 * 
-	 * @param tiles
-	 *            Array di integer contenente i colori rappresentanti le tile
-	 *            nel livello.
-	 */
+    Vector2<Integer> getPlayerOffset();
 
-	void setTiles(int[] tiles);
+    /**
+     * Setta le tile del livello.
+     * 
+     * @param tiles
+     *            Array di integer contenente i colori rappresentanti le tile
+     *            nel livello.
+     */
 
-	/**
-	 * Setta il danno di tutti i nemici presenti nel livello.
-	 * 
-	 * @param damage
-	 *            Valore di danno da assegnare ai nemici.
-	 */
-	void setDamage(int damage);
+    void setTiles(int[] tiles);
 
-	/**
-	 * Ritorna il numero di Tile presenti nel livello.
-	 * 
-	 * @return Dimensione in tile del livello.
-	 */
+    /**
+     * Setta il danno di tutti i nemici presenti nel livello.
+     * 
+     * @param damage
+     *            Valore di danno da assegnare ai nemici.
+     */
+    void setDamage(int damage);
 
-	Dimension getDimension();
+    /**
+     * Ritorna il numero di Tile presenti nel livello.
+     * 
+     * @return Dimensione in tile del livello.
+     */
 
-	/**
-	 * Aggiunge una SandTile all'array contenete tutte le tile di tipo SandTile
-	 * calpestate.
-	 * 
-	 * @param position
-	 *            Posizione della tile da aggiungere.
-	 */
+    Dimension getDimension();
 
-	void addSandStep(Vector2<Integer> position);
+    /**
+     * Aggiunge una SandTile all'array contenete tutte le tile di tipo SandTile
+     * calpestate.
+     * 
+     * @param position
+     *            Posizione della tile da aggiungere.
+     */
 
-	/**
-	 * Ritorna l'array contenente le SandTile calpestate.
-	 * 
-	 * @return Array contenente le coordinate delle SandTile calpestate.
-	 */
+    void addSandStep(Vector2<Integer> position);
 
-	List<Vector2<Integer>> getSandSteps();
+    /**
+     * Ritorna l'array contenente le SandTile calpestate.
+     * 
+     * @return Array contenente le coordinate delle SandTile calpestate.
+     */
+
+    List<Vector2<Integer>> getSandSteps();
+    
+    public Vector2<Integer> getPlayerPos();
+    
 
 }

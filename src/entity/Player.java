@@ -20,7 +20,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /**
- * Classe del Player
+ * Classe del Player.
  */
 public class Player extends MobImpl {
     private KeyBoardInputImpl input;
@@ -34,45 +34,52 @@ public class Player extends MobImpl {
     private int nextLevel;
     private int levelPlayer = 0;
     private double oneHeart = maxHealth / 10.0;
-    private int dannolevelup = 5;
+    private final int cost5 = 5;
+    private int dannolevelup = cost5;
 
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
     }
 
     /**
-     * costruttore del player per il gioco
+     * costruttore del player per il gioco.
      * 
      * @param position
+     *            posizione
      * @param input
+     *            input da tastiera associato a player
      */
     public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
         super(position, true);
         this.input = input;
         nextLevel = 100;
+        final int cost6 = 6;
+        final int cost15 = 15;
+        final int cost20 = 20;
+        final int cost40 = 40;
         getAnimations().add(AnimatedSprite.createAnimation(4,
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER));
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
         getAnimations().add(AnimatedSprite.createAnimation(4,
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER2));
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER2));
         getAnimations().add(AnimatedSprite.createAnimation(4,
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
-                new int[] { 5, 15, 6, 6 }, SpriteSheetImpl.PLAYER3));
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER3));
         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
         hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
         sprite = getAnimation().getSprite();
         setRenderXOffset((int) sprite.getDimension().getWidth() / 4);
         maxHealth = getHealth();
-        setDamage(20);
-        setAmmo(40, 15);
+        setDamage(cost20);
+        setAmmo(cost40, cost15);
     }
 
     /**
-     * costruttore del player per l' editor
+     * costruttore del player per l' editor.
      * 
-     * @param levelColor
-     * @param name
+     * @param levelColor colore associato
+     * @param name nome
      */
     public Player(final int levelColor, final String name) {
         super(levelColor, name);
@@ -80,21 +87,24 @@ public class Player extends MobImpl {
 
     /**
      * controlla cosa deve fare il player in base all'input dato e alla tile in
-     * cui si trova
+     * cui si trova.
      */
     public void update() {
-
-        if (injured)
+        final int cost30 = 30;
+        if (injured) {
             SpriteImpl.HEART.update();
-        	SpriteImpl.BLOOD.update();
+            SpriteImpl.BLOOD.update();
 
-        	oneHeart = maxHealth /10.0; //VA RICALCCOLATA A CAUSA DEI LEVEL UP E ELMO CHE POSSONO AUMENTARE IL MAXHEALT
+            oneHeart = maxHealth / 10.0; // VA RICALCCOLATA A CAUSA DEI LEVEL UP
+                                         // E ELMO CHE POSSONO AUMENTARE IL
+                                         // MAXHEALT
+        }
         if (getSkin() == 0) {
-        	
-            if (!blooded && this.getHealth() <= oneHeart*2) { // 2 CUORI
+
+            if (!blooded && this.getHealth() <= oneHeart * 2) { // 2 CUORI
                 blooded = true;
                 this.setSkin(2);
-            } else if (blooded && this.getHealth() > oneHeart*2) {
+            } else if (blooded && this.getHealth() > oneHeart * 2) {
                 this.setSkin(0);
             }
         }
@@ -140,7 +150,7 @@ public class Player extends MobImpl {
 
             if (input.isPressedSpace() && getTimer() <= 0 && !getSwimming()) {
                 setAttacking(true);
-                setTimer(30);
+                setTimer(cost30);
                 SoundImpl.PUNCH.play(false);
                 if (getDirection() == Direction.UP && !getWalking()) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_UP.ordinal()));
@@ -283,23 +293,42 @@ public class Player extends MobImpl {
         }
     }
 
+    @Override
     public Sprite getAnimationSprite() {
         return getAnimation().getSprite();
     }
 
+    /**
+     * 
+     * @return vita massima del player
+     */
     public int getMaxHealth() {
         return maxHealth;
     }
 
+    /**
+     * 
+     * @return se sta nuotando
+     */
     public boolean isSwimming() {
         return super.getSwimming();
     }
 
+    /**
+     * 
+     * @return la tastiera per l'input
+     */
     public KeyBoardInput getInput() {
         return input;
     }
 
-    public void setExp(int expnem) {
+    /**
+     * chiamata per aumentare l'esperienza del player.
+     * 
+     * @param expnem
+     *            esperienza da aumetare
+     */
+    public void setExp(final int expnem) {
         exp = exp + expnem;
         levelup();
     }
@@ -311,7 +340,7 @@ public class Player extends MobImpl {
     private void levelup() {
         if (exp >= nextLevel) {
             levelPlayer = levelPlayer + 1;
-            nextLevel = nextLevel + 200;
+            nextLevel = nextLevel + levelPlayer * 100;
             SoundImpl.LEVELUP.play(false);
             level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
 
@@ -321,28 +350,59 @@ public class Player extends MobImpl {
         }
     }
 
+    /**
+     * 
+     * @return se ha la chiave
+     */
     public boolean getGotKey() {
         return gotKey;
     }
 
-    public void setGotKey(boolean gotKey) {
+    /**
+     * setta se ha raccolto la chiave.
+     * 
+     * @param gotKey
+     *            se ha raccolta la chiave
+     */
+    public void setGotKey(final boolean gotKey) {
         this.gotKey = gotKey;
     }
 
+    /**
+     * 
+     * @return se sta sanguinando
+     */
     public boolean isInjured() {
         return injured;
     }
 
+    /**
+     * 
+     * @return le munizione che ha
+     */
     public int[] getAmmo() {
         return ammo;
     }
 
-    public void setAmmo(int norm, int sup) {
+    /**
+     * aggiunge munuzioni.
+     * 
+     * @param norm
+     *            munizione normali
+     * @param sup
+     *            munizioni speciali
+     */
+    public void setAmmo(final int norm, final int sup) {
         this.ammo[0] = norm;
         this.ammo[1] = sup;
     }
 
-    public void setInjured(boolean injured) {
+    /**
+     * 
+     * @param injured
+     *            setta se sta sanguinando
+     */
+    public void setInjured(final boolean injured) {
         this.injured = injured;
     }
 

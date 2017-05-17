@@ -69,7 +69,7 @@ public class EmitterTile extends BasicTile {
             }
         }
         for (LightTile c : LightTile.getLightTiles()) {
-            if (!c.equals(position)) {
+            if (!c.equals(position) && !(level.getTile(c) instanceof EmitterTile)) {
                 level.getTile(c).render(c, level, Optional.of(c.getIntensity()));
             }
         }
