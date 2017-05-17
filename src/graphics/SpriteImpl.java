@@ -6,6 +6,7 @@ import java.util.List;
 import util.Vector2;
 import util.Vector2Impl;
 
+/** Classe Sprite. */
 public class SpriteImpl implements Sprite {
 
     private final Dimension dimension;
@@ -19,22 +20,21 @@ public class SpriteImpl implements Sprite {
     private static final int REDSUPERPARTCOLOR = 0xFF7F27;
     private static final int SUPERPARTCOLOR = 0x3F9EFF;
     private static final int PARTCOLOR = 0x7F7F7F;
-
+    // VA MESSA NELLA CLASSE SHEEP QUANDO CI SARA
     public static final List<AnimatedSprite> SHEEP_ANIMATIONS = AnimatedSprite.createAnimation(1,
-            new Dimension[] { new Dimension(1, 3), new Dimension(1, 3) }, new int[] { 5 }, SpriteSheetImpl.ENEMY);
+            new Dimension[] { new Dimension(1, 3), new Dimension(1, 3) }, new int[] { 5 }, SpriteSheetImpl.SHEEP);
 
+    /** Sprite Void. */
     public static final Sprite VOID = SpriteImpl.spriteFromColor(dim8, VOIDCOLOR);
-    public static final Sprite CAVE1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(14, 0),
+
+    /** Sprite cave. */
+    public static final Sprite CAVE = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(14, 0),
             SpriteSheetImpl.TILESET);
-    public static final Sprite CAVE2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(15, 0),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite CAVE3 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(14, 1),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite CAVE4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(15, 1),
-            SpriteSheetImpl.TILESET);
-    public static final Sprite[] CAVE_SPRITES = new Sprite[] { CAVE1, CAVE2, CAVE3, CAVE4 };
-    public static final Sprite[] CAVE_WATER_SPRITES = SpriteSheetImpl.CAVE_WATER.getSprites();
-    public static final Sprite[][] CAVE_TRANSITION_SPRITES = new Sprite[][] { CAVE_WATER_SPRITES };
+
+    /**
+     * Sprites ambientali: grass, sand, path, rock, wall, redwall, cave, bridge,
+     * floor.
+     */
     public static final Sprite GRASS1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 0),
             SpriteSheetImpl.TILESET);
     public static final Sprite GRASS2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(1, 0),
@@ -90,6 +90,18 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[] PATH_ROCK_SAND_SPRITES = SpriteSheetImpl.PATH_ROCK_SAND.getSprites();
     public static final Sprite[][] PATH_ROCK_TRANSITION_SPRITES = new Sprite[][] { PATH_ROCK_GRASS_SPRITES,
             PATH_ROCK_SAND_SPRITES, PATH_ROCK_WATER_SPRITES };
+
+    public static final Sprite CAVE1 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(14, 0),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite CAVE2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(15, 0),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite CAVE3 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(14, 1),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite CAVE4 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(15, 1),
+            SpriteSheetImpl.TILESET);
+    public static final Sprite[] CAVE_SPRITES = new Sprite[] { CAVE1, CAVE2, CAVE3, CAVE4 };
+    public static final Sprite[] CAVE_WATER_SPRITES = SpriteSheetImpl.CAVE_WATER.getSprites();
+    public static final Sprite[][] CAVE_TRANSITION_SPRITES = new Sprite[][] { CAVE_WATER_SPRITES };
 
     public static final Sprite WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 9),
             SpriteSheetImpl.TILESET);
@@ -158,20 +170,22 @@ public class SpriteImpl implements Sprite {
     public static final Sprite FLOOR = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(8, 2),
             SpriteSheetImpl.TILESET);
     public static final Sprite[] FLOOR_SPRITES = SpriteSheetImpl.FLOOR.getSprites();
-    public static final Sprite FLOO2 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(9, 2),
-            SpriteSheetImpl.TILESET);
-    // AMBIENTALI
+
+    /** Sprites dei bastoni(oggetto ambientale). */
     public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 6),
             SpriteSheetImpl.TILESET);
     public static final Sprite SHAFTSAND = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 7),
             SpriteSheetImpl.TILESET);
 
+    /** Sprite animata di Door. */
     public static final AnimatedSprite DOOR = new AnimatedSprite(new Dimension(16, 24), 4, 22, SpriteSheetImpl.DOORSET);
+    /** Sprite animata di Chest. */
     public static final AnimatedSprite CHEST = new AnimatedSprite(new Dimension(16, 16), 4, 22,
             SpriteSheetImpl.CHESTSET);
+    /** Sprite del pozzo. */
     public static final Sprite WELL = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(3, 5),
             SpriteSheetImpl.TILESET);
-
+    /** Sprites ambientali: rock, flowers, trees. */
     public static final Sprite ROCK = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 0),
             SpriteSheetImpl.TILESET);
     public static final Sprite FLOWER = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 0),
@@ -180,7 +194,6 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     public static final Sprite FLOWER3 = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 2),
             SpriteSheetImpl.TILESET);
-
     public static final Sprite TREETRUNK = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(6, 2),
             SpriteSheetImpl.TILESET);
     public static final Sprite TREETOP = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(3, 0),
@@ -188,57 +201,76 @@ public class SpriteImpl implements Sprite {
     public static final Sprite TREETOP2 = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(4, 0),
             SpriteSheetImpl.TILESET);
 
-    // TORCH
+    /** Sprite del palo di Torch. */
     public static final Sprite TORCH = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(7, 2),
             SpriteSheetImpl.TILESET);
+    /** Sprite animata di Torchflame. */
     public static final AnimatedSprite TORCHFLAME = new AnimatedSprite(dim8, 2, 15, SpriteSheetImpl.TORCHFLAME);
+    /** Sprite animata di BlueTorchflame. */
     public static final AnimatedSprite BLUETORCHFLAME = new AnimatedSprite(dim8, 2, 15, SpriteSheetImpl.BLUETORCHFLAME);
 
-    // PROJECTILES
+    /** Sprites dei proiettili nell'Hud. */
     public static final Sprite PROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 10),
             SpriteSheetImpl.TILESET);
     public static final Sprite SUPERPROJECTILE_HUD = SpriteImpl.spriteFromSpriteSheet(dim8,
             new Vector2Impl<Integer>(1, 10), SpriteSheetImpl.TILESET);
 
+    /** Sprite proiettile normale. */
     public static final Sprite PROJECTILE = SpriteImpl.spriteFromSpriteSheet(dim16, new Vector2Impl<Integer>(0, 0),
             SpriteSheetImpl.PROJECTILES);
+    /** Sprite animata super-proiettile. */
     public static final AnimatedSprite SUPERPROJECTILE = new AnimatedSprite(dim16, 2, 15,
             SpriteSheetImpl.SUPERPROJECTILE);
+    /** Sprite animata super-proiettile rosso. */
     public static final AnimatedSprite REDSUPERPROJECTILE = new AnimatedSprite(dim16, 2, 15,
             SpriteSheetImpl.REDSUPERPROJECTILE);
+
+    /**
+     * Sprites dei vari particle, ricavati da dei colori: grigio, azzurro e
+     * rosso.
+     */
+    public static final Sprite PARTICLE = SpriteImpl.spriteFromColor(particleDim, PARTCOLOR);
     public static final Sprite SUPERPARTICLE = SpriteImpl.spriteFromColor(particleDim, SUPERPARTCOLOR);
     public static final Sprite REDSUPERPARTICLE = SpriteImpl.spriteFromColor(particleDim, REDSUPERPARTCOLOR);
-    public static final Sprite PARTICLE = SpriteImpl.spriteFromColor(particleDim, PARTCOLOR);
 
-    // ITEMS
+    /** Sprite dell'elmo. */
     public static final Sprite HELM = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 0),
             SpriteSheetImpl.TILESET);
+    /** Sprites della chiave. */
+    public static final Sprite KEY = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 2),
+            SpriteSheetImpl.TILESET);
+
     public static final Sprite GOLDCHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
     public static final Sprite AMMOCHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(6, 5),
             SpriteSheetImpl.TILESET);
     public static final Sprite BIGAMMOCHEST = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(7, 5),
             SpriteSheetImpl.TILESET);
-    public static final Sprite KEY = SpriteImpl.spriteFromSpriteSheet(dim16x8, new Vector2Impl<Integer>(5, 2),
-            SpriteSheetImpl.TILESET);
 
-    public static final Sprite AMMO = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(0, 10),
-            SpriteSheetImpl.TILESET);
+    /** Sprite dei cuori (salute del player) da renderizzare nell'Hud. */
     public static final AnimatedSprite HEART = new AnimatedSprite(new Dimension(16, 10), 2, 15,
             SpriteSheetImpl.HEARTBIT);
+    /** Sprite di pozione. */
     public static final Sprite POTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(4, 1),
             SpriteSheetImpl.TILESET);
+    /** Sprite di pozione grande. */
     public static final Sprite BIGPOTION = SpriteImpl.spriteFromSpriteSheet(dim8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
-    // BLOODANIMATION
+
+    /**
+     * Sprite animato della cornice "di sangue" dopo che il player ha subito
+     * gravi ferite.
+     */
     public static final AnimatedSprite BLOOD = new AnimatedSprite(new Dimension(300, 168), 2, 15,
             SpriteSheetImpl.BLOOD);
 
-    // WATER ANIMATION
+    /** Sprite animato dello scorrere dell'acqua. */
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(dim8, 4, 50, SpriteSheetImpl.WATER);
+
     public static final AnimatedSprite DARK_WATER_ANIMATION = new AnimatedSprite(dim8, 4, 50,
             SpriteSheetImpl.DARK_WATER);
 
+    /** Costruttore........... */
     public SpriteImpl(final Dimension dimension) {
         this.dimension = new Dimension(dimension);
     }

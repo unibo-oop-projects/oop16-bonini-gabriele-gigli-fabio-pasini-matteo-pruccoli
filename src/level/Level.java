@@ -15,6 +15,7 @@ import util.Vector2;
 
 public interface Level {
 
+
     /** Aggiunge mob ed oggetti nel livello a partire da un file png. */
     void addMobs();
 

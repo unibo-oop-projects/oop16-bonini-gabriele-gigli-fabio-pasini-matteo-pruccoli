@@ -2,6 +2,7 @@ package entity.items;
 
 import java.awt.Rectangle;
 
+import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import sound.SoundImpl;
 import util.Vector2;

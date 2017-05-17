@@ -2,12 +2,30 @@ package graphics;
 
 import java.awt.Dimension;
 
+/** Interfaccia Sprite. */
+
 public interface Sprite {
+	/**
+	 * Ritorna i pixels della sprite
+	 * 
+	 * @return il vettore di pixels
+	 */
+	int[] getPixels();
 
-    int[] getPixels();
+	/**
+	 * Imposta i pixels della sprite
+	 * 
+	 * @param pixels
+	 *            vettore che contiene i valori dei pixels
+	 */
 
-    void setPixels(int[] pixels);
+	void setPixels(int[] pixels);
 
-    Dimension getDimension();
+	/**
+	 * Ritorna la dimensione della sprite
+	 * 
+	 * @return dimension(lunghezze e larghezza) di sprite
+	 */
+	Dimension getDimension();
 
 }
