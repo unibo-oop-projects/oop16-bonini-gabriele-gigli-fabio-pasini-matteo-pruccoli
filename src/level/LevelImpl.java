@@ -86,8 +86,7 @@ public class LevelImpl implements Level {
 
     public enum Level {
         MAIN("/levels/level.png", "/levels/mobs-items/level.png", -1), PIT("/levels/pitLevel.png",
-                "/levels/mobs-items/pitLevel.png", 150),HOUSE("/levels/house.png",
-                "/levels/mobs-items/house.png", 0);
+                "/levels/mobs-items/pitLevel.png", 150), HOUSE("/levels/house.png", "/levels/mobs-items/house.png", 0);
 
         private String levelPath;
         private String mobsItemsPath;
@@ -575,15 +574,15 @@ public class LevelImpl implements Level {
         return playerPos;
     }
 
-    public void addTorchCoordinate(Vector2<Integer> position) {
+    public void addTorchCoordinate(final Vector2<Integer> position) {
         torchCoordinates.add(position);
     }
 
-    public void addTreeCoordinate(Vector2<Integer> position) {
+    public void addTreeCoordinate(final Vector2<Integer> position) {
         treeCoordinates.add(position);
     }
 
-    public void addWallCoordinate(Vector2<Integer> position) {
+    public void addWallCoordinate(final Vector2<Integer> position) {
         wallCoordinates.add(position);
     }
 
@@ -591,8 +590,20 @@ public class LevelImpl implements Level {
         return luminosity;
     }
 
-    public void setLuminosity(int luminosity) {
+    public void setLuminosity(final int luminosity) {
         this.luminosity = luminosity;
+    }
+
+    public void setBrightness(final int brightness) {
+        this.brightness = brightness;
+    }
+
+    public boolean isDay() {
+        return day;
+    }
+
+    public void setDay(final boolean day) {
+        this.day = day;
     }
 
 }

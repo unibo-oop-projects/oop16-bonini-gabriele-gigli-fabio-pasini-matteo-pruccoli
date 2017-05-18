@@ -28,6 +28,8 @@ public interface Entity {
      * @return vettore inerente alla posizione dell'entità
      */
     Vector2<Integer> getPosition();
+    
+    void setPosition(Vector2<Integer> position);
 
     /**
      * ritorna la sprite relativa all'oggetto entità.

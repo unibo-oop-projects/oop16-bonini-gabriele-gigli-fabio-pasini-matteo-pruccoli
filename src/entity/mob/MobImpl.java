@@ -537,7 +537,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      * 
      * @return vector integer di movement
      */
-    protected Vector2<Integer> getMovement() {
+    public Vector2<Integer> getMovement() {
         return movement;
     }
 

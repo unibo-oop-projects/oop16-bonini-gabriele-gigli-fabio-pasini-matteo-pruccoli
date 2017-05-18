@@ -30,11 +30,14 @@ public abstract class EntityImpl implements Entity {
 
     /**
      * Costruttore di Entity con posizione.
-     * @param position posizione dell' entità
+     * 
+     * @param position
+     *            posizione dell' entità
      */
     public EntityImpl(final Vector2<Integer> position) {
         this.position = new Vector2Impl<Integer>(position);
     }
+
     @Override
     public void update() {
         hitbox.setLocation(position.getX(), position.getY());
@@ -48,6 +51,11 @@ public abstract class EntityImpl implements Entity {
     @Override
     public Vector2<Integer> getPosition() {
         return this.position;
+    }
+
+    @Override
+    public void setPosition(Vector2<Integer> position) {
+        this.position = position;
     }
 
     @Override
@@ -143,10 +151,13 @@ public abstract class EntityImpl implements Entity {
 
         return null;
     }
+
     /**
      * 
-     * @param position posizione dove si trova
-     * @param movement coordinate dove va
+     * @param position
+     *            posizione dove si trova
+     * @param movement
+     *            coordinate dove va
      * @return se la tile è solida
      */
     protected boolean isSolidTile(final Vector2<Integer> position, final Vector2<Integer> movement) {
@@ -160,30 +171,38 @@ public abstract class EntityImpl implements Entity {
 
         return false;
     }
+
     @Override
     public Rectangle getHitbox() {
         return hitbox;
     }
+
     /**
-     * @param lev setter di lever
+     * @param lev
+     *            setter di lever
      */
     protected void setLevel(final Level lev) {
         this.level = lev;
     }
+
     /**
      * @return getter di lever
      */
     protected Level getLevel() {
         return this.level;
     }
+
     /**
-     * @param hit setter di hitbox
+     * @param hit
+     *            setter di hitbox
      */
     protected void setHitbox(final Rectangle hit) {
         this.hitbox = hit;
     }
+
     /**
-     * @param newsprite nuova sprite
+     * @param newsprite
+     *            nuova sprite
      */
     protected void setSprite(final Sprite newsprite) {
         this.sprite = newsprite;
