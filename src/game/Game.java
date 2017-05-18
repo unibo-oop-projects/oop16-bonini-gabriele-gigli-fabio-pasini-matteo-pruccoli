@@ -5,12 +5,14 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.IOException;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -69,6 +71,7 @@ public final class Game extends Canvas implements Runnable {
     private int lastBrightness;
     private boolean lastDay;
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
+    private Font font;
 
     private Game() {
 
@@ -77,7 +80,14 @@ public final class Game extends Canvas implements Runnable {
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
         setLevel(LevelImpl.Level.MAIN);
-
+        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        try {
+            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+                    FONT_SIZE);
+        } catch (FontFormatException | IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
         mouse = new MouseInputImpl();
         addMouseListener(mouse);
         addMouseMotionListener(mouse);
@@ -227,17 +237,15 @@ public final class Game extends Canvas implements Runnable {
         Graphics g = bs.getDrawGraphics();
 
         g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
-        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         g.setColor(Color.WHITE);
-
         try { // Setto il Font con quello del gioco personalizzato, presente
               // anche in Menu.
-            g.setFont(Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH)))
-                    .deriveFont(Font.BOLD, FONT_SIZE));
+            g.setFont(font);
         } catch (Exception e) {
             g.setFont(DEFAULT_FONT);
             System.out.println(e);
         }
+
         g.drawString("" + player.getAmmo()[0], xHud, yHud);
         g.drawString("" + player.getAmmo()[1], xHud, yHud2);
 
@@ -250,9 +258,11 @@ public final class Game extends Canvas implements Runnable {
             g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
                     level.getPlayerOffset().getY() - yoffsetLevelUp);
             // La scritta LEVEL UP! rimane fino ad un certo tempo.
+
             if ((level.getTime() - oldTime) >= timeLevelUp) {
                 player.setLevelUpAnimation(false);
             }
+
         }
 
         if (player.getHealth() <= 0) {

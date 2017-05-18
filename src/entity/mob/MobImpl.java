@@ -160,7 +160,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         if (health <= 0) {
             SoundImpl.DEAD.play(false);
             setRemove();
-            if (getLevel().getPlayer().getHealth() >= 0) {
+            if (getLevel().getPlayer().getHealth() > 0) {
                 getLevel().getPlayer().setExp(100);
             }
         }
