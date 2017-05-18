@@ -100,7 +100,7 @@ public class Player extends MobImpl {
             SpriteImpl.BLOOD.update();
         }
 
-        if (getSkin() == 0) {
+        if (getSkin() == 0 || getSkin() == 2) {
             if (this.getHealth() <= oneHeart * 2) { // 2 CUORI
                 this.setSkin(2);
             } else {

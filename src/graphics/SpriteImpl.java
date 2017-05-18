@@ -11,6 +11,7 @@ public class SpriteImpl implements Sprite {
 
     private final Dimension dimension;
     private int[] pixels;
+    /** Spritesheet di tipo protected per la classe. */
     protected SpriteSheet sheet;
     private final static Dimension dim8 = new Dimension(8, 8);
     private final static Dimension dim16 = new Dimension(16, 16);

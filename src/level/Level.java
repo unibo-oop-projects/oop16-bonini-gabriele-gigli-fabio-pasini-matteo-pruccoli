@@ -190,4 +190,6 @@ public interface Level {
     
     int getBrightness();
 
+	int getTime();
+
 }

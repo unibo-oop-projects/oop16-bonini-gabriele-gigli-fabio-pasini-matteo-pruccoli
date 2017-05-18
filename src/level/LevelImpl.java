@@ -50,7 +50,7 @@ public class LevelImpl implements Level {
     private int[] tiles;
     private int[] mobsItems;
     private int time;
-    private int brightness;
+	private int brightness;
     private static final int MAX_BRIGHTNESS = 210;
     private static final int STEP_VANISH_TIME = 80;
     private boolean day;
@@ -594,5 +594,8 @@ public class LevelImpl implements Level {
     public void setLuminosity(int luminosity) {
         this.luminosity = luminosity;
     }
-
+    
+    public int getTime() {
+  		return time;
+  	}
 }

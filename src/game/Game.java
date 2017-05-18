@@ -5,10 +5,15 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -34,12 +39,18 @@ public final class Game extends Canvas implements Runnable {
     public static int HEIGHT = WIDTH * 9 / 16;
     public static int SCALE = 3;
     public static final Game GAME = new Game();
-    private final int fontsize = 25;
     private final int xHud = 40;
     private final int yHud = 80;
     private final int yHud2 = 110;
-    private long time;
-    private long time2;
+    private final int xoffsetLevelUp = 70;
+    private final int yoffsetLevelUp = 40;
+    private final int timeLevelUp = 60;
+    private final int lumGameOver = 210;
+    private static final String FONT_PATH = "res/font/myFont.ttf";
+    private static final int FONT_SIZE = 25;
+    private static final int FONT_SIZE2 = 60;
+    private static final Font DEFAULT_FONT = new Font("Algerian", Font.BOLD, FONT_SIZE);
+    private int oldTime;
 
     private Thread thread;
     private boolean running = false;
@@ -116,8 +127,8 @@ public final class Game extends Canvas implements Runnable {
         long timer = System.currentTimeMillis();
         final double ns = 1000000000.0 / 60.0;
         double delta = 0;
-        int frames = 0;
         int updates = 0;
+        int frames = 0;
 
         requestFocus();
 
@@ -217,25 +228,45 @@ public final class Game extends Canvas implements Runnable {
         Graphics g = bs.getDrawGraphics();
 
         g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
-
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
         g.setColor(Color.WHITE);
-        g.setFont(new Font("Verdana", 0, fontsize));
+
+        try { // Setto il Font con quello del gioco personalizzato, presente
+              // anche in Menu.
+            g.setFont(Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH)))
+                    .deriveFont(Font.BOLD, FONT_SIZE));
+        } catch (Exception e) {
+            g.setFont(DEFAULT_FONT);
+            System.out.println(e);
+        }
         g.drawString("" + player.getAmmo()[0], xHud, yHud);
         g.drawString("" + player.getAmmo()[1], xHud, yHud2);
 
         if (!player.isLevelUpAnimation()) {
-            time = System.nanoTime();
+            oldTime = level.getTime();
         }
 
         if (player.isLevelUpAnimation()) {
-            time2 = System.nanoTime();
-            g.drawString("LEVEL UP!", 400, 210); // da mettere relativa
-            if (time2 - time < 3000) { // CHIEDERE A PRUCCO COME FARE IL TIMER
-                player.setLevelUpAnimation(false);
 
+            g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
+                    level.getPlayerOffset().getY() - yoffsetLevelUp);
+            // La scritta LEVEL UP! rimane fino ad un certo tempo.
+            if ((level.getTime() - oldTime) >= timeLevelUp) {
+                player.setLevelUpAnimation(false);
             }
+        }
+
+        if (player.getHealth() <= 0) {
+            try {
+                g.setFont(Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH)))
+                        .deriveFont(Font.BOLD, FONT_SIZE2));
+            } catch (Exception e) {
+                g.setFont(DEFAULT_FONT);
+                System.out.println(e);
+            }
+            level.setLuminosity(lumGameOver);
+
+            g.drawString("GAME OVER", WIDTH / 2 + xoffsetLevelUp, HEIGHT / 2 * SCALE);
         }
 
         // rilascio le grafiche vecchie
