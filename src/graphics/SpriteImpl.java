@@ -21,10 +21,6 @@ public class SpriteImpl implements Sprite {
     private static final int SUPERPARTCOLOR = 0x3F9EFF;
     private static final int PARTCOLOR = 0x7F7F7F;
 
-    // VA MESSA NELLA CLASSE SHEEP QUANDO CI SARA
-    public static final List<AnimatedSprite> SHEEP_ANIMATIONS = AnimatedSprite.createAnimation(1,
-            new Dimension[] { new Dimension(1, 3), new Dimension(1, 3) }, new int[] { 5 }, SpriteSheetImpl.ENEMY);
-
     /** Sprite Void. */
     public static final Sprite VOID = SpriteImpl.spriteFromColor(dim8, VOIDCOLOR);
 

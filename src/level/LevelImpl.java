@@ -28,6 +28,7 @@ import entity.items.Well;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
 import entity.mob.enemy.Enemy;
+import entity.mob.sheep.Sheep;
 import entity.particle.Particle;
 import entity.projectile.Projectile;
 import game.Game;
@@ -71,7 +72,7 @@ public class LevelImpl implements Level {
     private int luminosity;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
     public static final List<Mob> MOBS = Arrays.asList(new Player(0xFF00FF7B, "Player"),
-            new Enemy(0xFFFF0000, "Enemy"));
+            new Enemy(0xFFFF0000, "Enemy"), new Sheep(0xFFC86BFF, "Sheep"));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
     public static final List<Items> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
             new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"),
