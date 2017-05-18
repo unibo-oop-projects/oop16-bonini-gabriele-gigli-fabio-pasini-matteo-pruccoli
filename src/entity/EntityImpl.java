@@ -11,21 +11,31 @@ import level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
+/**
+ * Implementazione dell'interfaccia entity.
+ */
 public abstract class EntityImpl implements Entity {
 
-    protected Sprite sprite;
-    protected Vector2<Integer> position;
+    private Sprite sprite;
+    private Vector2<Integer> position;
     private boolean removed;
-    protected Level level;
-    protected Rectangle hitbox;
+    private Level level;
+    private Rectangle hitbox;
 
+    /**
+     * Costruttore di Entity.
+     */
     public EntityImpl() {
     }
 
+    /**
+     * Costruttore di Entity con posizione.
+     * @param position posizione dell' entità
+     */
     public EntityImpl(final Vector2<Integer> position) {
         this.position = new Vector2Impl<Integer>(position);
     }
-
+    @Override
     public void update() {
         hitbox.setLocation(position.getX(), position.getY());
     }
@@ -37,7 +47,7 @@ public abstract class EntityImpl implements Entity {
 
     @Override
     public Vector2<Integer> getPosition() {
-        return new Vector2Impl<Integer>(this.position);
+        return this.position;
     }
 
     @Override
@@ -51,13 +61,13 @@ public abstract class EntityImpl implements Entity {
     }
 
     @Override
-    public void init(Level level) {
+    public void init(final Level level) {
         this.level = level;
 
     }
 
     @Override
-    public boolean tileCollision(Vector2<Integer> movement) {
+    public boolean tileCollision(final Vector2<Integer> movement) {
         /* se x < 0 direzione ovest */
         if (movement.getX() < 0) {
             for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
@@ -92,7 +102,8 @@ public abstract class EntityImpl implements Entity {
     @Override
     public Mob mobCollision(final Vector2<Integer> movement, final boolean projectile) {
 
-        List<Mob> mobs = level.getMobs(this, 20);
+        final int range = 20;
+        List<Mob> mobs = level.getMobs(this, range);
 
         Rectangle nextHitbox = new Rectangle((int) hitbox.getMinX() + movement.getX(),
                 (int) hitbox.getMinY() + movement.getY(), hitbox.width, hitbox.height);
@@ -132,7 +143,12 @@ public abstract class EntityImpl implements Entity {
 
         return null;
     }
-
+    /**
+     * 
+     * @param position posizione dove si trova
+     * @param movement coordinate dove va
+     * @return se la tile è solida
+     */
     protected boolean isSolidTile(final Vector2<Integer> position, final Vector2<Integer> movement) {
         Tile newTile = level
                 .getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE),
@@ -144,8 +160,32 @@ public abstract class EntityImpl implements Entity {
 
         return false;
     }
-
+    @Override
     public Rectangle getHitbox() {
         return hitbox;
+    }
+    /**
+     * @param lev setter di lever
+     */
+    protected void setLevel(final Level lev) {
+        this.level = lev;
+    }
+    /**
+     * @return getter di lever
+     */
+    protected Level getLevel() {
+        return this.level;
+    }
+    /**
+     * @param hit setter di hitbox
+     */
+    protected void setHitbox(final Rectangle hit) {
+        this.hitbox = hit;
+    }
+    /**
+     * @param newsprite nuova sprite
+     */
+    protected void setSprite(final Sprite newsprite) {
+        this.sprite = newsprite;
     }
 }

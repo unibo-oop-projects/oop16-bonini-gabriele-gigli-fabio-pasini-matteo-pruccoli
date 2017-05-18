@@ -5,6 +5,7 @@ import java.awt.Canvas;
 import java.awt.Checkbox;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -298,9 +299,9 @@ public class GUIEditor {
         lum = factory.createJSlider(0, 100, 0);
         sco = factory.createJSlider(0, 100, 0);
 
-        option.add(factory.createPanel(2, 1, new JLabel("Luminosità"), lum));
+        option.add(factory.createPanel(new GridLayout(2, 1), new JLabel("Luminosità"), lum));
 
-        option.add(factory.createPanel(2, 1, new JLabel("Velocità scorrimento"), sco));
+        option.add(factory.createPanel(new GridLayout(2, 1), new JLabel("Velocità scorrimento"), sco));
 
         chkBox = new Checkbox("Griglia", false);
 
@@ -312,7 +313,7 @@ public class GUIEditor {
                 name.add(t.getName());
             }
         });
-        option.add(factory.createPanel(0, 0, new JLabel("Tiles:"),
+        option.add(factory.createPanel(new FlowLayout(), new JLabel("Tiles:"),
                 cmbTile = factory.createComboBox(name)));
         cmbTile.setActionCommand(cmbCommandTile);
         cmbTile.addActionListener(listener);
@@ -323,7 +324,7 @@ public class GUIEditor {
                name.add(t.getName()); 
             }
         });
-        option.add(factory.createPanel(0, 0, new JLabel("Mobs:"),
+        option.add(factory.createPanel(new FlowLayout(), new JLabel("Mobs:"),
                 cmbMob = factory.createComboBox(name)));
         cmbMob.setActionCommand(cmbCommandMob);
         cmbMob.addActionListener(listener);
@@ -334,7 +335,7 @@ public class GUIEditor {
                 name.add(t.getName());
             }
         });
-        option.add(factory.createPanel(0, 0, new JLabel("Items:"),
+        option.add(factory.createPanel(new FlowLayout(), new JLabel("Items:"),
                 cmbObject = factory.createComboBox(name)));
         cmbObject.setActionCommand(cmbCommandItem);
         cmbObject.addActionListener(listener);

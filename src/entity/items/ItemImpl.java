@@ -2,7 +2,6 @@ package entity.items;
 
 import entity.EntityImpl;
 import graphics.ScreenImpl;
-import level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -49,8 +48,8 @@ public abstract class ItemImpl extends EntityImpl implements Items {
     @Override
     public void render() {
         ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(position.getX(),
-                        position.getY()), this.sprite,
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY()), this.getSprite(),
                         1.0, false, false);
     }
 
@@ -69,7 +68,7 @@ public abstract class ItemImpl extends EntityImpl implements Items {
         return name;
     }
 
-    /**Imposta l'oggetto a solito
+    /**Imposta l'oggetto a solito.
      * @param sol
      *            setta se è solido
      */

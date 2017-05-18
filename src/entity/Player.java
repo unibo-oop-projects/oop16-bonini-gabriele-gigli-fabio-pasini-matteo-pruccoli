@@ -51,8 +51,9 @@ public class Player extends MobImpl {
      */
     public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
         super(position, true);
+        final int cost300 = 300;
         this.input = input;
-        nextLevel = 300;
+        nextLevel = cost300;
         final int cost6 = 6;
         final int cost15 = 15;
         final int cost20 = 20;
@@ -67,9 +68,9 @@ public class Player extends MobImpl {
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
                 new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER3));
         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
-        hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
-        sprite = getAnimation().getSprite();
-        setRenderXOffset((int) sprite.getDimension().getWidth() / 4);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
+        setSprite(getAnimation().getSprite());
+        setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
         maxHealth = getHealth();
         setDamage(cost20);
         setAmmo(cost40, cost15);
@@ -118,10 +119,10 @@ public class Player extends MobImpl {
             injured = false;
         }
 
-        if (level
+        if (getLevel()
                 .getTile(tileCoordinate(
-                        new Vector2Impl<Integer>(position.getX() + getRenderXOffset(),
-                                position.getY() + (int) sprite.getDimension().getHeight() / 2),
+                        new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
+                                getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),
                         new Vector2Impl<Integer>(0, 0)))
                 .isSwimmable()) {
             setSwimming(true);
@@ -228,7 +229,7 @@ public class Player extends MobImpl {
                 getMovement().setX(getMovement().getX() + 1);
             }
             super.update();
-            hitbox.setLocation(position.getX(), position.getY());
+            getHitbox().setLocation(getPosition().getX(), getPosition().getY());
 
             if (getMovement().getX() != 0 || getMovement().getY() != 0) {
                 move(getMovement(), false);
@@ -245,10 +246,10 @@ public class Player extends MobImpl {
     }
 
     private void clear() {
-        for (int i = 0; i < level.getProjectiles().size(); i++) {
-            Projectile p = level.getProjectiles().get(i);
+        for (int i = 0; i < getLevel().getProjectiles().size(); i++) {
+            Projectile p = getLevel().getProjectiles().get(i);
             if (p.isRemoved()) {
-                level.getProjectiles().remove(i);
+                getLevel().getProjectiles().remove(i);
             }
         }
     }
@@ -258,15 +259,15 @@ public class Player extends MobImpl {
      */
     private void updateShooting() {
         if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !getSwimming()) {
-            double dx = MouseInputImpl.getX() - level.getPlayerOffset().getX();
-            double dy = MouseInputImpl.getY() - level.getPlayerOffset().getY();
+            double dx = MouseInputImpl.getX() - getLevel().getPlayerOffset().getX();
+            double dy = MouseInputImpl.getY() - getLevel().getPlayerOffset().getY();
             double dir = Math.atan2(dy, dx);
             // SE PREMO MOUSE SX NORMALPROJECTILE
             if (MouseInputImpl.getButton() == 1 && ammo[0] > 0) {
                 SoundImpl.SHOT.play(false);
 
                 shoot(new NormalProjectile(
-                        new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
+                        new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()), dir));
                 ammo[0]--;
                 fireRate = NormalProjectile.FIRE_RATE;
             }
@@ -276,11 +277,11 @@ public class Player extends MobImpl {
                 ammo[1]--;
                 if (getSkin() == 1) {
                     shoot(new RedSuperProjectile(
-                            new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
+                            new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()), dir));
                     fireRate = RedSuperProjectile.FIRE_RATE;
                 } else {
                     shoot(new SuperProjectile(
-                            new Vector2Impl<Integer>(position.getX() + getRenderXOffset(), position.getY()), dir));
+                            new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()), dir));
                     fireRate = SuperProjectile.FIRE_RATE;
                 }
             }
@@ -337,13 +338,13 @@ public class Player extends MobImpl {
             levelPlayer = levelPlayer + 1;
             nextLevel = nextLevel + levelPlayer * 100;
             SoundImpl.LEVELUP.play(false);
-            level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
+            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
 
             if (levelPlayer > 1) {
-                level.getPlayer().setDamage(level.getPlayer().getDamage() + dannolevelup);
+                getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + dannolevelup);
             }
         }
-        
+
         levelUpAnimation = true;
     }
 
@@ -351,18 +352,20 @@ public class Player extends MobImpl {
      * @return se è salito di livello, per animazione.
      */
     public boolean isLevelUpAnimation() {
-		return levelUpAnimation;
-	}
+        return levelUpAnimation;
+    }
 
-	/**Setta l' attivazione dell'animazione da fuori.
-	 * @param levelUpAnimation
-	 * booleano di levelupAnimation.
-	 */
-	public void setLevelUpAnimation(boolean levelUpAnimation) {
-		this.levelUpAnimation = levelUpAnimation;
-	}
+    /**
+     * Setta l' attivazione dell'animazione da fuori.
+     * 
+     * @param levelUpAnimation
+     *            booleano di levelupAnimation.
+     */
+    public void setLevelUpAnimation(final boolean levelUpAnimation) {
+        this.levelUpAnimation = levelUpAnimation;
+    }
 
-	/**
+    /**
      * 
      * @return se ha la chiave.
      */

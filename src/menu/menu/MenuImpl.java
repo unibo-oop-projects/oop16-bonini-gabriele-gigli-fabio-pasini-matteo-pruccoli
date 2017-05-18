@@ -2,7 +2,6 @@ package menu.menu;
 
 import java.awt.GridLayout;
 import java.util.ArrayList;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -42,13 +41,13 @@ public class MenuImpl extends JPanel implements Menu {
         for (JLabel x : optionLabel) {
             menuPanel.add(x);
         }
-        
+
         optionLabel.get(0).setText(Option.SELECTED.toString() + optionLabel.get(0).getText());
-        
+
         this.listener = new InputListener(this);
         this.add(menuPanel);
         commandPanel = this.setMenuCommands();
-        this.add(commandPanel = this.setMenuCommands());
+        this.add(commandPanel);
         commandPanel.setVisible(false);
     }
 
@@ -80,7 +79,7 @@ public class MenuImpl extends JPanel implements Menu {
     }
 
     @Override
-    public void showCommand(boolean show) {
+    public void showCommand(final boolean show) {
         if (show) {
             commandPanel.setVisible(true);
             menuPanel.setVisible(false);
@@ -89,36 +88,38 @@ public class MenuImpl extends JPanel implements Menu {
            menuPanel.setVisible(true);
         }
     }
-    
+
     @Override
-    public void showStats(boolean show) {
+    public void showStats(final boolean show) {
         if (show) {
-            this.add(statsPanel = setMenuStats());
+            statsPanel = setMenuStats();
+            this.add(statsPanel);
             statsPanel.setVisible(true);
             menuPanel.setVisible(false);
         } else {
-           statsPanel.setVisible(false);
-           menuPanel.setVisible(true);
+            statsPanel.setVisible(false);
+            menuPanel.setVisible(true);
         }
     }
-    
-    
+
     private JPanel setMenuCommands() {
+        final int nRows = 3;
+        final int nColumns = 1;
         GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
-        return factory.createPanel(3, 1, menuFactory.createLabel("WASD or ARROWS to move"),
-                menuFactory.createLabel("SPACE to attack"),
-                menuFactory.createLabel("MOUSE SX or MOUSE DX to shoot")
-                );
+        return factory.createPanel(new GridLayout(nRows, nColumns), menuFactory.createLabel("WASD or ARROWS to move"),
+                menuFactory.createLabel("SPACE to attack"), menuFactory.createLabel("MOUSE SX or MOUSE DX to shoot"));
     }
-    
-    
+
     private JPanel setMenuStats() {
+        final int nRows = 5;
+        final int nColumns = 1;
         StatisticsImpl.STATISTIC.save();
         GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
-        return factory.createPanel(5, 1, menuFactory.createLabel("N. of kill: " + String.valueOf(StatisticsImpl.STATISTIC.getKill())),
-                                    menuFactory.createLabel("Time played: " + String.valueOf(StatisticsImpl.STATISTIC.getTime())),
-                                    menuFactory.createLabel("Max score: " + String.valueOf(StatisticsImpl.STATISTIC.getMaxScore())),
-                                    menuFactory.createLabel("Projectile shoots: " + String.valueOf(StatisticsImpl.STATISTIC.getProjectile())),
-                                    menuFactory.createLabel("Steps: " + String.valueOf(StatisticsImpl.STATISTIC.getSteps())));
+        return factory.createPanel(new GridLayout(nRows, nColumns),
+                menuFactory.createLabel("N. of kill: " + String.valueOf(StatisticsImpl.STATISTIC.getKill())),
+                menuFactory.createLabel("Time played: " + String.valueOf(StatisticsImpl.STATISTIC.getTime())),
+                menuFactory.createLabel("Max score: " + String.valueOf(StatisticsImpl.STATISTIC.getMaxScore())),
+                menuFactory.createLabel("Projectile shoots: " + String.valueOf(StatisticsImpl.STATISTIC.getProjectile())),
+                menuFactory.createLabel("Steps: " + String.valueOf(StatisticsImpl.STATISTIC.getSteps())));
     }
 }

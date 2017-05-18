@@ -2,13 +2,12 @@ package menu.listener;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-
 import menu.menu.Menu;
 import menu.model.Model;
 import menu.model.ModelImpl;
 
 /**
- *
+ *      listener per la classe menu.
  */
 public class InputListener extends KeyAdapter {
     private final Model model;
@@ -17,7 +16,7 @@ public class InputListener extends KeyAdapter {
      * @param menu
      *            : menu a quale fa riferimento la classe InputListener
      */
-    public InputListener(Menu menu) {
+    public InputListener(final Menu menu) {
         this.model = new ModelImpl(menu);
     }
 

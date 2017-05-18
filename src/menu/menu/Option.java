@@ -5,8 +5,30 @@ package menu.menu;
  */
 public enum Option {
 
-    START("Start"), SELECTED(">"), COMMAND("Commands"), DIFF(
-            "Difficulty"), STATS("Statistics"), EDITOR("Editor");
+    /**
+     * Avvia o riprende il gioco.
+     */
+    START("Start"), 
+    /**
+     * Opzione selezionata nel menu.
+     */
+    SELECTED(">"),
+    /**
+     * Mostra i comandi di gioco.
+     */
+    COMMAND("Commands"),
+    /**
+     * Imposta difficoltà.
+     */
+    DIFF("Difficulty"), 
+    /**
+     * Mostra statistiche.
+     */
+    STATS("Statistics"), 
+    /**
+     * Avvia editor.
+     */
+    EDITOR("Editor");
 
     private final String opzione;
 
@@ -14,7 +36,7 @@ public enum Option {
      * @param text
      *            Stringa che rappresenta il comando
      */
-    private Option(final String text) {
+    Option(final String text) {
         this.opzione = text;
     }
 

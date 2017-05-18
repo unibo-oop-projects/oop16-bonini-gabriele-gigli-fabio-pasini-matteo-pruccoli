@@ -5,6 +5,9 @@ import game.Game;
 import menu.menu.Menu;
 import menu.menu.Option;
 
+/**
+ * Implementazione interfaccia Model.
+ */
 public class ModelImpl implements Model {
 
     private int index = 0;
@@ -13,10 +16,16 @@ public class ModelImpl implements Model {
     private static final int GO_DOWN = 1;
     private boolean showCommand = false;
     private boolean showStats = false;
+
+    /**
+     * Costruttore model.
+     * @param menu : menu a quale fa riferimento il model
+     */
     public ModelImpl(final Menu menu) {
         myMenu = menu;
     }
 
+    @Override
     public void changeSelected(final boolean up) {
         String newString;
         String oldString = myMenu.getLabel(index).getText().substring(Option.SELECTED.toString().length());
@@ -34,8 +43,9 @@ public class ModelImpl implements Model {
 
     }
 
+    @Override
     public void escMenu() {
-        if (showCommand) {     
+        if (showCommand) {
             myMenu.showCommand(!showCommand);
             showCommand = !showCommand;
         }
@@ -45,6 +55,7 @@ public class ModelImpl implements Model {
         }
     }
 
+    @Override
     public void enter() {
         switch (this.myMenu.getOption(index)) {
         case DIFF:

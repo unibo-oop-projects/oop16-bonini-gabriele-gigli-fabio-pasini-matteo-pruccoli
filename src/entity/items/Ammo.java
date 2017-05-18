@@ -22,8 +22,8 @@ public class Ammo extends ItemImpl {
      */
     public Ammo(final Vector2<Integer> position) {
         super(position, false);
-        sprite = SpriteImpl.AMMOCHEST;
-        hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
+        setSprite(SpriteImpl.AMMOCHEST);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }
 
     /**
@@ -40,10 +40,10 @@ public class Ammo extends ItemImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
-                level.getPlayer().setAmmo(level.getPlayer().getAmmo()[0] + NORMALAMMO,
-                        level.getPlayer().getAmmo()[1] + SUPERAMMO);
+        if (getLevel().getPlayer() != null) {
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+                getLevel().getPlayer().setAmmo(getLevel().getPlayer().getAmmo()[0] + NORMALAMMO,
+                        getLevel().getPlayer().getAmmo()[1] + SUPERAMMO);
                 setRemove();
                 SoundImpl.POTION.play(false);
             }

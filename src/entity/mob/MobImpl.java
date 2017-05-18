@@ -139,8 +139,8 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
         // se non c'è collisione con oggetti o mob, ti sposti
         if (!tileCollision(pos) && mobCollision(pos, false) == null && itemCollision(pos) == null) {
-            position.setX(position.getX() + pos.getX());
-            position.setY(position.getY() + pos.getY());
+            getPosition().setX(getPosition().getX() + pos.getX());
+            getPosition().setY(getPosition().getY() + pos.getY());
         }
     }
 
@@ -160,14 +160,14 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         if (health <= 0) {
             SoundImpl.DEAD.play(false);
             setRemove();
-            if (level.getPlayer().getHealth() >= 0) {
-                level.getPlayer().setExp(100);
+            if (getLevel().getPlayer().getHealth() >= 0) {
+                getLevel().getPlayer().setExp(100);
             }
         }
-        if (level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 0))) instanceof SandTile) {
-            level.addSandStep(tileCoordinate(
-                    new Vector2Impl<Integer>(position.getX() + renderXOffset,
-                            position.getY() + (int) sprite.getDimension().getHeight() / 2),
+        if (getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 0))) instanceof SandTile) {
+            getLevel().addSandStep(tileCoordinate(
+                    new Vector2Impl<Integer>(getPosition().getX() + renderXOffset,
+                            getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),
                     new Vector2Impl<Integer>(0, 0)));
         }
     }
@@ -175,30 +175,30 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     @Override
     public void renderBodies(final boolean editor) {
         Sprite animationSprite = getAnimationSprite();
-        sprite = SpriteImpl.spriteFromSprite(
+        setSprite(SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
-                new Vector2Impl<Integer>(0, 1), animationSprite);
-        double light = level.getLightIntensity(this);
+                new Vector2Impl<Integer>(0, 1), animationSprite));
+        double light = getLevel().getLightIntensity(this);
         if (light != -1) {
             if (damaged) {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light, true,
-                        false);
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, true, false);
             } else {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, light,
-                        false, false);
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, false, false);
             }
         } else {
             if (damaged) {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, true,
-                        false);
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), 1.0, true, false);
             } else {
                 ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(position.getX() - renderXOffset, position.getY()), sprite, 1.0, false,
-                        false);
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), 1.0, false, false);
             }
         }
     }
@@ -206,31 +206,31 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     @Override
     public void renderHeads(final boolean editor) {
         Sprite animationSprite = getAnimationSprite();
-        sprite = SpriteImpl.spriteFromSprite(
+        setSprite(SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
-                new Vector2Impl<Integer>(0, 0), animationSprite);
-        double light = level.getLightIntensity(this);
+                new Vector2Impl<Integer>(0, 0), animationSprite));
+        double light = getLevel().getLightIntensity(this);
         if (light != -1) {
             if (damaged) {
                 ScreenImpl.getScreen()
-                        .render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                                position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, true,
-                                false);
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                light, true, false);
             } else {
                 ScreenImpl.getScreen()
-                        .render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                                position.getY() - ((int) sprite.getDimension().getHeight())), sprite, light, false,
-                                false);
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                light, false, false);
             }
         } else {
             if (damaged) {
-                ScreenImpl.getScreen().render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                        position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, true, false);
+                ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                        getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(), 1.0, true, false);
             } else {
                 ScreenImpl.getScreen()
-                        .render(new Vector2Impl<Integer>(position.getX() - renderXOffset,
-                                position.getY() - ((int) sprite.getDimension().getHeight())), sprite, 1.0, false,
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(), 1.0, false,
                                 false);
             }
         }
@@ -246,10 +246,10 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     public Items itemCollision(final Vector2<Integer> movement) {
          final int cost60 = 60;
 
-        List<Items> items = level.getItems(this, cost60);
+        List<Items> items = getLevel().getItems(this, cost60);
 
-        Rectangle nextHitbox = new Rectangle((int) hitbox.getMinX() + movement.getX(),
-                (int) hitbox.getMinY() + movement.getY(), hitbox.width, hitbox.height);
+        Rectangle nextHitbox = new Rectangle((int) getHitbox().getMinX() + movement.getX(),
+                (int) getHitbox().getMinY() + movement.getY(), getHitbox().width, getHitbox().height);
 
         for (Items e : items) {
             if (movement.getX() < 0) {
@@ -288,24 +288,24 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         final int cost4 = 4;
         final int cost3 = 3;
         final int cost5 = 5;
-        if (dir == Direction.UP && m.getPosition().getY() < position.getY()
-                && position.getX() < m.getPosition().getX() + cost4 && position.getX() > m.getPosition().getX() - cost12) {
+        if (dir == Direction.UP && m.getPosition().getY() < getPosition().getY()
+                && getPosition().getX() < m.getPosition().getX() + cost4 && getPosition().getX() > m.getPosition().getX() - cost12) {
 
             damage(new Vector2Impl<Integer>(0, -cost3), m);
             return true;
         }
-        if (dir == Direction.DOWN && m.getPosition().getY() > position.getY()
-                && position.getX() < m.getPosition().getX() + cost12 && position.getX() > m.getPosition().getX() - cost4) {
+        if (dir == Direction.DOWN && m.getPosition().getY() > getPosition().getY()
+                && getPosition().getX() < m.getPosition().getX() + cost12 && getPosition().getX() > m.getPosition().getX() - cost4) {
             damage(new Vector2Impl<Integer>(0, cost3), m);
             return true;
         }
-        if (dir == Direction.LEFT && m.getPosition().getX() < position.getX()
-                && position.getY() < m.getPosition().getY() + cost5 && position.getY() > m.getPosition().getY() - 2) {
+        if (dir == Direction.LEFT && m.getPosition().getX() < getPosition().getX()
+                && getPosition().getY() < m.getPosition().getY() + cost5 && getPosition().getY() > m.getPosition().getY() - 2) {
             damage(new Vector2Impl<Integer>(-cost3, 0), m);
             return true;
         }
-        if (dir == Direction.RIGHT && m.getPosition().getX() > position.getX()
-                && position.getY() < m.getPosition().getY() + 2 && position.getY() > m.getPosition().getY() - cost5) {
+        if (dir == Direction.RIGHT && m.getPosition().getX() > getPosition().getX()
+                && getPosition().getY() < m.getPosition().getY() + 2 && getPosition().getY() > m.getPosition().getY() - cost5) {
             damage(new Vector2Impl<Integer>(cost3, 0), m);
             return true;
         }
@@ -319,7 +319,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      */
     protected boolean attack() {
         final int cost20 = 20;
-        List<Mob> mobs = level.getMobs(this, cost20);
+        List<Mob> mobs = getLevel().getMobs(this, cost20);
         if (this instanceof Player) {
             for (Mob e : mobs) {
                 if (hit(e)) {
@@ -327,7 +327,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 }
             }
         } else {
-            if (hit(level.getPlayer())) {
+            if (hit(getLevel().getPlayer())) {
                 return true;
             }
         }
@@ -355,7 +355,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      */
     protected void shoot(final Projectile projectile) {
         Projectile p = projectile;
-        level.add(p);
+        getLevel().add(p);
     }
 
     @Override

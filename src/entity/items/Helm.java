@@ -19,8 +19,8 @@ public class Helm extends ItemImpl {
      */
     public Helm(final Vector2<Integer> position) {
         super(position, false);
-        sprite = SpriteImpl.HELM;
-        hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
+        setSprite(SpriteImpl.HELM);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }
 
     /**
@@ -37,12 +37,12 @@ public class Helm extends ItemImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
+        if (getLevel().getPlayer() != null) {
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
                 final int cost20 = 20;
-                level.getPlayer().setSkin(1);
-                level.getPlayer().setDamage(level.getPlayer().getDamage() + cost20);
-                level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
+                getLevel().getPlayer().setSkin(1);
+                getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + cost20);
+                getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
                 setRemove();
                 SoundImpl.POTION.play(false);
             }

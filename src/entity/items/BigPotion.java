@@ -18,8 +18,8 @@ public class BigPotion extends ItemImpl {
      */
     public BigPotion(final Vector2<Integer> position) {
         super(position, false);
-        sprite = SpriteImpl.BIGPOTION;
-        hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
+        setSprite(SpriteImpl.BIGPOTION);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
     }
 
     /**
@@ -36,9 +36,9 @@ public class BigPotion extends ItemImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
-                level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
+        if (getLevel().getPlayer() != null) {
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+                getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
                 setRemove();
                 SoundImpl.POTION.play(false);
             }

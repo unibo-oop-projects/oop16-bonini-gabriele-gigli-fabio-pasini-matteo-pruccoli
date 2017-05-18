@@ -3,6 +3,9 @@ package input.keyBoardInput;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
+/**
+ * Implementazione interfaccia KeyboardInput.
+ */
 public class KeyBoardInputImpl implements KeyBoardInput, KeyListener {
 
     private boolean up;
@@ -13,6 +16,9 @@ public class KeyBoardInputImpl implements KeyBoardInput, KeyListener {
     private boolean enter;
     private boolean space;
 
+    /**
+     * Costruttore.
+     */
     public KeyBoardInputImpl() {
         this.up = false;
         this.down = false;
@@ -24,18 +30,18 @@ public class KeyBoardInputImpl implements KeyBoardInput, KeyListener {
     }
 
     @Override
-    public void keyPressed(KeyEvent e) {
+    public void keyPressed(final KeyEvent e) {
         update(e, true);
     }
 
     @Override
-    public void keyReleased(KeyEvent e) {
+    public void keyReleased(final KeyEvent e) {
  
         update(e, false);
     }
 
     @Override
-    public void keyTyped(KeyEvent arg0) {
+    public void keyTyped(final KeyEvent arg0) {
 
     }
 
@@ -105,7 +111,7 @@ public class KeyBoardInputImpl implements KeyBoardInput, KeyListener {
     public boolean isPressedEnter() {
         return this.enter;
     }
-    
+
     @Override
     public void reset() {
         this.up = false;

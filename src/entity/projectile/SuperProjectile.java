@@ -34,11 +34,11 @@ public class SuperProjectile extends Projectile {
 		speed = costSpeed;
 		damage = costDamage;
 		particleSprite = SpriteImpl.SUPERPARTICLE;
-		sprite = animProj;
+		setSprite ( animProj);
 		movement.set(speed * Math.cos(angle), speed * Math.sin(angle));
 		hitboxOffset.set(-costHitbox, -costHitbox);
-		hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), cost12,
-				cost12);
+		setHitbox ( new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), cost12,
+				cost12));
 	}
 @Override
 	public void update() {

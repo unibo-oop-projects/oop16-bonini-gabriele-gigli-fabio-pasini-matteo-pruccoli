@@ -44,7 +44,7 @@ public class Particle extends EntityImpl {
 		zPosition = random.nextFloat() + cost3;
 		this.life = life + (random.nextInt(cost20) - cost10);
 		sprite = spriteparticle;
-		hitbox = new Rectangle(position.getX().intValue(), position.getY().intValue(), partsize, partsize);
+		setHitbox ( new Rectangle(position.getX().intValue(), position.getY().intValue(), partsize, partsize));
 		movement = new Vector2Impl<Double>(random.nextGaussian() * cost08, random.nextGaussian() * cost08);
 		zMovement = 0;
 	}
@@ -74,7 +74,7 @@ public class Particle extends EntityImpl {
 
 		position.set(position.getX() + movement.getX(), position.getY() + movement.getY());
 		zPosition += zMovement;
-		hitbox.setLocation(position.getX().intValue(), (int) (position.getY() - zPosition));
+		getHitbox().setLocation(position.getX().intValue(), (int) (position.getY() - zPosition));
 	}
 
 	/**

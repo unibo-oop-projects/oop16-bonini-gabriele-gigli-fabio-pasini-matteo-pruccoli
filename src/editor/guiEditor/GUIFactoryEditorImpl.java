@@ -3,6 +3,7 @@ package editor.guiEditor;
 import java.awt.Component;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.LayoutManager;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
@@ -38,8 +39,8 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
     }
 
     @Override
-    public JPanel createPanel(int rows, int columns, Component... components) {
-        JPanel panel = new JPanel((rows != 0 && columns != 0) ? new GridLayout(rows, columns) : new FlowLayout());
+    public JPanel createPanel(LayoutManager layout, Component... components) {
+        JPanel panel = new JPanel(layout);
         Arrays.asList(components).forEach(new Consumer<Component>() {
 
             @Override

@@ -34,7 +34,7 @@ public class Enemy extends MobImpl {
     // per creare enemy
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
-        super.hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
+        super.setHitbox ( new Rectangle(position.getX(), position.getY(), 8, 8));
         getAnimations()
                 .add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
                         new int[] { 5, 5 }, SpriteSheetImpl.ENEMY));
@@ -43,9 +43,9 @@ public class Enemy extends MobImpl {
                         new int[] { 5, 5 }, SpriteSheetImpl.ENEMY2));
         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
         
-        sprite = (getAnimation().getSprite());
+        setSprite ( (getAnimation().getSprite()));
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
-        setRenderXOffset((int) sprite.getDimension().getWidth() / 4);
+        setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
     }
 
     // serve per creare una lista di enemy possibili
@@ -60,7 +60,7 @@ public class Enemy extends MobImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null && level.getPlayer().getInput() != null) {
+        if (getLevel().getPlayer() != null && getLevel().getPlayer().getInput() != null) {
             if (getWalking() || getAttacking()) {
                 getAnimation().update();
                 if (getAttacking() && getAnimation().getCount() == 1) {
@@ -83,13 +83,13 @@ public class Enemy extends MobImpl {
                 getAnimation().setFrame(0);
             }
 
-            Vector2<Integer> start = tileCoordinate(position, new Vector2Impl<Integer>(0, 0));
-            Vector2<Integer> destination = tileCoordinate(level.getPlayer().getPosition(),
+            Vector2<Integer> start = tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 0));
+            Vector2<Integer> destination = tileCoordinate(getLevel().getPlayer().getPosition(),
                     new Vector2Impl<Integer>(0, 0));
-            double distance = Vector2Impl.getDistance(position, level.getPlayer().getPosition());
+            double distance = Vector2Impl.getDistance(getPosition(), getLevel().getPlayer().getPosition());
             if (getTime() % 4 == 0) {
                 if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && getHitTimer() <= 0
-                        && !level.getPlayer().isSwimming()) {
+                        && !getLevel().getPlayer().isSwimming()) {
                     path = findPath(start, destination);
                 } else {
                     path = null;
@@ -101,7 +101,7 @@ public class Enemy extends MobImpl {
                 Node step = path.get(path.size() - 1);
                 // controllo traite la posizione in pixel la locazione del mob
                 // rispetto al player, in questo caso guardo se sono sopra
-                if (position.getY() < step.getPosition().getY() * TileImpl.TILE_SIZE) {
+                if (getPosition().getY() < step.getPosition().getY() * TileImpl.TILE_SIZE) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
                     if (getAttacking()) {
                         // attacca verso il baso, ATTACK_MOVING_DOWN
@@ -110,21 +110,21 @@ public class Enemy extends MobImpl {
                     // rallento l'enemy
                     getMovement().setY(getMovement().getX() + (getTime() % 2));
                 }
-                if (position.getY() > step.getPosition().getY() * TileImpl.TILE_SIZE) {
+                if (getPosition().getY() > step.getPosition().getY() * TileImpl.TILE_SIZE) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
                     if (getAttacking()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_UP.ordinal()));
                     }
                     getMovement().setY(getMovement().getY() - (getTime() % 2));
                 }
-                if (position.getX() < step.getPosition().getX() * TileImpl.TILE_SIZE) {
+                if (getPosition().getX() < step.getPosition().getX() * TileImpl.TILE_SIZE) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
                     if (getAttacking()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_RIGHT.ordinal()));
                     }
                     getMovement().setX(getMovement().getX() + (getTime() % 2));
                 }
-                if (position.getX() > step.getPosition().getX() * TileImpl.TILE_SIZE) {
+                if (getPosition().getX() > step.getPosition().getX() * TileImpl.TILE_SIZE) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
                     if (getAttacking()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_LEFT.ordinal()));
@@ -139,24 +139,24 @@ public class Enemy extends MobImpl {
                 }
 
                 if (n <= 3) {
-                    if (n == 0 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSolid()
-                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, 1))).isSwimmable()) {
+                    if (n == 0 && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 1))).isSolid()
+                            && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 1))).isSwimmable()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
                         getMovement().setY(getMovement().getX() + (getTime() & 1));
                     }
-                    if (n == 1 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1))).isSolid()
-                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(0, -1)))
+                    if (n == 1 && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, -1))).isSolid()
+                            && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, -1)))
                                     .isSwimmable()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
                         getMovement().setY(getMovement().getX() - (getTime() & 1));
                     }
-                    if (n == 2 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSolid()
-                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(1, 0))).isSwimmable()) {
+                    if (n == 2 && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(1, 0))).isSolid()
+                            && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(1, 0))).isSwimmable()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
                         getMovement().setX(getMovement().getX() + (getTime() & 1));
                     }
-                    if (n == 3 && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0))).isSolid()
-                            && !level.getTile(tileCoordinate(position, new Vector2Impl<Integer>(-1, 0)))
+                    if (n == 3 && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(-1, 0))).isSolid()
+                            && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(-1, 0)))
                                     .isSwimmable()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
                         getMovement().setX(getMovement().getX() - (getTime() & 1));
@@ -183,16 +183,16 @@ public class Enemy extends MobImpl {
                     int diff;
                     if (getHitTimer() <= 0) {
                         if (!attack()) {
-                            if (level.getPlayer().getPosition().getY() < position.getY()) {
-                                diff = Math.abs(level.getPlayer().getPosition().getY() - position.getY());
+                            if (getLevel().getPlayer().getPosition().getY() < getPosition().getY()) {
+                                diff = Math.abs(getLevel().getPlayer().getPosition().getY() - getPosition().getY());
                                 setDirection(Direction.UP);
                                 if (diff == 1) {
                                     getMovement().setY(getMovement().getY() - 1);
                                 } else {
                                     getMovement().setY(getMovement().getY() - 2);
                                 }
-                            } else if (level.getPlayer().getPosition().getY() > position.getY()) {
-                                diff = Math.abs(level.getPlayer().getPosition().getY() - position.getY());
+                            } else if (getLevel().getPlayer().getPosition().getY() > getPosition().getY()) {
+                                diff = Math.abs(getLevel().getPlayer().getPosition().getY() - getPosition().getY());
                                 setDirection(Direction.DOWN);
                                 if (diff == 1) {
                                     getMovement().setY(getMovement().getY() + 1);
@@ -200,16 +200,16 @@ public class Enemy extends MobImpl {
                                     getMovement().setY(getMovement().getY() + 2);
                                 }
                             }
-                            if (level.getPlayer().getPosition().getX() < position.getX()) {
-                                diff = Math.abs(level.getPlayer().getPosition().getX() - position.getX());
+                            if (getLevel().getPlayer().getPosition().getX() < getPosition().getX()) {
+                                diff = Math.abs(getLevel().getPlayer().getPosition().getX() - getPosition().getX());
                                 setDirection(Direction.LEFT);
                                 if (diff == 1) {
                                     getMovement().setX(getMovement().getX() - 1);
                                 } else {
                                     getMovement().setX(getMovement().getX() - 2);
                                 }
-                            } else if (level.getPlayer().getPosition().getX() > position.getX()) {
-                                diff = Math.abs(level.getPlayer().getPosition().getX() - position.getX());
+                            } else if (getLevel().getPlayer().getPosition().getX() > getPosition().getX()) {
+                                diff = Math.abs(getLevel().getPlayer().getPosition().getX() - getPosition().getX());
                                 setDirection(Direction.RIGHT);
                                 if (diff == 1) {
                                     getMovement().setX(getMovement().getX() + 1);
@@ -221,16 +221,16 @@ public class Enemy extends MobImpl {
                             setHitTimer(60);
                         }
                     } else {
-                        if (level.getPlayer().getPosition().getY() < position.getY()) {
-                            diff = Math.abs(level.getPlayer().getPosition().getY() - position.getY());
+                        if (getLevel().getPlayer().getPosition().getY() < getPosition().getY()) {
+                            diff = Math.abs(getLevel().getPlayer().getPosition().getY() - getPosition().getY());
                             setDirection(Direction.UP);
                             if (diff == 1) {
                                 getMovement().setY(getMovement().getY() - 1);
                             } else {
                                 getMovement().setY(getMovement().getY() - 2);
                             }
-                        } else if (level.getPlayer().getPosition().getY() > position.getY()) {
-                            diff = Math.abs(level.getPlayer().getPosition().getY() - position.getY());
+                        } else if (getLevel().getPlayer().getPosition().getY() > getPosition().getY()) {
+                            diff = Math.abs(getLevel().getPlayer().getPosition().getY() - getPosition().getY());
                             setDirection(Direction.DOWN);
                             if (diff == 1) {
                                 getMovement().setY(getMovement().getY() + 1);
@@ -238,16 +238,16 @@ public class Enemy extends MobImpl {
                                 getMovement().setY(getMovement().getY() + 2);
                             }
                         }
-                        if (level.getPlayer().getPosition().getX() < position.getX()) {
-                            diff = Math.abs(level.getPlayer().getPosition().getX() - position.getX());
+                        if (getLevel().getPlayer().getPosition().getX() < getPosition().getX()) {
+                            diff = Math.abs(getLevel().getPlayer().getPosition().getX() - getPosition().getX());
                             setDirection(Direction.LEFT);
                             if (diff == 1) {
                                 getMovement().setX(getMovement().getX() - 1);
                             } else {
                                 getMovement().setX(getMovement().getX() - 2);
                             }
-                        } else if (level.getPlayer().getPosition().getX() > position.getX()) {
-                            diff = Math.abs(level.getPlayer().getPosition().getX() - position.getX());
+                        } else if (getLevel().getPlayer().getPosition().getX() > getPosition().getX()) {
+                            diff = Math.abs(getLevel().getPlayer().getPosition().getX() - getPosition().getX());
                             setDirection(Direction.RIGHT);
                             if (diff == 1) {
                                 getMovement().setX(getMovement().getX() + 1);

@@ -27,8 +27,9 @@ public abstract class Door extends ItemImpl {
     public Door(final Vector2<Integer> position) {
         super(position, false);
         final int cost7 = 7;
-        sprite = new AnimatedSprite(new Dimension(16, 24), 4, 8, SpriteSheetImpl.DOORSET);
-        hitbox = new Rectangle(position.getX(), position.getY(), 16, cost7);
+        final int cost24 = 24;
+        sprite = new AnimatedSprite(new Dimension(16, cost24), 4, 8, SpriteSheetImpl.DOORSET);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, cost7));
     }
 
     /**
@@ -47,11 +48,11 @@ public abstract class Door extends ItemImpl {
     public void update() {
 
     }
-
+    @Override
     public void render() {
         ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(position.getX(),
-                        position.getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE), this.sprite,
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE), this.sprite,
                         1.0, false, false);
     }
 
@@ -61,14 +62,14 @@ public abstract class Door extends ItemImpl {
     }
 
     /**
-     * @return
+     * @return se l'animazione è iniziata
      */
     public boolean getAnimationStarted() {
         return animationStarted;
     }
 
     /**
-     * @param animationStarted
+     * @param animationStarted setter di animationstarted
      */
     public void setAnimationStarted(final boolean animationStarted) {
         this.animationStarted = animationStarted;

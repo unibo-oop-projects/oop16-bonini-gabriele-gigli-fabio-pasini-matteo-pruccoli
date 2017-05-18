@@ -19,8 +19,8 @@ public class Potion extends ItemImpl {
      */
     public Potion(final Vector2<Integer> position) {
         super(position, false);
-        sprite = SpriteImpl.POTION;
-        hitbox = new Rectangle(position.getX(), position.getY(), 8, 8);
+        setSprite(SpriteImpl.POTION);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
     }
 
     /**
@@ -37,13 +37,13 @@ public class Potion extends ItemImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
+        if (getLevel().getPlayer() != null) {
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
                 final int cost30 = 30;
-                if (level.getPlayer().getHealth() + cost30 >= level.getPlayer().getMaxHealth()) {
-                    level.getPlayer().setHealth(level.getPlayer().getMaxHealth());
+                if (getLevel().getPlayer().getHealth() + cost30 >= getLevel().getPlayer().getMaxHealth()) {
+                    getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
                 } else {
-                    level.getPlayer().setHealth(level.getPlayer().getHealth() + cost30);
+                    getLevel().getPlayer().setHealth(getLevel().getPlayer().getHealth() + cost30);
                 }
                 setRemove();
                 SoundImpl.POTION.play(false);

@@ -60,7 +60,7 @@ public abstract class Projectile extends EntityImpl {
 	public void update() {
 		if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))) {
 			for (int i = 0; i < particlesN; i++) {
-				level.add(new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()),
+				getLevel().add(new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()),
 						particleLife, particleSprite));
 			}
 			setRemove();
@@ -76,7 +76,7 @@ public abstract class Projectile extends EntityImpl {
 		}
 		move();
 
-		hitbox.setLocation(position.getX().intValue() + hitboxOffset.getX(),
+		getHitbox().setLocation(position.getX().intValue() + hitboxOffset.getX(),
 				position.getY().intValue() + hitboxOffset.getY());
 	}
 
@@ -91,8 +91,8 @@ public abstract class Projectile extends EntityImpl {
 	 */
 	public void render() {
 		ScreenImpl.getScreen().render(
-				new Vector2Impl<Integer>(position.getX().intValue() - (int) sprite.getDimension().getWidth() / 2,
-						position.getY().intValue() - (int) sprite.getDimension().getHeight() / 2),
-				this.sprite, 1.0, false, false);
+				new Vector2Impl<Integer>(position.getX().intValue() - (int) getSprite().getDimension().getWidth() / 2,
+						position.getY().intValue() - (int) getSprite().getDimension().getHeight() / 2),
+				this.getSprite(), 1.0, false, false);
 	}
 }

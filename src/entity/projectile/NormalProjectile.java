@@ -30,12 +30,12 @@ public class NormalProjectile extends Projectile {
 		range = costRange;
 		speed = costSpeed;
 		damage = costDamage;
-		sprite = SpriteImpl.PROJECTILE;
+		setSprite ( SpriteImpl.PROJECTILE);
 		particleSprite = SpriteImpl.PARTICLE;
 		movement.set(speed * Math.cos(angle), speed * Math.sin(angle));
 		hitboxOffset.set(-costHitbox, -costHitbox);
-		hitbox = new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), cost5,
-				cost5);
+		setHitbox ( new Rectangle(position.getX() + hitboxOffset.getX(), position.getY() + hitboxOffset.getY(), cost5,
+				cost5));
 	}
 
 	@Override

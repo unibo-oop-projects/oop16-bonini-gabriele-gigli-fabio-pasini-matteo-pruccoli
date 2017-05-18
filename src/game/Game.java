@@ -283,6 +283,8 @@ public final class Game extends Canvas implements Runnable {
         synchronized (GAME) {
             try {
                 GAME.notifyAll();
+                this.requestFocusInWindow();
+                this.requestFocus();
 
             } catch (Exception e) {
 

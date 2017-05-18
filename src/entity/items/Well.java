@@ -22,10 +22,11 @@ public class Well extends ItemImpl {
     public Well(final Vector2<Integer> position) {
 
         super(position, false);
-        sprite = SpriteImpl.WELL;
+        setSprite(SpriteImpl.WELL);
         final int cost14 = 14;
         final int cost10 = 10;
-        hitbox = new Rectangle(position.getX(), position.getY() + 6, cost14, cost10);
+        final int cost6 = 6;
+        setHitbox(new Rectangle(position.getX(), position.getY() + cost6, cost14, cost10));
     }
 
     /**
@@ -42,8 +43,8 @@ public class Well extends ItemImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
+        if (getLevel().getPlayer() != null) {
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
                 SoundImpl.POTION.play(false);
                 Game.GAME.setLevel(LevelImpl.Level.PIT);
 

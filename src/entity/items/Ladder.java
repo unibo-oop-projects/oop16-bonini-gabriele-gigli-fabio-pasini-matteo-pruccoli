@@ -23,8 +23,8 @@ public class Ladder extends ItemImpl {
     public Ladder(final Vector2<Integer> position) {
         super(position, false);
         final int cost7 = 7;
-        sprite = SpriteImpl.LADDER;
-        hitbox = new Rectangle(position.getX(), position.getY(), 16, cost7);
+        setSprite(SpriteImpl.LADDER);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, cost7));
     }
 
     /**
@@ -41,18 +41,18 @@ public class Ladder extends ItemImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
+        if (getLevel().getPlayer() != null) {
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
                 Game.GAME.setLevel(LevelImpl.Level.MAIN);
             }
         }
 
     }
-
+    @Override
     public void render() {
         ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(position.getX(),
-                        position.getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE-2), this.sprite,
-                        1.0, false, false);
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) getSprite().getDimension().getHeight() + TileImpl.TILE_SIZE - 2),
+                        this.getSprite(), 1.0, false, false);
     }
 }

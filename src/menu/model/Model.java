@@ -1,5 +1,8 @@
 package menu.model;
 
+/**
+ * Interfaccia del model per il menu.
+ */
 public interface Model {
 
     /**

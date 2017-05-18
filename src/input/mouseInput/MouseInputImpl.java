@@ -4,49 +4,68 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 
-public class MouseInputImpl implements MouseListener, MouseMotionListener, MouseInput {
+/**
+ * Implementazione interfaccia MouseInput.
+ */
+public class MouseInputImpl implements MouseListener, MouseMotionListener {
 
     private static int mouseX = -1;
     private static int mouseY = -1;
     private static int mouseB = -1;
 
+    @Override
     public void mouseDragged(final MouseEvent e) {
         mouseX = e.getX();
         mouseY = e.getY();
     }
 
+    @Override
     public void mouseMoved(final MouseEvent e) {
         mouseX = e.getX();
         mouseY = e.getY();
     }
 
+    @Override
     public void mouseClicked(final MouseEvent e) {
     }
 
+    @Override
     public void mousePressed(final MouseEvent e) {
         mouseB = e.getButton();
     }
 
+    @Override
     public void mouseReleased(final MouseEvent e) {
         mouseB = -1;
     }
 
+    @Override
     public void mouseEntered(final MouseEvent e) {
 
     }
 
+    @Override
     public void mouseExited(final MouseEvent e) {
 
     }
 
+    /**
+     * @return Coordinata x del mosue.
+     */
     public static int getX() {
         return mouseX;
     }
 
+    /**
+     * @return Coordinata y del mouse.
+     */
     public static int getY() {
         return mouseY;
     }
 
+    /**
+     * @return Tasto del mouse premuto.
+     */
     public static int getButton() {
         return mouseB;
     }

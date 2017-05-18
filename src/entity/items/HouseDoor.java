@@ -35,8 +35,8 @@ public class HouseDoor extends Door {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
+        if (getLevel().getPlayer() != null) {
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
                 setSolid(true);
                 setAnimationStarted(true);
             }
@@ -53,8 +53,8 @@ public class HouseDoor extends Door {
 
     public void render() {
         ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(position.getX(),
-                        position.getY() - (int) getSprite().getDimension().getHeight() + TileImpl.TILE_SIZE),
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) getSprite().getDimension().getHeight() + TileImpl.TILE_SIZE),
                         getSprite(), 1.0, false, false);
     }
 }

@@ -2,7 +2,6 @@ package entity.items;
 
 import java.awt.Rectangle;
 
-import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import sound.SoundImpl;
 import util.Vector2;
@@ -20,8 +19,8 @@ public class Key extends ItemImpl {
      */
     public Key(final Vector2<Integer> position) {
         super(position, false);
-        sprite = SpriteImpl.KEY;
-        hitbox = new Rectangle(position.getX(), position.getY(), 16, 8);
+        setSprite(SpriteImpl.KEY);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }
 
     /**
@@ -38,10 +37,10 @@ public class Key extends ItemImpl {
 
     @Override
     public void update() {
-        if (level.getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == level.getPlayer()) {
+        if (getLevel().getPlayer() != null) {
+            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
 
-                level.getPlayer().setGotKey(true);
+                getLevel().getPlayer().setGotKey(true);
                 setRemove();
                 SoundImpl.POTION.play(false);
             }

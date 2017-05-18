@@ -7,29 +7,72 @@ import graphics.Sprite;
 import level.Level;
 import util.Vector2;
 
+/**
+ * Interfaccia genereca di un'entità.
+ */
 public interface Entity {
 
+    /**
+     * aggiorna entità.
+     */
     void update();
 
-    /* mette a true se deve essere rimosso */
+    /**
+     * imposta la rimozione di un entità.
+     */
     void setRemove();
 
+    /**
+     * ritorna la posizione dell'entità.
+     * 
+     * @return vettore inerente alla posizione dell'entità
+     */
     Vector2<Integer> getPosition();
 
-    /* l'immagine da renderizzare */
+    /**
+     * ritorna la sprite relativa all'oggetto entità.
+     * 
+     * @return sprite entità
+     */
     Sprite getSprite();
 
-    /* true se l' entità è da cancellare */
+    /**
+     * ritorna se devo rimuovere l'entità.
+     * 
+     * @return true se è da rimuovere
+     */
     boolean isRemoved();
 
-    /* per inizializzare l' entità dentro quel livello */
+    /**
+     * inizializza l'entità all'interno del livello.
+     * 
+     * @param level
+     *            il livello nel quale va inizializzata
+     */
     void init(Level level);
 
-    /* serve a vedere se sono sopra ad una certa tile con un offset */
+    /**
+     * ritorna la tile con cui collido dato un certo offset.
+     * 
+     * @param movement
+     *            offset
+     * @return true se collido
+     */
     boolean tileCollision(Vector2<Integer> movement);
 
-    /* guarda se collido con un mob */
+    /**
+     * ritorna il mob con il quale collido.
+     * 
+     * @param position
+     *            posizione entità
+     * @param projectile
+     *            se l'entità e un proiettile
+     * @return il mob con quale collido
+     */
     Mob mobCollision(Vector2<Integer> position, final boolean projectile);
-    
+
+    /**
+     * @return l'hitbox dell'entità
+     */
     Rectangle getHitbox();
 }

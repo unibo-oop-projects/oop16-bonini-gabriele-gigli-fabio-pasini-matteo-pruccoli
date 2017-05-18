@@ -34,9 +34,27 @@ public interface Menu {
 
     Option getOption(int n);
 
+    /**
+     * Mostra il menù dei comandi di gioco.
+     * 
+     * @param show
+     *            true se voglio mostrarlo
+     */
     void showCommand(boolean show);
-    
+
+    /**
+     * Mostra il menù con le statistiche di gioco.
+     * 
+     * @param show
+     *            true se voglio mostrarlo
+     */
     void showStats(boolean show);
-    
+
+    /**
+     * Abilita il listener per i comandi del menù.
+     * 
+     * @param enable
+     *            true se li abilito
+     */
     void enableCommand(boolean enable);
 }
