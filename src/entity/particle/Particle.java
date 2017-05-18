@@ -26,7 +26,6 @@ public class Particle extends EntityImpl {
 	private static final double cost3 = 3.0;
 	private static final double cost08 = 0.8;
 	private static final double cost05 = 0.5;
-	private static final double cost03 = 0.3;
 	private static final double cost02 = 0.2;
 	private static final double cost01 = 0.1;
 	/**
@@ -63,7 +62,7 @@ public class Particle extends EntityImpl {
 		if (zPosition < 0) {
 			zPosition = 0;
 			movement.set(movement.getX() * -cost02, movement.getY() * -cost02);
-			zMovement *= -cost03;
+			zMovement *= -cost01;
 		}
 
 		if (tileCollision(new Vector2Impl<Integer>((int) Math.floor(movement.getX()),

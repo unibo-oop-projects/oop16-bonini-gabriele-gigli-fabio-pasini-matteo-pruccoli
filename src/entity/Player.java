@@ -36,6 +36,7 @@ public class Player extends MobImpl {
     private double oneHeart = maxHealth / 10.0;
     private final int cost5 = 5;
     private int dannolevelup = cost5;
+    private Vector2<Integer> lastMovement = new Vector2Impl<>(0, 0);
 
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
@@ -100,7 +101,7 @@ public class Player extends MobImpl {
             SpriteImpl.BLOOD.update();
         }
 
-        if (getSkin() == 0) {
+        if (getSkin() == 0 || getSkin() == 2) {
             if (this.getHealth() <= oneHeart * 2) { // 2 CUORI
                 this.setSkin(2);
             } else {
@@ -119,12 +120,10 @@ public class Player extends MobImpl {
             injured = false;
         }
 
-        if (getLevel()
-                .getTile(tileCoordinate(
-                        new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
-                                getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),
-                        new Vector2Impl<Integer>(0, 0)))
-                .isSwimmable()) {
+        if (getLevel().getTile(tileCoordinate(
+                new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
+                        getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),
+                new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
             setSwimming(true);
             if (getDirection() == Direction.UP) {
                 setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
@@ -229,9 +228,9 @@ public class Player extends MobImpl {
                 getMovement().setX(getMovement().getX() + 1);
             }
             super.update();
-            getHitbox().setLocation(getPosition().getX(), getPosition().getY());
 
             if (getMovement().getX() != 0 || getMovement().getY() != 0) {
+                lastMovement.set(getMovement());
                 move(getMovement(), false);
                 getMovement().set(0, 0);
                 setWalking(true);
@@ -267,7 +266,8 @@ public class Player extends MobImpl {
                 SoundImpl.SHOT.play(false);
 
                 shoot(new NormalProjectile(
-                        new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()), dir));
+                        new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()),
+                        dir));
                 ammo[0]--;
                 fireRate = NormalProjectile.FIRE_RATE;
             }
@@ -277,11 +277,13 @@ public class Player extends MobImpl {
                 ammo[1]--;
                 if (getSkin() == 1) {
                     shoot(new RedSuperProjectile(
-                            new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()), dir));
+                            new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()),
+                            dir));
                     fireRate = RedSuperProjectile.FIRE_RATE;
                 } else {
                     shoot(new SuperProjectile(
-                            new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()), dir));
+                            new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()),
+                            dir));
                     fireRate = SuperProjectile.FIRE_RATE;
                 }
             }
@@ -419,6 +421,14 @@ public class Player extends MobImpl {
      */
     public void setInjured(final boolean injured) {
         this.injured = injured;
+    }
+
+    public Vector2<Integer> getLastMovement() {
+        return lastMovement;
+    }
+
+    public void setLastMovement(final Vector2<Integer> lastMovement) {
+        this.lastMovement = lastMovement;
     }
 
 }

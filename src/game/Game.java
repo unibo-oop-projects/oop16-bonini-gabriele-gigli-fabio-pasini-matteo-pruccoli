@@ -5,10 +5,15 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -34,12 +39,18 @@ public final class Game extends Canvas implements Runnable {
     public static int HEIGHT = WIDTH * 9 / 16;
     public static int SCALE = 3;
     public static final Game GAME = new Game();
-    private final int fontsize = 25;
     private final int xHud = 40;
     private final int yHud = 80;
     private final int yHud2 = 110;
-    private long time;
-    private long time2;
+    private final int xoffsetLevelUp = 70;
+    private final int yoffsetLevelUp = 40;
+    private final int timeLevelUp = 60;
+    private final int lumGameOver = 210;
+    private static final String FONT_PATH = "res/font/myFont.ttf";
+    private static final int FONT_SIZE = 25;
+    private static final int FONT_SIZE2 = 60;
+    private static final Font DEFAULT_FONT = new Font("Algerian", Font.BOLD, FONT_SIZE);
+    private int oldTime;
 
     private Thread thread;
     private boolean running = false;
@@ -57,6 +68,10 @@ public final class Game extends Canvas implements Runnable {
     private MenuImpl menugioco = new MenuBuilderImpl().stettingsMenu();
     private MouseInputImpl mouse;
     private Vector2<Integer> lastPosition;
+    private int lastBrightness;
+    private boolean lastDay;
+    private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
+    private Font font;
 
     private Game() {
 
@@ -65,21 +80,26 @@ public final class Game extends Canvas implements Runnable {
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
         setLevel(LevelImpl.Level.MAIN);
-
+        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        try {
+            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+                    FONT_SIZE);
+        } catch (FontFormatException | IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
         mouse = new MouseInputImpl();
         addMouseListener(mouse);
         addMouseMotionListener(mouse);
         menuavvio.enableCommand(true);
-
         panelMain.add(this);
         panelMain.add(menuavvio);
         panelMain.add(menugioco);
-
         menugioco.setVisible(false);
         menuavvio.setVisible(true);
         setVisible(false);
         frame.addKeyListener(keyboard);
-        frame.getContentPane().add(panelMain);
+        frame.add(panelMain);
         frame.pack();
     }
 
@@ -116,10 +136,8 @@ public final class Game extends Canvas implements Runnable {
         long timer = System.currentTimeMillis();
         final double ns = 1000000000.0 / 60.0;
         double delta = 0;
-        int frames = 0;
         int updates = 0;
-
-        requestFocus();
+        int frames = 0;
 
         SoundImpl.BACKGROUND.play(true);
 
@@ -132,6 +150,7 @@ public final class Game extends Canvas implements Runnable {
             lastTime = now;
 
             if (keyboard.isPressedEsc()) {
+                panelMain.setPreferredSize(menugioco.getPreferredSize());
                 menugioco.setVisible(true);
                 setVisible(false);
                 menugioco.enableCommand(true);
@@ -142,6 +161,7 @@ public final class Game extends Canvas implements Runnable {
                 setVisible(true);
                 menugioco.enableCommand(false);
                 keyboard.reset();
+                requestFocus();
             }
 
             while (delta >= 1) {
@@ -217,25 +237,45 @@ public final class Game extends Canvas implements Runnable {
         Graphics g = bs.getDrawGraphics();
 
         g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
-
-        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
         g.setColor(Color.WHITE);
-        g.setFont(new Font("Verdana", 0, fontsize));
+        try { // Setto il Font con quello del gioco personalizzato, presente
+              // anche in Menu.
+            g.setFont(font);
+        } catch (Exception e) {
+            g.setFont(DEFAULT_FONT);
+            System.out.println(e);
+        }
+
         g.drawString("" + player.getAmmo()[0], xHud, yHud);
         g.drawString("" + player.getAmmo()[1], xHud, yHud2);
 
         if (!player.isLevelUpAnimation()) {
-            time = System.nanoTime();
+            oldTime = level.getTime();
         }
 
         if (player.isLevelUpAnimation()) {
-            time2 = System.nanoTime();
-            g.drawString("LEVEL UP!", 400, 210); // da mettere relativa
-            if (time2 - time < 3000) { // CHIEDERE A PRUCCO COME FARE IL TIMER
-                player.setLevelUpAnimation(false);
 
+            g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
+                    level.getPlayerOffset().getY() - yoffsetLevelUp);
+            // La scritta LEVEL UP! rimane fino ad un certo tempo.
+
+            if ((level.getTime() - oldTime) >= timeLevelUp) {
+                player.setLevelUpAnimation(false);
             }
+
+        }
+
+        if (player.getHealth() <= 0) {
+            try {
+                g.setFont(Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH)))
+                        .deriveFont(Font.BOLD, FONT_SIZE2));
+            } catch (Exception e) {
+                g.setFont(DEFAULT_FONT);
+                System.out.println(e);
+            }
+            level.setLuminosity(lumGameOver);
+
+            g.drawString("GAME OVER", WIDTH / 2 + xoffsetLevelUp, HEIGHT / 2 * SCALE);
         }
 
         // rilascio le grafiche vecchie
@@ -253,21 +293,6 @@ public final class Game extends Canvas implements Runnable {
         return level;
     }
 
-    public static void main(String[] args) {
-        // non ridimensionabile dall'utente
-        GAME.frame.setResizable(false);
-        GAME.frame.setTitle("Jgame");
-        // schermata impostata a valori preferiti
-
-        GAME.frame.pack();
-        GAME.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        // centro la schermata
-        GAME.frame.setLocationRelativeTo(null);
-        GAME.frame.setVisible(true);
-
-        GAME.start();
-    }
-
     /**
      * 
      * @return dimensioni della scermata di gioco
@@ -283,13 +308,11 @@ public final class Game extends Canvas implements Runnable {
         synchronized (GAME) {
             try {
                 GAME.notifyAll();
-                this.requestFocusInWindow();
-                this.requestFocus();
-
             } catch (Exception e) {
 
             }
-            GAME.frame.setSize(WIDTH * SCALE, HEIGHT * SCALE);
+            panelMain.setPreferredSize(getPreferredSize());
+            GAME.frame.pack();
             GAME.frame.setLocationRelativeTo(null);
         }
     }
@@ -332,16 +355,37 @@ public final class Game extends Canvas implements Runnable {
     public void setLevel(final LevelImpl.Level level) {
         if (level != LevelImpl.Level.MAIN) {
             lastPosition = this.level.getPlayer().getPosition();
+            lastBrightness = this.level.getBrightness();
+            lastDay = this.level.isDay();
+            lastMovement.set(player.getLastMovement());
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
         if (level != LevelImpl.Level.MAIN) {
-            player = new Player(this.level.getPlayerPos(), keyboard);
+            player.setPosition(this.level.getPlayerPos());
         } else {
-            player = new Player(
-                    lastPosition != null ? new Vector2Impl<Integer>(lastPosition.getX(), lastPosition.getY() + 20)
-                            : this.level.getPlayerPos(),
-                    keyboard);
+            if (player == null) {
+                player = new Player(this.level.getPlayerPos(), keyboard);
+            } else {
+                player.setPosition(new Vector2Impl<Integer>(lastPosition.getX() - lastMovement.getX() * 10,
+                        lastPosition.getY() - lastMovement.getY() * 10));
+                this.level.setBrightness(lastBrightness);
+                this.level.setDay(lastDay);
+            }
         }
         this.level.add(player);
+    }
+
+    public static void main(String[] args) {
+        // non ridimensionabile dall'utente
+        GAME.frame.setResizable(false);
+        GAME.frame.setTitle("Jgame");
+        // schermata impostata a valori preferiti
+
+        GAME.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // centro la schermata
+        GAME.frame.setLocationRelativeTo(null);
+        GAME.frame.setVisible(true);
+
+        GAME.start();
     }
 }

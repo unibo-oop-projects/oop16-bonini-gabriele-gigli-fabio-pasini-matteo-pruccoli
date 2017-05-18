@@ -9,7 +9,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe SpriteSheet. */
-public class ScreenImpl implements Screen {
+public final class ScreenImpl implements Screen {
 
     private final Dimension dimension;
     private int[] pixels;
@@ -19,6 +19,11 @@ public class ScreenImpl implements Screen {
 
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
+    private final int cost5 = 5;
+    private final int cost10 = 10;
+    private static final Vector2<Integer> POS_KEY = new Vector2Impl<Integer>(4, 40);
+    private static final Vector2<Integer> POS_PROJ = new Vector2Impl<Integer>(5, 19);
+    private static final Vector2<Integer> POS_SUPPROJ = new Vector2Impl<Integer>(5, 29);
 
     private ScreenImpl(final Dimension dimension) {
         this.dimension = dimension;
@@ -26,7 +31,11 @@ public class ScreenImpl implements Screen {
         originalPixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
     }
 
-    /** Ritorna lo screen del gioco singleton. Serve per accervi. */
+    /**
+     * Ritorna lo screen del gioco singleton. Serve per accervi.
+     * 
+     * @return screen Singleton.
+     */
     public static Screen getScreen() {
         return SINGLETON;
     }
@@ -75,24 +84,28 @@ public class ScreenImpl implements Screen {
             for (int y = 0; y < SpriteImpl.HEART.getDimension().getHeight(); y++) {
                 for (int x = 0; x < SpriteImpl.HEART.getDimension().getWidth(); x++) {
                     int col = SpriteImpl.HEART.getPixels()[x + y * (int) SpriteImpl.HEART.getDimension().getWidth()];
-                    if (col != BACKCOLOR)
+                    if (col != BACKCOLOR) {
                         pixels[x + y * (int) dimension.getWidth()
-                                + ((int) dimension.getWidth() * 5 + 5 + (10 * i))] = col;
+                                + ((int) dimension.getWidth() * cost5 + cost5 + (cost10 * i))] = col;
+                    }
 
                 }
             }
         }
         // Render Hud della chiave se raccolta
         if (player.getGotKey()) {
-            render(new Vector2Impl<Integer>(4, 40), SpriteImpl.KEY, 1.0, false, true);
+            render(POS_KEY, SpriteImpl.KEY, 1.0, false, true);
         }
 
         // Render Hud dei proiettili, con controllo con skin 1 o skin 2
-        render(new Vector2Impl<Integer>(5, 19), SpriteImpl.PROJECTILE_HUD, 1.0, false, true);
-        if (player.getSkin() == 0)
-            render(new Vector2Impl<Integer>(5, 29), SpriteImpl.SUPERPROJECTILE_HUD, 1.0, false, true);
-        else if (player.getSkin() == 1)
-            render(new Vector2Impl<Integer>(5, 29), SpriteImpl.REDSUPERPROJECTILE_HUD, 1.0, false, true);
+        render(POS_PROJ, SpriteImpl.PROJECTILE_HUD, 1.0, false, true);
+
+        if (player.getSkin() == 0 || player.getSkin() == 2) {
+            render(POS_SUPPROJ, SpriteImpl.SUPERPROJECTILE_HUD, 1.0, false, true);
+        } else if (player.getSkin() == 1) {
+            render(POS_SUPPROJ, SpriteImpl.REDSUPERPROJECTILE_HUD, 1.0, false, true);
+
+        }
 
         if (player.isInjured()) {
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);

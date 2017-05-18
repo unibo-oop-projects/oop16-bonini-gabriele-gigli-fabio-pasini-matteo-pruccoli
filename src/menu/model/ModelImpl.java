@@ -62,7 +62,6 @@ public class ModelImpl implements Model {
             System.out.println("difficoltà");
             break;
         case START:
-            System.out.println("sveglia");
             synchronized (Game.GAME) {
                 try {
                     Game.GAME.wakeUp();
