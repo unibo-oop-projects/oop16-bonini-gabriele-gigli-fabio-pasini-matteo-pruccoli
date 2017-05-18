@@ -195,4 +195,6 @@ public interface Level {
 
     void setDay(boolean day);
 
+    int getTime();
+
 }

@@ -606,4 +606,7 @@ public class LevelImpl implements Level {
         this.day = day;
     }
 
+    public int getTime() {
+        return time;
+    }
 }
