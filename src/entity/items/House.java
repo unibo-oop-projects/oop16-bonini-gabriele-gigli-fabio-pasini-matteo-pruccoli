@@ -14,8 +14,8 @@ public class House extends ItemImpl {
 
     public House(Vector2<Integer> position) {
         super(position, true);
-        setSprite ( SpriteImpl.HOUSE);
-        setHitbox (new Rectangle(position.getX() + 2, position.getY() + 9, 32, 31));
+        setSprite(SpriteImpl.HOUSE);
+        setHitbox(new Rectangle(position.getX() + 2, position.getY() + 9, 32, 31));
         doorHitbox = new Rectangle(position.getX() + 17, position.getY() + 26, 2, 16);
     }
 
@@ -26,7 +26,8 @@ public class House extends ItemImpl {
     @Override
     public void update() {
         if (getLevel().getPlayer() != null) {
-            if (getLevel().getPlayer().getHitbox().intersects(doorHitbox)) {
+            if (getLevel().getPlayer().getHitbox().intersects(doorHitbox)
+                    && getLevel().getPlayer().getLastMovement().getY() < 0) {
                 Game.GAME.setLevel(LevelImpl.Level.HOUSE);
             }
         }
@@ -34,8 +35,8 @@ public class House extends ItemImpl {
     }
 
     public void render() {
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()), this.getSprite(), 1.0,
-                false, false);
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()),
+                this.getSprite(), 1.0, false, false);
     }
 
 }

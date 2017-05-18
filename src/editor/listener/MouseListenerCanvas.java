@@ -10,7 +10,7 @@ import util.Vector2Impl;
 import static editor.GUIEditor.EDITOR;
 
 public class MouseListenerCanvas extends MouseAdapter {
-    private EditorImpl editor = new EditorImpl();
+    private EditorImpl editor = EditorImpl.EDITOR;
     private int mouseX = -1;
     private int mouseY = -1;
     private int startX = -1;

@@ -15,84 +15,87 @@ import util.Vector2Impl;
  */
 public abstract class Projectile extends EntityImpl {
 
-	protected Vector2<Integer> origin;
-	protected Vector2<Double> position;
-	protected Vector2<Double> movement = new Vector2Impl<Double>(0.0, 0.0);
-	protected Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
-	protected double angle;
-	protected double speed, range;
-	protected int damage;
-	protected Sprite particleSprite;
-	private static final int particleLife = 30;
-	private static final int particlesN = 50;
-	private static final int cost3 = 3;
+    protected Vector2<Integer> origin;
+    protected Vector2<Double> position;
+    protected Vector2<Double> movement = new Vector2Impl<Double>(0.0, 0.0);
+    protected Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
+    protected double angle;
+    protected double speed, range;
+    protected int damage;
+    protected Sprite particleSprite;
+    private static final int particleLife = 30;
+    private static final int particlesN = 50;
+    private static final int cost3 = 3;
 
-	protected final Random random = new Random();
+    protected final Random random = new Random();
 
-	/**
-	 * Costruttore di proiettile.
-	 * 
-	 * @param position
-	 *            posizione.
-	 * @param dir
-	 *            direzione in double per precisione elevata.
-	 */
-	public Projectile(final Vector2<Integer> position, final double dir) {
-		this.position = new Vector2Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue());
-		origin = new Vector2Impl<Integer>(position.getX(), position.getY());
-		angle = dir;
-	}
+    /**
+     * Costruttore di proiettile.
+     * 
+     * @param position
+     *            posizione.
+     * @param dir
+     *            direzione in double per precisione elevata.
+     */
+    public Projectile(final Vector2<Integer> position, final double dir) {
+        this.position = new Vector2Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue());
+        origin = new Vector2Impl<Integer>(position.getX(), position.getY());
+        angle = dir;
+    }
 
-	/**
-	 * Movimento del proiettile sullo schermo, superato il range viene rimosso.
-	 * 
-	 */
-	protected void move() {
-		position.setX(position.getX() + movement.getX());
-		position.setY(position.getY() + movement.getY());
-		if (Vector2Impl.getDistance(new Vector2Impl<Integer>(origin.getX(), origin.getY()),
-				new Vector2Impl<Double>(position.getX(), position.getY())) > range) {
-			setRemove();
-		}
-	}
+    /**
+     * Movimento del proiettile sullo schermo, superato il range viene rimosso.
+     * 
+     */
+    protected void move() {
+        position.setX(position.getX() + movement.getX());
+        position.setY(position.getY() + movement.getY());
+        if (Vector2Impl.getDistance(new Vector2Impl<Integer>(origin.getX(), origin.getY()),
+                new Vector2Impl<Double>(position.getX(), position.getY())) > range) {
+            setRemove();
+        }
+    }
 
-	@Override
-	public void update() {
-		if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))) {
-			for (int i = 0; i < particlesN; i++) {
-				getLevel().add(new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()),
-						particleLife, particleSprite));
-			}
-			setRemove();
-		}
-		Mob mob = mobCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()), true);
-		if (mob != null) {
-			mob.setHealth(mob.getHealth() - damage);
-			mob.setDamaged(true);
-			mob.setDamagedTimer(10);
-			mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? cost3 : -cost3,
-					movement.getY() > 0 ? cost3 : -cost3), true);
-			setRemove();
-		}
-		move();
+    @Override
+    public void update() {
+        if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))
+                || itemCollision(
+                        new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue())) != null) {
+            for (int i = 0; i < particlesN; i++) {
+                getLevel().add(
+                        new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()),
+                                particleLife, particleSprite));
+            }
+            setRemove();
+        }
+        Mob mob = mobCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()), true);
+        if (mob != null) {
+            mob.setHealth(mob.getHealth() - damage);
+            mob.setDamaged(true);
+            mob.setDamagedTimer(10);
+            mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? cost3 : -cost3,
+                    movement.getY() > 0 ? cost3 : -cost3), true);
+            setRemove();
+        }
+        move();
 
-		getHitbox().setLocation(position.getX().intValue() + hitboxOffset.getX(),
-				position.getY().intValue() + hitboxOffset.getY());
-	}
+        getHitbox().setLocation(position.getX().intValue() + hitboxOffset.getX(),
+                position.getY().intValue() + hitboxOffset.getY());
+    }
 
-	@Override
-	public Vector2<Integer> getPosition() {
-		return new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue());
-	}
+    @Override
+    public Vector2<Integer> getPosition() {
+        return new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue());
+    }
 
-	/**
-	 * Render del proiettile sullo schermo.
-	 * 
-	 */
-	public void render() {
-		ScreenImpl.getScreen().render(
-				new Vector2Impl<Integer>(position.getX().intValue() - (int) getSprite().getDimension().getWidth() / 2,
-						position.getY().intValue() - (int) getSprite().getDimension().getHeight() / 2),
-				this.getSprite(), 1.0, false, false);
-	}
+    /**
+     * Render del proiettile sullo schermo.
+     * 
+     */
+    public void render() {
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX().intValue() - (int) getSprite().getDimension().getWidth() / 2,
+                        position.getY().intValue() - (int) getSprite().getDimension().getHeight() / 2),
+                this.getSprite(), 1.0, false, false);
+    }
 }

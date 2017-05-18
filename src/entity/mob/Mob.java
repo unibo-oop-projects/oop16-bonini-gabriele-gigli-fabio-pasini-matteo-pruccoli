@@ -109,5 +109,9 @@ public interface Mob extends Entity {
      * @return la skin del player
      */
     int getSkin();
+    
+    Vector2<Integer> getLastMovement();
+    
+    void setLastMovement(Vector2<Integer> movement);
 
 }

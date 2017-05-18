@@ -96,7 +96,7 @@ public interface Level {
      * @return Lista di Items ad un certo raggio dal Mob.
      */
 
-    List<Items> getItems(Mob e, int radius);
+    List<Items> getItems(Entity e, int radius);
 
     /**
      * Renderizza il livello in base ad un'offset passato come parametro.
