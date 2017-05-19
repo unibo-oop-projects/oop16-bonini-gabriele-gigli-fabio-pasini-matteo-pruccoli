@@ -4,6 +4,7 @@ import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import entity.EntityImpl;
 import entity.Player;
@@ -39,10 +40,19 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     private int timer;
     private int damagedTimer;
     private AnimatedSprite animation;
-
+    private Random random = new Random();
     private List<List<AnimatedSprite>> animations = new ArrayList<List<AnimatedSprite>>();
     private int skin;
-
+    private int n;
+    /**
+     * Quale sprite mostrare.
+     */
+    protected enum Animation {
+        /**
+         * possibili sprite.
+         */
+        DOWN, UP, LEFT, RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT;
+    }
     /**
      * . enum per la direzione
      */
@@ -589,11 +599,51 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     protected List<List<AnimatedSprite>> getAnimations() {
         return animations;
     }
+
     /**
-     * @param animations setta l'animations con quella passata
+     * @param animations
+     *            setta l'animations con quella passata
      */
     protected void setAnimations(final List<List<AnimatedSprite>> animations) {
         this.animations = animations;
     }
 
+    /**
+     * muove un mob in modo random.
+     */
+    protected void randomMove() {
+        final int speed = 60;
+        final int value = 6;
+        if (getTime() % speed == 0) {
+            n = random.nextInt(value);
+        }
+
+        if (n <= 3) {
+            if (n == 0 && isCrossable(new Vector2Impl<Integer>(0, 1))) {
+                setMyAnimation(Animation.DOWN);
+                getMovement().setY(getMovement().getX() + (getTime() & 1));
+            }
+            if (n == 1 && isCrossable(new Vector2Impl<Integer>(0, -1))) {
+                setMyAnimation(Animation.UP);
+                getMovement().setY(getMovement().getX() - (getTime() & 1));
+            }
+            if (n == 2 && isCrossable(new Vector2Impl<Integer>(1, 0))) {
+                setMyAnimation(Animation.RIGHT);
+                getMovement().setX(getMovement().getX() + (getTime() & 1));
+            }
+            if (n == 3 && isCrossable(new Vector2Impl<Integer>(-1, 0))) {
+                setMyAnimation(Animation.LEFT);
+                getMovement().setX(getMovement().getX() - (getTime() & 1));
+            }
+        }
+    }
+
+    private boolean isCrossable(final Vector2<Integer> movement) {
+        return !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSolid()
+                && !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSwimmable();
+    }
+
+    protected void setMyAnimation(final Animation animation) {
+        setAnimation(getAnimations().get(getSkin()).get(animation.ordinal()));
+    }
 }

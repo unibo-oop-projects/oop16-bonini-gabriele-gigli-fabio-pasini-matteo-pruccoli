@@ -9,13 +9,17 @@ import entity.mob.MobImpl.Direction;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteSheetImpl;
+import sound.Sound;
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
 public class Sheep extends MobImpl{
     private int n;
     private Random random = new Random();
-    
+    private final int beeeee = 600;
+    private int beUpdate = 0;
+    private double distance;
     private enum Animation {
         DOWN, UP, LEFT, RIGHT;
     }
@@ -43,41 +47,20 @@ public class Sheep extends MobImpl{
         } else {
             getAnimation().setFrame(0);
         }
-        if (getTime() % 60 == 0) {
-            
-            n = random.nextInt(6);
-        }
-        if (n <= 3) {
-            if (n == 0 && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 1))).isSolid()
-                    && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 1))).isSwimmable()) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
-                getMovement().setY(getMovement().getX() + (1));
-            }
-            if (n == 1 && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, -1))).isSolid()
-                    && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, -1)))
-                            .isSwimmable()) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
-                getMovement().setY(getMovement().getX() - (1));
-            }
-            if (n == 2 && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(1, 0))).isSolid()
-                    && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(1, 0))).isSwimmable()) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
-                getMovement().setX(getMovement().getX() + (1));
-            }
-            if (n == 3 && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(-1, 0))).isSolid()
-                    && !getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(-1, 0)))
-                            .isSwimmable()) {
-                setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
-                getMovement().setX(getMovement().getX() - (1));
-            }
-        }
-
-        
+        super.randomMove();
         super.update();
         if (getMovement().getX() != 0 || getMovement().getY() != 0) {
             move(getMovement(), false);
             getMovement().set(0, 0);
             setWalking(true);
+        }
+        distance = Vector2Impl.getDistance(getPosition(), getLevel().getPlayer().getPosition());
+        if (random.nextInt(beeeee) < 15 && beUpdate <= 0 && distance < 100) {
+            SoundImpl.SHEEP.play(false);
+            beUpdate = 520;
+        }
+        if (beUpdate > 0) {
+            beUpdate--;
         }
     }
     @Override
