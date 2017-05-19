@@ -20,7 +20,7 @@ public class GoldChest extends Chest {
     public GoldChest(final Vector2<Integer> position) {
         super(position);
         final int cost15 = 15;
-        sprite = new AnimatedSprite(new Dimension(16, 16), 4, 8, SpriteSheetImpl.GOLDCHESTSET);
+        setSprite(new AnimatedSprite(new Dimension(16, 16), 4, 8, SpriteSheetImpl.GOLDCHESTSET));
         setHitbox(new Rectangle(position.getX(), position.getY() + 3, 16, cost15));
     }
 

@@ -1,7 +1,5 @@
 package entity.projectile;
 
-import java.util.Random;
-
 import entity.EntityImpl;
 import entity.mob.Mob;
 import entity.particle.Particle;
@@ -15,19 +13,16 @@ import util.Vector2Impl;
  */
 public abstract class Projectile extends EntityImpl {
 
-    protected Vector2<Integer> origin;
-    protected Vector2<Double> position;
-    protected Vector2<Double> movement = new Vector2Impl<Double>(0.0, 0.0);
-    protected Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
-    protected double angle;
-    protected double speed, range;
-    protected int damage;
-    protected Sprite particleSprite;
-    private static final int particleLife = 30;
-    private static final int particlesN = 50;
-    private static final int cost3 = 3;
-
-    protected final Random random = new Random();
+    private Vector2<Integer> origin;
+    private Vector2<Double> position;
+    private Vector2<Double> movement = new Vector2Impl<Double>(0.0, 0.0);
+    private Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
+    private double range;
+    private int damage;
+    private Sprite particleSprite;
+    private final int particleLife = 30;
+    private final int particlesN = 50;
+    private final int cost3 = 3;
 
     /**
      * Costruttore di proiettile.
@@ -40,7 +35,6 @@ public abstract class Projectile extends EntityImpl {
     public Projectile(final Vector2<Integer> position, final double dir) {
         this.position = new Vector2Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue());
         origin = new Vector2Impl<Integer>(position.getX(), position.getY());
-        angle = dir;
     }
 
     /**
@@ -97,5 +91,53 @@ public abstract class Projectile extends EntityImpl {
                 new Vector2Impl<Integer>(position.getX().intValue() - (int) getSprite().getDimension().getWidth() / 2,
                         position.getY().intValue() - (int) getSprite().getDimension().getHeight() / 2),
                 this.getSprite(), 1.0, false, false);
+    }
+
+    /**
+     * Ritorna il vector a due coordinate di movement.
+     * 
+     * @return vector2 di movement.
+     */
+    public Vector2<Double> getMovement() {
+        return movement;
+    }
+
+    /**
+     * Setta la sprite del Particle.
+     * 
+     * @param particleSprite
+     *            sprite di particle.
+     */
+    public void setParticleSprite(final Sprite particleSprite) {
+        this.particleSprite = particleSprite;
+    }
+
+    /**
+     * Ritorna l'hitboxoffset.
+     * 
+     * @return l'offeset.
+     */
+    public Vector2<Integer> getHitboxOffset() {
+        return hitboxOffset;
+    }
+
+    /**
+     * Setta il range.
+     * 
+     * @param range
+     *            range massimo che raggiunge.
+     */
+    public void setRange(final double range) {
+        this.range = range;
+    }
+
+    /**
+     * Setta il danno.
+     * 
+     * @param damage
+     *            Danno proiettile.
+     */
+    public void setDamage(final int damage) {
+        this.damage = damage;
     }
 }

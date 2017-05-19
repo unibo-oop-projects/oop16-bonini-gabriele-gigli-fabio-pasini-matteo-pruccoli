@@ -168,7 +168,6 @@ public class SpriteImpl implements Sprite {
             CAVE_WALL_ANGLE_UP_RIGHT_TOP, CAVE_WALL_ANGLE_UP_LEFT_TOP, CAVE_WALL_ANGLE_DOWN_RIGHT_TOP,
             CAVE_WALL_ANGLE_DOWN_LEFT_TOP };
 
-    
     /** Sprite Ponte. */
     public static final Sprite BRIDGE = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(10, 11),
             SpriteSheetImpl.TILESET);
@@ -179,7 +178,7 @@ public class SpriteImpl implements Sprite {
             SpriteSheetImpl.TILESET);
     /** Sprite Vettore di Floor(pavimento). */
     public static final Sprite[] FLOOR_SPRITES = SpriteSheetImpl.FLOOR.getSprites();
-    
+
     /** Sprite House. */
     public static final Sprite HOUSE = SpriteImpl.spriteFromSpriteSheet(new Dimension(36, 42),
             new Vector2Impl<Integer>(2, 4), SpriteSheetImpl.TILESET);
@@ -195,14 +194,19 @@ public class SpriteImpl implements Sprite {
     public static final Sprite LADDER = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
             new Vector2Impl<Integer>(7, 2), SpriteSheetImpl.TILESET);
 
+    /** Sprite pavimento legno1. */
     public static final Sprite WOOD_FLOOR1 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(4, 10),
             SpriteSheetImpl.TILESET);
+    /** Sprite pavimento legno2. */
     public static final Sprite WOOD_FLOOR2 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(5, 10),
             SpriteSheetImpl.TILESET);
+    /** Sprite pavimento legno3. */
     public static final Sprite WOOD_FLOOR3 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(4, 11),
             SpriteSheetImpl.TILESET);
+    /** Sprite pavimento legno4. */
     public static final Sprite WOOD_FLOOR4 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(5, 11),
             SpriteSheetImpl.TILESET);
+    /** Sprite pavimento legno Vettore. */
     public static final Sprite[] WOOD_FLOOR_SPRITES = new Sprite[] { WOOD_FLOOR1, WOOD_FLOOR2, WOOD_FLOOR3,
             WOOD_FLOOR4 };
 
@@ -271,7 +275,7 @@ public class SpriteImpl implements Sprite {
     public static final Sprite HELM = SpriteImpl.spriteFromSpriteSheet(DIM16X8, new Vector2Impl<Integer>(5, 0),
             SpriteSheetImpl.TILESET);
     /** Sprites della chiave. */
-    public static final Sprite KEY = SpriteImpl.spriteFromSpriteSheet(DIM16X8, new Vector2Impl<Integer>(5, 2),
+    public static final Sprite KEY = SpriteImpl.spriteFromSpriteSheet(DIM16X8, new Vector2Impl<Integer>(5, 1),
             SpriteSheetImpl.TILESET);
 
     /** Sprite dei cuori (salute del player) da renderizzare nell'Hud. */
@@ -346,12 +350,12 @@ public class SpriteImpl implements Sprite {
     }
 
     /**
-     * Costruttore sprite da pixels
+     * Costruttore sprite da pixels.
      * 
      * @param dimension
-     *            dimensione
+     *            dimensione.
      * @param pixels
-     *            vettore di pixels
+     *            vettore di pixels.
      * @return la Sprite
      */
     public static SpriteImpl spriteFromPixels(final Dimension dimension, final int[] pixels) {
@@ -361,15 +365,15 @@ public class SpriteImpl implements Sprite {
     }
 
     /**
-     * Costruttore sprite da un altro sprite
+     * Costruttore sprite da un altro sprite.
      * 
      * @param dimension
-     *            dimensione sprite
+     *            dimensione sprite.
      * @param position
-     *            posizione da cui "ritagliarlo"
+     *            posizione da cui "ritagliarlo".
      * @param sprite
-     *            sprite da cui "ritagliarlo"
-     * @return la Sprite
+     *            sprite da cui "ritagliarlo".
+     * @return la Sprite.
      */
     public static Sprite spriteFromSprite(final Dimension dimension, final Vector2<Integer> position,
             final Sprite sprite) {

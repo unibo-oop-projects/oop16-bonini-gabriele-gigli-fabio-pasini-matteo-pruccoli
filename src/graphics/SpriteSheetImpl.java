@@ -21,123 +21,133 @@ public class SpriteSheetImpl implements SpriteSheet {
             new Dimension(600, 168));
 
     /** SpriteSheet contenente la cornice di salute al limite del giocatore. */
-    public static final SpriteSheet BLOOD= new SpriteSheetImpl(BLOODSET, new Vector2Impl<Integer>(0, 0), new Dimension(2, 1),
-            new Dimension(300, 168));
+    public static final SpriteSheet BLOOD = new SpriteSheetImpl(BLOODSET, new Vector2Impl<Integer>(0, 0),
+            new Dimension(2, 1), new Dimension(300, 168));
     /** SpriteSheet contenente tutti i proiettili. */
     public static final SpriteSheetImpl PROJECTILES = new SpriteSheetImpl("/spritesheets/projectiles.png",
             new Dimension(48, 48));
     /** SpriteSheet per sprite animate contenente il super-proiettile. */
-    public static SpriteSheet SUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 0),
+    public static final SpriteSheet SUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 0),
             new Dimension(2, 1), new Dimension(16, 16));
     /** SpriteSheet per sprite animate contenente il super-proiettile rosso. */
-    public static SpriteSheet REDSUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 1),
-            new Dimension(2, 1), new Dimension(16, 16));
+    public static final SpriteSheet REDSUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES,
+            new Vector2Impl<Integer>(1, 1), new Dimension(2, 1), new Dimension(16, 16));
 
     /** SpriteSheet delle animazioni del player. */
-    public static SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png", new Dimension(64, 224));
+    public static final SpriteSheetImpl PLAYER = new SpriteSheetImpl("/spritesheets/player.png",
+            new Dimension(64, 224));
     /** SpriteSheet delle animazioni della seconda skin del player. */
-    public static SpriteSheetImpl PLAYER2 = new SpriteSheetImpl("/spritesheets/player2.png", new Dimension(64, 224));
+    public static final SpriteSheetImpl PLAYER2 = new SpriteSheetImpl("/spritesheets/player2.png",
+            new Dimension(64, 224));
     /** SpriteSheet delle animazioni della terza skin del player. */
-    public static SpriteSheetImpl PLAYER3 = new SpriteSheetImpl("/spritesheets/player3.png", new Dimension(64, 224));
+    public static final SpriteSheetImpl PLAYER3 = new SpriteSheetImpl("/spritesheets/player3.png",
+            new Dimension(64, 224));
 
     /** SpriteSheet delle animazioni del enemy. */
-    public static SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png", new Dimension(64, 112));
+    public static final SpriteSheetImpl ENEMY = new SpriteSheetImpl("/spritesheets/enemy.png", new Dimension(64, 112));
     /** SpriteSheet delle animazioni della seconda sprite di enemy. */
-    public static SpriteSheetImpl ENEMY2 = new SpriteSheetImpl("/spritesheets/enemy2.png", new Dimension(64, 112));
+    public static final SpriteSheetImpl ENEMY2 = new SpriteSheetImpl("/spritesheets/enemy2.png",
+            new Dimension(64, 112));
 
     /** SpriteSheet delle animazioni della pecora. */
-    public static SpriteSheetImpl SHEEP = new SpriteSheetImpl("/spritesheets/sheep.png", new Dimension(64, 48));
+    public static final SpriteSheetImpl SHEEP = new SpriteSheetImpl("/spritesheets/sheep.png", new Dimension(64, 48));
     /** SpriteSheet delle animazioni dei cuori di salute dell'Hud del gioco. */
-    public static SpriteSheet HEARTBIT = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(6, 2),
+    public static final SpriteSheet HEARTBIT = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(6, 2),
             new Dimension(2, 1), new Dimension(16, 10));
     /** SpriteSheet delle animazioni di Door. */
-    public static SpriteSheet DOORSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 5),
+    public static final SpriteSheet DOORSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 5),
             new Dimension(4, 1), new Dimension(16, 24));
     /** SpriteSheet delle animazioni di Chest. */
-    public static SpriteSheet CHESTSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 9),
+    public static final SpriteSheet CHESTSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 9),
             new Dimension(4, 1), new Dimension(16, 16));
     /** SpriteSheet delle animazioni di GoldChest. */
-    public static SpriteSheet GOLDCHESTSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 10),
+    public static final SpriteSheet GOLDCHESTSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 10),
             new Dimension(4, 1), new Dimension(16, 16));
     /** SpriteSheet delle animazioni dell'acqua. */
-    public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1),
-            new Dimension(8, 8));
-    public static SpriteSheet DARK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 11), new Dimension(4, 1),
-            new Dimension(8, 8));
+    public static final SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1),
+            new Dimension(4, 1), new Dimension(8, 8));
+
+    /** SpriteSheet delle animazioni dell'acqua scura. */
+    public static final SpriteSheet DARK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 11),
+            new Dimension(4, 1), new Dimension(8, 8));
     /** SpriteSheet delle animazioni della torcia rossa. */
-    public static SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 0),
+    public static final SpriteSheet TORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 0),
             new Dimension(1, 2), new Dimension(8, 8));
     /** SpriteSheet delle animazioni della torcia blu. */
-    public static SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(13, 0),
+    public static final SpriteSheet BLUETORCHFLAME = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(13, 0),
             new Dimension(1, 2), new Dimension(8, 8));
 
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra grass e
      * water.
      */
-    public static SpriteSheet GRASS_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 3),
+    public static final SpriteSheet GRASS_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 3),
             new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra sand e
      * water.
      */
-    public static SpriteSheet SAND_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 3),
+    public static final SpriteSheet SAND_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 3),
             new Dimension(4, 3), new Dimension(8, 8));
 
-    public static SpriteSheet CAVE_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 15),
+    /**
+     * SpriteSheet , estratto da tileset, delle tile di contatto tra cave e
+     * water.
+     */
+    public static final SpriteSheet CAVE_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 15),
             new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra grass e
      * sand.
      */
-    public static SpriteSheet GRASS_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 3),
+    public static final SpriteSheet GRASS_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 3),
             new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra path e
      * grass.
      */
-    public static SpriteSheet PATH_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(2, 6),
+    public static final SpriteSheet PATH_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(2, 6),
             new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra path e
      * sand.
      */
-    public static SpriteSheet PATH_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(6, 6),
+    public static final SpriteSheet PATH_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(6, 6),
             new Dimension(4, 3), new Dimension(8, 8));
 
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra path e
      * water.
      */
-    public static SpriteSheet PATH_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 6),
+    public static final SpriteSheet PATH_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 6),
             new Dimension(4, 3), new Dimension(8, 8));
 
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra rock e
      * grass.
      */
-    public static SpriteSheet PATH_ROCK_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 12),
+    public static final SpriteSheet PATH_ROCK_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 12),
             new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra rock e
      * sand.
      */
-    public static SpriteSheet PATH_ROCK_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 12),
+    public static final SpriteSheet PATH_ROCK_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(4, 12),
             new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra rock e
      * water.
      */
-    public static SpriteSheet PATH_ROCK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 12),
+    public static final SpriteSheet PATH_ROCK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 12),
             new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile del ponte sospeso
-     * sull'acqua
+     * sull'acqua.
      */
-    public static SpriteSheet BRIDGE = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 9),
+    public static final SpriteSheet BRIDGE = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 9),
             new Dimension(4, 2), new Dimension(8, 8));
-    /** SpriteSheet , estratto da tileset, delle tile di pavimento */
-    public static SpriteSheet FLOOR = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 12),
+    /** SpriteSheet , estratto da tileset, delle tile di pavimento. */
+    public static final SpriteSheet FLOOR = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 12),
             new Dimension(4, 2), new Dimension(8, 8));
 
     /**

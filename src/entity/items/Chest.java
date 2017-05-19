@@ -10,10 +10,10 @@ import util.Vector2Impl;
 
 /** Classe astratta Chest. */
 public abstract class Chest extends ItemImpl {
-    protected AnimatedSprite sprite; // credo da sistemare in private
-    protected boolean animationStarted;
-    protected final int lastframe = 3;
-    protected boolean opened = false;
+    private AnimatedSprite sprite;
+    private boolean animationStarted;
+    private final int lastframe = 3;
+    private boolean opened = false;
 
     /**
      * costruttore per gioco.
@@ -38,6 +38,7 @@ public abstract class Chest extends ItemImpl {
     public Chest(final int levelColor, final String name) {
         super(levelColor, name);
     }
+
     @Override
     public void update() {
         if (getLevel().getPlayer() != null) {
@@ -65,6 +66,25 @@ public abstract class Chest extends ItemImpl {
     public void render() {
         ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()),
                 this.sprite.getSprite(), 1.0, false, false);
+    }
+
+    /**
+     * Setta la sprite del chest.
+     * 
+     * @param sprite
+     *            sprite
+     */
+    public void setSprite(final AnimatedSprite sprite) {
+        this.sprite = sprite;
+    }
+
+    /**
+     * Ottiene booleano aperto o chiuso.
+     * 
+     * @return se è aperto oppure no
+     */
+    public boolean isOpened() {
+        return opened;
     }
 
 }
