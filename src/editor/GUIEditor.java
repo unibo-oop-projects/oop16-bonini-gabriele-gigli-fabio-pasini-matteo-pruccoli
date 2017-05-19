@@ -26,11 +26,12 @@ import javax.swing.JSlider;
 import static editor.listener.ActionListenerMenuItem.listener;
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
+import editor.listener.MouseListenerCanvas;
 import editor.listener.WindowsListenerFrame;
 import entity.Entity;
 import entity.items.Items;
 import entity.mob.Mob;
-import entity.mob.MobImpl;
+import game.Game;
 import level.LevelImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -51,7 +52,7 @@ public class GUIEditor {
     public static final String cmbCommandTile = "cmbTile";
     
     private JPanel option;
-    private JPanel mappa = new JPanel();
+    private Canvas mappa = new Canvas();
     private JPanel main = new JPanel();
     private Canvas canvas = new Canvas();
     private boolean allSelected = false;
@@ -97,9 +98,15 @@ public class GUIEditor {
         main.add(mappa, BorderLayout.EAST);
         
         mappa.setBackground(new Color(0xffffff));
-        mappa.add(canvas);
-        mappa.setVisible(false);
-
+        mappa.setPreferredSize(new Dimension(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight()));
+        mappa.setMaximumSize(new Dimension(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight()));
+        mappa.setMinimumSize(new Dimension(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight()));
+        mappa.setVisible(true);
+        MouseListenerCanvas list = new MouseListenerCanvas();
+        mappa.addMouseListener(list);
+        mappa.addMouseMotionListener(list);
+        mappa.setBackground(new Color(0xffffff));
+        
     }
     
     public void addPlayer() {
@@ -264,7 +271,7 @@ public class GUIEditor {
     }
     
     public Canvas getCanvas() {
-        return this.canvas;
+        return this.mappa;
     }
     
     public boolean getChkGridSelected() {
@@ -394,15 +401,15 @@ public class GUIEditor {
 
     public void open () {
         JFrame frame = new JFrame();
-        frame.setSize(300 * 3, 300 * 3 * 9 / 16);
+        frame.pack();
         frame.addWindowListener(new WindowsListenerFrame());
         frame.setJMenuBar(createJMenuBar());
-        frame.setResizable(false);
+        frame.setResizable(true);
         frame.setVisible(true);
-        frame.setContentPane(main);
+        frame.add(main);
+        frame.setSize(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight());
+        mappa.setVisible(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    }
-    public static void main(String[] agrv) {
-       GUIEditor.EDITOR.open();
+        System.out.println(canvas.getWidth() + " " +  canvas.getHeight());
     }
 }

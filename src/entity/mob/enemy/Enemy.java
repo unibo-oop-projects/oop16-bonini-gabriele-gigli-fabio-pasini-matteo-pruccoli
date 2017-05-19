@@ -61,6 +61,7 @@ public class Enemy extends MobImpl {
     @Override
     public void update() {
         if (getLevel().getPlayer() != null && getLevel().getPlayer().getInput() != null) {
+            //se attacca o cammina poi in caso aggiorna attacco
             if (getWalking() || getAttacking()) {
                 getAnimation().update();
                 if (getAttacking() && getAnimation().getCount() == 1) {
@@ -158,6 +159,7 @@ public class Enemy extends MobImpl {
                     }
                 }
             } else {
+                //getTimer  = freq attack, se sto collidendo col player
                 if (getTimer() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
                     if (getLastMovement().getY() < 0
                             && getLevel().getPlayer().getPosition().getY() < getPosition().getY()
@@ -185,6 +187,7 @@ public class Enemy extends MobImpl {
                         attackPlayer();
                     }
                 } else if (getTimer() <= 0) {
+                    // se non collido e non sto attack muovo verso player
                     if (getLevel().getPlayer().getPosition().getY() < getPosition().getY()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
                         getMovement().setY(getMovement().getY() - (getTime() & 1));

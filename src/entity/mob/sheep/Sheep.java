@@ -15,7 +15,6 @@ import util.Vector2;
 import util.Vector2Impl;
 
 public class Sheep extends MobImpl{
-    private int n;
     private Random random = new Random();
     private final int beeeee = 600;
     private int beUpdate = 0;
@@ -35,9 +34,9 @@ public class Sheep extends MobImpl{
         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
         setSprite ( (getAnimation().getSprite()));
     }
+    
     public Sheep(int levelColor, String name) {
         super(levelColor, name);
-        
     }
 
     @Override

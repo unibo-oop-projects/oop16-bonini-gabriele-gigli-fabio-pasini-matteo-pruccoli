@@ -26,7 +26,7 @@ import util.Vector2Impl;
 /** Classe Editor. */
 public class EditorImpl implements Editor {
 
-    private static final Dimension DIMENSION = new Dimension(500, 500);
+    private static final Dimension DIMENSION = new Dimension(Game.WIDTH, Game.HEIGHT);
     private static final int SCALE = Game.SCALE;
     private BufferedImage image = new BufferedImage((int) DIMENSION.getWidth(), (int) DIMENSION.getHeight(),
             BufferedImage.TYPE_INT_RGB);
@@ -186,7 +186,7 @@ public class EditorImpl implements Editor {
 
     @Override
     public void createLevel() {
-        //level = new LevelImpl(tiles, mobsItems, dimension);
+        level = new LevelImpl(tiles, mobsItems, dimension, GUIEditor.EDITOR.getLuminosity());
     }
 
     @Override

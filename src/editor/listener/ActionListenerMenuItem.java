@@ -90,8 +90,9 @@ public class ActionListenerMenuItem implements ActionListener {
     private void load() {
         /* directory dove ci sono gli eseguibili */
         JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
+        int input = j.showOpenDialog(null);
         if (input == JFileChooser.APPROVE_OPTION) {
-            editor.loadLevel("/levels/" + j.getSelectedFile().getName());
+            editor.loadLevel(j.getSelectedFile().getName());
             enableComponents();
         }
     }
