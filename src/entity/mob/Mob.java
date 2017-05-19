@@ -109,9 +109,22 @@ public interface Mob extends Entity {
      * @return la skin del player
      */
     int getSkin();
-    
+
+    /**
+     * Ritorna l'ultimo movimento effettuato dal mob.
+     * 
+     * @return Movimento del ciclo update precedente.
+     * 
+     */
     Vector2<Integer> getLastMovement();
-    
+
+    /**
+     * Setta l'ultimo movimento effettuato dal mob.
+     * 
+     * @param movement
+     *            Movimento del mob.
+     * 
+     */
     void setLastMovement(Vector2<Integer> movement);
 
 }

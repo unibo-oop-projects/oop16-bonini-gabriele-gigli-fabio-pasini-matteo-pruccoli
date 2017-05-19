@@ -76,6 +76,4 @@ public abstract class ItemImpl extends EntityImpl implements Items {
         solid = sol;
     }
 
-  
-
 }

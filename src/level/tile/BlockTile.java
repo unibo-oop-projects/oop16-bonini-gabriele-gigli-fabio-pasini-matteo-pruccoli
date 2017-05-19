@@ -1,5 +1,6 @@
 package level.tile;
 
+import game.Game;
 import graphics.Sprite;
 import level.Level;
 import util.Vector2;
@@ -15,11 +16,9 @@ public class BlockTile extends BasicTile {
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
-     * @param sprite
-     *            Sprite associata alla tile.
      */
-    public BlockTile(final String name, final int levelColor, final Sprite sprite) {
-        super(name, levelColor, sprite);
+    public BlockTile(final String name, final int levelColor) {
+        super(name, levelColor, null);
     }
 
     /**
@@ -27,17 +26,14 @@ public class BlockTile extends BasicTile {
      * 
      * @param position
      *            Posizione della tile.
-     * @param level
-     *            Livello a cui appartiene la tile.
      * @param sprites
      *            Array contenete le sprites che possono appartenere alla tile.
      * @param sprite
      *            Sprite default della tile.
      * @return Sprite in base a posizione della tile nel livello.
      */
-    public Sprite getSprite(final Vector2<Integer> position, final Level level, final Sprite[] sprites,
-            final Sprite sprite) {
-
+    public Sprite getSprite(final Vector2<Integer> position, final Sprite[] sprites, final Sprite sprite) {
+        Level level = Game.getGame().getLevel();
         boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) != getLevelColor();
         boolean down = level.getTile2(position,

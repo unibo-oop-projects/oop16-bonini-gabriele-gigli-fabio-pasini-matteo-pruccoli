@@ -55,7 +55,7 @@ public abstract class EntityImpl implements Entity {
     }
 
     @Override
-    public void setPosition(Vector2<Integer> position) {
+    public void setPosition(final Vector2<Integer> position) {
         this.position = position;
     }
 
@@ -152,43 +152,43 @@ public abstract class EntityImpl implements Entity {
 
         return null;
     }
-    
-    
+
+    @Override
     public Items itemCollision(final Vector2<Integer> movement) {
         final int cost60 = 60;
 
-       List<Items> items = getLevel().getItems(this, cost60);
+        List<Items> items = getLevel().getItems(this, cost60);
 
-       Rectangle nextHitbox = new Rectangle((int) getHitbox().getMinX() + movement.getX(),
-               (int) getHitbox().getMinY() + movement.getY(), getHitbox().width, getHitbox().height);
+        Rectangle nextHitbox = new Rectangle((int) getHitbox().getMinX() + movement.getX(),
+                (int) getHitbox().getMinY() + movement.getY(), getHitbox().width, getHitbox().height);
 
-       for (Items e : items) {
-           if (movement.getX() < 0) {
-               if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
-                       e.getHitbox().getMaxY())) {
-                   return e;
-               }
-           } else if (movement.getX() > 0) {
-               if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
-                       e.getHitbox().getMaxY())) {
-                   return e;
-               }
-           }
-           if (movement.getY() > 0) {
-               if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
-                       e.getHitbox().getMinY())) {
-                   return e;
-               }
-           } else if (movement.getY() < 0) {
-               if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
-                       e.getHitbox().getMaxY())) {
-                   return e;
-               }
-           }
-       }
+        for (Items e : items) {
+            if (movement.getX() < 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                        e.getHitbox().getMaxY())) {
+                    return e;
+                }
+            } else if (movement.getX() > 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
+                        e.getHitbox().getMaxY())) {
+                    return e;
+                }
+            }
+            if (movement.getY() > 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                        e.getHitbox().getMinY())) {
+                    return e;
+                }
+            } else if (movement.getY() < 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
+                        e.getHitbox().getMaxY())) {
+                    return e;
+                }
+            }
+        }
 
-       return null;
-   }
+        return null;
+    }
 
     /**
      * 

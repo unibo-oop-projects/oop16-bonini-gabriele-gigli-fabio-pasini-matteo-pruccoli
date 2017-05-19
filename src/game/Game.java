@@ -2,7 +2,6 @@ package game;
 
 import java.awt.Canvas;
 import java.awt.Color;
-import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
@@ -40,7 +39,7 @@ public final class Game extends Canvas implements Runnable {
     public static int WIDTH = 300;
     public static int HEIGHT = WIDTH * 9 / 16;
     public static int SCALE = 3;
-    public static final Game GAME = new Game();
+    private static final Game GAME = new Game();
     private final int xHud = 40;
     private final int yHud = 80;
     private final int yHud2 = 110;
@@ -85,7 +84,6 @@ public final class Game extends Canvas implements Runnable {
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
         setLevel(LevelImpl.Level.MAIN);
-        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         try {
             font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
                     FONT_SIZE);
@@ -390,9 +388,9 @@ public final class Game extends Canvas implements Runnable {
         }
         this.level.add(player);
     }
-    
+
     public void setLevel(final Level level) {
-        this.level=level;
+        this.level = level;
     }
 
     public boolean isEditor() {

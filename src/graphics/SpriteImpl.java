@@ -1,7 +1,6 @@
 package graphics;
 
 import java.awt.Dimension;
-import java.util.List;
 
 import util.Vector2;
 import util.Vector2Impl;

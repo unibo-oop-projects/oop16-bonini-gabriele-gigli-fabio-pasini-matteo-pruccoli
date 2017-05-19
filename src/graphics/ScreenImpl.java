@@ -15,7 +15,7 @@ public final class ScreenImpl implements Screen {
     private int[] pixels;
     private int[] originalPixels;
     private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
-    private static final Screen SINGLETON = new ScreenImpl(Game.GAME.getDimension());
+    private static final Screen SINGLETON = new ScreenImpl(Game.getGame().getDimension());
 
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
@@ -66,7 +66,7 @@ public final class ScreenImpl implements Screen {
                 if (col != BACKCOLOR) {
                     originalPixels[p.getX() + p.getY() * (int) dimension.getWidth()] = col;
                     if (!damaged) {
-                        col = Color.alphaBlending(col, Game.GAME.getLevel().getBrightness(), intensity);
+                        col = Color.alphaBlending(col, Game.getGame().getLevel().getBrightness(), intensity);
                     } else {
                         col = WHITECOLOR;
                     }
@@ -78,7 +78,7 @@ public final class ScreenImpl implements Screen {
 
     @Override
     public void renderHud(final int health, final int maxHealth) {
-        Player player = Game.GAME.getLevel().getPlayer();
+        Player player = Game.getGame().getLevel().getPlayer();
 
         for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
             for (int y = 0; y < SpriteImpl.HEART.getDimension().getHeight(); y++) {

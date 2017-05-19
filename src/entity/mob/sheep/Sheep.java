@@ -42,7 +42,7 @@ public class Sheep extends MobImpl {
 
     @Override
     public void update() {
-        if (!Game.GAME.isEditor()) {
+        if (!Game.getGame().isEditor()) {
             if (getWalking()) {
                 getAnimation().update();
             } else {

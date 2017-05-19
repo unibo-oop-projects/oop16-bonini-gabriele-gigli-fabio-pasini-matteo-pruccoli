@@ -1,11 +1,7 @@
 package level.tile;
 
-import java.util.Optional;
-
 import graphics.ScreenImpl;
-import graphics.Sprite;
 import graphics.SpriteImpl;
-import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -23,17 +19,17 @@ public class SandTile extends TerrainTile {
      * @param sprite
      *            Sprite associata alla tile.
      */
-    public SandTile(final String name, final int levelColor, final Sprite sprite) {
-        super(name, levelColor, sprite);
+    public SandTile(final String name, final int levelColor) {
+        super(name, levelColor);
     }
 
     @Override
-    public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
+    public void render(final Vector2<Integer> position, final double luminosity) {
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                getSprite(position, level, SpriteImpl.SAND_SPRITES, SpriteImpl.SAND_TRANSITION_SPRITES,
+                getSprite(position, SpriteImpl.SAND_SPRITES, SpriteImpl.SAND_TRANSITION_SPRITES,
                         new Tile[] { TileImpl.WATER }),
-                luminosity.get(), false, false);
+                luminosity, false, false);
     }
 
 }
