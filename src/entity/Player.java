@@ -29,6 +29,8 @@ public class Player extends MobImpl {
     private int maxHealth;
     private boolean gotKey = false;
     private boolean injured = false; // HA 1 CUORE
+    private boolean winGame = false;
+
     private int[] ammo = new int[2];
     private int exp = 0;
     private int nextLevel;
@@ -446,4 +448,22 @@ public class Player extends MobImpl {
         return shooting;
     }
 
+    /**
+     * Ritorna vittoria del gioco booleano.
+     * 
+     * @return booleano se ha vinto.
+     */
+    public boolean isWinGame() {
+        return winGame;
+    }
+
+    /**
+     * Setta winGame per vincere il gioco.
+     * 
+     * @param winGame
+     *            booleano di vittoria gioco.
+     */
+    public void setWinGame(boolean winGame) {
+        this.winGame = winGame;
+    }
 }

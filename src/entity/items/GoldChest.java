@@ -36,6 +36,14 @@ public class GoldChest extends Chest {
         super(levelColor, name);
     }
 
+    @Override
+    public void update() {
+        super.update();
+        if (isOpened()) {
+            getLevel().getPlayer().setWinGame(true);
 
+        }
+
+    }
 
 }

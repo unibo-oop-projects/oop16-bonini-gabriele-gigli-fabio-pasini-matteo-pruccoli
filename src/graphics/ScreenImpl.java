@@ -1,9 +1,16 @@
 package graphics;
 
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.Graphics;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 
 import entity.Player;
 import game.Game;
+import level.Level;
 import util.Color;
 import util.Vector2;
 import util.Vector2Impl;
@@ -16,6 +23,21 @@ public final class ScreenImpl implements Screen {
     private int[] originalPixels;
     private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
     private static final Screen SINGLETON = new ScreenImpl(Game.GAME.getDimension());
+    private final int scale = 3;
+    private final int xHud = 40;
+    private final int yHud = 80;
+    private final int yHud2 = 110;
+    private final int xoffsetLevelUp = 70;
+    private final int yoffsetLevelUp = 40;
+    private final int timeLevelUp = 60;
+    private final int lumGameOver = 210;
+    private static final String FONT_PATH = "res/font/myFont.ttf";
+    private static final int FONT_SIZE = 25;
+    private static final int FONT_SIZE2 = 60;
+    private static final Font DEFAULT_FONT = new Font("Algerian", Font.BOLD, FONT_SIZE);
+    private int oldTime;
+    private Font font;
+    private Font font2;
 
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
@@ -29,6 +51,14 @@ public final class ScreenImpl implements Screen {
         this.dimension = dimension;
         pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         originalPixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+        try {
+            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+                    FONT_SIZE);
+            font2 = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+                    FONT_SIZE2);
+        } catch (FontFormatException | IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -79,38 +109,117 @@ public final class ScreenImpl implements Screen {
     @Override
     public void renderHud(final int health, final int maxHealth) {
         Player player = Game.GAME.getLevel().getPlayer();
+        if (!player.isWinGame()) {
+            for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
+                for (int y = 0; y < SpriteImpl.HEART.getDimension().getHeight(); y++) {
+                    for (int x = 0; x < SpriteImpl.HEART.getDimension().getWidth(); x++) {
+                        int col = SpriteImpl.HEART.getPixels()[x
+                                + y * (int) SpriteImpl.HEART.getDimension().getWidth()];
+                        if (col != BACKCOLOR) {
+                            pixels[x + y * (int) dimension.getWidth()
+                                    + ((int) dimension.getWidth() * cost5 + cost5 + (cost10 * i))] = col;
+                        }
 
-        for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
-            for (int y = 0; y < SpriteImpl.HEART.getDimension().getHeight(); y++) {
-                for (int x = 0; x < SpriteImpl.HEART.getDimension().getWidth(); x++) {
-                    int col = SpriteImpl.HEART.getPixels()[x + y * (int) SpriteImpl.HEART.getDimension().getWidth()];
-                    if (col != BACKCOLOR) {
-                        pixels[x + y * (int) dimension.getWidth()
-                                + ((int) dimension.getWidth() * cost5 + cost5 + (cost10 * i))] = col;
                     }
-
                 }
             }
+            // Render Hud della chiave se raccolta
+            if (player.getGotKey()) {
+                render(POS_KEY, SpriteImpl.KEY, 1.0, false, true);
+            }
+
+            // Render Hud dei proiettili, con controllo con skin 1 o skin 2
+            render(POS_PROJ, SpriteImpl.PROJECTILE_HUD, 1.0, false, true);
+
+            if (player.getSkin() == 0 || player.getSkin() == 2) {
+                render(POS_SUPPROJ, SpriteImpl.SUPERPROJECTILE_HUD, 1.0, false, true);
+            } else if (player.getSkin() == 1) {
+                render(POS_SUPPROJ, SpriteImpl.REDSUPERPROJECTILE_HUD, 1.0, false, true);
+
+            }
+
+            if (player.isInjured()) {
+                render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
+            }
         }
-        // Render Hud della chiave se raccolta
-        if (player.getGotKey()) {
-            render(POS_KEY, SpriteImpl.KEY, 1.0, false, true);
+    }
+
+    @Override
+    public void renderDraws(final Graphics g) {
+        Level level = Game.GAME.getLevel();
+        Player player = level.getPlayer();
+
+        g.setColor(java.awt.Color.WHITE);
+        try {
+            g.setFont(font);
+        } catch (Exception e) {
+            g.setFont(DEFAULT_FONT);
+            System.out.println(e);
+        }
+        if (!(player.getHealth() <= 0) && !(player.isWinGame())) {
+            g.drawString("" + player.getAmmo()[0], xHud, yHud);
+            g.drawString("" + player.getAmmo()[1], xHud, yHud2);
         }
 
-        // Render Hud dei proiettili, con controllo con skin 1 o skin 2
-        render(POS_PROJ, SpriteImpl.PROJECTILE_HUD, 1.0, false, true);
+        if (!player.isLevelUpAnimation()) {
+            oldTime = level.getTime();
+        }
 
-        if (player.getSkin() == 0 || player.getSkin() == 2) {
-            render(POS_SUPPROJ, SpriteImpl.SUPERPROJECTILE_HUD, 1.0, false, true);
-        } else if (player.getSkin() == 1) {
-            render(POS_SUPPROJ, SpriteImpl.REDSUPERPROJECTILE_HUD, 1.0, false, true);
+        if (player.isLevelUpAnimation()) {
+
+            g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
+                    level.getPlayerOffset().getY() - yoffsetLevelUp);
+
+            if ((level.getTime() - oldTime) >= timeLevelUp) {
+                player.setLevelUpAnimation(false);
+            }
 
         }
 
-        if (player.isInjured()) {
-            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
+        if (player.getHealth() <= 0) {
+            drawGameOver(g);
         }
 
+        if (player.isWinGame()) {
+            drawGameWin(g);
+        }
+    }
+
+    // Grafica per la fine gioco.
+    private void drawGameOver(final Graphics g) {
+        Level level = Game.GAME.getLevel();
+        Player player = level.getPlayer();
+
+        try {
+            g.setFont(font2);
+        } catch (Exception e) {
+            g.setFont(DEFAULT_FONT);
+            System.out.println(e);
+        }
+        level.setLuminosity(lumGameOver);
+        g.drawString("GAME OVER", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * scale);
+        g.setFont(font);
+        g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
+                dimension.height / 2 * scale + yoffsetLevelUp);
+    }
+
+    // Grafica per la vittoria gioco.
+    private void drawGameWin(final Graphics g) {
+        Level level = Game.GAME.getLevel();
+        Player player = level.getPlayer();
+        g.setColor(java.awt.Color.YELLOW);
+        try {
+            g.setFont(font2);
+        } catch (Exception e) {
+            g.setFont(DEFAULT_FONT);
+            System.out.println(e);
+        }
+
+        level.setLuminosity(lumGameOver);
+        g.drawString("YOU WIN!", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * scale);
+        g.setFont(font);
+        g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
+                dimension.height / 2 * scale + yoffsetLevelUp);
     }
 
     @Override
