@@ -26,7 +26,7 @@ public class GoldChest extends ItemImpl {
         super(position, false);
         final int cost15 = 15;
         sprite = new AnimatedSprite(new Dimension(16, 16), 4, 8, SpriteSheetImpl.CHESTSET);
-        setHitbox(new Rectangle(position.getX(), position.getY(), 16, cost15));
+        setHitbox(new Rectangle(position.getX(), position.getY() + 3, 16, cost15));
     }
 
     /**

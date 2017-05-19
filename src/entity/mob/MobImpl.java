@@ -4,7 +4,6 @@ import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import entity.EntityImpl;
 import entity.Player;
@@ -19,6 +18,7 @@ import level.tile.TileImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
+
 /**
  * Implementazione di mob.
  */
@@ -36,23 +36,14 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     private int health = 100;
     private int damage = 10;
     private Vector2<Integer> movement = new Vector2Impl<>(0, 0);
-    private int hitTimer;
     private int timer;
     private int damagedTimer;
     private AnimatedSprite animation;
-    private Random random = new Random();
+    private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
+
     private List<List<AnimatedSprite>> animations = new ArrayList<List<AnimatedSprite>>();
     private int skin;
-    private int n;
-    /**
-     * Quale sprite mostrare.
-     */
-    protected enum Animation {
-        /**
-         * possibili sprite.
-         */
-        DOWN, UP, LEFT, RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT;
-    }
+
     /**
      * . enum per la direzione
      */
@@ -162,7 +153,6 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         super.update();
         time++;
         timer--;
-        hitTimer--;
         damagedTimer--;
         if (damagedTimer == 0) {
             damaged = false;
@@ -235,58 +225,17 @@ public abstract class MobImpl extends EntityImpl implements Mob {
             }
         } else {
             if (damaged) {
-                ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
-                        getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(), 1.0, true, false);
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                1.0, true, false);
             } else {
                 ScreenImpl.getScreen()
                         .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
-                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(), 1.0, false,
-                                false);
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                1.0, false, false);
             }
         }
-    }
-
-    /**
-     * . collisione tra il mob e oggetti
-     * 
-     * @param movement
-     *            posizione
-     * @return l'oggetto con cui si scontra
-     */
-    public Items itemCollision(final Vector2<Integer> movement) {
-         final int cost60 = 60;
-
-        List<Items> items = getLevel().getItems(this, cost60);
-
-        Rectangle nextHitbox = new Rectangle((int) getHitbox().getMinX() + movement.getX(),
-                (int) getHitbox().getMinY() + movement.getY(), getHitbox().width, getHitbox().height);
-
-        for (Items e : items) {
-            if (movement.getX() < 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMaxY())) {
-                    return e;
-                }
-            } else if (movement.getX() > 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
-                        e.getHitbox().getMaxY())) {
-                    return e;
-                }
-            }
-            if (movement.getY() > 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMinY())) {
-                    return e;
-                }
-            } else if (movement.getY() < 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMaxY())) {
-                    return e;
-                }
-            }
-        }
-
-        return null;
     }
 
     @Override
@@ -298,24 +247,28 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         final int cost4 = 4;
         final int cost3 = 3;
         final int cost5 = 5;
-        if (dir == Direction.UP && m.getPosition().getY() < getPosition().getY()
-                && getPosition().getX() < m.getPosition().getX() + cost4 && getPosition().getX() > m.getPosition().getX() - cost12) {
+        if (getLastMovement().getY()<0 && m.getPosition().getY() < getPosition().getY()
+                && getPosition().getX() < m.getPosition().getX() + cost4
+                && getPosition().getX() > m.getPosition().getX() - cost12) {
 
             damage(new Vector2Impl<Integer>(0, -cost3), m);
             return true;
         }
-        if (dir == Direction.DOWN && m.getPosition().getY() > getPosition().getY()
-                && getPosition().getX() < m.getPosition().getX() + cost12 && getPosition().getX() > m.getPosition().getX() - cost4) {
+        if (getLastMovement().getY()>0 && m.getPosition().getY() > getPosition().getY()
+                && getPosition().getX() < m.getPosition().getX() + cost12
+                && getPosition().getX() > m.getPosition().getX() - cost4) {
             damage(new Vector2Impl<Integer>(0, cost3), m);
             return true;
         }
-        if (dir == Direction.LEFT && m.getPosition().getX() < getPosition().getX()
-                && getPosition().getY() < m.getPosition().getY() + cost5 && getPosition().getY() > m.getPosition().getY() - 2) {
+        if (getLastMovement().getX()<0 && m.getPosition().getX() < getPosition().getX()
+                && getPosition().getY() < m.getPosition().getY() + cost5
+                && getPosition().getY() > m.getPosition().getY() - 2) {
             damage(new Vector2Impl<Integer>(-cost3, 0), m);
             return true;
         }
-        if (dir == Direction.RIGHT && m.getPosition().getX() > getPosition().getX()
-                && getPosition().getY() < m.getPosition().getY() + 2 && getPosition().getY() > m.getPosition().getY() - cost5) {
+        if (getLastMovement().getX()>0 && m.getPosition().getX() > getPosition().getX()
+                && getPosition().getY() < m.getPosition().getY() + 2
+                && getPosition().getY() > m.getPosition().getY() - cost5) {
             damage(new Vector2Impl<Integer>(cost3, 0), m);
             return true;
         }
@@ -323,8 +276,9 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     }
 
     /**
-     *  funzione che controlla se un mob � nella giusta posizione per colpirne un
+     * funzione che controlla se un mob � nella giusta posizione per colpirne un
      * altro.
+     * 
      * @return se colpito
      */
     protected boolean attack() {
@@ -372,8 +326,10 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     public int getRenderXOffset() {
         return renderXOffset;
     }
-    /** 
-     * @param offset setta la Offset del render.
+
+    /**
+     * @param offset
+     *            setta la Offset del render.
      */
     public void setRenderXOffset(final int offset) {
         renderXOffset = offset;
@@ -511,14 +467,6 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     /**
      * 
-     * @return hit timer
-     */
-    public int getHitTimer() {
-        return this.hitTimer;
-    }
-
-    /**
-     * 
      * @return timer
      */
     public int getTimer() {
@@ -560,39 +508,39 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         timer = settertimer;
     }
 
-    /**
-     * 
-     * @param setterhittimer
-     *            setter dell hit timer
-     */
-    protected void setHitTimer(final int setterhittimer) {
-        hitTimer = setterhittimer;
-    }
+
     /**
      * @return se si puo nuotare sopra
      */
     protected boolean isCanSwim() {
         return canSwim;
     }
+
     /**
-     *setta se si puo nuotare sopra.
-     * @param canSwim se si puo nuotare sopra.
+     * setta se si puo nuotare sopra.
+     * 
+     * @param canSwim
+     *            se si puo nuotare sopra.
      */
     protected void setCanSwim(final boolean canSwim) {
         this.canSwim = canSwim;
     }
+
     /**
      * @return l'animation
      */
     protected AnimatedSprite getAnimation() {
         return animation;
     }
+
     /**
-     * @param animation setta l'animation con quella passata
+     * @param animation
+     *            setta l'animation con quella passata
      */
     protected void setAnimation(final AnimatedSprite animation) {
         this.animation = animation;
     }
+
     /**
      * @return ritorna la lista della animations.
      */
@@ -608,42 +556,12 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         this.animations = animations;
     }
 
-    /**
-     * muove un mob in modo random.
-     */
-    protected void randomMove() {
-        final int speed = 60;
-        final int value = 6;
-        if (getTime() % speed == 0) {
-            n = random.nextInt(value);
-        }
-
-        if (n <= 3) {
-            if (n == 0 && isCrossable(new Vector2Impl<Integer>(0, 1))) {
-                setMyAnimation(Animation.DOWN);
-                getMovement().setY(getMovement().getX() + (getTime() & 1));
-            }
-            if (n == 1 && isCrossable(new Vector2Impl<Integer>(0, -1))) {
-                setMyAnimation(Animation.UP);
-                getMovement().setY(getMovement().getX() - (getTime() & 1));
-            }
-            if (n == 2 && isCrossable(new Vector2Impl<Integer>(1, 0))) {
-                setMyAnimation(Animation.RIGHT);
-                getMovement().setX(getMovement().getX() + (getTime() & 1));
-            }
-            if (n == 3 && isCrossable(new Vector2Impl<Integer>(-1, 0))) {
-                setMyAnimation(Animation.LEFT);
-                getMovement().setX(getMovement().getX() - (getTime() & 1));
-            }
-        }
+    public Vector2<Integer> getLastMovement() {
+        return lastMovement;
     }
 
-    private boolean isCrossable(final Vector2<Integer> movement) {
-        return !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSolid()
-                && !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSwimmable();
+    public void setLastMovement(final Vector2<Integer> movement) {
+        this.lastMovement.set(movement);
     }
 
-    protected void setMyAnimation(final Animation animation) {
-        setAnimation(getAnimations().get(getSkin()).get(animation.ordinal()));
-    }
 }

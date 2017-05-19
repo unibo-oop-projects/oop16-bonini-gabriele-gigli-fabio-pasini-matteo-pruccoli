@@ -21,7 +21,7 @@ public class ActionListenerMenuItem implements ActionListener {
     
     public static ActionListenerMenuItem listener = new ActionListenerMenuItem();
 
-    private EditorImpl editor = new EditorImpl();
+    private EditorImpl editor = EditorImpl.EDITOR;
     private int input = -1;
 
     @Override

@@ -19,7 +19,9 @@ public class ModelImpl implements Model {
 
     /**
      * Costruttore model.
-     * @param menu : menu a quale fa riferimento il model
+     * 
+     * @param menu
+     *            : menu a quale fa riferimento il model
      */
     public ModelImpl(final Menu menu) {
         myMenu = menu;
@@ -79,7 +81,16 @@ public class ModelImpl implements Model {
             myMenu.showStats(showStats);
             break;
         case EDITOR:
+            synchronized (Game.GAME) {
+                try {
+                    Game.GAME.wakeUp();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+            Game.GAME.setEditor(true);
             GUIEditor.EDITOR.open();
+            break;
         default:
             break;
 

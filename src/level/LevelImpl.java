@@ -398,7 +398,7 @@ public class LevelImpl implements Level {
     }
 
     @Override
-    public List<Items> getItems(final Mob e, final int radius) {
+    public List<Items> getItems(final Entity e, final int radius) {
         List<Items> result = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
             Items m = items.get(i);
@@ -421,14 +421,16 @@ public class LevelImpl implements Level {
                 || scroll.getY() < 0 || scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                         - ScreenImpl.getScreen().getDimension().getHeight())) {
             if (scroll.getX() < 0) {
-                playerOffset.setX(Game.GAME.getWindowWidth() / 2 + scroll.getX() * Game.SCALE);
+                playerOffset.setX((Game.GAME.getWindowWidth() / 2 + scroll.getX() * Game.SCALE)
+                        + player.getRenderXOffset() * Game.SCALE);
                 scroll.setX(0);
             }
             if (scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getWidth())) {
-                playerOffset.setX(Game.GAME.getWindowWidth() / 2
+                playerOffset.setX((Game.GAME.getWindowWidth() / 2
                         + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
-                                - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE);
+                                - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE)
+                        + player.getRenderXOffset() * Game.SCALE);
                 scroll.setX((((int) dimension.getWidth() * TileImpl.TILE_SIZE)
                         - (int) ScreenImpl.getScreen().getDimension().getWidth()));
             }
@@ -438,14 +440,15 @@ public class LevelImpl implements Level {
             }
             if (scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getHeight())) {
-                playerOffset.setX(Game.GAME.getWindowHeight() / 2
+                playerOffset.setY(Game.GAME.getWindowHeight() / 2
                         + (scroll.getY() - (((int) dimension.getHeight() * TileImpl.TILE_SIZE)
                                 - (int) ScreenImpl.getScreen().getDimension().getHeight())) * Game.SCALE);
                 scroll.setY((((int) dimension.getHeight() * TileImpl.TILE_SIZE)
                         - (int) ScreenImpl.getScreen().getDimension().getHeight()));
             }
         } else {
-            playerOffset.set(Game.GAME.getWindowWidth() / 2, Game.GAME.getWindowHeight() / 2);
+            playerOffset.set((Game.GAME.getWindowWidth() / 2) + player.getRenderXOffset() * Game.SCALE,
+                    Game.GAME.getWindowHeight() / 2);
         }
 
         ScreenImpl.getScreen().setOffset(scroll);

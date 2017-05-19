@@ -17,6 +17,8 @@ import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import editor.Editor;
+import editor.EditorImpl;
 import entity.Player;
 import graphics.ScreenImpl;
 import input.keyBoardInput.KeyBoardInputImpl;
@@ -72,6 +74,8 @@ public final class Game extends Canvas implements Runnable {
     private boolean lastDay;
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
     private Font font;
+    private Editor ed = EditorImpl.EDITOR;
+    private boolean editor;
 
     private Game() {
 
@@ -85,7 +89,6 @@ public final class Game extends Canvas implements Runnable {
             font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
                     FONT_SIZE);
         } catch (FontFormatException | IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         mouse = new MouseInputImpl();
@@ -165,15 +168,22 @@ public final class Game extends Canvas implements Runnable {
             }
 
             while (delta >= 1) {
-
-                update();
+                if (editor) {
+                    ed.update();
+                } else {
+                    update();
+                }
                 updates++;
                 delta--;
                 limitFps = false;
             }
 
             if (!limitFps) {
-                render();
+                if (editor) {
+                    ed.render();
+                } else {
+                    render();
+                }
                 frames++;
             }
 
@@ -373,6 +383,14 @@ public final class Game extends Canvas implements Runnable {
             }
         }
         this.level.add(player);
+    }
+
+    public boolean isEditor() {
+        return editor;
+    }
+
+    public void setEditor(boolean editor) {
+        this.editor = editor;
     }
 
     public static void main(String[] args) {

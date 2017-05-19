@@ -1,5 +1,7 @@
 package entity.items;
 
+import java.awt.Rectangle;
+
 import game.Game;
 import graphics.ScreenImpl;
 import level.LevelImpl;
@@ -19,6 +21,8 @@ public class HouseDoor extends Door {
      */
     public HouseDoor(final Vector2<Integer> position) {
         super(position);
+        final int cost7 = 7;
+        setHitbox(new Rectangle(position.getX(), position.getY() + 2, 16, cost7));
     }
 
     /**
@@ -49,12 +53,5 @@ public class HouseDoor extends Door {
             }
         }
 
-    }
-
-    public void render() {
-        ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX(),
-                        getPosition().getY() - (int) getSprite().getDimension().getHeight() + TileImpl.TILE_SIZE),
-                        getSprite(), 1.0, false, false);
     }
 }

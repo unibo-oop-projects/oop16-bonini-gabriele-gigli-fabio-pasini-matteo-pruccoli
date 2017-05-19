@@ -36,7 +36,6 @@ public class Player extends MobImpl {
     private double oneHeart = maxHealth / 10.0;
     private final int cost5 = 5;
     private int dannolevelup = cost5;
-    private Vector2<Integer> lastMovement = new Vector2Impl<>(0, 0);
 
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
@@ -230,7 +229,7 @@ public class Player extends MobImpl {
             super.update();
 
             if (getMovement().getX() != 0 || getMovement().getY() != 0) {
-                lastMovement.set(getMovement());
+                setLastMovement(getMovement());
                 move(getMovement(), false);
                 getMovement().set(0, 0);
                 setWalking(true);
@@ -421,14 +420,6 @@ public class Player extends MobImpl {
      */
     public void setInjured(final boolean injured) {
         this.injured = injured;
-    }
-
-    public Vector2<Integer> getLastMovement() {
-        return lastMovement;
-    }
-
-    public void setLastMovement(final Vector2<Integer> lastMovement) {
-        this.lastMovement = lastMovement;
     }
 
 }
