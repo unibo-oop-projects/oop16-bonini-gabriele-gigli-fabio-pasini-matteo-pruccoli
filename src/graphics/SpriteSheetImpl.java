@@ -21,7 +21,7 @@ public class SpriteSheetImpl implements SpriteSheet {
             new Dimension(600, 168));
 
     /** SpriteSheet contenente la cornice di salute al limite del giocatore. */
-    public static SpriteSheet BLOOD = new SpriteSheetImpl(BLOODSET, new Vector2Impl<Integer>(0, 0), new Dimension(2, 1),
+    public static final SpriteSheet BLOOD= new SpriteSheetImpl(BLOODSET, new Vector2Impl<Integer>(0, 0), new Dimension(2, 1),
             new Dimension(300, 168));
     /** SpriteSheet contenente tutti i proiettili. */
     public static final SpriteSheetImpl PROJECTILES = new SpriteSheetImpl("/spritesheets/projectiles.png",
@@ -55,6 +55,9 @@ public class SpriteSheetImpl implements SpriteSheet {
             new Dimension(4, 1), new Dimension(16, 24));
     /** SpriteSheet delle animazioni di Chest. */
     public static SpriteSheet CHESTSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 9),
+            new Dimension(4, 1), new Dimension(16, 16));
+    /** SpriteSheet delle animazioni di GoldChest. */
+    public static SpriteSheet GOLDCHESTSET = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 10),
             new Dimension(4, 1), new Dimension(16, 16));
     /** SpriteSheet delle animazioni dell'acqua. */
     public static SpriteSheet WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 1), new Dimension(4, 1),

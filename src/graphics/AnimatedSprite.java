@@ -31,7 +31,7 @@ public class AnimatedSprite extends SpriteImpl {
      */
     public AnimatedSprite(final Dimension dimension, final int length, final int rate, final SpriteSheet sheet) {
         super(dimension);
-        this.sheet = sheet;
+        this.setSheet(sheet);
         this.length = length;
         this.rate = rate;
         sprite = sheet.getSprites()[0];
@@ -50,7 +50,7 @@ public class AnimatedSprite extends SpriteImpl {
             } else {
                 frame++;
             }
-            sprite = sheet.getSprites()[frame];
+            sprite = getSheet().getSprites()[frame];
         }
     }
 
@@ -140,7 +140,7 @@ public class AnimatedSprite extends SpriteImpl {
      *            indice
      */
     public void setFrame(final int index) {
-        sprite = sheet.getSprites()[index];
+        sprite = getSheet().getSprites()[index];
     }
 
     @Override

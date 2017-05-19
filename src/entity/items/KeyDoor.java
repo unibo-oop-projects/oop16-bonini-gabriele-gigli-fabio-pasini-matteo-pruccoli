@@ -36,8 +36,8 @@ public class KeyDoor extends Door {
 
     @Override
     public void update() {
-        if (!opened) {
-            if (getLevel().getPlayer() != null) {
+        if (getLevel().getPlayer() != null) {
+            if (!opened) {
                 if (getLevel().getPlayer().getGotKey()) {
                     setSolid(false);
                 }
