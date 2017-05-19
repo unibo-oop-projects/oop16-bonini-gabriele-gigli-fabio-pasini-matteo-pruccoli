@@ -1,0 +1,56 @@
+package entity.items;
+
+import java.awt.Dimension;
+import java.awt.Rectangle;
+
+import graphics.AnimatedSprite;
+import graphics.SpriteSheetImpl;
+import util.Vector2;
+
+/**
+ * implementazione scrigno item munizioni.
+ */
+public class NormalChest extends Chest {
+    private static final int NORMALAMMO = 15;
+    private static final int SUPERAMMO = 5;
+    private boolean gathered = false;
+
+    /**
+     * costruttore per gioco.
+     * 
+     * @param position
+     *            posizione di spawn
+     */
+    public NormalChest(final Vector2<Integer> position) {
+        super(position);
+        final int cost15 = 15;
+        setSprite(new AnimatedSprite(new Dimension(16, 16), 4, 8, SpriteSheetImpl.CHESTSET));
+        setHitbox(new Rectangle(position.getX(), position.getY() + 3, 16, cost15));
+
+    }
+
+    /**
+     * costruttore per editor e level.
+     * 
+     * @param levelColor
+     *            colore di spawn
+     * @param name
+     *            nome dell'oggetto
+     */
+    public NormalChest(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        super.update();
+        if (!gathered && isOpened()) {
+            gathered = true;
+            getLevel().getPlayer().setAmmo(getLevel().getPlayer().getAmmo()[0] + NORMALAMMO,
+                    getLevel().getPlayer().getAmmo()[1] + SUPERAMMO);
+
+        }
+
+    }
+
+}

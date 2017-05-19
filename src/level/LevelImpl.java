@@ -23,6 +23,7 @@ import entity.items.Items;
 import entity.items.Key;
 import entity.items.KeyDoor;
 import entity.items.Ladder;
+import entity.items.NormalChest;
 import entity.items.Potion;
 import entity.items.Well;
 import entity.mob.Mob;
@@ -79,7 +80,7 @@ public class LevelImpl implements Level {
             /* new Ammo(0xFFDAD45E, "Ammo") *//*
                                                * new BigAmmo(0xFFDAD45E,
                                                * "BigAmmo")
-                                               */ new GoldChest(0xFFDAD45E, "GoldChest"),
+                                               */ new NormalChest(0xFFDAD45E, "NormalChest"),
             new KeyDoor(0xFF854C30, "Key Door"), new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"),
             new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"));
 

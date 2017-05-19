@@ -47,10 +47,8 @@ public abstract class ItemImpl extends EntityImpl implements Items {
 
     @Override
     public void render() {
-        ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX(),
-                        getPosition().getY()), this.getSprite(),
-                        1.0, false, false);
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()),
+                this.getSprite(), 1.0, false, false);
     }
 
     @Override
@@ -68,12 +66,16 @@ public abstract class ItemImpl extends EntityImpl implements Items {
         return name;
     }
 
-    /**Imposta l'oggetto a solito.
+    /**
+     * Imposta l'oggetto a solito.
+     * 
      * @param sol
      *            setta se è solido
      */
     public void setSolid(final boolean sol) {
         solid = sol;
     }
+
+  
 
 }
