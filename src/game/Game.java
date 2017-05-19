@@ -106,7 +106,7 @@ public final class Game extends Canvas implements Runnable {
         frame.addKeyListener(keyboard);
         frame.add(panelMain);
         frame.pack();
-        frame.setCursor(new MyCursor("/mirino/mirino.png").createCursor());
+        frame.setCursor(new MyCursor("/cursors/mirino.png").createCursor());
     }
 
     /**

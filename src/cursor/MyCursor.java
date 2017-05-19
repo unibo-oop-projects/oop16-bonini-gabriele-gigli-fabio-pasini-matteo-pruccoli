@@ -3,6 +3,11 @@ import java.awt.Cursor;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
+import java.net.URL;
+
+import javax.swing.ImageIcon;
+
+import editor.EditorImpl;
 
 public class MyCursor {
 
@@ -11,8 +16,9 @@ public class MyCursor {
     
     public MyCursor(final String path) {
         try {
-            Image image = toolkit.getImage(path);
-            c = toolkit.createCustomCursor(image , new Point(0, 0), "img");
+
+            Image image = Toolkit.getDefaultToolkit().getImage(MyCursor.class.getResource(path));
+            c = toolkit.createCustomCursor(image , new Point(0, 0), "cursor");
         } catch (Exception e) {
             c = Cursor.getPredefinedCursor(1);
         }
