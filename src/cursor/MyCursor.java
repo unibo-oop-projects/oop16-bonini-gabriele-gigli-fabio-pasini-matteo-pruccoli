@@ -3,27 +3,32 @@ import java.awt.Cursor;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
-import java.net.URL;
 
-import javax.swing.ImageIcon;
-
-import editor.EditorImpl;
-
+/**
+ *
+ */
 public class MyCursor {
 
     private Cursor c;
     private Toolkit toolkit = Toolkit.getDefaultToolkit();
-    
+
+    /**
+     * Costruttore.
+     * @param path percorso relativo dell'immagine da caricare
+     */
     public MyCursor(final String path) {
         try {
-
             Image image = Toolkit.getDefaultToolkit().getImage(MyCursor.class.getResource(path));
-            c = toolkit.createCustomCursor(image , new Point(0, 0), "cursor");
+            c = toolkit.createCustomCursor(image, new Point(0, 0), "cursor");
         } catch (Exception e) {
             c = Cursor.getPredefinedCursor(1);
         }
     }
-    
+
+    /**
+     * ritorna il cursore relativo al percorso specificato nel costruttore.
+     * @return ritorna il cursore creato
+     */
     public Cursor createCursor() {
         return c;
     }
