@@ -58,10 +58,10 @@ public final class Game extends Canvas implements Runnable {
     private boolean running = false;
 
     private JFrame frame = new JFrame();
-    public JPanel panelMain = new JPanel();
+    private JPanel panelMain = new JPanel();
 
     // immagine finale da mostrare
-    public BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
+    private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
     private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
     private Level level;
     private Player player;
@@ -144,8 +144,9 @@ public final class Game extends Canvas implements Runnable {
         double delta = 0;
         int updates = 0;
         int frames = 0;
-
-        SoundImpl.BACKGROUND.play(true);
+        if (!editor) {
+            SoundImpl.BACKGROUND.play(true);
+        }
 
         boolean limitFps;
         long now;
@@ -289,7 +290,8 @@ public final class Game extends Canvas implements Runnable {
             level.setLuminosity(lumGameOver);
             g.drawString("GAME OVER", WIDTH / 2 + xoffsetLevelUp, HEIGHT / 2 * SCALE);
             g.setFont(font);
-            g.drawString("Punteggio: " + player.getExp(), WIDTH / 2 + xoffsetLevelUp, HEIGHT / 2 * SCALE+yoffsetLevelUp);
+            g.drawString("Punteggio: " + player.getExp(), WIDTH / 2 + xoffsetLevelUp,
+                    HEIGHT / 2 * SCALE + yoffsetLevelUp);
         }
 
         // rilascio le grafiche vecchie
@@ -387,6 +389,10 @@ public final class Game extends Canvas implements Runnable {
             }
         }
         this.level.add(player);
+    }
+    
+    public void setLevel(final Level level) {
+        this.level=level;
     }
 
     public boolean isEditor() {

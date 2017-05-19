@@ -5,11 +5,10 @@ import java.awt.Rectangle;
 import java.util.Random;
 
 import entity.mob.MobImpl;
-import entity.mob.MobImpl.Direction;
+import game.Game;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteSheetImpl;
-import sound.Sound;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -29,11 +28,12 @@ public class Sheep extends MobImpl {
         // 1 tipo di animazione es(moving)
         // dimensione tipi di animazione
         // 5 ogni quanto modifico la sprita in movimento
-        getAnimations().add(AnimatedSprite.createAnimation(1, new Dimension[] { new Dimension(1, 1) }, new int[] { 5 },
+        getAnimations().add(AnimatedSprite.createAnimation(1, new Dimension[] { new Dimension(1, 3) }, new int[] { 5 },
                 SpriteSheetImpl.SHEEP));
         setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
         setSprite((getAnimation().getSprite()));
+        setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
     }
 
     public Sheep(int levelColor, String name) {
@@ -42,25 +42,29 @@ public class Sheep extends MobImpl {
 
     @Override
     public void update() {
-        if (getWalking()) {
-            getAnimation().update();
-        } else {
-            getAnimation().setFrame(0);
-        }
-        super.randomMove();
-        super.update();
-        if (getMovement().getX() != 0 || getMovement().getY() != 0) {
-            move(getMovement(), false);
-            getMovement().set(0, 0);
-            setWalking(true);
-        }
-        distance = Vector2Impl.getDistance(getPosition(), getLevel().getPlayer().getPosition());
-        if (random.nextInt(beeeee) < 15 && beUpdate <= 0 && distance < 100) {
-            SoundImpl.SHEEP.play(false);
-            beUpdate = 520;
-        }
-        if (beUpdate > 0) {
-            beUpdate--;
+        if (!Game.GAME.isEditor()) {
+            if (getWalking()) {
+                getAnimation().update();
+            } else {
+                getAnimation().setFrame(0);
+            }
+            super.randomMove();
+            super.update();
+            if (getMovement().getX() != 0 || getMovement().getY() != 0) {
+                move(getMovement(), false);
+                getMovement().set(0, 0);
+                setWalking(true);
+            } else if ((getTime() & 1) == 0) {
+                setWalking(false);
+            }
+            distance = Vector2Impl.getDistance(getPosition(), getLevel().getPlayer().getPosition());
+            if (random.nextInt(beeeee) < 15 && beUpdate <= 0 && distance < 100) {
+                SoundImpl.SHEEP.play(false);
+                beUpdate = 520;
+            }
+            if (beUpdate > 0) {
+                beUpdate--;
+            }
         }
     }
 

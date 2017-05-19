@@ -32,6 +32,8 @@ public class MouseListenerCanvas extends MouseAdapter {
       //coordinate e quale btn premuto
       startX = e.getX();
       startY = e.getY();
+      playerx = editor.getPlayer().getX();
+      playery = editor.getPlayer().getY();
       button = e.getButton();
     }
 

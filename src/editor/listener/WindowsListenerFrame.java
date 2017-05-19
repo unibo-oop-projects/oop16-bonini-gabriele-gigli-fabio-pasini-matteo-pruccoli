@@ -9,18 +9,20 @@ import editor.EditorImpl;
 import editor.GUIEditor;
 
 public class WindowsListenerFrame extends WindowAdapter {
-    
+
     @Override
     public void windowClosing(WindowEvent e) {
-        if (/* getLevel() != null */ true) {
+        if (EditorImpl.EDITOR.getLevel() != null) {
             int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
-            if (input == JOptionPane.OK_OPTION || input == JOptionPane.CANCEL_OPTION) {
-                // salva
+            if (input == JOptionPane.OK_OPTION) {
+                // save();
                 GUIEditor.EDITOR.setExit(true);
-            } else {
-                GUIEditor.EDITOR.setExit(false);
+            } else if (input == JOptionPane.NO_OPTION) {
+                GUIEditor.EDITOR.setExit(true);
             }
+        } else {
+            GUIEditor.EDITOR.setExit(true);
         }
     }
 }

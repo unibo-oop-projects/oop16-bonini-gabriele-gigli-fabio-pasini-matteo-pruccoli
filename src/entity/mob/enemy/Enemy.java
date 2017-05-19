@@ -56,8 +56,7 @@ public class Enemy extends MobImpl {
 
     @Override
     public void update() {
-        player = getLevel().getPlayer();
-        if (player != null && player.getInput() != null) {
+        if (!Game.GAME.isEditor()) {
             //se attacca o cammina poi in caso aggiorna attacco
             if (getWalking() || getAttacking()) {
                 getAnimation().update();

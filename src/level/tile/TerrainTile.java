@@ -3,6 +3,7 @@ package level.tile;
 import java.util.Arrays;
 import java.util.List;
 
+import game.Game;
 import graphics.Sprite;
 import level.Level;
 import util.Vector2;
@@ -73,27 +74,27 @@ public class TerrainTile extends BasicTile {
             setSprite(sprites[0]);
         } else {
             if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position)) {
+                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.GAME.isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE1.ordinal()]);
                 }
             } else if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position)) {
+                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.GAME.isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE2.ordinal()]);
                 }
 
             } else if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position)) {
+                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.GAME.isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE3.ordinal()]);
                 }
 
             } else if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position)) {
+                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.GAME.isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE4.ordinal()]);

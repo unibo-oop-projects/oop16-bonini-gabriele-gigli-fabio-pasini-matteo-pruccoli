@@ -27,6 +27,7 @@ import static editor.listener.ActionListenerMenuItem.listener;
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
 import editor.listener.MouseListenerCanvas;
+import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
 import entity.Entity;
 import entity.items.Items;
@@ -54,7 +55,6 @@ public class GUIEditor {
     private JPanel option;
     private Canvas mappa = new Canvas();
     private JPanel main = new JPanel();
-    private Canvas canvas = new Canvas();
     private boolean allSelected = false;
     
     private JMenu file;
@@ -74,7 +74,7 @@ public class GUIEditor {
     private JComboBox<String> cmbTile;
     private JComboBox<String> cmbMob;
     private JComboBox<String> cmbObject;
-    private Checkbox chkBox;
+    private JCheckBox chkBox;
     private boolean exit = false;
     private GUIFactoryEditor factory = new GUIFactoryEditorImpl();
     private Tool tool = null;
@@ -99,13 +99,11 @@ public class GUIEditor {
         
         mappa.setBackground(new Color(0xffffff));
         mappa.setPreferredSize(new Dimension(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight()));
-        mappa.setMaximumSize(new Dimension(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight()));
-        mappa.setMinimumSize(new Dimension(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight()));
         mappa.setVisible(true);
         MouseListenerCanvas list = new MouseListenerCanvas();
         mappa.addMouseListener(list);
         mappa.addMouseMotionListener(list);
-        mappa.setBackground(new Color(0xffffff));
+        tool = Tool.DRAW;
         
     }
     
@@ -242,7 +240,7 @@ public class GUIEditor {
     }
 
     public void enableCmbTile(final boolean enable) {
-        cmbTile.setEditable(enable);
+        cmbTile.setEnabled(enable);
     }
 
     public void enableCmbMob(final boolean enable) {
@@ -275,7 +273,7 @@ public class GUIEditor {
     }
     
     public boolean getChkGridSelected() {
-        return this.chkBox.getState();
+        return this.chkBox.isSelected();
     }
 
     public void setExit(boolean exit) {
@@ -303,14 +301,14 @@ public class GUIEditor {
 
     private JPanel createOpzioni() {
         JPanel option = new JPanel(new GridLayout(6, 1));
-        lum = factory.createJSlider(0, 100, 0);
-        sco = factory.createJSlider(0, 100, 0);
+        lum = factory.createJSlider(0, 21, 21);
+        sco = factory.createJSlider(2, 10, 5);
 
         option.add(factory.createPanel(new GridLayout(2, 1), new JLabel("Luminosità"), lum));
 
         option.add(factory.createPanel(new GridLayout(2, 1), new JLabel("Velocità scorrimento"), sco));
 
-        chkBox = new Checkbox("Griglia", false);
+        chkBox = new JCheckBox("Griglia", false);
 
         option.add(chkBox);
         List<String> name = new ArrayList<>();
@@ -324,6 +322,7 @@ public class GUIEditor {
                 cmbTile = factory.createComboBox(name)));
         cmbTile.setActionCommand(cmbCommandTile);
         cmbTile.addActionListener(listener);
+        cmbTile.setEnabled(false);
         name.clear();
         LevelImpl.MOBS.forEach(new Consumer<Mob>() {
             @Override
@@ -335,6 +334,7 @@ public class GUIEditor {
                 cmbMob = factory.createComboBox(name)));
         cmbMob.setActionCommand(cmbCommandMob);
         cmbMob.addActionListener(listener);
+        cmbMob.setEnabled(false);
         name.clear();
         LevelImpl.ITEMS.forEach(new Consumer<Items>() {
             @Override
@@ -346,6 +346,7 @@ public class GUIEditor {
                 cmbObject = factory.createComboBox(name)));
         cmbObject.setActionCommand(cmbCommandItem);
         cmbObject.addActionListener(listener);
+        cmbObject.setEnabled(false);
         return option;
     }
 
@@ -366,7 +367,7 @@ public class GUIEditor {
     }
 
     private JMenu setEdit() {
-        menuItemUndo = new JMenuItem(menuCommandNew);
+        menuItemUndo = new JMenuItem(menuCommandUndo);
         menuItemRedo = new JMenuItem(menuCommnadRedo);
         menuItemSelectAll = new JMenuItem(menuCommnadSelectAll);
         menuItemUndo.setActionCommand(menuCommandUndo);
@@ -385,6 +386,7 @@ public class GUIEditor {
     private JMenu setTool() {
         ButtonGroup group = new ButtonGroup();
         draw = new JRadioButtonMenuItem("Draw");
+        draw.setSelected(true);
         clear = new JRadioButtonMenuItem("Clear");
         draw.setActionCommand(rdbCommandDraw);
         clear.setActionCommand(rdbCommandClear);
@@ -401,15 +403,14 @@ public class GUIEditor {
 
     public void open () {
         JFrame frame = new JFrame();
-        frame.pack();
         frame.addWindowListener(new WindowsListenerFrame());
+        frame.addMouseListener(new MouseListenerFrame());
         frame.setJMenuBar(createJMenuBar());
-        frame.setResizable(true);
+        frame.setResizable(false);
         frame.setVisible(true);
         frame.add(main);
-        frame.setSize(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight());
+        frame.pack();
         mappa.setVisible(true);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        System.out.println(canvas.getWidth() + " " +  canvas.getHeight());
     }
 }

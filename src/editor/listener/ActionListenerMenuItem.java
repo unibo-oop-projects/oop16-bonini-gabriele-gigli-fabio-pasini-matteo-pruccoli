@@ -75,8 +75,11 @@ public class ActionListenerMenuItem implements ActionListener {
 
     private void enableComponents() {
         EDITOR.enableCmbMob(true);
+        EDITOR.setCmbMobsSelectedIndex(-1);
         EDITOR.enableCmbObjects(true);
+        EDITOR.setCmbItemsSelectedIndex(-1);
         EDITOR.enableCmbTile(true);
+        EDITOR.setCmbTilesSelectedIndex(-1);
         EDITOR.enableMenuItemLoad(true);
         EDITOR.enableMenuItemNew(true);
         EDITOR.enableMenuItemRedo(true);
@@ -84,6 +87,7 @@ public class ActionListenerMenuItem implements ActionListener {
         EDITOR.enableMenuItemSelectAll(true);
         EDITOR.enableMenuItemUndo(true);
         EDITOR.enableRdbClear(true);
+        EDITOR.enableRdbDraw(true);
         EDITOR.enableRdbDraw(true);
     }
     
@@ -114,11 +118,11 @@ public class ActionListenerMenuItem implements ActionListener {
     }
     
     private void selectAll() {
-        EDITOR.setAllSelect(false);
+        EDITOR.setAllSelect(true);
         EDITOR.setCmbMobsSelectedIndex(-1);
         EDITOR.setCmbTilesSelectedIndex(-1);
         EDITOR.enableCmbMob(false);
-        EDITOR.enableCmbTile(false);
+        EDITOR.enableCmbObjects(false);
     }
     
     private void save(){

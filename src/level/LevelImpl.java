@@ -66,7 +66,7 @@ public class LevelImpl implements Level {
     private List<Vector2<Integer>> sandSteps = new ArrayList<>();
     private List<Vector2<Integer>> wallCoordinates = new ArrayList<>();
     private List<Integer> sandStepsTimers = new ArrayList<>();
-    private Vector2<Integer> playerOffset = new Vector2Impl<Integer>(0, 0);
+    private Vector2<Integer> playerScreenPosition = new Vector2Impl<Integer>(0, 0);
     private Vector2<Integer> playerPos;
     private boolean editor;
     private int maxRadius;
@@ -416,19 +416,20 @@ public class LevelImpl implements Level {
 
     @Override
     public void render(final Vector2<Integer> scroll) {
+        if(!Game.GAME.isEditor()){
         if (scroll.getX() < 0
                 || scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
                         - ScreenImpl.getScreen().getDimension().getWidth())
                 || scroll.getY() < 0 || scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                         - ScreenImpl.getScreen().getDimension().getHeight())) {
             if (scroll.getX() < 0) {
-                playerOffset.setX((Game.GAME.getWindowWidth() / 2 + scroll.getX() * Game.SCALE)
+                playerScreenPosition.setX((Game.GAME.getWindowWidth() / 2 + scroll.getX() * Game.SCALE)
                         + player.getRenderXOffset() * Game.SCALE);
                 scroll.setX(0);
             }
             if (scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getWidth())) {
-                playerOffset.setX((Game.GAME.getWindowWidth() / 2
+                playerScreenPosition.setX((Game.GAME.getWindowWidth() / 2
                         + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
                                 - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE)
                         + player.getRenderXOffset() * Game.SCALE);
@@ -436,22 +437,22 @@ public class LevelImpl implements Level {
                         - (int) ScreenImpl.getScreen().getDimension().getWidth()));
             }
             if (scroll.getY() < 0) {
-                playerOffset.setY(Game.GAME.getWindowHeight() / 2 + scroll.getY() * Game.SCALE);
+                playerScreenPosition.setY(Game.GAME.getWindowHeight() / 2 + scroll.getY() * Game.SCALE);
                 scroll.setY(0);
             }
             if (scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                     - ScreenImpl.getScreen().getDimension().getHeight())) {
-                playerOffset.setY(Game.GAME.getWindowHeight() / 2
+                playerScreenPosition.setY(Game.GAME.getWindowHeight() / 2
                         + (scroll.getY() - (((int) dimension.getHeight() * TileImpl.TILE_SIZE)
                                 - (int) ScreenImpl.getScreen().getDimension().getHeight())) * Game.SCALE);
                 scroll.setY((((int) dimension.getHeight() * TileImpl.TILE_SIZE)
                         - (int) ScreenImpl.getScreen().getDimension().getHeight()));
             }
         } else {
-            playerOffset.set((Game.GAME.getWindowWidth() / 2) + player.getRenderXOffset() * Game.SCALE,
+            playerScreenPosition.set((Game.GAME.getWindowWidth() / 2) + player.getRenderXOffset() * Game.SCALE,
                     Game.GAME.getWindowHeight() / 2);
         }
-
+    }
         ScreenImpl.getScreen().setOffset(scroll);
 
         int x0 = scroll.getX() / TileImpl.TILE_SIZE;
@@ -511,7 +512,7 @@ public class LevelImpl implements Level {
         for (Vector2<Integer> c : torchCoordinates) {
             ((TorchTile) getTile(c)).renderTopSprite(c, this);
         }
-        if (player != null && player.getInput() != null) {
+        if (!Game.GAME.isEditor()) {
             ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
         }
         LightTile.getLightTiles().clear();
@@ -532,7 +533,7 @@ public class LevelImpl implements Level {
 
     @Override
     public Vector2<Integer> getPlayerOffset() {
-        return playerOffset;
+        return playerScreenPosition;
     }
 
     @Override

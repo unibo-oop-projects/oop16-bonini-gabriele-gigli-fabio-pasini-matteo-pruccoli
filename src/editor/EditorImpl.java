@@ -1,6 +1,5 @@
 package editor;
 
-import java.awt.Canvas;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
@@ -81,7 +80,7 @@ public class EditorImpl implements Editor {
         createLevel();
         updateHistory();
         if (level.getPlayer() != null) {
-            GUIEditor.EDITOR.RemoveFromCmbMob(0);
+            GUIEditor.EDITOR.removePlayer();;
             playerRemoved = 1;
         }
     }
@@ -186,7 +185,8 @@ public class EditorImpl implements Editor {
 
     @Override
     public void createLevel() {
-        level = new LevelImpl(tiles, mobsItems, dimension, GUIEditor.EDITOR.getLuminosity());
+        level = new LevelImpl(tiles, mobsItems, dimension, -1);
+        Game.GAME.setLevel(level);
     }
 
     @Override
@@ -359,5 +359,10 @@ public class EditorImpl implements Editor {
     @Override
     public Level getLevel() {
         return level;
+    }
+    
+    @Override
+    public Vector2<Integer> getPlayer() {
+        return player;
     }
 }

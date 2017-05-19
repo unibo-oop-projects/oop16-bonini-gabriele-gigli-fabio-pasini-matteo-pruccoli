@@ -107,5 +107,7 @@ public interface Editor {
      * @return Livello che si sta modificando.
      */
     Level getLevel();
+    
+    Vector2<Integer> getPlayer();
 
 }
