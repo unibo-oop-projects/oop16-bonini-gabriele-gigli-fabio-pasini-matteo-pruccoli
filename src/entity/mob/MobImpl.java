@@ -243,33 +243,29 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     public abstract Sprite getAnimationSprite();
 
     private boolean hit(final Mob m) {
-        final int cost12 = 12;
-        final int cost4 = 4;
-        final int cost3 = 3;
-        final int cost5 = 5;
         if (getLastMovement().getY()<0 && m.getPosition().getY() < getPosition().getY()
-                && getPosition().getX() < m.getPosition().getX() + cost4
-                && getPosition().getX() > m.getPosition().getX() - cost12) {
+                && getPosition().getX() < m.getPosition().getX() + 6
+                && getPosition().getX() > m.getPosition().getX() - 4) {
 
-            damage(new Vector2Impl<Integer>(0, -cost3), m);
+            damage(new Vector2Impl<Integer>(0, -3), m);
             return true;
         }
         if (getLastMovement().getY()>0 && m.getPosition().getY() > getPosition().getY()
-                && getPosition().getX() < m.getPosition().getX() + cost12
-                && getPosition().getX() > m.getPosition().getX() - cost4) {
-            damage(new Vector2Impl<Integer>(0, cost3), m);
+                && getPosition().getX() < m.getPosition().getX() + 6
+                && getPosition().getX() > m.getPosition().getX() - 4) {
+            damage(new Vector2Impl<Integer>(0, 3), m);
             return true;
         }
         if (getLastMovement().getX()<0 && m.getPosition().getX() < getPosition().getX()
-                && getPosition().getY() < m.getPosition().getY() + cost5
-                && getPosition().getY() > m.getPosition().getY() - 2) {
-            damage(new Vector2Impl<Integer>(-cost3, 0), m);
+                && getPosition().getY() < m.getPosition().getY() + 4
+                && getPosition().getY() > m.getPosition().getY() - 4) {
+            damage(new Vector2Impl<Integer>(-3, 0), m);
             return true;
         }
         if (getLastMovement().getX()>0 && m.getPosition().getX() > getPosition().getX()
-                && getPosition().getY() < m.getPosition().getY() + 2
-                && getPosition().getY() > m.getPosition().getY() - cost5) {
-            damage(new Vector2Impl<Integer>(cost3, 0), m);
+                && getPosition().getY() < m.getPosition().getY() + 4
+                && getPosition().getY() > m.getPosition().getY() - 4) {
+            damage(new Vector2Impl<Integer>(3, 0), m);
             return true;
         }
         return false;

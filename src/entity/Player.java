@@ -123,6 +123,9 @@ public class Player extends MobImpl {
                 new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
                         getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
+            if (getAttacking()) {
+                setAttacking(false);
+            }
             setSwimming(true);
             if (getDirection() == Direction.UP) {
                 setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
@@ -420,6 +423,10 @@ public class Player extends MobImpl {
      */
     public void setInjured(final boolean injured) {
         this.injured = injured;
+    }
+    
+    public int getExp(){
+        return exp;
     }
 
 }
