@@ -46,6 +46,7 @@ public class Sheep extends MobImpl{
         } else {
             getAnimation().setFrame(0);
         }
+        super.randomMove();
         super.update();
         if (getMovement().getX() != 0 || getMovement().getY() != 0) {
             move(getMovement(), false);
