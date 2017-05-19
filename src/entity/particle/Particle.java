@@ -29,6 +29,7 @@ public class Particle extends EntityImpl {
     private  final double cost02 = 0.2;
     private  final double cost01 = 0.1;
 
+
     /**
      * Costruttore di particle.
      * 

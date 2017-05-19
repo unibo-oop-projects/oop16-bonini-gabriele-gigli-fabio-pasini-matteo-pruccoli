@@ -12,6 +12,7 @@ import util.Vector2Impl;
 /** Classe BasicTile. */
 public class TerrainTile extends BasicTile {
 
+
     /** Enum rappresentante tutte le tile di transizione. */
     protected enum Cardinal {
         /** Punti cardinali relativi alle sprites. */
@@ -41,8 +42,8 @@ public class TerrainTile extends BasicTile {
      * @param sprite
      *            Sprite associata alla tile.
      */
-    public TerrainTile(final String name, final int levelColor, final Sprite sprite) {
-        super(name, levelColor, sprite);
+    public TerrainTile(final String name, final int levelColor) {
+        super(name, levelColor, null);
     }
 
     /**
@@ -61,11 +62,11 @@ public class TerrainTile extends BasicTile {
      *            Array contenete le tile di transizione.
      * @return Sprite basata sulla posizione della tile.
      */
-    public Sprite getSprite(final Vector2<Integer> position, final Level level, final Sprite[] sprites,
-            final Sprite[][] transitionSprites, final Tile[] transitionTile) {
-
+    public Sprite getSprite(final Vector2<Integer> position, final Sprite[] sprites, final Sprite[][] transitionSprites,
+            final Tile[] transitionTile) {
+        Level level=Game.getGame().getLevel();
         for (int i = 0; i < transitionSprites.length; i++) {
-            setSprite(getSpriteFromPosition(position, level, transitionTile[i], transitionSprites[i]));
+            setSprite(getSpriteFromPosition(position, transitionTile[i], transitionSprites[i]));
             if (getSprite() != null) {
                 return getSprite();
             }
@@ -74,27 +75,27 @@ public class TerrainTile extends BasicTile {
             setSprite(sprites[0]);
         } else {
             if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.GAME.isEditor()) {
+                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.getGame().isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE1.ordinal()]);
                 }
             } else if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.GAME.isEditor()) {
+                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.getGame().isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE2.ordinal()]);
                 }
 
             } else if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.GAME.isEditor()) {
+                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.getGame().isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE3.ordinal()]);
                 }
 
             } else if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.GAME.isEditor()) {
+                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.getGame().isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE4.ordinal()]);
@@ -117,8 +118,8 @@ public class TerrainTile extends BasicTile {
      *            Sprites di transizione.
      * @return Sprite basata a tile confinanti con la tile corrente.
      */
-    public Sprite getSpriteFromPosition(final Vector2<Integer> position, final Level level, final Tile tile,
-            final Sprite[] sprites) {
+    public Sprite getSpriteFromPosition(final Vector2<Integer> position, final Tile tile, final Sprite[] sprites) {
+        Level level=Game.getGame().getLevel();
         if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()
                 || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()
                 || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()

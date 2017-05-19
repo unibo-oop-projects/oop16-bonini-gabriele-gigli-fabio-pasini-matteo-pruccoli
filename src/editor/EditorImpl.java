@@ -80,7 +80,7 @@ public class EditorImpl implements Editor {
         createLevel();
         updateHistory();
         if (level.getPlayer() != null) {
-            GUIEditor.EDITOR.removePlayer();;
+            GUIEditor.EDITOR.removePlayer();
             playerRemoved = 1;
         }
     }
@@ -186,7 +186,7 @@ public class EditorImpl implements Editor {
     @Override
     public void createLevel() {
         level = new LevelImpl(tiles, mobsItems, dimension, -1);
-        Game.GAME.setLevel(level);
+        Game.getGame().setLevel(level);
     }
 
     @Override
@@ -360,7 +360,7 @@ public class EditorImpl implements Editor {
     public Level getLevel() {
         return level;
     }
-    
+
     @Override
     public Vector2<Integer> getPlayer() {
         return player;

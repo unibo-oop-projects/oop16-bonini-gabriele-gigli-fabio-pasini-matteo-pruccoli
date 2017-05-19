@@ -1,7 +1,6 @@
 package level.tile;
 
-import java.util.Optional;
-
+import game.Game;
 import graphics.Sprite;
 import level.Level;
 import util.Vector2;
@@ -41,15 +40,15 @@ public abstract class WallTile extends BasicSolidTile {
      * @param sprites
      *            Sprites che la tile può renderizzare.
      */
-    public WallTile(final String name, final int levelColor, final Sprite sprite, final Sprite[] sprites,
+    public WallTile(final String name, final int levelColor, final Sprite[] sprites,
             final Sprite[] topSprites) {
-        super(name, levelColor, sprite);
+        super(name, levelColor, null);
         this.sprites = sprites;
         this.topSprites = topSprites;
     }
 
-    public abstract void renderTopSprite(final Vector2<Integer> position, final Level level,
-            final Optional<Double> luminosity);
+    public abstract void renderTopSprite(final Vector2<Integer> position,
+            final double luminosity);
 
     /**
      * Trova l'orientamento della tile guardando le tile adiacenti.
@@ -61,7 +60,8 @@ public abstract class WallTile extends BasicSolidTile {
      * @return Orientamento della tile.
      */
 
-    public SpriteTypeCave getSpriteCave(final Vector2<Integer> position, final Level level) {
+    public SpriteTypeCave getSpriteCave(final Vector2<Integer> position) {
+        Level level=Game.getGame().getLevel();
         boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
         boolean down = level.getTile2(position,
@@ -113,7 +113,8 @@ public abstract class WallTile extends BasicSolidTile {
 
     }
 
-    public TopSpriteTypeCave getSpriteCaveTop(final Vector2<Integer> position, final Level level) {
+    public TopSpriteTypeCave getSpriteCaveTop(final Vector2<Integer> position) {
+        Level level=Game.getGame().getLevel();
         boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
         boolean down = level.getTile2(position,
@@ -149,7 +150,8 @@ public abstract class WallTile extends BasicSolidTile {
         return null;
     }
 
-    public SpriteType getSprite(final Vector2<Integer> position, final Level level) {
+    public SpriteType getSprite(final Vector2<Integer> position) {
+        Level level=Game.getGame().getLevel();
         boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
         boolean down = level.getTile2(position,
@@ -160,7 +162,8 @@ public abstract class WallTile extends BasicSolidTile {
         return SpriteType.HORIZONTAL;
     }
 
-    public TopSpriteType getTopSprite(final Vector2<Integer> position, final Level level) {
+    public TopSpriteType getTopSprite(final Vector2<Integer> position) {
+        Level level=Game.getGame().getLevel();
         boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
         boolean down = level.getTile2(position,

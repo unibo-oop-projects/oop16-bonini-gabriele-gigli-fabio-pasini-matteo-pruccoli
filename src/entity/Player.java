@@ -2,6 +2,7 @@ package entity;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;
+
 import entity.mob.MobImpl;
 import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
@@ -97,7 +98,7 @@ public class Player extends MobImpl {
      * cui si trova.
      */
     public void update() {
-        if (!Game.GAME.isEditor()) {
+        if (!Game.getGame().isEditor()) {
             final int cost30 = 30;
             oneHeart = maxHealth / 10.0;
             if (injured) {
@@ -252,7 +253,6 @@ public class Player extends MobImpl {
 
                 clear();
                 updateShooting();
-                System.out.println(shooting);
             }
         }
     }
@@ -440,13 +440,15 @@ public class Player extends MobImpl {
         this.injured = injured;
     }
 
+    /**
+     * Ritorna l'esperienza del player.
+     * 
+     * @return Esperienza del player.
+     */
     public int getExp() {
         return exp;
     }
 
-    private boolean isShooting() {
-        return shooting;
-    }
 
     /**
      * Ritorna vittoria del gioco booleano.
@@ -463,7 +465,8 @@ public class Player extends MobImpl {
      * @param winGame
      *            booleano di vittoria gioco.
      */
-    public void setWinGame(boolean winGame) {
+    public void setWinGame(final boolean winGame) {
         this.winGame = winGame;
     }
+
 }

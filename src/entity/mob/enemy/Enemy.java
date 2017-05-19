@@ -7,7 +7,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Random;
 
 import entity.Player;
 import entity.mob.MobImpl;
@@ -15,7 +14,6 @@ import game.Game;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteSheetImpl;
-import level.LevelImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
 import util.Node;
@@ -27,6 +25,7 @@ public class Enemy extends MobImpl {
     private List<Node> path = null;
     private List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
     private Player player;
+
     // per creare enemy
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
@@ -42,6 +41,7 @@ public class Enemy extends MobImpl {
         setSprite((getAnimation().getSprite()));
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
         setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
+        player = Game.getGame().getLevel().getPlayer();
     }
 
     // serve per creare una lista di enemy possibili
@@ -56,8 +56,8 @@ public class Enemy extends MobImpl {
 
     @Override
     public void update() {
-        if (!Game.GAME.isEditor()) {
-            //se attacca o cammina poi in caso aggiorna attacco
+        if (!Game.getGame().isEditor()) {
+            // se attacca o cammina poi in caso aggiorna attacco
             if (getWalking() || getAttacking()) {
                 getAnimation().update();
                 if (getAttacking() && getAnimation().getCount() == 1) {
@@ -81,8 +81,7 @@ public class Enemy extends MobImpl {
             }
 
             Vector2<Integer> start = tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 0));
-            Vector2<Integer> destination = tileCoordinate(player.getPosition(),
-                    new Vector2Impl<Integer>(0, 0));
+            Vector2<Integer> destination = tileCoordinate(player.getPosition(), new Vector2Impl<Integer>(0, 0));
             double distance = Vector2Impl.getDistance(getPosition(), player.getPosition());
             if (getTime() % 4 == 0) {
                 if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && !player.isSwimming()) {
@@ -116,29 +115,25 @@ public class Enemy extends MobImpl {
             } else if (player.isSwimming()) {
                 super.randomMove();
             } else {
-                //getTimer  = freq attack, se sto collidendo col player
+                // getTimer = freq attack, se sto collidendo col player
                 if (getTimer() <= 0 && mobCollision(getLastMovement(), false) == player) {
-                    if (getLastMovement().getY() < 0
-                            && player.getPosition().getY() < getPosition().getY()
+                    if (getLastMovement().getY() < 0 && player.getPosition().getY() < getPosition().getY()
                             && getPosition().getX() < getLevel().getPlayer().getPosition().getX() + 6
                             && getPosition().getX() > getLevel().getPlayer().getPosition().getX() - 4) {
 
                         attackPlayer();
                     }
-                    if (getLastMovement().getY() > 0
-                            && player.getPosition().getY() > getPosition().getY()
+                    if (getLastMovement().getY() > 0 && player.getPosition().getY() > getPosition().getY()
                             && getPosition().getX() < getLevel().getPlayer().getPosition().getX() + 6
                             && getPosition().getX() > getLevel().getPlayer().getPosition().getX() - 4) {
                         attackPlayer();
                     }
-                    if (getLastMovement().getX() < 0
-                            && player.getPosition().getX() < getPosition().getX()
+                    if (getLastMovement().getX() < 0 && player.getPosition().getX() < getPosition().getX()
                             && getPosition().getY() < getLevel().getPlayer().getPosition().getY() + 4
                             && getPosition().getY() > getLevel().getPlayer().getPosition().getY() - 4) {
                         attackPlayer();
                     }
-                    if (getLastMovement().getX() > 0
-                            && player.getPosition().getX() > getPosition().getX()
+                    if (getLastMovement().getX() > 0 && player.getPosition().getX() > getPosition().getX()
                             && getPosition().getY() < getLevel().getPlayer().getPosition().getY() + 4
                             && getPosition().getY() > getLevel().getPlayer().getPosition().getY() - 4) {
                         attackPlayer();
@@ -242,7 +237,7 @@ public class Enemy extends MobImpl {
                 Vector2<Integer> vect = new Vector2Impl<>(current.getPosition().getX() + xi,
                         current.getPosition().getY() + yi);
                 // prendo la tile adiacente
-                Tile at = Game.GAME.getLevel().getTile(vect);
+                Tile at = Game.getGame().getLevel().getTile(vect);
 
                 if (at == null) {
                     continue;

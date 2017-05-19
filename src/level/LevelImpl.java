@@ -7,17 +7,16 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 import javax.imageio.ImageIO;
 
 import entity.Entity;
 import entity.Player;
 import entity.items.BigPotion;
-import entity.items.HouseDoor;
 import entity.items.GoldChest;
 import entity.items.Helm;
 import entity.items.House;
+import entity.items.HouseDoor;
 import entity.items.ItemImpl;
 import entity.items.Items;
 import entity.items.Key;
@@ -72,8 +71,8 @@ public class LevelImpl implements Level {
     private int maxRadius;
     private int luminosity;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
-    public static final List<Mob> MOBS = Arrays.asList(new Player(0xFF00FF7B, "Player"),
-            new Enemy(0xFFFF0000, "Enemy"), new Sheep(0xFFC86BFF, "Sheep"));
+    public static final List<Mob> MOBS = Arrays.asList(new Player(0xFF00FF7B, "Player"), new Enemy(0xFFFF0000, "Enemy"),
+            new Sheep(0xFFC86BFF, "Sheep"));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
     public static final List<Items> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
             new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"), new NormalChest(0xFFDAD45E, "NormalChest"),
@@ -415,43 +414,43 @@ public class LevelImpl implements Level {
 
     @Override
     public void render(final Vector2<Integer> scroll) {
-        if(!Game.GAME.isEditor()){
-        if (scroll.getX() < 0
-                || scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
-                        - ScreenImpl.getScreen().getDimension().getWidth())
-                || scroll.getY() < 0 || scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
+        if (!Game.getGame().isEditor()) {
+            if (scroll.getX() < 0
+                    || scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
+                            - ScreenImpl.getScreen().getDimension().getWidth())
+                    || scroll.getY() < 0 || scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
+                            - ScreenImpl.getScreen().getDimension().getHeight())) {
+                if (scroll.getX() < 0) {
+                    playerScreenPosition.setX((Game.getGame().getWindowWidth() / 2 + scroll.getX() * Game.SCALE)
+                            + player.getRenderXOffset() * Game.SCALE);
+                    scroll.setX(0);
+                }
+                if (scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
+                        - ScreenImpl.getScreen().getDimension().getWidth())) {
+                    playerScreenPosition.setX((Game.getGame().getWindowWidth() / 2
+                            + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
+                                    - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE)
+                            + player.getRenderXOffset() * Game.SCALE);
+                    scroll.setX((((int) dimension.getWidth() * TileImpl.TILE_SIZE)
+                            - (int) ScreenImpl.getScreen().getDimension().getWidth()));
+                }
+                if (scroll.getY() < 0) {
+                    playerScreenPosition.setY(Game.getGame().getWindowHeight() / 2 + scroll.getY() * Game.SCALE);
+                    scroll.setY(0);
+                }
+                if (scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
                         - ScreenImpl.getScreen().getDimension().getHeight())) {
-            if (scroll.getX() < 0) {
-                playerScreenPosition.setX((Game.GAME.getWindowWidth() / 2 + scroll.getX() * Game.SCALE)
-                        + player.getRenderXOffset() * Game.SCALE);
-                scroll.setX(0);
+                    playerScreenPosition.setY(Game.getGame().getWindowHeight() / 2
+                            + (scroll.getY() - (((int) dimension.getHeight() * TileImpl.TILE_SIZE)
+                                    - (int) ScreenImpl.getScreen().getDimension().getHeight())) * Game.SCALE);
+                    scroll.setY((((int) dimension.getHeight() * TileImpl.TILE_SIZE)
+                            - (int) ScreenImpl.getScreen().getDimension().getHeight()));
+                }
+            } else {
+                playerScreenPosition.set((Game.getGame().getWindowWidth() / 2) + player.getRenderXOffset() * Game.SCALE,
+                        Game.getGame().getWindowHeight() / 2);
             }
-            if (scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
-                    - ScreenImpl.getScreen().getDimension().getWidth())) {
-                playerScreenPosition.setX((Game.GAME.getWindowWidth() / 2
-                        + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
-                                - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE)
-                        + player.getRenderXOffset() * Game.SCALE);
-                scroll.setX((((int) dimension.getWidth() * TileImpl.TILE_SIZE)
-                        - (int) ScreenImpl.getScreen().getDimension().getWidth()));
-            }
-            if (scroll.getY() < 0) {
-                playerScreenPosition.setY(Game.GAME.getWindowHeight() / 2 + scroll.getY() * Game.SCALE);
-                scroll.setY(0);
-            }
-            if (scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
-                    - ScreenImpl.getScreen().getDimension().getHeight())) {
-                playerScreenPosition.setY(Game.GAME.getWindowHeight() / 2
-                        + (scroll.getY() - (((int) dimension.getHeight() * TileImpl.TILE_SIZE)
-                                - (int) ScreenImpl.getScreen().getDimension().getHeight())) * Game.SCALE);
-                scroll.setY((((int) dimension.getHeight() * TileImpl.TILE_SIZE)
-                        - (int) ScreenImpl.getScreen().getDimension().getHeight()));
-            }
-        } else {
-            playerScreenPosition.set((Game.GAME.getWindowWidth() / 2) + player.getRenderXOffset() * Game.SCALE,
-                    Game.GAME.getWindowHeight() / 2);
         }
-    }
         ScreenImpl.getScreen().setOffset(scroll);
 
         int x0 = scroll.getX() / TileImpl.TILE_SIZE;
@@ -467,7 +466,7 @@ public class LevelImpl implements Level {
             for (int x = x0; x < x1; x++) {
                 t = getTile(new Vector2Impl<Integer>(x, y));
                 if (!(t instanceof EmitterTile)) {
-                    t.render(new Vector2Impl<Integer>(x, y), this, Optional.of(1.0));
+                    t.render(new Vector2Impl<Integer>(x, y), 1.0);
                 }
             }
         }
@@ -479,7 +478,7 @@ public class LevelImpl implements Level {
                     ScreenImpl.getScreen().render(
                             new Vector2Impl<Integer>(x * TileImpl.TILE_SIZE, y * TileImpl.TILE_SIZE), t.getSprite(),
                             0.0, false, false);
-                    t.render(new Vector2Impl<Integer>(x, y), this, Optional.empty());
+                    t.render(new Vector2Impl<Integer>(x, y), 1.0);
                 }
             }
         }
@@ -501,17 +500,17 @@ public class LevelImpl implements Level {
         }
 
         for (Vector2<Integer> c : wallCoordinates) {
-            ((WallTile) getTile(c)).renderTopSprite(c, this, Optional.of(1.0));
+            ((WallTile) getTile(c)).renderTopSprite(c, 1.0);
         }
 
         for (Vector2<Integer> c : treeCoordinates) {
-            ((TreeTile) getTile(c)).renderTopSprite(c, this, Optional.of(1.0));
+            ((TreeTile) getTile(c)).renderTopSprite(c, 1.0);
         }
 
         for (Vector2<Integer> c : torchCoordinates) {
-            ((TorchTile) getTile(c)).renderTopSprite(c, this);
+            ((TorchTile) getTile(c)).renderTopSprite(c);
         }
-        if (!Game.GAME.isEditor()) {
+        if (!Game.getGame().isEditor()) {
             ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
         }
         LightTile.getLightTiles().clear();

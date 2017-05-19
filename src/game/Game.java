@@ -40,7 +40,7 @@ public final class Game extends Canvas implements Runnable {
     public static int WIDTH = 300;
     public static int HEIGHT = WIDTH * 9 / 16;
     public static int SCALE = 3;
-    public static final Game GAME = new Game();
+    private static final Game GAME = new Game();
 
     private Thread thread;
     private boolean running = false;
@@ -73,6 +73,7 @@ public final class Game extends Canvas implements Runnable {
         addKeyListener(keyboard);
         setLevel(LevelImpl.Level.MAIN);
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
 
         mouse = new MouseInputImpl();
         addMouseListener(mouse);

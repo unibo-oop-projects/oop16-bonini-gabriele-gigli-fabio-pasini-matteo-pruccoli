@@ -2,12 +2,10 @@ package level.tile;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteImpl;
-import level.Level;
 import util.Vector2;
 
 /** Classe Tile. */
@@ -26,17 +24,17 @@ public abstract class TileImpl implements Tile {
     /** Tile Palo. */
     public static final Tile SHAFT = new BasicSolidTile("Shaft", 0xFFD27D2C, SpriteImpl.SHAFT);
 
-    public static final Tile CAVE = new CaveTile("Cave", 0xFF4C1E00, null);
+    public static final Tile CAVE = new CaveTile("Cave", 0xFF4C1E00);
     /** Tile Nulla. */
     public static final Tile VOID = new BasicSolidTile("Void", 0xFF000000, SpriteImpl.VOID);
     /** Tile Erba. */
-    public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00, null);
+    public static final Tile GRASS = new GrassTile("Grass", 0xFF00FF00);
     /** Tile Sand. */
-    public static final Tile SAND = new SandTile("Sand", 0xFFF4DD89, null);
+    public static final Tile SAND = new SandTile("Sand", 0xFFF4DD89);
     /** Tile Sentiero. */
-    public static final Tile PATH = new PathTile("Path", 0xFF875D10, null);
+    public static final Tile PATH = new PathTile("Path", 0xFF875D10);
     /** Tile Sentiero di roccia. */
-    public static final Tile PATH_ROCK = new PathRockTile("Rock path", 0xFF9D8672, null);
+    public static final Tile PATH_ROCK = new PathRockTile("Rock path", 0xFF9D8672);
     /** Tile Albero. */
     public static final Tile TREE = new TreeTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP);
     /** Tile Albero. */
@@ -44,19 +42,19 @@ public abstract class TileImpl implements Tile {
     /** Tile Roccia. */
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
     /** Tile Muro. */
-    public static final Tile WALL1 = new BrickTile("Wall1", 0xFF6DC2CA, null, SpriteImpl.WALL_SPRITES,
+    public static final Tile WALL1 = new BrickTile("Wall1", 0xFF6DC2CA, SpriteImpl.WALL_SPRITES,
             SpriteImpl.WALL_TOP_SPRITES);
     /** Tile Muro rosso. */
-    public static final Tile RED_WALL = new BrickTile("Red Wall", 0xFF772D2D, null, SpriteImpl.RED_WALL_SPRITES,
+    public static final Tile RED_WALL = new BrickTile("Red Wall", 0xFF772D2D, SpriteImpl.RED_WALL_SPRITES,
             SpriteImpl.RED_WALL_TOP_SPRITES);
-    public static final Tile CAVE_WALL = new CaveWallTile("Cave Wall", 0xFF7F3300, null, SpriteImpl.CAVE_WALL_SPRITES,
+    public static final Tile CAVE_WALL = new CaveWallTile("Cave Wall", 0xFF7F3300, SpriteImpl.CAVE_WALL_SPRITES,
             SpriteImpl.CAVE_WALL_TOP_SPRITES);
     /** Tile Ponte. */
-    public static final Tile BRIDGE = new BridgeTile("Bridge", 0xFF464646, null);
+    public static final Tile BRIDGE = new BridgeTile("Bridge", 0xFF464646);
     /** Tile Pavimento. */
-    public static final Tile FLOOR = new FloorTile("Floor", 0xFFD04648, null);
+    public static final Tile FLOOR = new FloorTile("Floor", 0xFFD04648);
     
-    public static final Tile WOOD_FLOOR = new WoodFloorTile("Wood Floor", 0xFFD8A068, null);
+    public static final Tile WOOD_FLOOR = new WoodFloorTile("Wood Floor", 0xFFD8A068);
 
     /** Tile Fiore. */
     public static final Tile FLOWER = new BasicTile("Flower", 0xFFFFFF33, SpriteImpl.FLOWER);
@@ -105,7 +103,7 @@ public abstract class TileImpl implements Tile {
     public abstract void update();
 
     @Override
-    public abstract void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity);
+    public abstract void render(final Vector2<Integer> position, final double luminosity);
 
     @Override
     public boolean isSolid() {

@@ -46,7 +46,7 @@ public class Well extends ItemImpl {
         if (getLevel().getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
                 SoundImpl.POTION.play(false);
-                Game.GAME.setLevel(LevelImpl.Level.PIT);
+                Game.getGame().setLevel(LevelImpl.Level.PIT);
 
             }
         }

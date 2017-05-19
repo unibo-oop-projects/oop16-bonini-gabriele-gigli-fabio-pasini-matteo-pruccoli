@@ -1,14 +1,14 @@
 package editor;
 
+import static editor.listener.ActionListenerMenuItem.listener;
+
 import java.awt.BorderLayout;
 import java.awt.Canvas;
-import java.awt.Checkbox;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -23,13 +23,12 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JSlider;
-import static editor.listener.ActionListenerMenuItem.listener;
+
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
 import editor.listener.MouseListenerCanvas;
 import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
-import entity.Entity;
 import entity.items.Items;
 import entity.mob.Mob;
 import game.Game;
@@ -51,12 +50,12 @@ public class GUIEditor {
     public static final String cmbCommandMob = "cmbMob";
     public static final String cmbCommandItem = "cmbItem";
     public static final String cmbCommandTile = "cmbTile";
-    
+
     private JPanel option;
     private Canvas mappa = new Canvas();
     private JPanel main = new JPanel();
     private boolean allSelected = false;
-    
+
     private JMenu file;
     private JMenu edit;
     private JMenu menuTool;
@@ -68,7 +67,7 @@ public class GUIEditor {
     private JMenuItem menuItemSelectAll;
     private JRadioButtonMenuItem draw;
     private JRadioButtonMenuItem clear;
-    
+
     private JSlider sco;
     private JSlider lum;
     private JComboBox<String> cmbTile;
@@ -80,6 +79,7 @@ public class GUIEditor {
     private Tool tool = null;
     private CMB selectedCMB = null;
     private boolean deselectCMB = true;
+
     public enum Tool {
         DRAW, CLEAR;
     }
@@ -87,26 +87,25 @@ public class GUIEditor {
     public enum CMB {
         MOB, TILE, OBJ;
     }
-    
+
     public GUIEditor() {
 
-        
         main.setLayout(new BorderLayout());
 
         option = createOpzioni();
         main.add(option, BorderLayout.WEST);
         main.add(mappa, BorderLayout.EAST);
-        
+
         mappa.setBackground(new Color(0xffffff));
-        mappa.setPreferredSize(new Dimension(Game.GAME.getWindowWidth(), Game.GAME.getWindowHeight()));
+        mappa.setPreferredSize(new Dimension(Game.getGame().getWindowWidth(), Game.getGame().getWindowHeight()));
         mappa.setVisible(true);
         MouseListenerCanvas list = new MouseListenerCanvas();
         mappa.addMouseListener(list);
         mappa.addMouseMotionListener(list);
         tool = Tool.DRAW;
-        
+
     }
-    
+
     public void addPlayer() {
         ArrayList<String> options = new ArrayList<>();
         for (int i = 0; i < cmbMob.getItemCount(); i++) {
@@ -119,56 +118,56 @@ public class GUIEditor {
         }
         cmbMob.setSelectedIndex(-1);
     }
-    
+
     public void removePlayer() {
         cmbMob.removeItemAt(0);
         cmbMob.setSelectedIndex(-1);
     }
-    
+
     public void RemoveFromCmbMob(int index) {
         cmbMob.remove(index);
     }
-    
+
     public int getCmbMobIndex() {
         return this.cmbMob.getSelectedIndex();
     }
-    
+
     public int getCmbItemIndex() {
         return this.cmbObject.getSelectedIndex();
     }
-    
+
     public int getCmbTileIndex() {
         return this.cmbTile.getSelectedIndex();
     }
-    
-    public boolean getAllSelected () {
+
+    public boolean getAllSelected() {
         return this.allSelected;
     }
-    
-    public CMB getSelectedcmbType () {
+
+    public CMB getSelectedcmbType() {
         return selectedCMB;
     }
-    
+
     public int getLuminosity() {
         return this.lum.getValue();
     }
-    
+
     public int getSco() {
         return this.sco.getValue();
     }
-    
+
     public Tool getUsignTool() {
         return this.tool;
     }
-    
+
     public boolean getDeselectCMB() {
         return this.deselectCMB;
     }
-    
-    public boolean setAllSelected () {
+
+    public boolean setAllSelected() {
         return this.allSelected;
     }
-    
+
     public void setSelectedCMB(CMB cmb) {
         this.selectedCMB = cmb;
         deselectCMB = false;
@@ -185,58 +184,63 @@ public class GUIEditor {
         deselectCMB = true;
 
     }
-    
-    public void setUsigTool(Tool usingTool){
+
+    public void setUsigTool(Tool usingTool) {
         this.tool = usingTool;
     }
-    
+
     public void setCmbMobsSelectedIndex(final int index) {
         this.cmbMob.setSelectedIndex(index);
     }
-    
+
     public void setCmbTilesSelectedIndex(final int index) {
         this.cmbTile.setSelectedIndex(index);
     }
-    
+
     public void setCmbItemsSelectedIndex(final int index) {
         this.cmbObject.setSelectedIndex(index);
     }
-    
+
     public void setAllSelect(final boolean selected) {
         this.allSelected = selected;
     }
-    
-    public void enableRdbDraw (boolean enable) {
+
+    public void enableRdbDraw(boolean enable) {
         this.draw.setEnabled(enable);
     }
-    
-    public void enableRdbClear (boolean enable) {
+
+    public void enableRdbClear(boolean enable) {
         this.clear.setEnabled(enable);
     }
 
     public void enableMenuItemNew(boolean enable) {
         menuItemNew.setEnabled(enable);
-        
+
     }
+
     public void enablemenuItemSave(boolean enable) {
         menuItemSave.setEnabled(enable);
-        
+
     }
+
     public void enableMenuItemLoad(boolean enable) {
         menuItemLoad.setEnabled(enable);
-        
+
     }
+
     public void enableMenuItemUndo(boolean enable) {
         menuItemUndo.setEnabled(enable);
-        
+
     }
+
     public void enableMenuItemRedo(boolean enable) {
         menuItemRedo.setEnabled(enable);
-        
+
     }
+
     public void enableMenuItemSelectAll(boolean enable) {
         menuItemSelectAll.setEnabled(enable);
-        
+
     }
 
     public void enableCmbTile(final boolean enable) {
@@ -267,11 +271,11 @@ public class GUIEditor {
     public boolean getExit() {
         return this.exit;
     }
-    
+
     public Canvas getCanvas() {
         return this.mappa;
     }
-    
+
     public boolean getChkGridSelected() {
         return this.chkBox.isSelected();
     }
@@ -279,14 +283,13 @@ public class GUIEditor {
     public void setExit(boolean exit) {
         this.exit = exit;
     }
-    
+
     public void deselect() {
         enableCmbMob(true);
         enableCmbObjects(true);
         enableCmbTile(true);
         setAllSelect(false);
     }
-
 
     private JMenuBar createJMenuBar() {
 
@@ -318,8 +321,7 @@ public class GUIEditor {
                 name.add(t.getName());
             }
         });
-        option.add(factory.createPanel(new FlowLayout(), new JLabel("Tiles:"),
-                cmbTile = factory.createComboBox(name)));
+        option.add(factory.createPanel(new FlowLayout(), new JLabel("Tiles:"), cmbTile = factory.createComboBox(name)));
         cmbTile.setActionCommand(cmbCommandTile);
         cmbTile.addActionListener(listener);
         cmbTile.setEnabled(false);
@@ -327,11 +329,10 @@ public class GUIEditor {
         LevelImpl.MOBS.forEach(new Consumer<Mob>() {
             @Override
             public void accept(Mob t) {
-               name.add(t.getName()); 
+                name.add(t.getName());
             }
         });
-        option.add(factory.createPanel(new FlowLayout(), new JLabel("Mobs:"),
-                cmbMob = factory.createComboBox(name)));
+        option.add(factory.createPanel(new FlowLayout(), new JLabel("Mobs:"), cmbMob = factory.createComboBox(name)));
         cmbMob.setActionCommand(cmbCommandMob);
         cmbMob.addActionListener(listener);
         cmbMob.setEnabled(false);
@@ -342,14 +343,13 @@ public class GUIEditor {
                 name.add(t.getName());
             }
         });
-        option.add(factory.createPanel(new FlowLayout(), new JLabel("Items:"),
-                cmbObject = factory.createComboBox(name)));
+        option.add(
+                factory.createPanel(new FlowLayout(), new JLabel("Items:"), cmbObject = factory.createComboBox(name)));
         cmbObject.setActionCommand(cmbCommandItem);
         cmbObject.addActionListener(listener);
         cmbObject.setEnabled(false);
         return option;
     }
-
 
     private JMenu setFile() {
         menuItemNew = new JMenuItem(menuCommandNew);
@@ -401,7 +401,7 @@ public class GUIEditor {
         return factory.createJMenu("Tools", draw, clear);
     }
 
-    public void open () {
+    public void open() {
         JFrame frame = new JFrame();
         frame.addWindowListener(new WindowsListenerFrame());
         frame.addMouseListener(new MouseListenerFrame());

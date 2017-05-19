@@ -64,9 +64,9 @@ public class ModelImpl implements Model {
             System.out.println("difficoltà");
             break;
         case START:
-            synchronized (Game.GAME) {
+            synchronized (Game.getGame()) {
                 try {
-                    Game.GAME.wakeUp();
+                    Game.getGame().wakeUp();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -81,14 +81,14 @@ public class ModelImpl implements Model {
             myMenu.showStats(showStats);
             break;
         case EDITOR:
-            synchronized (Game.GAME) {
+            synchronized (Game.getGame()) {
                 try {
-                    Game.GAME.wakeUp();
+                    Game.getGame().wakeUp();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
             }
-            Game.GAME.setEditor(true);
+            Game.getGame().setEditor(true);
             GUIEditor.EDITOR.open();
             break;
         default:

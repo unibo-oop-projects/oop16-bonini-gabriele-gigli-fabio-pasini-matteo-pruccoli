@@ -1,9 +1,6 @@
 package level.tile;
 
-import java.util.Optional;
-
 import graphics.Sprite;
-import level.Level;
 import util.Vector2;
 
 /** Interfaccia Tile. */
@@ -24,7 +21,7 @@ public interface Tile {
      * @param luminosity
      *            Moltiplicatore di luminosità.
      */
-    void render(Vector2<Integer> position, Level level, Optional<Double> luminosity);
+    void render(Vector2<Integer> position, double luminosity);
 
     /**
      * Ritorna lo stato di solidità della tile.

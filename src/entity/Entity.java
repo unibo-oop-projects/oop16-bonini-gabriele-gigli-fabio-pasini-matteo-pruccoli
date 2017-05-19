@@ -2,6 +2,7 @@ package entity;
 
 import java.awt.Rectangle;
 
+import entity.items.Items;
 import entity.mob.Mob;
 import graphics.Sprite;
 import level.Level;
@@ -28,7 +29,13 @@ public interface Entity {
      * @return vettore inerente alla posizione dell'entità
      */
     Vector2<Integer> getPosition();
-    
+
+    /**
+     * Setta la posizione dell'entità.
+     * 
+     * @param position
+     *            vettore inerente alla posizione dell'entità
+     */
     void setPosition(Vector2<Integer> position);
 
     /**
@@ -72,6 +79,15 @@ public interface Entity {
      * @return il mob con quale collido
      */
     Mob mobCollision(Vector2<Integer> position, final boolean projectile);
+
+    /**
+     * ritorna il mob con il quale collido.
+     * 
+     * @param position
+     *            posizione entità
+     * @return l'oggetto con quale collido
+     */
+    Items itemCollision(Vector2<Integer> position);
 
     /**
      * @return l'hitbox dell'entità

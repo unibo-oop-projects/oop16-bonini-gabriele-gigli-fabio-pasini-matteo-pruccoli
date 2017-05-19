@@ -1,9 +1,21 @@
 package editor.listener;
 
+import static editor.GUIEditor.EDITOR;
+import static editor.GUIEditor.cmbCommandItem;
+import static editor.GUIEditor.cmbCommandMob;
+import static editor.GUIEditor.cmbCommandTile;
+import static editor.GUIEditor.menuCommandNew;
+import static editor.GUIEditor.menuCommandUndo;
+import static editor.GUIEditor.menuCommnadLoad;
+import static editor.GUIEditor.menuCommnadRedo;
+import static editor.GUIEditor.menuCommnadSave;
+import static editor.GUIEditor.menuCommnadSelectAll;
+import static editor.GUIEditor.rdbCommandClear;
+import static editor.GUIEditor.rdbCommandDraw;
+
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Arrays;
 
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
@@ -15,10 +27,8 @@ import javax.swing.SpinnerNumberModel;
 import editor.EditorImpl;
 import editor.GUIEditor;
 
-import static editor.GUIEditor.*;
-
 public class ActionListenerMenuItem implements ActionListener {
-    
+
     public static ActionListenerMenuItem listener = new ActionListenerMenuItem();
 
     private EditorImpl editor = EditorImpl.EDITOR;
@@ -28,7 +38,7 @@ public class ActionListenerMenuItem implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         switch (e.getActionCommand()) {
-            
+
         case menuCommnadLoad:
             this.load();
             break;
@@ -90,7 +100,7 @@ public class ActionListenerMenuItem implements ActionListener {
         EDITOR.enableRdbDraw(true);
         EDITOR.enableRdbDraw(true);
     }
-    
+
     private void load() {
         /* directory dove ci sono gli eseguibili */
         JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
@@ -100,7 +110,7 @@ public class ActionListenerMenuItem implements ActionListener {
             enableComponents();
         }
     }
-    
+
     private void newLevel() {
         JPanel myPanel = new JPanel();
         JSpinner width = new JSpinner(new SpinnerNumberModel(100, 50, 1000, 1));
@@ -116,7 +126,7 @@ public class ActionListenerMenuItem implements ActionListener {
             enableComponents();
         }
     }
-    
+
     private void selectAll() {
         EDITOR.setAllSelect(true);
         EDITOR.setCmbMobsSelectedIndex(-1);
@@ -124,8 +134,8 @@ public class ActionListenerMenuItem implements ActionListener {
         EDITOR.enableCmbMob(false);
         EDITOR.enableCmbObjects(false);
     }
-    
-    private void save(){
+
+    private void save() {
         if (editor.getLevel().getPlayer() == null) {
             JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);

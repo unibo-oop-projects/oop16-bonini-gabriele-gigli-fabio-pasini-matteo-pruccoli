@@ -3,9 +3,7 @@ package entity.items;
 import java.awt.Rectangle;
 
 import game.Game;
-import graphics.ScreenImpl;
 import level.LevelImpl;
-import level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -48,7 +46,7 @@ public class HouseDoor extends Door {
                 getSprite().update();
                 if (getSprite().getCount() == 1) {
                     setRemove();
-                    Game.GAME.setLevel(LevelImpl.Level.MAIN);
+                    Game.getGame().setLevel(LevelImpl.Level.MAIN);
                 }
             }
         }

@@ -22,7 +22,7 @@ public final class ScreenImpl implements Screen {
     private int[] pixels;
     private int[] originalPixels;
     private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
-    private static final Screen SINGLETON = new ScreenImpl(Game.GAME.getDimension());
+    private static final Screen SINGLETON = new ScreenImpl(Game.getGame().getDimension());
     private final int scale = 3;
     private final int xHud = 40;
     private final int yHud = 80;
@@ -96,7 +96,7 @@ public final class ScreenImpl implements Screen {
                 if (col != BACKCOLOR) {
                     originalPixels[p.getX() + p.getY() * (int) dimension.getWidth()] = col;
                     if (!damaged) {
-                        col = Color.alphaBlending(col, Game.GAME.getLevel().getBrightness(), intensity);
+                        col = Color.alphaBlending(col, Game.getGame().getLevel().getBrightness(), intensity);
                     } else {
                         col = WHITECOLOR;
                     }
@@ -108,7 +108,7 @@ public final class ScreenImpl implements Screen {
 
     @Override
     public void renderHud(final int health, final int maxHealth) {
-        Player player = Game.GAME.getLevel().getPlayer();
+        Player player = Game.getGame().getLevel().getPlayer();
         if (!player.isWinGame()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
                 for (int y = 0; y < SpriteImpl.HEART.getDimension().getHeight(); y++) {
@@ -146,7 +146,7 @@ public final class ScreenImpl implements Screen {
 
     @Override
     public void renderDraws(final Graphics g) {
-        Level level = Game.GAME.getLevel();
+        Level level = Game.getGame().getLevel();
         Player player = level.getPlayer();
 
         g.setColor(java.awt.Color.WHITE);
@@ -187,7 +187,7 @@ public final class ScreenImpl implements Screen {
 
     // Grafica per la fine gioco.
     private void drawGameOver(final Graphics g) {
-        Level level = Game.GAME.getLevel();
+        Level level = Game.getGame().getLevel();
         Player player = level.getPlayer();
 
         try {
@@ -205,7 +205,7 @@ public final class ScreenImpl implements Screen {
 
     // Grafica per la vittoria gioco.
     private void drawGameWin(final Graphics g) {
-        Level level = Game.GAME.getLevel();
+        Level level = Game.getGame().getLevel();
         Player player = level.getPlayer();
         g.setColor(java.awt.Color.YELLOW);
         try {

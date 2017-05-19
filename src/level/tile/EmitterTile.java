@@ -1,9 +1,7 @@
 package level.tile;
 
-import java.util.Optional;
-
+import game.Game;
 import graphics.Sprite;
-import level.Level;
 import util.LightTile;
 import util.Vector2;
 import util.Vector2Impl;
@@ -44,7 +42,7 @@ public class EmitterTile extends BasicTile {
     }
 
     @Override
-    public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
+    public void render(final Vector2<Integer> position, final double luminosity) {
         LightTile l, l1;
         double maxDistance, distance, intensity;
         maxDistance = lightRadius + (lightRadius / 2);
@@ -69,8 +67,8 @@ public class EmitterTile extends BasicTile {
             }
         }
         for (LightTile c : LightTile.getLightTiles()) {
-            if (!c.equals(position) && !(level.getTile(c) instanceof EmitterTile)) {
-                level.getTile(c).render(c, level, Optional.of(c.getIntensity()));
+            if (!c.equals(position) && !(Game.getGame().getLevel().getTile(c) instanceof EmitterTile)) {
+                Game.getGame().getLevel().getTile(c).render(c, c.getIntensity());
             }
         }
     }

@@ -1,12 +1,11 @@
 package editor.guiEditor;
 
 import java.awt.Component;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
+
 import javax.swing.JComboBox;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;

@@ -1,34 +1,34 @@
 package level.tile;
 
-import java.util.Optional;
-
+import game.Game;
 import graphics.ScreenImpl;
 import graphics.Sprite;
-import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
 
 public class BrickTile extends WallTile {
 
-    public BrickTile(String name, int levelColor, Sprite sprite, Sprite[] sprites, Sprite[] topSprites) {
-        super(name, levelColor, sprite, sprites, topSprites);
+    public BrickTile(String name, int levelColor, Sprite[] sprites, Sprite[] topSprites) {
+        super(name, levelColor, sprites, topSprites);
     }
 
-    public void render(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
-        SpriteType s = getSprite(position, level);
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        SpriteType s = getSprite(position);
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                getSprites()[s.ordinal()], luminosity.get(), false, false);
-        level.addWallCoordinate(position);
+                getSprites()[s.ordinal()], luminosity, false, false);
+        Game.getGame().getLevel().addWallCoordinate(position);
     }
 
-    public void renderTopSprite(final Vector2<Integer> position, final Level level, final Optional<Double> luminosity) {
-        TopSpriteType s = getTopSprite(position, level);
+    @Override
+    public void renderTopSprite(final Vector2<Integer> position, final double luminosity) {
+        TopSpriteType s = getTopSprite(position);
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE,
                         position.getY() * TileImpl.TILE_SIZE
                                 - (int) getTopSprites()[s.ordinal()].getDimension().getHeight()),
-                getTopSprites()[s.ordinal()], luminosity.get(), false, false);
+                getTopSprites()[s.ordinal()], luminosity, false, false);
     }
 
 }
