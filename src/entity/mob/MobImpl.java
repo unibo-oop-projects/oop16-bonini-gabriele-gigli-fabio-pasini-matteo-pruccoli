@@ -244,14 +244,14 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     private boolean hit(final Mob m) {
         if (getLastMovement().getY()<0 && m.getPosition().getY() < getPosition().getY()
-                && getPosition().getX() < m.getPosition().getX() + 6
+                && getPosition().getX() < m.getPosition().getX() + 4
                 && getPosition().getX() > m.getPosition().getX() - 4) {
 
             damage(new Vector2Impl<Integer>(0, -3), m);
             return true;
         }
         if (getLastMovement().getY()>0 && m.getPosition().getY() > getPosition().getY()
-                && getPosition().getX() < m.getPosition().getX() + 6
+                && getPosition().getX() < m.getPosition().getX() + 4
                 && getPosition().getX() > m.getPosition().getX() - 4) {
             damage(new Vector2Impl<Integer>(0, 3), m);
             return true;

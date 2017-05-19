@@ -36,6 +36,7 @@ public class Player extends MobImpl {
     private double oneHeart = maxHealth / 10.0;
     private final int cost5 = 5;
     private int dannolevelup = cost5;
+    private boolean shooting;
 
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
@@ -111,10 +112,14 @@ public class Player extends MobImpl {
         if (this.getHealth() <= oneHeart) { // 1 CUORE
             injured = true;
             SoundImpl.BACKGROUND.stop();
-            SoundImpl.HEART.play(true);
+            if (SoundImpl.HEART.isStopped()) {
+                SoundImpl.HEART.play(true);
+            }
         } else {
+            if (SoundImpl.BACKGROUND.isStopped()) {
+                SoundImpl.BACKGROUND.play(true);
+            }
             SoundImpl.HEART.stop();
-            SoundImpl.BACKGROUND.play(true);
             SpriteImpl.HEART.setFrame(0);
             injured = false;
         }
@@ -145,7 +150,7 @@ public class Player extends MobImpl {
 
         if (input != null) {
 
-            if (input.isPressedSpace() && getTimer() <= 0 && !getSwimming()) {
+            if (input.isPressedSpace() && getTimer() <= 0 && !getSwimming() && !shooting) {
                 setAttacking(true);
                 setTimer(cost30);
                 SoundImpl.PUNCH.play(false);
@@ -243,6 +248,7 @@ public class Player extends MobImpl {
 
             clear();
             updateShooting();
+            System.out.println(shooting);
         }
     }
 
@@ -259,37 +265,41 @@ public class Player extends MobImpl {
      * funzione per sparare premendo i tasti del mouse
      */
     private void updateShooting() {
-        if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3) && fireRate <= 0 && !getSwimming()) {
-            double dx = MouseInputImpl.getX() - getLevel().getPlayerOffset().getX();
-            double dy = MouseInputImpl.getY() - getLevel().getPlayerOffset().getY();
-            double dir = Math.atan2(dy, dx);
-            // SE PREMO MOUSE SX NORMALPROJECTILE
-            if (MouseInputImpl.getButton() == 1 && ammo[0] > 0) {
-                SoundImpl.SHOT.play(false);
+        if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3)) {
+            shooting = true;
+            if (fireRate <= 0 && !getSwimming()) {
+                double dx = MouseInputImpl.getX() - getLevel().getPlayerOffset().getX();
+                double dy = MouseInputImpl.getY() - getLevel().getPlayerOffset().getY();
+                double dir = Math.atan2(dy, dx);
+                shooting = true;
+                // SE PREMO MOUSE SX NORMALPROJECTILE
+                if (MouseInputImpl.getButton() == 1 && ammo[0] > 0) {
+                    SoundImpl.SHOT.play(false);
 
-                shoot(new NormalProjectile(
-                        new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()),
-                        dir));
-                ammo[0]--;
-                fireRate = NormalProjectile.FIRE_RATE;
-            }
-            // SE PREMO MOUSE DX SUPERPROJECTILE
-            if (MouseInputImpl.getButton() == 3 && ammo[1] > 0) {
-                SoundImpl.KAMEHAMEHA.play(false);
-                ammo[1]--;
-                if (getSkin() == 1) {
-                    shoot(new RedSuperProjectile(
+                    shoot(new NormalProjectile(
                             new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()),
                             dir));
-                    fireRate = RedSuperProjectile.FIRE_RATE;
-                } else {
-                    shoot(new SuperProjectile(
-                            new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()),
-                            dir));
-                    fireRate = SuperProjectile.FIRE_RATE;
+                    ammo[0]--;
+                    fireRate = NormalProjectile.FIRE_RATE;
+                }
+                // SE PREMO MOUSE DX SUPERPROJECTILE
+                if (MouseInputImpl.getButton() == 3 && ammo[1] > 0) {
+                    SoundImpl.KAMEHAMEHA.play(false);
+                    ammo[1]--;
+                    if (getSkin() == 1) {
+                        shoot(new RedSuperProjectile(new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
+                                getPosition().getY()), dir));
+                        fireRate = RedSuperProjectile.FIRE_RATE;
+                    } else {
+                        shoot(new SuperProjectile(new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
+                                getPosition().getY()), dir));
+                        fireRate = SuperProjectile.FIRE_RATE;
+                    }
                 }
             }
 
+        } else {
+            shooting = false;
         }
     }
 
@@ -424,9 +434,13 @@ public class Player extends MobImpl {
     public void setInjured(final boolean injured) {
         this.injured = injured;
     }
-    
-    public int getExp(){
+
+    public int getExp() {
         return exp;
+    }
+
+    private boolean isShooting() {
+        return shooting;
     }
 
 }

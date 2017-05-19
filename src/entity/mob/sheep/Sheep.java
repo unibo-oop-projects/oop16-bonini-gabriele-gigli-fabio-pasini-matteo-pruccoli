@@ -14,27 +14,28 @@ import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
-public class Sheep extends MobImpl{
+public class Sheep extends MobImpl {
     private Random random = new Random();
     private final int beeeee = 600;
     private int beUpdate = 0;
     private double distance;
+
     private enum Animation {
         DOWN, UP, LEFT, RIGHT;
     }
-    
-    public Sheep (final Vector2<Integer> position) {
+
+    public Sheep(final Vector2<Integer> position) {
         super(position, false);
-        //1 tipo di animazione es(moving)
-        //dimensione tipi di animazione
-        //5 ogni quanto modifico la sprita in movimento
-        getAnimations().add(AnimatedSprite.createAnimation(1,
-            new Dimension[] { new Dimension(1, 1)}, new int[] { 5 }, SpriteSheetImpl.SHEEP));
+        // 1 tipo di animazione es(moving)
+        // dimensione tipi di animazione
+        // 5 ogni quanto modifico la sprita in movimento
+        getAnimations().add(AnimatedSprite.createAnimation(1, new Dimension[] { new Dimension(1, 1) }, new int[] { 5 },
+                SpriteSheetImpl.SHEEP));
         setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
-        setSprite ( (getAnimation().getSprite()));
+        setSprite((getAnimation().getSprite()));
     }
-    
+
     public Sheep(int levelColor, String name) {
         super(levelColor, name);
     }
@@ -61,6 +62,7 @@ public class Sheep extends MobImpl{
             beUpdate--;
         }
     }
+
     @Override
     public Sprite getAnimationSprite() {
         return getAnimation().getSprite();

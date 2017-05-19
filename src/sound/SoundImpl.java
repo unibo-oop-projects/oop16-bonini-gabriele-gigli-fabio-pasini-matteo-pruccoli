@@ -51,12 +51,15 @@ public final class SoundImpl implements Sound {
 
     private AudioClip sound;
 
+    private boolean stopped = true;
+
     private SoundImpl(final String name) {
         sound = Applet.newAudioClip(SoundImpl.class.getResource(name));
     }
 
     @Override
     public void play(final boolean loop) {
+        stopped = false;
         if (loop) {
             sound.loop();
         } else {
@@ -66,7 +69,12 @@ public final class SoundImpl implements Sound {
 
     @Override
     public void stop() {
+        stopped = true;
         sound.stop();
+    }
+
+    public boolean isStopped() {
+        return stopped;
     }
 
 }
