@@ -115,45 +115,14 @@ public class Enemy extends MobImpl {
             } else if (player.isSwimming()) {
                 super.randomMove();
             } else {
-                // getTimer = freq attack, se sto collidendo col player
-                if (getTimer() <= 0 && mobCollision(getLastMovement(), false) == player) {
-                    if (getLastMovement().getY() < 0 && player.getPosition().getY() < getPosition().getY()
-                            && getPosition().getX() < getLevel().getPlayer().getPosition().getX() + 6
-                            && getPosition().getX() > getLevel().getPlayer().getPosition().getX() - 4) {
-
-                        attackPlayer();
-                    }
-                    if (getLastMovement().getY() > 0 && player.getPosition().getY() > getPosition().getY()
-                            && getPosition().getX() < getLevel().getPlayer().getPosition().getX() + 6
-                            && getPosition().getX() > getLevel().getPlayer().getPosition().getX() - 4) {
-                        attackPlayer();
-                    }
-                    if (getLastMovement().getX() < 0 && player.getPosition().getX() < getPosition().getX()
-                            && getPosition().getY() < getLevel().getPlayer().getPosition().getY() + 4
-                            && getPosition().getY() > getLevel().getPlayer().getPosition().getY() - 4) {
-                        attackPlayer();
-                    }
-                    if (getLastMovement().getX() > 0 && player.getPosition().getX() > getPosition().getX()
-                            && getPosition().getY() < getLevel().getPlayer().getPosition().getY() + 4
-                            && getPosition().getY() > getLevel().getPlayer().getPosition().getY() - 4) {
-                        attackPlayer();
+             // getTimer = freq attack, se sto collidendo col player
+                if (getTimer() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
+                    if (!HitPlayer() && getTimer() <= 0) {
+                        moveTowardsPlayer();
                     }
                 } else if (getTimer() <= 0) {
                     // se non collido e non sto attack muovo verso player
-                    if (player.getPosition().getY() < getPosition().getY()) {
-                        super.setMyAnimation(Animation.UP);
-                        getMovement().setY(getMovement().getY() - (getTime() & 1));
-                    } else if (player.getPosition().getY() > getPosition().getY()) {
-                        super.setMyAnimation(Animation.DOWN);
-                        getMovement().setY(getMovement().getY() + (getTime() & 1));
-                    }
-                    if (getLevel().getPlayer().getPosition().getX() < getPosition().getX()) {
-                        setMyAnimation(Animation.LEFT);
-                        super.getMovement().setX(getMovement().getX() - (getTime() & 1));
-                    } else if (getLevel().getPlayer().getPosition().getX() > getPosition().getX()) {
-                        super.setMyAnimation(Animation.RIGHT);
-                        getMovement().setX(getMovement().getX() + (getTime() & 1));
-                    }
+                    moveTowardsPlayer();
                 }
             }
 
@@ -317,5 +286,49 @@ public class Enemy extends MobImpl {
         }
         return null;
     }
+    
+    private boolean HitPlayer() {
+        if (getLastMovement().getY() < 0 && getLevel().getPlayer().getPosition().getY() < getPosition().getY()
+                && getPosition().getX() < getLevel().getPlayer().getPosition().getX() + 4
+                && getPosition().getX() > getLevel().getPlayer().getPosition().getX() - 4) {
 
+            attackPlayer();
+            return true;
+        }
+        if (getLastMovement().getY() > 0 && getLevel().getPlayer().getPosition().getY() > getPosition().getY()
+                && getPosition().getX() < getLevel().getPlayer().getPosition().getX() + 4
+                && getPosition().getX() > getLevel().getPlayer().getPosition().getX() - 4) {
+            attackPlayer();
+            return true;
+        }
+        if (getLastMovement().getX() < 0 && getLevel().getPlayer().getPosition().getX() < getPosition().getX()
+                && getPosition().getY() < getLevel().getPlayer().getPosition().getY() + 4
+                && getPosition().getY() > getLevel().getPlayer().getPosition().getY() - 4) {
+            attackPlayer();
+            return true;
+        }
+        if (getLastMovement().getX() > 0 && getLevel().getPlayer().getPosition().getX() > getPosition().getX()
+                && getPosition().getY() < getLevel().getPlayer().getPosition().getY() + 4
+                && getPosition().getY() > getLevel().getPlayer().getPosition().getY() - 4) {
+            attackPlayer();
+            return true;
+        }
+        return false;
+    }
+    private void moveTowardsPlayer() {
+        if (getLevel().getPlayer().getPosition().getY() < getPosition().getY()) {
+            setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
+            getMovement().setY(getMovement().getY() - (getTime() & 1));
+        } else if (getLevel().getPlayer().getPosition().getY() > getPosition().getY()) {
+            setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+            getMovement().setY(getMovement().getY() + (getTime() & 1));
+        }
+        if (getLevel().getPlayer().getPosition().getX() < getPosition().getX()) {
+            setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
+            getMovement().setX(getMovement().getX() - (getTime() & 1));
+        } else if (getLevel().getPlayer().getPosition().getX() > getPosition().getX()) {
+            setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
+            getMovement().setX(getMovement().getX() + (getTime() & 1));
+        }
+    }
 }
