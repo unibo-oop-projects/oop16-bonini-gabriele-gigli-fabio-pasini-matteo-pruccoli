@@ -16,6 +16,7 @@ import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import cursor.MyCursor;
 import editor.Editor;
 import editor.EditorImpl;
 import entity.Player;
@@ -105,6 +106,7 @@ public final class Game extends Canvas implements Runnable {
         frame.addKeyListener(keyboard);
         frame.add(panelMain);
         frame.pack();
+        frame.setCursor(new MyCursor("/mirino/mirino.png").createCursor());
     }
 
     /**
