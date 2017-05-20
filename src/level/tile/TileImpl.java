@@ -42,21 +42,25 @@ public abstract class TileImpl implements Tile {
     /** Tile Roccia. */
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
     /** Tile Muro. */
-    public static final Tile WALL1 = new BrickTile("Wall1", 0xFF6DC2CA, SpriteImpl.WALL_SPRITES,
+    public static final Tile WALL1 = new SimpleWallTile("Wall1", 0xFF6DC2CA, SpriteImpl.WALL_SPRITES,
             SpriteImpl.WALL_TOP_SPRITES);
     /** Tile Muro rosso. */
-    public static final Tile RED_WALL = new BrickTile("Red Wall", 0xFF772D2D, SpriteImpl.RED_WALL_SPRITES,
+    public static final Tile RED_WALL = new SimpleWallTile("Red Wall", 0xFF772D2D, SpriteImpl.RED_WALL_SPRITES,
             SpriteImpl.RED_WALL_TOP_SPRITES);
-    public static final Tile CAVE_WALL = new CaveWallTile("Cave Wall", 0xFF7F3300, SpriteImpl.CAVE_WALL_SPRITES,
+    public static final Tile CAVE_WALL = new ComplexWallTile("Cave Wall", 0xFF7F3300, SpriteImpl.CAVE_WALL_SPRITES,
             SpriteImpl.CAVE_WALL_TOP_SPRITES);
-    
-    public static final Tile HOUSE_WALL = new CaveWallTile("House Wall", 0xFFB88528, SpriteImpl.HOUSE_WALL_SPRITES,
+
+    public static final Tile HOUSE_WALL = new ComplexWallTile("House Wall", 0xFFB88528, SpriteImpl.HOUSE_WALL_SPRITES,
             SpriteImpl.HOUSE_WALL_TOP_SPRITES);
     /** Tile Ponte. */
-    public static final Tile BRIDGE = new BridgeTile("Bridge", 0xFF464646);
+    public static final Tile VERTICAL_BRIDGE = new BridgeTile("Vertical Bridge", 0xFF464646,
+            SpriteImpl.VERTICAL_BRIDGE_SPRITES, SpriteImpl.VERTICAL_BRIDGE);
+    /** Tile Ponte. */
+    public static final Tile HORIZONTAL_BRIDGE = new BridgeTile("Horizontal Bridge", 0xFF461586,
+            SpriteImpl.HORIZONTAL_BRIDGE_SPRITES, SpriteImpl.HORIZONTAL_BRIDGE);
     /** Tile Pavimento. */
     public static final Tile FLOOR = new FloorTile("Floor", 0xFFD04648);
-    
+
     public static final Tile WOOD_FLOOR = new WoodFloorTile("Wood Floor", 0xFFD8A068);
 
     /** Tile Fiore. */

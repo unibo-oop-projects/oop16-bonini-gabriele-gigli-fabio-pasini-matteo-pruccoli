@@ -6,24 +6,22 @@ import graphics.Sprite;
 import util.Vector2;
 import util.Vector2Impl;
 
-public class BrickTile extends WallTile {
+public class ComplexWallTile extends WallTile {
 
-    public BrickTile(String name, int levelColor, Sprite[] sprites, Sprite[] topSprites) {
+    public ComplexWallTile(String name, int levelColor, Sprite[] sprites, Sprite[] topSprites) {
         super(name, levelColor, sprites, topSprites);
     }
 
-    @Override
     public void render(final Vector2<Integer> position, final double luminosity) {
-        SpriteType s = getSprite(position);
+        SpriteType s = getSpriteComplex(position);
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
                 getSprites()[s.ordinal()], luminosity, false, false);
         Game.getGame().getLevel().addWallCoordinate(position);
     }
 
-    @Override
     public void renderTopSprite(final Vector2<Integer> position, final double luminosity) {
-        TopSpriteType s = getTopSprite(position);
+        SpriteType s = getTopSprite(position);
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE,
                         position.getY() * TileImpl.TILE_SIZE
