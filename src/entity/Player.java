@@ -10,6 +10,7 @@ import entity.projectile.RedSuperProjectile;
 import entity.projectile.SuperProjectile;
 import game.Game;
 import graphics.AnimatedSprite;
+import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
 import graphics.SpriteSheetImpl;
@@ -105,6 +106,10 @@ public class Player extends MobImpl {
             final int cost30 = 30;
             oneHeart = maxHealth / 10.0;
 
+            if (ScreenImpl.getScreen().isRain()) {
+                SpriteImpl.RAIN.update();
+            }
+
             if (getHealth() <= 0) {
                 setGameOver(true);
             }
@@ -124,11 +129,12 @@ public class Player extends MobImpl {
 
             if (getHealth() <= oneHeart) { // 1 CUORE
                 injured = true;
+                SoundImpl.RAIN.stop();
                 SoundImpl.BACKGROUND.stop();
                 if (SoundImpl.HEART.isStopped()) {
                     SoundImpl.HEART.play(true);
                 }
-            } else {
+            } else if (!ScreenImpl.getScreen().isRain()) {
                 if (SoundImpl.BACKGROUND.isStopped()) {
                     SoundImpl.BACKGROUND.play(true);
                 }

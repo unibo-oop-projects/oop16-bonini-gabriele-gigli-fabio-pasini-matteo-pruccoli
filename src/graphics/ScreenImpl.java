@@ -7,11 +7,14 @@ import java.awt.Graphics;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.Random;
 
 import entity.Player;
 import entity.items.NormalChest;
 import game.Game;
 import level.Level;
+import level.LevelImpl;
+import sound.SoundImpl;
 import util.Color;
 import util.Vector2;
 import util.Vector2Impl;
@@ -48,6 +51,10 @@ public final class ScreenImpl implements Screen {
     private Font font2;
     private Font font3;
     private boolean endGame = false;
+    private boolean rain = false;
+
+    private final int timeRain = 200;
+    private Random random = new Random();
 
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
@@ -121,6 +128,19 @@ public final class ScreenImpl implements Screen {
     @Override
     public void renderHud(final int health, final int maxHealth) {
         Player player = Game.getGame().getLevel().getPlayer();
+
+        if (player.isInjured()) {
+            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
+        }
+
+        if (rain) {
+            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN, 1.0, false, true);
+
+            if (random.nextInt(100) < 5) {
+                // thunder();
+            }
+        }
+
         if (!player.isWinGame()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
                 for (int y = 0; y < SpriteImpl.HEART.getDimension().getHeight(); y++) {
@@ -150,9 +170,42 @@ public final class ScreenImpl implements Screen {
 
             }
 
-            if (player.isInjured()) {
-                render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
-            }
+        }
+    }
+
+    private void rainStart() {
+        setRain(true);
+        SoundImpl.BACKGROUND.stop();
+        if (SoundImpl.RAIN.isStopped()) {
+            SoundImpl.RAIN.play(true);
+        }
+    }
+
+    private void rainStop() {
+        setRain(false);
+        SoundImpl.RAIN.stop();
+        if (SoundImpl.BACKGROUND.isStopped()) {
+            SoundImpl.BACKGROUND.play(true);
+        }
+
+    }
+
+    private void thunder() {
+
+        Level level = Game.getGame().getLevel();
+
+        level.setBrightness(40);
+        SoundImpl.RAIN.stop();
+        if (SoundImpl.THUNDER.isStopped()) {
+            SoundImpl.THUNDER.play(false);
+        }
+        level.setLuminosity(240);
+        level.setBrightness(100);
+        level.setLuminosity(100);
+        // timer
+        SoundImpl.BACKGROUND.stop();
+        if (SoundImpl.RAIN.isStopped()) {
+            SoundImpl.RAIN.play(true);
         }
     }
 
@@ -167,6 +220,15 @@ public final class ScreenImpl implements Screen {
         } catch (Exception e) {
             g.setFont(DEFAULT_FONT);
             System.out.println(e);
+        }
+
+        // MAGARI METTERLA IN LEVEL
+        if (level.getTime() > timeRain && level.getTime() < timeRain*3 && !isRain()) {
+            rainStart();
+        }
+                 //Se level = CAVE anche
+        if ((level.getTime() > timeRain *3 && isRain())) {
+            rainStop();
         }
 
         if (!(player.isGameOver()) && !(player.isWinGame())) {
@@ -293,6 +355,16 @@ public final class ScreenImpl implements Screen {
     @Override
     public boolean isEndGame() {
         return endGame;
+    }
+
+    @Override
+    public boolean isRain() {
+        return rain;
+    }
+
+    @Override
+    public void setRain(final boolean rain) {
+        this.rain = rain;
     }
 
 }
