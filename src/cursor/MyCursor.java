@@ -1,8 +1,11 @@
 package cursor;
+
 import java.awt.Cursor;
-import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
+import java.awt.image.BufferedImage;
+
+import javax.imageio.ImageIO;
 
 /**
  *
@@ -14,12 +17,14 @@ public class MyCursor {
 
     /**
      * Costruttore.
-     * @param path percorso relativo dell'immagine da caricare
+     * 
+     * @param path
+     *            percorso relativo dell'immagine da caricare
      */
     public MyCursor(final String path) {
         try {
-            Image image = Toolkit.getDefaultToolkit().getImage(MyCursor.class.getResource(path));
-            c = toolkit.createCustomCursor(image, new Point(0, 0), "cursor");
+            BufferedImage image = ImageIO.read(MyCursor.class.getResource(path));
+            c = toolkit.createCustomCursor(image, new Point(image.getWidth() / 2, image.getHeight() / 2), "cursor");
         } catch (Exception e) {
             c = Cursor.getPredefinedCursor(1);
         }
@@ -27,13 +32,10 @@ public class MyCursor {
 
     /**
      * ritorna il cursore relativo al percorso specificato nel costruttore.
+     * 
      * @return ritorna il cursore creato
      */
     public Cursor createCursor() {
         return c;
     }
 }
-
-
-
-

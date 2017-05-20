@@ -338,6 +338,10 @@ public final class Game extends Canvas implements Runnable {
     public void setEditor(boolean editor) {
         this.editor = editor;
     }
+    
+    public Player getPlayer(){
+        return player;
+    }
 
     public static void main(String[] args) {
         // non ridimensionabile dall'utente

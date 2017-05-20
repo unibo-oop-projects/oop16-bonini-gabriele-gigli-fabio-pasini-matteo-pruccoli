@@ -10,7 +10,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe BasicTile. */
-public class TerrainTile extends BasicTile {
+public abstract class TerrainTile extends BasicTile {
 
 
     /** Enum rappresentante tutte le tile di transizione. */
@@ -39,8 +39,6 @@ public class TerrainTile extends BasicTile {
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
-     * @param sprite
-     *            Sprite associata alla tile.
      */
     public TerrainTile(final String name, final int levelColor) {
         super(name, levelColor, null);
@@ -52,8 +50,6 @@ public class TerrainTile extends BasicTile {
      * 
      * @param position
      *            Posizione della tile.
-     * @param level
-     *            Livello a cui la tile appartiene.
      * @param sprites
      *            Sprites standard della tile.
      * @param transitionSprites
@@ -64,7 +60,7 @@ public class TerrainTile extends BasicTile {
      */
     public Sprite getSprite(final Vector2<Integer> position, final Sprite[] sprites, final Sprite[][] transitionSprites,
             final Tile[] transitionTile) {
-        Level level=Game.getGame().getLevel();
+        Level level = Game.getGame().getLevel();
         for (int i = 0; i < transitionSprites.length; i++) {
             setSprite(getSpriteFromPosition(position, transitionTile[i], transitionSprites[i]));
             if (getSprite() != null) {
@@ -110,8 +106,6 @@ public class TerrainTile extends BasicTile {
      * 
      * @param position
      *            Posizione della tile.
-     * @param level
-     *            Livello a cui la tile appartiene.
      * @param tile
      *            Tile di transizione.
      * @param sprites
@@ -119,7 +113,7 @@ public class TerrainTile extends BasicTile {
      * @return Sprite basata a tile confinanti con la tile corrente.
      */
     public Sprite getSpriteFromPosition(final Vector2<Integer> position, final Tile tile, final Sprite[] sprites) {
-        Level level=Game.getGame().getLevel();
+        Level level = Game.getGame().getLevel();
         if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()
                 || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()
                 || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()

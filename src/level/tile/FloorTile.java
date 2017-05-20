@@ -16,8 +16,6 @@ public class FloorTile extends BlockTile {
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
-     * @param sprite
-     *            Sprite associata alla tile.
      */
     public FloorTile(final String name, final int levelColor) {
         super(name, levelColor);

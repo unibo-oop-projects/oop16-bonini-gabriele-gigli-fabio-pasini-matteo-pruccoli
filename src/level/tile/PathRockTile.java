@@ -16,8 +16,6 @@ public class PathRockTile extends TerrainTile {
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
-     * @param sprite
-     *            Sprite associata alla tile.
      */
     public PathRockTile(final String name, final int levelColor) {
         super(name, levelColor);
