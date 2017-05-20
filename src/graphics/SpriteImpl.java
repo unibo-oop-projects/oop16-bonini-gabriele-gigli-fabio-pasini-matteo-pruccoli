@@ -226,6 +226,57 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[] CAVE_WALL_TOP_SPRITES = new Sprite[] { CAVE_WALL_HORIZONTAL_UP, CAVE_WALL_VERTICAL,
             CAVE_WALL_ANGLE_UP_RIGHT_TOP, CAVE_WALL_ANGLE_UP_LEFT_TOP, CAVE_WALL_ANGLE_DOWN_RIGHT_TOP,
             CAVE_WALL_ANGLE_DOWN_LEFT_TOP };
+    
+    /** Sprite House Wall Oriz. */
+    public static final Sprite HOUSE_WALL_HORIZONTAL = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(10, 22), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall Vertic. */
+    public static final Sprite HOUSE_WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(10, 23), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall UpLeftTop. */
+    public static final Sprite HOUSE_WALL_ANGLE_UP_LEFT_TOP = SpriteImpl.spriteFromSpriteSheet(DIM8X16,
+            new Vector2Impl<Integer>(8,10), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall UpRightTop. */
+    public static final Sprite HOUSE_WALL_ANGLE_UP_RIGHT_TOP = SpriteImpl.spriteFromSpriteSheet(DIM8X16,
+            new Vector2Impl<Integer>(9, 10), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall DownLeftTop. */
+    public static final Sprite HOUSE_WALL_ANGLE_DOWN_LEFT_TOP = SpriteImpl.spriteFromSpriteSheet(DIM8X16,
+            new Vector2Impl<Integer>(8, 11), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall DownRightTop. */
+    public static final Sprite HOUSE_WALL_ANGLE_DOWN_RIGHT_TOP = SpriteImpl.spriteFromSpriteSheet(DIM8X16,
+            new Vector2Impl<Integer>(9, 11), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall UpLeft. */
+    public static final Sprite HOUSE_WALL_ANGLE_UP_LEFT = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(11, 22), SpriteSheetImpl.TILESET);
+    /** Sprite House UpRight. */
+    public static final Sprite HOUSE_WALL_ANGLE_UP_RIGHT = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(11, 23), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall DownLeft. */
+    public static final Sprite HOUSE_WALL_ANGLE_DOWN_LEFT = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(11, 21), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall DownRight. */
+    public static final Sprite HOUSE_WALL_ANGLE_DOWN_RIGHT = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(11, 20), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall DownLeft1. */
+    public static final Sprite HOUSE_WALL_ANGLE_DOWN_LEFT1 = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(11, 25), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall DownRight1. */
+    public static final Sprite HOUSE_WALL_ANGLE_DOWN_RIGHT1 = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(11, 24), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall OrizUp. */
+    public static final Sprite HOUSE_WALL_HORIZONTAL_UP = SpriteImpl.spriteFromSpriteSheet(DIM8X16,
+            new Vector2Impl<Integer>(10, 10), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall Oriz1. */
+    public static final Sprite HOUSE_WALL_HORIZONTAL1 = SpriteImpl.spriteFromSpriteSheet(DIM8,
+            new Vector2Impl<Integer>(10, 24), SpriteSheetImpl.TILESET);
+    /** Sprite House Wall sprites vettore. */
+    public static final Sprite[] HOUSE_WALL_SPRITES = new Sprite[] { HOUSE_WALL_HORIZONTAL, HOUSE_WALL_VERTICAL,
+            HOUSE_WALL_ANGLE_UP_RIGHT, HOUSE_WALL_ANGLE_UP_LEFT, HOUSE_WALL_ANGLE_DOWN_RIGHT, HOUSE_WALL_ANGLE_DOWN_LEFT,
+            HOUSE_WALL_ANGLE_DOWN_RIGHT1, HOUSE_WALL_ANGLE_DOWN_LEFT1, HOUSE_WALL_HORIZONTAL1 };
+    /** Sprite House Wall top sprites vettore. */
+    public static final Sprite[] HOUSE_WALL_TOP_SPRITES = new Sprite[] { HOUSE_WALL_HORIZONTAL_UP, HOUSE_WALL_VERTICAL,
+            HOUSE_WALL_ANGLE_UP_RIGHT_TOP, HOUSE_WALL_ANGLE_UP_LEFT_TOP, HOUSE_WALL_ANGLE_DOWN_RIGHT_TOP,
+            HOUSE_WALL_ANGLE_DOWN_LEFT_TOP };
 
     /** Sprite Ponte. */
     public static final Sprite BRIDGE = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(10, 11),
