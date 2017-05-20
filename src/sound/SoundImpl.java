@@ -49,6 +49,16 @@ public final class SoundImpl implements Sound {
      */
     public static final Sound SHEEP = new SoundImpl("/sound/sheep.wav");
 
+    /**
+     * . suono per pioggia
+     */
+    public static final Sound RAIN = new SoundImpl("/sound/rain.wav");
+
+    /**
+     * . suono per tuono
+     */
+    public static final Sound THUNDER = new SoundImpl("/sound/thunder.wav");
+
     private AudioClip sound;
 
     private boolean stopped = true;

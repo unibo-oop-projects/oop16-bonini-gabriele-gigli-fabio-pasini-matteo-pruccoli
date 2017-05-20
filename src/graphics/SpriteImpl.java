@@ -6,6 +6,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe Sprite. */
+
 public class SpriteImpl implements Sprite {
 
     private final Dimension dimension;
@@ -145,8 +146,8 @@ public class SpriteImpl implements Sprite {
     public static final Sprite WALL_ANGLE_DOWN = SpriteImpl.spriteFromSpriteSheet(DIM8X16,
             new Vector2Impl<Integer>(8, 5), SpriteSheetImpl.TILESET);
     /** Sprite WallAngleUp. */
-    public static final Sprite WALL_ANGLE_UP = SpriteImpl.spriteFromSpriteSheet(DIM8X16,
-            new Vector2Impl<Integer>(9, 5), SpriteSheetImpl.TILESET);
+    public static final Sprite WALL_ANGLE_UP = SpriteImpl.spriteFromSpriteSheet(DIM8X16, new Vector2Impl<Integer>(9, 5),
+            SpriteSheetImpl.TILESET);
     /** Sprite WallVertical. */
     public static final Sprite WALL_VERTICAL = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(9, 9),
             SpriteSheetImpl.TILESET);
@@ -350,6 +351,12 @@ public class SpriteImpl implements Sprite {
      * gravi ferite.
      */
     public static final AnimatedSprite BLOOD = new AnimatedSprite(DIM300X168, 2, 15, SpriteSheetImpl.BLOOD);
+
+    /**
+     * Sprite animato della pioggia.
+     * 
+     */
+    public static final AnimatedSprite RAIN = new AnimatedSprite(DIM300X168, 2, 15, SpriteSheetImpl.RAIN);
 
     /** Sprite animato dello scorrere dell'acqua. */
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(DIM8, 4, 50, SpriteSheetImpl.WATER);

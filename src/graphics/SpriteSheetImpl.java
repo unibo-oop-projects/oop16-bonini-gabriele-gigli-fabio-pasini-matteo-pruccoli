@@ -19,7 +19,12 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     private static final SpriteSheetImpl BLOODSET = new SpriteSheetImpl("/spritesheets/blood.png",
             new Dimension(600, 168));
+    private static final SpriteSheetImpl RAINSET = new SpriteSheetImpl("/spritesheets/rain.png",
+            new Dimension(600, 168));
 
+    /** SpriteSheet contenente la pioggia. */
+    public static final SpriteSheet RAIN = new SpriteSheetImpl(RAINSET, new Vector2Impl<Integer>(0, 0),
+            new Dimension(2, 1), new Dimension(300, 168));
     /** SpriteSheet contenente la cornice di salute al limite del giocatore. */
     public static final SpriteSheet BLOOD = new SpriteSheetImpl(BLOODSET, new Vector2Impl<Integer>(0, 0),
             new Dimension(2, 1), new Dimension(300, 168));
