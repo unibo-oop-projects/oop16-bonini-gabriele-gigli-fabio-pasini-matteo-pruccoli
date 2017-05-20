@@ -360,7 +360,8 @@ public final class Game extends Canvas implements Runnable {
         }
         this.setCursor(this.cursor);
     }
-    public Player getPlayer(){
+
+    public Player getPlayer() {
         return player;
     }
 
