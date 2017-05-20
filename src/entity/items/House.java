@@ -24,13 +24,13 @@ public class House extends ItemImpl {
     public House(final Vector2<Integer> position) {
         super(position, true);
         final int cost9 = 9;
-        final int cost32 = 32;
-        final int cost31 = 31;
-        final int cost17 = 17;
-        final int cost26 = 26;
+        final int cost62 = 62;
+        final int cost58 = 58;
+        final int cost19 = 19;
         setSprite(SpriteImpl.HOUSE);
-        setHitbox(new Rectangle(position.getX() + 2, position.getY() + cost9, cost32, cost31));
-        doorHitbox = new Rectangle(position.getX() + cost17, position.getY() + cost26, 2, 16);
+        setHitbox(new Rectangle(position.getX() - (int) getSprite().getDimension().getWidth() / 2 + 1,
+                position.getY() - (int) getSprite().getDimension().getHeight() / 2 + cost9, cost62, cost58));
+        doorHitbox = new Rectangle(position.getX() - 1, position.getY() + cost19, 2, 16);
     }
 
     /**
@@ -58,8 +58,10 @@ public class House extends ItemImpl {
 
     @Override
     public void render() {
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()),
-                this.getSprite(), 1.0, false, false);
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX() - (int) getSprite().getDimension().getWidth() / 2,
+                        getPosition().getY() - (int) getSprite().getDimension().getHeight() / 2), this.getSprite(), 1.0,
+                        false, false);
     }
 
 }

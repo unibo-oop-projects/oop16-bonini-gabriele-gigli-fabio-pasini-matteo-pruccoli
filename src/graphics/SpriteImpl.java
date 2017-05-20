@@ -238,8 +238,8 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[] FLOOR_SPRITES = SpriteSheetImpl.FLOOR.getSprites();
 
     /** Sprite House. */
-    public static final Sprite HOUSE = SpriteImpl.spriteFromSpriteSheet(new Dimension(36, 42),
-            new Vector2Impl<Integer>(2, 4), SpriteSheetImpl.TILESET);
+    public static final Sprite HOUSE = SpriteImpl.spriteFromSpriteSheet(new Dimension(64, 68),
+            new Vector2Impl<Integer>(0, 3), SpriteSheetImpl.TILESET);
 
     /** Sprites bastone su grass. */
     public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(0, 6),
