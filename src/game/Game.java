@@ -339,7 +339,7 @@ public final class Game extends Canvas implements Runnable {
     public void setEditor(boolean editor) {
         this.editor = editor;
     }
-    
+
     public void setMyCursor(CURSOR cursor) {
         switch (cursor) {
         case CURSORS_SWORD_T_DX:
@@ -359,6 +359,10 @@ public final class Game extends Canvas implements Runnable {
             break;
         }
         this.setCursor(this.cursor);
+}
+
+    public Player getPlayer(){
+        return player;
     }
 
     public static void main(String[] args) {

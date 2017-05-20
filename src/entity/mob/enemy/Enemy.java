@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-import entity.Player;
 import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
@@ -24,7 +23,9 @@ public class Enemy extends MobImpl {
     private static final int DISTANCE_TO_ATTACK = 30;
     private List<Node> path = null;
     private List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
-    private Player player;
+    private int stuckTimer;
+    private boolean stuck;
+    private Vector2<Integer> lastPosition;
 
     // per creare enemy
     public Enemy(final Vector2<Integer> position) {
@@ -41,7 +42,6 @@ public class Enemy extends MobImpl {
         setSprite((getAnimation().getSprite()));
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
         setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
-        player = Game.getGame().getLevel().getPlayer();
     }
 
     // serve per creare una lista di enemy possibili
@@ -81,10 +81,12 @@ public class Enemy extends MobImpl {
             }
 
             Vector2<Integer> start = tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 0));
-            Vector2<Integer> destination = tileCoordinate(player.getPosition(), new Vector2Impl<Integer>(0, 0));
-            double distance = Vector2Impl.getDistance(getPosition(), player.getPosition());
+            Vector2<Integer> destination = tileCoordinate(Game.getGame().getPlayer().getPosition(),
+                    new Vector2Impl<Integer>(0, 0));
+            double distance = Vector2Impl.getDistance(getPosition(), Game.getGame().getPlayer().getPosition());
             if (getTime() % 4 == 0) {
-                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && !player.isSwimming()) {
+                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK
+                        && !Game.getGame().getPlayer().isSwimming()) {
                     path = findPath(start, destination);
                 } else {
                     path = null;
@@ -112,26 +114,44 @@ public class Enemy extends MobImpl {
                     super.setMyAnimation(Animation.LEFT);
                     getMovement().setX(getMovement().getX() - (getTime() % 2));
                 }
-            } else if (player.isSwimming()) {
+            } else if (Game.getGame().getPlayer().isSwimming()) {
                 super.randomMove();
-            } else {
-             // getTimer = freq attack, se sto collidendo col player
+            } else if (!stuck) {
+                // getTimer = freq attack, se sto collidendo col player
                 if (getTimer() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
                     if (!HitPlayer() && getTimer() <= 0) {
                         moveTowardsPlayer();
+                        if (getPosition().equals(lastPosition)) {
+                            stuckTimer++;
+                        }
+                        if (stuckTimer >= 30) {
+                            stuck = true;
+                        }
                     }
                 } else if (getTimer() <= 0) {
                     // se non collido e non sto attack muovo verso player
                     moveTowardsPlayer();
                 }
+            } else {
+                // Se il nemico si blocca perchè incastrato nella hitbox del
+                // player da più di mezzo secondo allora il nemico si allontana
+                // dal player per mezzo secondo.
+                moveAgainstPlayer();
             }
 
         }
         // INCREMENTA TIMER
         super.update();
+        if (stuck) {
+            stuckTimer--;
+        }
+        if (stuckTimer <= 0) {
+            stuck = false;
+        }
         if (getMovement().getX() != 0 || getMovement().getY() != 0) {
             setLastMovement(getMovement());
             move(getMovement(), false);
+            lastPosition = new Vector2Impl<Integer>(getPosition());
             getMovement().set(0, 0);
             setWalking(true);
         } else if ((getTime() & 1) == 0)
@@ -286,7 +306,7 @@ public class Enemy extends MobImpl {
         }
         return null;
     }
-    
+
     private boolean HitPlayer() {
         if (getLastMovement().getY() < 0 && getLevel().getPlayer().getPosition().getY() < getPosition().getY()
                 && getPosition().getX() < getLevel().getPlayer().getPosition().getX() + 4
@@ -315,6 +335,7 @@ public class Enemy extends MobImpl {
         }
         return false;
     }
+
     private void moveTowardsPlayer() {
         if (getLevel().getPlayer().getPosition().getY() < getPosition().getY()) {
             setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
@@ -329,6 +350,23 @@ public class Enemy extends MobImpl {
         } else if (getLevel().getPlayer().getPosition().getX() > getPosition().getX()) {
             setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
             getMovement().setX(getMovement().getX() + (getTime() & 1));
+        }
+    }
+
+    private void moveAgainstPlayer() {
+        if (getLevel().getPlayer().getPosition().getY() < getPosition().getY()) {
+            setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
+            getMovement().setY(getMovement().getY() - (getTime() & 1));
+        } else if (getLevel().getPlayer().getPosition().getY() > getPosition().getY()) {
+            setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+            getMovement().setY(getMovement().getY() + (getTime() & 1));
+        }
+        if (getLevel().getPlayer().getPosition().getX() < getPosition().getX()) {
+            setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
+            getMovement().setX(getMovement().getX() + (getTime() & 1));
+        } else if (getLevel().getPlayer().getPosition().getX() > getPosition().getX()) {
+            setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
+            getMovement().setX(getMovement().getX() - (getTime() & 1));
         }
     }
 }

@@ -6,7 +6,7 @@ import level.Level;
 import util.Vector2;
 
 /** Classe BlockTile. */
-public class BlockTile extends BasicTile {
+public  abstract class BlockTile extends BasicTile {
 
     /**
      * Crea una BlockTile a partire da un nome , una sprite ed un colore
