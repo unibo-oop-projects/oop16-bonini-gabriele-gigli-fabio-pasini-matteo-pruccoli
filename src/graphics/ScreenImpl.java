@@ -13,7 +13,6 @@ import entity.Player;
 import entity.items.NormalChest;
 import game.Game;
 import level.Level;
-import level.LevelImpl;
 import sound.SoundImpl;
 import util.Color;
 import util.Vector2;
@@ -134,7 +133,9 @@ public final class ScreenImpl implements Screen {
         }
 
         if (rain) {
-            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN, 1.0, false, true);
+            // render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN, 0.0,
+            // false, true);
+            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN1, 0.0, false, true);
 
             if (random.nextInt(100) < 5) {
                 // thunder();
@@ -223,11 +224,11 @@ public final class ScreenImpl implements Screen {
         }
 
         // MAGARI METTERLA IN LEVEL
-        if (level.getTime() > timeRain && level.getTime() < timeRain*3 && !isRain()) {
+        if (level.getTime() > timeRain && level.getTime() < timeRain * 3 && !isRain()) {
             rainStart();
         }
-                 //Se level = CAVE anche
-        if ((level.getTime() > timeRain *3 && isRain())) {
+        // Se level = CAVE anche
+        if ((level.getTime() > timeRain * 3 && isRain())) {
             rainStop();
         }
 

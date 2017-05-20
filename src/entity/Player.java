@@ -108,6 +108,7 @@ public class Player extends MobImpl {
 
             if (ScreenImpl.getScreen().isRain()) {
                 SpriteImpl.RAIN.update();
+                SpriteImpl.RAIN1.update();
             }
 
             if (getHealth() <= 0) {
