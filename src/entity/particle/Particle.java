@@ -20,14 +20,15 @@ public class Particle extends EntityImpl {
     private Vector2<Double> movement;
     private double zMovement;
     private Random random = new Random();
-    private static final int cost20 = 20;
-    private static final int cost10 = 10;
-    private static final int partsize = 2;
-    private static final double cost3 = 3.0;
-    private static final double cost08 = 0.8;
-    private static final double cost05 = 0.5;
-    private static final double cost02 = 0.2;
-    private static final double cost01 = 0.1;
+    private  final int cost20 = 20;
+    private  final int cost10 = 10;
+    private  final int partsize = 2;
+    private  final double cost3 = 3.0;
+    private  final double cost08 = 0.8;
+    private  final double cost05 = 0.5;
+    private  final double cost02 = 0.2;
+    private  final double cost01 = 0.1;
+
 
     /**
      * Costruttore di particle.

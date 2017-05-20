@@ -13,6 +13,7 @@ import javax.imageio.ImageIO;
 import entity.Entity;
 import entity.Player;
 import entity.items.BigPotion;
+import entity.items.GoldChest;
 import entity.items.Helm;
 import entity.items.House;
 import entity.items.HouseDoor;
@@ -74,16 +75,15 @@ public class LevelImpl implements Level {
             new Sheep(0xFFC86BFF, "Sheep"));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
     public static final List<Items> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
-            new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"),
-            /* new Ammo(0xFFDAD45E, "Ammo") *//*
-                                               * new BigAmmo(0xFFDAD45E,
-                                               * "BigAmmo")
-                                               */ new NormalChest(0xFFDAD45E, "NormalChest"),
+            new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"), new NormalChest(0xFFDAD45E, "NormalChest"),
+            new GoldChest(0xFFFFFF23, "GoldChest"),
             new KeyDoor(0xFF854C30, "Key Door"), new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"),
             new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"));
 
     private static final int DAY_DURATION = 4;
 
+    /** commtento
+     */
     public enum Level {
         MAIN("/levels/level.png", "/levels/mobs-items/level.png", -1), PIT("/levels/pitLevel.png",
                 "/levels/mobs-items/pitLevel.png", 150), HOUSE("/levels/house.png", "/levels/mobs-items/house.png", 0);
