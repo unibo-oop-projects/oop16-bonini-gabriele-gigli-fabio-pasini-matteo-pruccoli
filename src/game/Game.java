@@ -10,6 +10,7 @@ import java.awt.image.DataBufferInt;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import cursor.CURSOR;
 import cursor.MyCursor;
 import editor.Editor;
 import editor.EditorImpl;
@@ -58,7 +59,7 @@ public final class Game extends Canvas implements Runnable {
 
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
-
+    private Cursor cursor = MyCursor.SWORD_T_DX;
     private Game() {
 
         Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
@@ -82,7 +83,7 @@ public final class Game extends Canvas implements Runnable {
         frame.addKeyListener(keyboard);
         frame.add(panelMain);
         frame.pack();
-        this.setCursor(new MyCursor("/cursors/mirino.png").createCursor());
+        this.setCursor(cursor);
     }
 
     /**
@@ -169,7 +170,7 @@ public final class Game extends Canvas implements Runnable {
 
             if (System.currentTimeMillis() - timer > 1000) {
                 timer = timer + 1000;
-                System.out.println(updates + " ups, " + frames + " fps");
+                //System.out.println(updates + " ups, " + frames + " fps");
                 frame.setTitle("Jgame ups " + updates + "| frame " + frames);
                 updates = 0;
                 frames = 0;
@@ -338,8 +339,29 @@ public final class Game extends Canvas implements Runnable {
     public void setEditor(boolean editor) {
         this.editor = editor;
     }
+
+    public void setMyCursor(CURSOR cursor) {
+        switch (cursor) {
+        case CURSORS_SWORD_T_DX:
+            this.cursor = MyCursor.SWORD_T_DX;
+            break;
+        case CURSORS_SWORD_B_DX:
+            this.cursor = MyCursor.SWORD_B_DX;
+            break;
+        case CURSORS_SWORD_B_SX:
+            this.cursor = MyCursor.SWORD_B_SX;
+            break;
+        case CURSORS_SWORD_T_SX:
+            this.cursor = MyCursor.SWORD_T_SX;
+            break;
+        default:
+            this.cursor = MyCursor.SWORD_T_DX;
+            break;
+        }
+        this.setCursor(this.cursor);
+    }
     
-    public Player getPlayer(){
+    public Player getPlayer() {
         return player;
     }
 
