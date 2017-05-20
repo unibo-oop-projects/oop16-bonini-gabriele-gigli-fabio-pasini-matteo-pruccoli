@@ -17,8 +17,6 @@ public class WoodFloorTile extends TerrainTile {
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
-     * @param sprite
-     *            Sprite associata alla tile.
      */
     public WoodFloorTile(final String name, final int levelColor) {
         super(name, levelColor);

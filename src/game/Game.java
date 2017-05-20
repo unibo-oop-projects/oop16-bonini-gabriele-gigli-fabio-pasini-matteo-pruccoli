@@ -360,6 +360,9 @@ public final class Game extends Canvas implements Runnable {
         }
         this.setCursor(this.cursor);
     }
+    public Player getPlayer(){
+        return player;
+    }
 
     public static void main(String[] args) {
         // non ridimensionabile dall'utente

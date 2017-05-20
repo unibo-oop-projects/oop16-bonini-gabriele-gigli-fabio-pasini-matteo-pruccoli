@@ -7,7 +7,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe EmitterTile. */
-public class EmitterTile extends BasicTile {
+public abstract class EmitterTile extends BasicTile {
 
     private int lightRadius;
     private static final double LUMINOSITY_MULTIPLICATOR = 0.9;

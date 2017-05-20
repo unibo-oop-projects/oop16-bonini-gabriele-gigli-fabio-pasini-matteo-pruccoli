@@ -16,8 +16,6 @@ public interface Tile {
      * 
      * @param position
      *            Posizione in cui renderizzare la tile.
-     * @param level
-     *            Livello di apparteneza della tile.
      * @param luminosity
      *            Moltiplicatore di luminosità.
      */

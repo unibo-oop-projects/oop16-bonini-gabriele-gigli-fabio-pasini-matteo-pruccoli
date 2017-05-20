@@ -16,8 +16,6 @@ public class BridgeTile extends BlockTile {
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
-     * @param sprite
-     *            Sprite associata alla tile.
      */
     public BridgeTile(final String name, final int levelColor) {
         super(name, levelColor);
