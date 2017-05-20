@@ -359,9 +359,9 @@ public final class Game extends Canvas implements Runnable {
             break;
         }
         this.setCursor(this.cursor);
-}
-
-    public Player getPlayer(){
+    }
+    
+    public Player getPlayer() {
         return player;
     }
 
