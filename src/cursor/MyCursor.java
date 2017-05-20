@@ -11,12 +11,15 @@ public class MyCursor {
 
     private Cursor c;
     private Toolkit toolkit = Toolkit.getDefaultToolkit();
-
+    public static Cursor SWORD_T_DX = new MyCursor(CURSOR.CURSORS_SWORD_T_DX.getPath()).createCursor();
+    public static Cursor SWORD_B_DX = new MyCursor(CURSOR.CURSORS_SWORD_B_DX.getPath()).createCursor();
+    public static Cursor SWORD_B_SX = new MyCursor(CURSOR.CURSORS_SWORD_B_SX.getPath()).createCursor();
+    public static Cursor SWORD_T_SX = new MyCursor(CURSOR.CURSORS_SWORD_T_SX.getPath()).createCursor();
     /**
      * Costruttore.
      * @param path percorso relativo dell'immagine da caricare
      */
-    public MyCursor(final String path) {
+    private MyCursor(final String path) {
         try {
             Image image = Toolkit.getDefaultToolkit().getImage(MyCursor.class.getResource(path));
             c = toolkit.createCustomCursor(image, new Point(0, 0), "cursor");
@@ -29,7 +32,7 @@ public class MyCursor {
      * ritorna il cursore relativo al percorso specificato nel costruttore.
      * @return ritorna il cursore creato
      */
-    public Cursor createCursor() {
+    private Cursor createCursor() {
         return c;
     }
 }
