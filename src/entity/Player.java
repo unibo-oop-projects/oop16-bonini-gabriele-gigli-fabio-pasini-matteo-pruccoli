@@ -31,8 +31,11 @@ public class Player extends MobImpl {
     private boolean gotKey = false;
     private boolean injured = false; // HA 1 CUORE
     private boolean winGame = false;
+    private boolean gameOver = false;
 
     private int[] ammo = new int[2];
+    private boolean gatherAmmo = false;
+
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
@@ -101,6 +104,11 @@ public class Player extends MobImpl {
         if (!Game.getGame().isEditor()) {
             final int cost30 = 30;
             oneHeart = maxHealth / 10.0;
+
+            if (getHealth() <= 0) {
+                setGameOver(true);
+            }
+
             if (injured) {
                 SpriteImpl.HEART.update();
                 SpriteImpl.BLOOD.update();
@@ -114,7 +122,7 @@ public class Player extends MobImpl {
                 }
             }
 
-            if (this.getHealth() <= oneHeart) { // 1 CUORE
+            if (getHealth() <= oneHeart) { // 1 CUORE
                 injured = true;
                 SoundImpl.BACKGROUND.stop();
                 if (SoundImpl.HEART.isStopped()) {
@@ -449,9 +457,8 @@ public class Player extends MobImpl {
         return exp;
     }
 
-
     /**
-     * Ritorna vittoria del gioco booleano.
+     * Ritorna vittoria del gioco, booleano.
      * 
      * @return booleano se ha vinto.
      */
@@ -469,4 +476,41 @@ public class Player extends MobImpl {
         this.winGame = winGame;
     }
 
+    /**
+     * Ritorna sconfitta del gioco, booleano.
+     * 
+     * @return booleano true se ha perso.
+     */
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    /**
+     * Setta gameOver nel caso di salute pari a zero.
+     * 
+     * @param gameOver
+     *            booleano di sconfitta player.
+     */
+    public void setGameOver(final boolean gameOver) {
+        this.gameOver = gameOver;
+    }
+
+    /**
+     * Ritorna se ha raccolto ammo.
+     * 
+     * @return true se raccolte munizioni.
+     */
+    public boolean isGatherAmmo() {
+        return gatherAmmo;
+    }
+
+    /**
+     * Setta raccolte ammo.
+     * 
+     * @param gatherAmmo
+     *            booleano raccolta munizioni.
+     */
+    public void setGatherAmmo(boolean gatherAmmo) {
+        this.gatherAmmo = gatherAmmo;
+    }
 }
