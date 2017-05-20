@@ -9,6 +9,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 
 import entity.Player;
+import entity.items.NormalChest;
 import game.Game;
 import level.Level;
 import util.Color;
@@ -16,6 +17,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe SpriteSheet. */
+
 public final class ScreenImpl implements Screen {
 
     private final Dimension dimension;
@@ -28,16 +30,24 @@ public final class ScreenImpl implements Screen {
     private final int yHud = 80;
     private final int yHud2 = 110;
     private final int xoffsetLevelUp = 70;
-    private final int yoffsetLevelUp = 40;
-    private final int timeLevelUp = 60;
+    private final int xoffsetGather = 30;
+    private final int yoffsetPlayer = 40;
+    private final int timeFontLevelUp = 60;
+    private final int timeFontEndGame = 80;
     private final int lumGameOver = 210;
     private static final String FONT_PATH = "res/font/myFont.ttf";
     private static final int FONT_SIZE = 25;
     private static final int FONT_SIZE2 = 60;
+    private static final int FONT_SIZE3 = 15;
     private static final Font DEFAULT_FONT = new Font("Algerian", Font.BOLD, FONT_SIZE);
-    private int oldTime;
+    private int oldTimeLevelUp;
+    private int oldTimeGather;
+    private int oldTime2;
+    private int oldTime3;
     private Font font;
     private Font font2;
+    private Font font3;
+    private boolean endGame = false;
 
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
@@ -56,6 +66,8 @@ public final class ScreenImpl implements Screen {
                     FONT_SIZE);
             font2 = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
                     FONT_SIZE2);
+            font3 = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+                    FONT_SIZE3);
         } catch (FontFormatException | IOException e) {
             e.printStackTrace();
         }
@@ -156,32 +168,63 @@ public final class ScreenImpl implements Screen {
             g.setFont(DEFAULT_FONT);
             System.out.println(e);
         }
-        if (!(player.getHealth() <= 0) && !(player.isWinGame())) {
+
+        if (!(player.isGameOver()) && !(player.isWinGame())) {
             g.drawString("" + player.getAmmo()[0], xHud, yHud);
             g.drawString("" + player.getAmmo()[1], xHud, yHud2);
         }
 
+        // ------------Animazione LevelUp
         if (!player.isLevelUpAnimation()) {
-            oldTime = level.getTime();
+            oldTimeLevelUp = level.getTime();
         }
-
         if (player.isLevelUpAnimation()) {
-
             g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
-                    level.getPlayerOffset().getY() - yoffsetLevelUp);
-
-            if ((level.getTime() - oldTime) >= timeLevelUp) {
+                    level.getPlayerOffset().getY() - yoffsetPlayer);
+            if ((level.getTime() - oldTimeLevelUp) >= timeFontLevelUp) {
                 player.setLevelUpAnimation(false);
             }
-
         }
 
-        if (player.getHealth() <= 0) {
+        // ------------Animazione gatherAmmo
+        if (!player.isGatherAmmo()) {
+            oldTimeGather = level.getTime();
+        }
+        if (player.isGatherAmmo()) {
+            try {
+                g.setFont(font3);
+            } catch (Exception e) {
+                g.setFont(DEFAULT_FONT);
+                System.out.println(e);
+            }
+            g.drawString("+" + NormalChest.getNormalammo() + " +" + NormalChest.getSuperammo(),
+                    level.getPlayerOffset().getX() - xoffsetGather, level.getPlayerOffset().getY() - yoffsetPlayer);
+            if ((level.getTime() - oldTimeGather) >= timeFontLevelUp) {
+                player.setGatherAmmo(false);
+            }
+        }
+
+        // Animazioni GameOver e WinGame
+        if (!(player.isGameOver())) {
+            oldTime2 = level.getTime();
+        }
+
+        if (!(player.isWinGame())) {
+            oldTime3 = level.getTime();
+        }
+
+        if (player.isGameOver()) {
             drawGameOver(g);
+            if ((level.getTime() - oldTime2) >= timeFontEndGame) {
+                endGame = true;
+            }
         }
 
         if (player.isWinGame()) {
             drawGameWin(g);
+            if ((level.getTime() - oldTime3) >= timeFontEndGame) {
+                endGame = true;
+            }
         }
     }
 
@@ -200,7 +243,7 @@ public final class ScreenImpl implements Screen {
         g.drawString("GAME OVER", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * scale);
         g.setFont(font);
         g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
-                dimension.height / 2 * scale + yoffsetLevelUp);
+                dimension.height / 2 * scale + yoffsetPlayer);
     }
 
     // Grafica per la vittoria gioco.
@@ -219,7 +262,7 @@ public final class ScreenImpl implements Screen {
         g.drawString("YOU WIN!", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * scale);
         g.setFont(font);
         g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
-                dimension.height / 2 * scale + yoffsetLevelUp);
+                dimension.height / 2 * scale + yoffsetPlayer);
     }
 
     @Override
@@ -245,6 +288,11 @@ public final class ScreenImpl implements Screen {
     @Override
     public Dimension getDimension() {
         return new Dimension(dimension);
+    }
+
+    @Override
+    public boolean isEndGame() {
+        return endGame;
     }
 
 }

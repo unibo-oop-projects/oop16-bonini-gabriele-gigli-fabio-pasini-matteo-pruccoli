@@ -13,6 +13,7 @@ import util.Vector2;
 public class NormalChest extends Chest {
     private static final int NORMALAMMO = 15;
     private static final int SUPERAMMO = 5;
+
     private boolean gathered = false;
 
     /**
@@ -48,9 +49,27 @@ public class NormalChest extends Chest {
             gathered = true;
             getLevel().getPlayer().setAmmo(getLevel().getPlayer().getAmmo()[0] + NORMALAMMO,
                     getLevel().getPlayer().getAmmo()[1] + SUPERAMMO);
+            getLevel().getPlayer().setGatherAmmo(true);
 
         }
 
     }
 
+    /**
+     * Ritorna il num. di NormalAmmo in questo chest.
+     * 
+     * @return intero normalAmmo.
+     */
+    public static int getNormalammo() {
+        return NORMALAMMO;
+    }
+
+    /**
+     * Ritorna il num. di SuperAmmo in questo chest.
+     * 
+     * @return intero superAmmo.
+     */
+    public static int getSuperammo() {
+        return SUPERAMMO;
+    }
 }

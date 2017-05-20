@@ -86,4 +86,11 @@ public interface Screen {
      */
     void renderDraws(Graphics g);
 
+    /**
+     * Ritorna se il gioco va terminato (dopo l'animazione).
+     * 
+     * @return booleano fine gioco.
+     */
+    boolean isEndGame();
+
 }
