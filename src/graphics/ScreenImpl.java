@@ -153,8 +153,8 @@ public final class ScreenImpl implements Screen {
             if (!thunder) {
                 oldTimeThunder = level.getTime();
                 lum = level.getLuminosity();
-                //120 è troppo spesso
-                if (random.nextInt(100) == 1 && (level.getTime()-timeThunderMax) > time120) {
+                // 120 è troppo spesso
+                if (random.nextInt(100) == 1 && (level.getTime() - timeThunderMax) > time120) {
                     thunderStart();
                 }
             }

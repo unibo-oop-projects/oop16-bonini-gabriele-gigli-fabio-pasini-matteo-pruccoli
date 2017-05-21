@@ -42,7 +42,7 @@ public abstract class TileImpl implements Tile {
     /** Tile Roccia. */
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
     
-    public static final Tile PLATEAU = new PlateauTile("Plateau", 0xFF567789);
+    //public static final Tile PLATEAU = new PlateauTile("Plateau", 0xFF567789);
     /** Tile Muro. */
     public static final Tile WALL1 = new SimpleWallTile("Wall1", 0xFF6DC2CA, SpriteImpl.WALL_SPRITES,
             SpriteImpl.WALL_TOP_SPRITES);
