@@ -39,10 +39,12 @@ public abstract class TileImpl implements Tile {
     public static final Tile TREE = new TreeTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP);
     /** Tile Albero. */
     public static final Tile TREE1 = new TreeTile("Tree1", 0xFF22B14C, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP2);
+    /** Tile Albero. */
+    public static final Tile TREE2 = new TreeTile("Tree2", 0xFF45A045, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP4);
     /** Tile Roccia. */
     public static final Tile ROCK = new BasicSolidTile("Rock", 0xFF7F7F7F, SpriteImpl.ROCK);
-    
-    //public static final Tile PLATEAU = new PlateauTile("Plateau", 0xFF567789);
+
+    public static final Tile PLATEAU = new PlateauTile("Plateau", 0xFF567789);
     /** Tile Muro. */
     public static final Tile WALL1 = new SimpleWallTile("Wall1", 0xFF6DC2CA, SpriteImpl.WALL_SPRITES,
             SpriteImpl.WALL_TOP_SPRITES);

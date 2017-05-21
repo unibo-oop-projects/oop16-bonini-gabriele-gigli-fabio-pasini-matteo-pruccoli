@@ -27,7 +27,7 @@ public class PlateauTile extends TerrainTile {
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
                 getSprite(position, SpriteImpl.PLATEAU_SPRITES, SpriteImpl.PLATEAU_TRANSITION_SPRITES,
-                        new Tile[] { TileImpl.GRASS, TileImpl.SAND }),
+                        new Tile[] { TileImpl.GRASS, TileImpl.SAND, TileImpl.WATER }),
                 luminosity, false, false);
     }
 

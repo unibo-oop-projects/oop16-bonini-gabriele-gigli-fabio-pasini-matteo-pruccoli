@@ -162,6 +162,13 @@ public class SpriteSheetImpl implements SpriteSheet {
      */
     public static final SpriteSheet PLATEAU_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 28),
             new Dimension(4, 3), new Dimension(8, 8));
+    
+    /**
+     * SpriteSheet , estratto da tileset, delle tile di contatto tra plateau e
+     * water.
+     */
+    public static final SpriteSheet PLATEAU_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 31),
+            new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile del ponte sospeso
      * sull'acqua.

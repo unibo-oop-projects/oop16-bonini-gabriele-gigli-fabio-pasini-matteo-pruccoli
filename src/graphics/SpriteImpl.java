@@ -139,9 +139,11 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[] PLATEAU_GRASS_SPRITES = SpriteSheetImpl.PLATEAU_GRASS.getSprites();
     /** Sprite plateau-sand. */
     public static final Sprite[] PLATEAU_SAND_SPRITES = SpriteSheetImpl.PLATEAU_SAND.getSprites();
+    /** Sprite plateau-water. */
+    public static final Sprite[] PLATEAU_WATER_SPRITES = SpriteSheetImpl.PLATEAU_WATER.getSprites();
     /** Sprite plateau transition. */
     public static final Sprite[][] PLATEAU_TRANSITION_SPRITES = new Sprite[][] { PLATEAU_GRASS_SPRITES,
-            PLATEAU_SAND_SPRITES };
+            PLATEAU_SAND_SPRITES, PLATEAU_WATER_SPRITES };
 
     /** Sprite Cave1. */
     public static final Sprite CAVE1 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(14, 0),
@@ -430,6 +432,12 @@ public class SpriteImpl implements Sprite {
     /** Sprites ambientale treep chioma albero di tipo 2. */
     public static final Sprite TREETOP2 = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(4, 0),
             SpriteSheetImpl.TILESET);
+    /** Sprites ambientale treep chioma albero di tipo 3. */
+    public static final Sprite TREETOP3 = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(6, 2),
+            SpriteSheetImpl.TILESET);
+    /** Sprites ambientale treep chioma albero di tipo 3. */
+    public static final Sprite TREETOP4 = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
+            new Vector2Impl<Integer>(7, 3), SpriteSheetImpl.TILESET);
 
     /** Sprite del palo di Torch. */
     public static final Sprite TORCH = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(7, 2),
