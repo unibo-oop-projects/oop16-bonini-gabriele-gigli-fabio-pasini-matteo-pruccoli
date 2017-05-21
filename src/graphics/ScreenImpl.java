@@ -150,12 +150,13 @@ public final class ScreenImpl implements Screen {
             // false, true);
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN1, 0.0, false, true);
 
-            if (random.nextInt(100) == 1 && thunder == false && (level.getTime() - timeThunderMax) > time80 * 4) {
-                thunderStart();
-            }
             if (!thunder) {
                 oldTimeThunder = level.getTime();
                 lum = level.getLuminosity();
+                //120 è troppo spesso
+                if (random.nextInt(100) == 1 && (level.getTime()-timeThunderMax) > time120) {
+                    thunderStart();
+                }
             }
 
             if (thunder) {
@@ -309,7 +310,7 @@ public final class ScreenImpl implements Screen {
                     System.out.println(e);
                 }
                 g.drawString("max", 290, 15);
-               
+
             }
             if ((level.getTime() - oldTimePotion) >= time60) {
                 player.setDrinkPotion(false);
