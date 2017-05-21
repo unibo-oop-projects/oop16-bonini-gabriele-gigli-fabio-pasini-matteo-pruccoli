@@ -4,14 +4,17 @@ import java.util.Arrays;
 import java.util.List;
 
 import game.Game;
+import graphics.ScreenImpl;
 import graphics.Sprite;
 import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe BasicTile. */
-public abstract class TerrainTile extends BasicTile {
-
+public class TerrainTile extends BasicTile {
+    private Sprite[] sprites;
+    private Sprite[][] transitionSprites;
+    private Tile[] transitionTiles;
 
     /** Enum rappresentante tutte le tile di transizione. */
     protected enum Cardinal {
@@ -40,8 +43,12 @@ public abstract class TerrainTile extends BasicTile {
      * @param levelColor
      *            Colore associato alla tile.
      */
-    public TerrainTile(final String name, final int levelColor) {
+    public TerrainTile(final String name, final int levelColor, final Sprite[] sprites,
+            final Sprite[][] transitionSprites, final Tile[] transitionTiles) {
         super(name, levelColor, null);
+        this.sprites = sprites;
+        this.transitionSprites = transitionSprites;
+        this.transitionTiles = transitionTiles;
     }
 
     /**
@@ -59,10 +66,10 @@ public abstract class TerrainTile extends BasicTile {
      * @return Sprite basata sulla posizione della tile.
      */
     public Sprite getSprite(final Vector2<Integer> position, final Sprite[] sprites, final Sprite[][] transitionSprites,
-            final Tile[] transitionTile) {
+            final Tile[] transitionTiles) {
         Level level = Game.getGame().getLevel();
         for (int i = 0; i < transitionSprites.length; i++) {
-            setSprite(getSpriteFromPosition(position, transitionTile[i], transitionSprites[i]));
+            setSprite(getSpriteFromPosition(position, transitionTiles[i], transitionSprites[i]));
             if (getSprite() != null) {
                 return getSprite();
             }
@@ -71,27 +78,31 @@ public abstract class TerrainTile extends BasicTile {
             setSprite(sprites[0]);
         } else {
             if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.getGame().isEditor()) {
+                if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
+                        && !Game.getGame().isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE1.ordinal()]);
                 }
             } else if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.getGame().isEditor()) {
+                if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
+                        && !Game.getGame().isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE2.ordinal()]);
                 }
 
             } else if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.getGame().isEditor()) {
+                if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
+                        && !Game.getGame().isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE3.ordinal()]);
                 }
 
             } else if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
-                if (this instanceof SandTile && level.getSandSteps().contains(position) && !Game.getGame().isEditor()) {
+                if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
+                        && !Game.getGame().isEditor()) {
                     setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
                 } else {
                     setSprite(sprites[SpriteTypes.TYPE4.ordinal()]);
@@ -185,6 +196,13 @@ public abstract class TerrainTile extends BasicTile {
             }
         }
         return null;
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(position, sprites, transitionSprites, transitionTiles), luminosity, false, false);
     }
 
 }

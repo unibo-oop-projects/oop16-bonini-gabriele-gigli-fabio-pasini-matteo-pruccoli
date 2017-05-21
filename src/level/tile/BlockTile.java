@@ -1,12 +1,16 @@
 package level.tile;
 
 import game.Game;
+import graphics.ScreenImpl;
 import graphics.Sprite;
 import level.Level;
 import util.Vector2;
+import util.Vector2Impl;
 
 /** Classe BlockTile. */
-public  abstract class BlockTile extends BasicTile {
+public class BlockTile extends BasicTile {
+    private Sprite sprite;
+    private Sprite[] sprites;
 
     /**
      * Crea una BlockTile a partire da un nome , una sprite ed un colore
@@ -17,8 +21,10 @@ public  abstract class BlockTile extends BasicTile {
      * @param levelColor
      *            Colore associato alla tile.
      */
-    public BlockTile(final String name, final int levelColor) {
+    public BlockTile(final String name, final int levelColor, Sprite[] sprites, Sprite sprite) {
         super(name, levelColor, null);
+        this.sprite = sprite;
+        this.sprites = sprites;
     }
 
     /**
@@ -63,6 +69,13 @@ public  abstract class BlockTile extends BasicTile {
             setSprite(sprite);
         }
         return getSprite();
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(position, sprites, sprite), luminosity, false, false);
     }
 
 }

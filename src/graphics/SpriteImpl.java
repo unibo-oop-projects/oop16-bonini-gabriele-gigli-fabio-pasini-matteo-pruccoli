@@ -398,6 +398,36 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[] WOOD_FLOOR_SPRITES = new Sprite[] { WOOD_FLOOR1, WOOD_FLOOR2, WOOD_FLOOR3,
             WOOD_FLOOR4 };
 
+    /** Sprite pavimento mattone1. */
+    public static final Sprite BRICK1 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(12, 18),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone2. */
+    public static final Sprite BRICK2 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(13, 18),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone3. */
+    public static final Sprite BRICK3 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(12, 19),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone4. */
+    public static final Sprite BRICK4 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(13, 19),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone Vettore. */
+    public static final Sprite[] BRICK_SPRITES = new Sprite[] { BRICK1, BRICK2, BRICK3, BRICK4 };
+
+    /** Sprite pavimento mattone1. */
+    public static final Sprite OLD_BRICK1 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(14, 4),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone2. */
+    public static final Sprite OLD_BRICK2 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(15, 4),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone3. */
+    public static final Sprite OLD_BRICK3 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(14, 4),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone4. */
+    public static final Sprite OLD_BRICK4 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(15, 4),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone Vettore. */
+    public static final Sprite[] OLD_BRICK_SPRITES = new Sprite[] { OLD_BRICK1, OLD_BRICK2, OLD_BRICK3, OLD_BRICK4 };
+
     /** Sprite del letto. */
     public static final Sprite BED = SpriteImpl.spriteFromSpriteSheet(DIM16X24, new Vector2Impl<Integer>(4, 3),
             SpriteSheetImpl.TILESET);
@@ -506,7 +536,7 @@ public class SpriteImpl implements Sprite {
 
     /** Sprite animato dello scorrere dell'acqua. */
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(DIM8, 4, 50, SpriteSheetImpl.WATER);
-    
+
     /** Sprite animato della cascata. */
     public static final AnimatedSprite WATERFALL_ANIMATION = new AnimatedSprite(DIM8, 6, 8, SpriteSheetImpl.WATERFALL);
 
