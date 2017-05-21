@@ -22,6 +22,16 @@ import util.Vector2Impl;
 
 public final class ScreenImpl implements Screen {
 
+    public int a;
+    // FARSI DIRE LA PRUCCO LA LUMINOSITA' UFFICIALE
+    //SISTEMARE MAGIC NUMBER
+    
+    
+    
+    
+    
+    
+    
     private final Dimension dimension;
     private int[] pixels;
     private int[] originalPixels;
@@ -46,12 +56,15 @@ public final class ScreenImpl implements Screen {
     private int oldTimeGather;
     private int oldTime2;
     private int oldTime3;
+    private int oldTimeThunder;
+    private boolean thunder = false;
+    private int timeThunderMax;
     private Font font;
     private Font font2;
     private Font font3;
     private boolean endGame = false;
     private boolean rain = false;
-
+    private int lum;
     private final int timeRain = 200;
     private Random random = new Random();
 
@@ -126,7 +139,8 @@ public final class ScreenImpl implements Screen {
 
     @Override
     public void renderHud(final int health, final int maxHealth) {
-        Player player = Game.getGame().getLevel().getPlayer();
+        Level level = Game.getGame().getLevel();
+        Player player = level.getPlayer();
 
         if (player.isInjured()) {
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
@@ -137,9 +151,26 @@ public final class ScreenImpl implements Screen {
             // false, true);
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN1, 0.0, false, true);
 
-            if (random.nextInt(100) < 5) {
-                // thunder();
+            if (random.nextInt(100) == 1 && thunder == false && (level.getTime() - timeThunderMax) > 150) {
+                thunderStart();
             }
+            if (!thunder) {
+                oldTimeThunder = level.getTime();
+                lum = level.getLuminosity();
+            }
+
+            if (thunder) {
+                if ((level.getTime() - oldTimeThunder) > 25) {
+                    timeThunderMax = level.getTime();
+                    if (level.getLuminosity() != lum) {
+                        level.setLuminosity(lum);
+                    }
+                }
+                if ((level.getTime() - oldTimeThunder) > timeFontLevelUp + 20) {
+                    thunderStop();
+                }
+            }
+
         }
 
         if (!player.isWinGame()) {
@@ -176,6 +207,7 @@ public final class ScreenImpl implements Screen {
 
     private void rainStart() {
         setRain(true);
+        Game.getGame().getLevel().setLuminosity(100);
         SoundImpl.BACKGROUND.stop();
         if (SoundImpl.RAIN.isStopped()) {
             SoundImpl.RAIN.play(true);
@@ -184,30 +216,28 @@ public final class ScreenImpl implements Screen {
 
     private void rainStop() {
         setRain(false);
+        Game.getGame().getLevel().setLuminosity(60);
         SoundImpl.RAIN.stop();
         if (SoundImpl.BACKGROUND.isStopped()) {
             SoundImpl.BACKGROUND.play(true);
         }
-
     }
 
-    private void thunder() {
-
-        Level level = Game.getGame().getLevel();
-
-        level.setBrightness(40);
+    private void thunderStart() {
+        thunder = true;
+        Game.getGame().getLevel().setLuminosity(0);
         SoundImpl.RAIN.stop();
         if (SoundImpl.THUNDER.isStopped()) {
             SoundImpl.THUNDER.play(false);
         }
-        level.setLuminosity(240);
-        level.setBrightness(100);
-        level.setLuminosity(100);
-        // timer
-        SoundImpl.BACKGROUND.stop();
+    }
+
+    private void thunderStop() {
+        SoundImpl.THUNDER.stop();
         if (SoundImpl.RAIN.isStopped()) {
             SoundImpl.RAIN.play(true);
         }
+        thunder = false;
     }
 
     @Override
@@ -228,7 +258,7 @@ public final class ScreenImpl implements Screen {
             rainStart();
         }
         // Se level = CAVE anche
-        if ((level.getTime() > timeRain * 3 && isRain())) {
+        if ((level.getTime() > timeRain * 10 && isRain())) {
             rainStop();
         }
 
