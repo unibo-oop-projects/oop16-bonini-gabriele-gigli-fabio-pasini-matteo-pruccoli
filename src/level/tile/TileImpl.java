@@ -77,6 +77,7 @@ public abstract class TileImpl implements Tile {
     public static final Tile WATER = new AnimatedSwimmableTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION);
     public static final Tile DARK_WATER = new AnimatedSwimmableTile("Dark Water", 0xFF154AA8,
             AnimatedSprite.DARK_WATER_ANIMATION);
+    public static final Tile WATERFALL = new AnimatedSolidTile("Waterfall", 0xFF1B87E0, SpriteImpl.WATERFALL_ANIMATION);
     /** Tile Torcia . */
     public static final Tile TORCH = new TorchTile("Torch", 0xFFFFFFFF, SpriteImpl.TORCH, 4, SpriteImpl.TORCHFLAME);
     /** Tile Torcia blu . */

@@ -29,6 +29,8 @@ public class SpriteSheetImpl implements SpriteSheet {
             new Dimension(2, 1), new Dimension(300, 168));
     public static final SpriteSheet RAIN1 = new SpriteSheetImpl(RAINSET1, new Vector2Impl<Integer>(0, 0),
             new Dimension(4, 4), new Dimension(300, 168));
+    public static final SpriteSheet WATERFALL = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(1, 24),
+            new Dimension(6, 1), new Dimension(8, 8));
     /** SpriteSheet contenente la cornice di salute al limite del giocatore. */
     public static final SpriteSheet BLOOD = new SpriteSheetImpl(BLOODSET, new Vector2Impl<Integer>(0, 0),
             new Dimension(2, 1), new Dimension(300, 168));
@@ -149,7 +151,7 @@ public class SpriteSheetImpl implements SpriteSheet {
      */
     public static final SpriteSheet PATH_ROCK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 12),
             new Dimension(4, 3), new Dimension(8, 8));
-    
+
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra plateau e
      * grass.
@@ -162,7 +164,7 @@ public class SpriteSheetImpl implements SpriteSheet {
      */
     public static final SpriteSheet PLATEAU_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 28),
             new Dimension(4, 3), new Dimension(8, 8));
-    
+
     /**
      * SpriteSheet , estratto da tileset, delle tile di contatto tra plateau e
      * water.

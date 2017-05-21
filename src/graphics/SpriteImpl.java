@@ -506,6 +506,9 @@ public class SpriteImpl implements Sprite {
 
     /** Sprite animato dello scorrere dell'acqua. */
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(DIM8, 4, 50, SpriteSheetImpl.WATER);
+    
+    /** Sprite animato della cascata. */
+    public static final AnimatedSprite WATERFALL_ANIMATION = new AnimatedSprite(DIM8, 6, 8, SpriteSheetImpl.WATERFALL);
 
     /** Sprite animato dello scorrere dell'acqua scura. */
     public static final AnimatedSprite DARK_WATER_ANIMATION = new AnimatedSprite(DIM8, 4, 50,
