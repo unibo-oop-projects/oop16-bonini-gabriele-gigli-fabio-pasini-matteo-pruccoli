@@ -149,6 +149,19 @@ public class SpriteSheetImpl implements SpriteSheet {
      */
     public static final SpriteSheet PATH_ROCK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 12),
             new Dimension(4, 3), new Dimension(8, 8));
+    
+    /**
+     * SpriteSheet , estratto da tileset, delle tile di contatto tra plateau e
+     * grass.
+     */
+    public static final SpriteSheet PLATEAU_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 28),
+            new Dimension(4, 3), new Dimension(8, 8));
+    /**
+     * SpriteSheet , estratto da tileset, delle tile di contatto tra plateau e
+     * sand.
+     */
+    public static final SpriteSheet PLATEAU_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 28),
+            new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile del ponte sospeso
      * sull'acqua.

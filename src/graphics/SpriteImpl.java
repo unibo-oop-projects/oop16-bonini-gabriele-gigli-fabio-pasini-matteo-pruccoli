@@ -121,6 +121,28 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[][] PATH_ROCK_TRANSITION_SPRITES = new Sprite[][] { PATH_ROCK_GRASS_SPRITES,
             PATH_ROCK_SAND_SPRITES, PATH_ROCK_WATER_SPRITES };
 
+    /** Sprite plateau1. */
+    public static final Sprite PLATEAU1 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(8, 27),
+            SpriteSheetImpl.TILESET);
+    /** Sprite plateau2. */
+    public static final Sprite PLATEAU2 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(9, 27),
+            SpriteSheetImpl.TILESET);
+    /** Sprite plateau3. */
+    public static final Sprite PLATEAU3 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(10, 27),
+            SpriteSheetImpl.TILESET);
+    /** Sprite plateau4. */
+    public static final Sprite PLATEAU4 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(11, 27),
+            SpriteSheetImpl.TILESET);
+    /** Sprite plateau sprites vettore. */
+    public static final Sprite[] PLATEAU_SPRITES = new Sprite[] { PLATEAU1, PLATEAU2, PLATEAU3, PLATEAU4 };
+    /** Sprite plateau-grass. */
+    public static final Sprite[] PLATEAU_GRASS_SPRITES = SpriteSheetImpl.PLATEAU_GRASS.getSprites();
+    /** Sprite plateau-sand. */
+    public static final Sprite[] PLATEAU_SAND_SPRITES = SpriteSheetImpl.PLATEAU_SAND.getSprites();
+    /** Sprite plateau transition. */
+    public static final Sprite[][] PLATEAU_TRANSITION_SPRITES = new Sprite[][] { PLATEAU_GRASS_SPRITES,
+            PLATEAU_SAND_SPRITES };
+
     /** Sprite Cave1. */
     public static final Sprite CAVE1 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(14, 0),
             SpriteSheetImpl.TILESET);
