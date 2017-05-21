@@ -18,6 +18,7 @@ public class SpriteImpl implements Sprite {
     private static final Dimension DIM16X8 = new Dimension(16, 8);
     private static final Dimension DIM8X16 = new Dimension(8, 16);
     private static final Dimension DIM16X10 = new Dimension(16, 10);
+    private static final Dimension DIM16X24 = new Dimension(16, 24);
     private static final Dimension DIM300X168 = new Dimension(300, 168);
     private static final Dimension PARTICLEDIM = new Dimension(2, 2);
     private static final int VOIDCOLOR = 0x000000;
@@ -373,6 +374,16 @@ public class SpriteImpl implements Sprite {
     public static final Sprite[] WOOD_FLOOR_SPRITES = new Sprite[] { WOOD_FLOOR1, WOOD_FLOOR2, WOOD_FLOOR3,
             WOOD_FLOOR4 };
 
+    /** Sprite del letto. */
+    public static final Sprite BED = SpriteImpl.spriteFromSpriteSheet(DIM16X24, new Vector2Impl<Integer>(4, 3),
+            SpriteSheetImpl.TILESET);
+    /** Sprite del pozzo. */
+    public static final Sprite DESK = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(4, 10),
+            SpriteSheetImpl.TILESET);
+    /** Sprite del pozzo. */
+    public static final Sprite BEDTABLE = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(5, 10),
+            SpriteSheetImpl.TILESET);
+
     /** Sprite del pozzo. */
     public static final Sprite WELL = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(3, 5),
             SpriteSheetImpl.TILESET);
@@ -462,7 +473,6 @@ public class SpriteImpl implements Sprite {
      */
     public static final AnimatedSprite RAIN = new AnimatedSprite(DIM300X168, 2, 15, SpriteSheetImpl.RAIN);
     public static final AnimatedSprite RAIN1 = new AnimatedSprite(DIM300X168, 16, 5, SpriteSheetImpl.RAIN1);
-
 
     /** Sprite animato dello scorrere dell'acqua. */
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(DIM8, 4, 50, SpriteSheetImpl.WATER);

@@ -24,14 +24,8 @@ public final class ScreenImpl implements Screen {
 
     public int a;
     // FARSI DIRE LA PRUCCO LA LUMINOSITA' UFFICIALE
-    //SISTEMARE MAGIC NUMBER
-    
-    
-    
-    
-    
-    
-    
+    // SISTEMARE MAGIC NUMBER
+
     private final Dimension dimension;
     private int[] pixels;
     private int[] originalPixels;
@@ -44,8 +38,9 @@ public final class ScreenImpl implements Screen {
     private final int xoffsetLevelUp = 70;
     private final int xoffsetGather = 30;
     private final int yoffsetPlayer = 40;
-    private final int timeFontLevelUp = 60;
-    private final int timeFontEndGame = 80;
+    private final int time60 = 60;
+    private final int time80 = 80;
+    private final int time120 = 120;
     private final int lumGameOver = 210;
     private static final String FONT_PATH = "res/font/myFont.ttf";
     private static final int FONT_SIZE = 25;
@@ -54,11 +49,15 @@ public final class ScreenImpl implements Screen {
     private static final Font DEFAULT_FONT = new Font("Algerian", Font.BOLD, FONT_SIZE);
     private int oldTimeLevelUp;
     private int oldTimeGather;
+    private int oldTimePotion;
     private int oldTime2;
     private int oldTime3;
+
     private int oldTimeThunder;
     private boolean thunder = false;
     private int timeThunderMax;
+    private static final int FLASH_TIME = 25;
+
     private Font font;
     private Font font2;
     private Font font3;
@@ -151,7 +150,7 @@ public final class ScreenImpl implements Screen {
             // false, true);
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN1, 0.0, false, true);
 
-            if (random.nextInt(100) == 1 && thunder == false && (level.getTime() - timeThunderMax) > 150) {
+            if (random.nextInt(100) == 1 && thunder == false && (level.getTime() - timeThunderMax) > time80 * 4) {
                 thunderStart();
             }
             if (!thunder) {
@@ -160,13 +159,13 @@ public final class ScreenImpl implements Screen {
             }
 
             if (thunder) {
-                if ((level.getTime() - oldTimeThunder) > 25) {
+                if ((level.getTime() - oldTimeThunder) > FLASH_TIME) {
                     timeThunderMax = level.getTime();
                     if (level.getLuminosity() != lum) {
                         level.setLuminosity(lum);
                     }
                 }
-                if ((level.getTime() - oldTimeThunder) > timeFontLevelUp + 20) {
+                if ((level.getTime() - oldTimeThunder) > time120) {
                     thunderStop();
                 }
             }
@@ -274,7 +273,7 @@ public final class ScreenImpl implements Screen {
         if (player.isLevelUpAnimation()) {
             g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
                     level.getPlayerOffset().getY() - yoffsetPlayer);
-            if ((level.getTime() - oldTimeLevelUp) >= timeFontLevelUp) {
+            if ((level.getTime() - oldTimeLevelUp) >= time60) {
                 player.setLevelUpAnimation(false);
             }
         }
@@ -292,8 +291,28 @@ public final class ScreenImpl implements Screen {
             }
             g.drawString("+" + NormalChest.getNormalammo() + " +" + NormalChest.getSuperammo(),
                     level.getPlayerOffset().getX() - xoffsetGather, level.getPlayerOffset().getY() - yoffsetPlayer);
-            if ((level.getTime() - oldTimeGather) >= timeFontLevelUp) {
+            if ((level.getTime() - oldTimeGather) >= time60) {
                 player.setGatherAmmo(false);
+            }
+        }
+
+        // ------------Animazione MaxPotion
+        if (!player.isDrinkPotion()) {
+            oldTimePotion = level.getTime();
+        }
+        if (player.isDrinkPotion()) {
+            if (player.getHealth() == player.getMaxHealth()) {
+                try {
+                    g.setFont(font3);
+                } catch (Exception e) {
+                    g.setFont(DEFAULT_FONT);
+                    System.out.println(e);
+                }
+                g.drawString("max", 290, 15);
+               
+            }
+            if ((level.getTime() - oldTimePotion) >= time60) {
+                player.setDrinkPotion(false);
             }
         }
 
@@ -308,14 +327,14 @@ public final class ScreenImpl implements Screen {
 
         if (player.isGameOver()) {
             drawGameOver(g);
-            if ((level.getTime() - oldTime2) >= timeFontEndGame) {
+            if ((level.getTime() - oldTime2) >= time80) {
                 endGame = true;
             }
         }
 
         if (player.isWinGame()) {
             drawGameWin(g);
-            if ((level.getTime() - oldTime3) >= timeFontEndGame) {
+            if ((level.getTime() - oldTime3) >= time80) {
                 endGame = true;
             }
         }

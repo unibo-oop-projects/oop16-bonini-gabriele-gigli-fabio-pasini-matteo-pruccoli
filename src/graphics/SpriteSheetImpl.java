@@ -155,14 +155,14 @@ public class SpriteSheetImpl implements SpriteSheet {
      */
     public static final SpriteSheet VERTICAL_BRIDGE = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 9),
             new Dimension(4, 2), new Dimension(8, 8));
-    
+
     /**
      * SpriteSheet , estratto da tileset, delle tile del ponte sospeso
      * sull'acqua.
      */
     public static final SpriteSheet HORIZONTAL_BRIDGE = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 22),
             new Dimension(4, 2), new Dimension(8, 8));
-    
+
     /** SpriteSheet , estratto da tileset, delle tile di pavimento. */
     public static final SpriteSheet FLOOR = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 12),
             new Dimension(4, 2), new Dimension(8, 8));

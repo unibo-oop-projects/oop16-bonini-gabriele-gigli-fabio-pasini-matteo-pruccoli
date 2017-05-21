@@ -24,6 +24,7 @@ import entity.items.KeyDoor;
 import entity.items.Ladder;
 import entity.items.NormalChest;
 import entity.items.Potion;
+import entity.items.VoidItem;
 import entity.items.Well;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
@@ -33,6 +34,7 @@ import entity.particle.Particle;
 import entity.projectile.Projectile;
 import game.Game;
 import graphics.ScreenImpl;
+import graphics.SpriteImpl;
 import level.tile.EmitterTile;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -75,14 +77,17 @@ public class LevelImpl implements Level {
             new Sheep(0xFFC86BFF, "Sheep"));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
     public static final List<Items> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
-            new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"), new NormalChest(0xFFDAD45E, "NormalChest"),
-            new GoldChest(0xFFFFFF23, "GoldChest"),
+            new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"),
+            new NormalChest(0xFFDAD45E, "NormalChest"), new GoldChest(0xFFFFFF23, "GoldChest"),
             new KeyDoor(0xFF854C30, "Key Door"), new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"),
-            new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"));
+            new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"),
+            new VoidItem(0xFFFF00DC, "Bed", SpriteImpl.BED), new VoidItem(0xFFFF006E, "Bedtable", SpriteImpl.BEDTABLE),
+            new VoidItem(0xFFFF0078, "Desk", SpriteImpl.DESK));
 
     private static final int DAY_DURATION = 4;
 
-    /** commtento
+    /**
+     * commtento
      */
     public enum Level {
         MAIN("/levels/level.png", "/levels/mobs-items/level.png", -1), PIT("/levels/pitLevel.png",

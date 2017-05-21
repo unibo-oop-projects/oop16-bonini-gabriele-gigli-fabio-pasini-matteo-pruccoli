@@ -41,6 +41,7 @@ public class BigPotion extends ItemImpl {
                 getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
                 setRemove();
                 SoundImpl.POTION.play(false);
+                getLevel().getPlayer().setDrinkPotion(true);
             }
         }
     }

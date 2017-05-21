@@ -36,6 +36,7 @@ public class Player extends MobImpl {
 
     private int[] ammo = new int[2];
     private boolean gatherAmmo = false;
+    private boolean drinkPotion = false;
 
     private int exp = 0;
     private int nextLevel;
@@ -135,9 +136,11 @@ public class Player extends MobImpl {
                 if (SoundImpl.HEART.isStopped()) {
                     SoundImpl.HEART.play(true);
                 }
-            } else if (!ScreenImpl.getScreen().isRain()) {
-                if (SoundImpl.BACKGROUND.isStopped()) {
-                    SoundImpl.BACKGROUND.play(true);
+            } else {
+                if (!ScreenImpl.getScreen().isRain()) {
+                    if (SoundImpl.BACKGROUND.isStopped()) {
+                        SoundImpl.BACKGROUND.play(true);
+                    }
                 }
                 SoundImpl.HEART.stop();
                 SpriteImpl.HEART.setFrame(0);
@@ -517,7 +520,27 @@ public class Player extends MobImpl {
      * @param gatherAmmo
      *            booleano raccolta munizioni.
      */
-    public void setGatherAmmo(boolean gatherAmmo) {
+    public void setGatherAmmo(final boolean gatherAmmo) {
         this.gatherAmmo = gatherAmmo;
+    }
+
+    /**
+     * Ritorna se ha bevuto potion.
+     * 
+     * @return true se bevuto potion.
+     */
+    public boolean isDrinkPotion() {
+        return drinkPotion;
+    }
+
+    /**
+     * Setta drink potion a true o false.
+     * 
+     * @param drink
+     *            booleano bevuta pozione.
+     */
+    public void setDrinkPotion(final boolean drink) {
+        this.drinkPotion = drink;
+
     }
 }
