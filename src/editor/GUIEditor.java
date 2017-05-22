@@ -64,4 +64,8 @@ public interface GUIEditor {
     void deselect();
 
     void open();
+
+    void DisposeFrame();
+
+    void reset();
 }

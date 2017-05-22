@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-import entity.Player;
 import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
@@ -28,6 +27,7 @@ public class Enemy extends MobImpl {
     private boolean stuck;
     private Vector2<Integer> lastPosition;
     private Vector2Impl<Integer> playerPosition;
+
     // per creare enemy
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
@@ -134,7 +134,7 @@ public class Enemy extends MobImpl {
                     moveToPlayer();
                 }
             } else {
-                //moveAgainstPlayer();
+                // moveAgainstPlayer();
             }
         }
         // INCREMENTA TIMER

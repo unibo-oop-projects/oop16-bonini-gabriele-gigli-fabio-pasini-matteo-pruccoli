@@ -1,15 +1,15 @@
 package editor.listener;
 
-import static editor.GUIEditorImpl.EDITOR;
 import static editor.GUIEditorImpl.CMB_COMMAND_ITEM;
 import static editor.GUIEditorImpl.CMB_COMMAND_MOB;
 import static editor.GUIEditorImpl.CMB_COMMAND_TILE;
-import static editor.GUIEditorImpl.MENU_COMMAND_NEW;
-import static editor.GUIEditorImpl.MENU_COMMAND_UNDO;
+import static editor.GUIEditorImpl.EDITOR;
 import static editor.GUIEditorImpl.MENU_COMMAND_LOAD;
+import static editor.GUIEditorImpl.MENU_COMMAND_NEW;
 import static editor.GUIEditorImpl.MENU_COMMAND_REDO;
 import static editor.GUIEditorImpl.MENU_COMMAND_SAVE;
 import static editor.GUIEditorImpl.MENU_COMMAND_SELECT_ALL;
+import static editor.GUIEditorImpl.MENU_COMMAND_UNDO;
 import static editor.GUIEditorImpl.RDB_COMMAND_CLEAR;
 import static editor.GUIEditorImpl.RDB_COMMAND_DRAW;
 
@@ -45,7 +45,7 @@ public class ActionListenerMenuItem implements ActionListener {
             this.load();
             break;
         case MENU_COMMAND_SAVE:
-               GUIEditorImpl.EDITOR.save();
+            GUIEditorImpl.EDITOR.save();
             break;
 
         case MENU_COMMAND_NEW:
@@ -53,15 +53,20 @@ public class ActionListenerMenuItem implements ActionListener {
             break;
         case MENU_COMMAND_UNDO:
             editor.undo();
+            GUIEditorImpl.EDITOR.enableMenuItemRedo(true);
             break;
         case MENU_COMMAND_REDO:
             editor.redo();
+            GUIEditorImpl.EDITOR.enableMenuItemUndo(true);
             break;
         case MENU_COMMAND_SELECT_ALL:
             this.selectAll();
             break;
         case RDB_COMMAND_CLEAR:
             EDITOR.setUsigTool(GUIEditorImpl.Tool.CLEAR);
+            EDITOR.setCmbSelectedIndex(CMB.MOB, -1);
+            EDITOR.setCmbSelectedIndex(CMB.OBJ, -1);
+            EDITOR.setCmbSelectedIndex(CMB.TILE, -1);
             break;
         case RDB_COMMAND_DRAW:
             EDITOR.setUsigTool(GUIEditorImpl.Tool.DRAW);
@@ -94,10 +99,8 @@ public class ActionListenerMenuItem implements ActionListener {
         EDITOR.setCmbSelectedIndex(CMB.MOB, -1);
         EDITOR.enableMenuItemLoad(true);
         EDITOR.enableMenuItemNew(true);
-        EDITOR.enableMenuItemRedo(true);
         EDITOR.enablemenuItemSave(true);
         EDITOR.enableMenuItemSelectAll(true);
-        EDITOR.enableMenuItemUndo(true);
         EDITOR.enableRdbTool(Tool.DRAW, true);
         EDITOR.enableRdbTool(Tool.CLEAR, true);
     }

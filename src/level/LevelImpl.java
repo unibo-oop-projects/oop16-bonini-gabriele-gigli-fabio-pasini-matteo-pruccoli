@@ -505,15 +505,21 @@ public class LevelImpl implements Level {
         }
 
         for (Vector2<Integer> c : wallCoordinates) {
-            ((WallTile) getTile(c)).renderTopSprite(c, 1.0);
+            if (getTile(c) instanceof WallTile) {
+                ((WallTile) getTile(c)).renderTopSprite(c, 1.0);
+            }
         }
 
         for (Vector2<Integer> c : treeCoordinates) {
-            ((TreeTile) getTile(c)).renderTopSprite(c, 1.0);
+            if (getTile(c) instanceof TreeTile) {
+                ((TreeTile) getTile(c)).renderTopSprite(c, 1.0);
+            }
         }
 
         for (Vector2<Integer> c : torchCoordinates) {
-            ((TorchTile) getTile(c)).renderTopSprite(c);
+            if (getTile(c) instanceof TorchTile) {
+                ((TorchTile) getTile(c)).renderTopSprite(c);
+            }
         }
         if (!Game.getGame().isEditor()) {
             ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
@@ -593,6 +599,18 @@ public class LevelImpl implements Level {
 
     public void addWallCoordinate(final Vector2<Integer> position) {
         wallCoordinates.add(position);
+    }
+
+    public List<Vector2<Integer>> getTorchCoordinates() {
+        return torchCoordinates;
+    }
+
+    public List<Vector2<Integer>> getTreeCoordinates() {
+        return treeCoordinates;
+    }
+
+    public List<Vector2<Integer>> getWallCoordinates() {
+        return wallCoordinates;
     }
 
     public int getLuminosity() {
