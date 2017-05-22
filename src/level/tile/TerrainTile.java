@@ -11,7 +11,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe BasicTile. */
-public class TerrainTile extends BasicTile {
+public class TerrainTile extends TileImpl {
     private Sprite[] sprites;
     private Sprite[][] transitionSprites;
     private Tile[] transitionTiles;
@@ -46,6 +46,19 @@ public class TerrainTile extends BasicTile {
     public TerrainTile(final String name, final int levelColor, final Sprite[] sprites,
             final Sprite[][] transitionSprites, final Tile[] transitionTiles) {
         super(name, levelColor, null);
+        if (!(sprites.length == 4 || (sprites.length == 5 && name.equals("Sand")))) {
+            throw new IllegalArgumentException(
+                    "L'array di sprites deve avere lunghezza 4 oppure 5 se la tile è di tipo sand");
+        }
+        for (Sprite[] s : transitionSprites) {
+            if (s.length != 12) {
+                throw new IllegalArgumentException("Gli array transitionSprites devono avere lunghezza 12");
+            }
+        }
+        if (transitionTiles.length != transitionSprites.length) {
+            throw new IllegalArgumentException(
+                    "Gli array transitionSprites e transitionTiles devono avere la stessa dimensione");
+        }
         this.sprites = sprites;
         this.transitionSprites = transitionSprites;
         this.transitionTiles = transitionTiles;
@@ -65,8 +78,7 @@ public class TerrainTile extends BasicTile {
      *            Array contenete le tile di transizione.
      * @return Sprite basata sulla posizione della tile.
      */
-    public Sprite getSprite(final Vector2<Integer> position, final Sprite[] sprites, final Sprite[][] transitionSprites,
-            final Tile[] transitionTiles) {
+    public Sprite getSprite(final Vector2<Integer> position) {
         Level level = Game.getGame().getLevel();
         for (int i = 0; i < transitionSprites.length; i++) {
             setSprite(getSpriteFromPosition(position, transitionTiles[i], transitionSprites[i]));
@@ -200,9 +212,12 @@ public class TerrainTile extends BasicTile {
 
     @Override
     public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                getSprite(position, sprites, transitionSprites, transitionTiles), luminosity, false, false);
+                getSprite(position), luminosity, false, false);
     }
 
 }

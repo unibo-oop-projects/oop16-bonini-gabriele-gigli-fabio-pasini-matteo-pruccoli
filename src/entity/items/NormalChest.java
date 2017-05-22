@@ -24,10 +24,7 @@ public class NormalChest extends Chest {
      */
     public NormalChest(final Vector2<Integer> position) {
         super(position);
-        final int cost15 = 15;
         setSprite(new AnimatedSprite(new Dimension(16, 16), 4, 8, SpriteSheetImpl.CHESTSET));
-        setHitbox(new Rectangle(position.getX(), position.getY() + 3, 16, cost15));
-
     }
 
     /**

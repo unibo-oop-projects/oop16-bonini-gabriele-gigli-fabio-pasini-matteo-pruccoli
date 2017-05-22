@@ -7,7 +7,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe EmitterTile. */
-public abstract class EmitterTile extends BasicTile {
+public abstract class EmitterTile extends TileImpl {
 
     private int lightRadius;
     private static final double LUMINOSITY_MULTIPLICATOR = 0.9;
@@ -27,8 +27,6 @@ public abstract class EmitterTile extends BasicTile {
      */
     public EmitterTile(final String name, final int levelColor, final Sprite sprite, final int lightRadius) {
         super(name, levelColor, sprite);
-        setEmitter(true);
-        setSolid(true);
         this.lightRadius = lightRadius;
     }
 

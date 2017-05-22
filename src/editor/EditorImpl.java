@@ -65,6 +65,12 @@ public class EditorImpl implements Editor {
         BufferedImage image;
         BufferedImage image1;
         try {
+            if(!((new File(System.getProperty("user.dir") + "/res/levels/" + fileName)).exists())){
+                throw new IllegalArgumentException("File per la creazione del livello non esistente");
+            }
+            if(!((new File(System.getProperty("user.dir") + "/res/levels/mobs-items/" + fileName)).exists())){
+                throw new IllegalArgumentException("File per l'aggiunta di mobs/oggetti non esistente");
+            }
             image = ImageIO.read(EditorImpl.class.getResource("/levels/" + fileName));
             image1 = ImageIO.read(EditorImpl.class.getResource("/levels/mobs-items/" + fileName));
             dimension.setSize(image.getWidth(), image.getHeight());
@@ -228,12 +234,15 @@ public class EditorImpl implements Editor {
     @Override
     public void toolsActions(final GUIEditorImpl.Tool tool, final Vector2<Integer> mousePosition,
             final GUIEditorImpl.CMB type, final int index, final boolean dragging) {
-        // System.out.println(mousePosition.getY());
         if (!(mousePosition.getX() < 0) && !(mousePosition.getX() >= GUIEditorImpl.EDITOR.getCanvas().getWidth())
                 && !(mousePosition.getY() < 0)
                 && !(mousePosition.getY() >= GUIEditorImpl.EDITOR.getCanvas().getHeight())) {
             int[] tilesCopy = tiles.clone();
             int[] mobsItemsCopy = mobsItems.clone();
+            int mouseTileIndex = (player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
+                    / TileImpl.TILE_SIZE
+                    + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
+                            / TileImpl.TILE_SIZE) * (int) dimension.getWidth();
             if (tool == GUIEditorImpl.Tool.DRAW) {
                 if (type == GUIEditorImpl.CMB.TILE) {
                     if (GUIEditorImpl.EDITOR.getAllSelected()) {
@@ -241,30 +250,18 @@ public class EditorImpl implements Editor {
                         level.setTiles(tiles);
                         GUIEditorImpl.EDITOR.deselect();
                     } else {
-                        tiles[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
-                                / TileImpl.TILE_SIZE
-                                + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
-                                        / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] = TileImpl.getTiles()
-                                                .get(index).getLevelColor();
+                        tiles[mouseTileIndex] = TileImpl.getTiles().get(index).getLevelColor();
                         level.setTiles(tiles);
                     }
                 } else if (type == GUIEditorImpl.CMB.MOB) {
-                    mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
-                            / TileImpl.TILE_SIZE
-                            + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
-                                    / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] = LevelImpl.MOBS
-                                            .get(index + playerRemoved).getLevelColor();
+                    mobsItems[mouseTileIndex] = LevelImpl.MOBS.get(index + playerRemoved).getLevelColor();
                     createLevel();
                     if (LevelImpl.MOBS.get(index + playerRemoved) instanceof Player) {
                         GUIEditorImpl.EDITOR.removePlayer();
                         playerRemoved = 1;
                     }
                 } else if (type == GUIEditorImpl.CMB.OBJ) {
-                    mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
-                            / TileImpl.TILE_SIZE
-                            + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
-                                    / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] = LevelImpl.ITEMS.get(index)
-                                            .getLevelColor();
+                    mobsItems[mouseTileIndex] = LevelImpl.ITEMS.get(index).getLevelColor();
                     createLevel();
                 }
             } else {
@@ -278,43 +275,24 @@ public class EditorImpl implements Editor {
                 } else {
                     boolean b = false;
                     for (int i = 0; i < LevelImpl.MOBS.size(); i++) {
-                        if (mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
-                                / TileImpl.TILE_SIZE
-                                + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
-                                        / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] == LevelImpl.MOBS.get(i)
-                                                .getLevelColor()) {
+                        if (mobsItems[mouseTileIndex] == LevelImpl.MOBS.get(i).getLevelColor()) {
                             b = true;
                         }
                     }
                     for (int i = 0; i < LevelImpl.ITEMS.size(); i++) {
-                        if (mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
-                                / TileImpl.TILE_SIZE
-                                + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
-                                        / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] == LevelImpl.ITEMS.get(i)
-                                                .getLevelColor()) {
+                        if (mobsItems[mouseTileIndex] == LevelImpl.ITEMS.get(i).getLevelColor()) {
                             b = true;
                         }
                     }
                     if (b) {
-                        if (mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
-                                / TileImpl.TILE_SIZE
-                                + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
-                                        / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] == LevelImpl.MOBS.get(0)
-                                                .getLevelColor()) {
+                        if (mobsItems[mouseTileIndex] == LevelImpl.MOBS.get(0).getLevelColor()) {
                             GUIEditorImpl.EDITOR.addPlayer();
                             playerRemoved = 0;
-
                         }
-                        mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
-                                / TileImpl.TILE_SIZE
-                                + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
-                                        / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] = VOID_COLOR;
+                        mobsItems[mouseTileIndex] = VOID_COLOR;
                         createLevel();
                     } else {
-                        tiles[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
-                                / TileImpl.TILE_SIZE
-                                + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
-                                        / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] = VOID_COLOR;
+                        tiles[mouseTileIndex] = VOID_COLOR;
                         level.setTiles(tiles);
                     }
                 }

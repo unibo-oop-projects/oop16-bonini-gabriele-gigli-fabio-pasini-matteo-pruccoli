@@ -27,6 +27,14 @@ public final class Color {
 
     public static int alphaBlending(final int color, final int alpha, final double intensity) {
 
+        if (intensity > 1.0 || intensity < 0.0) {
+            throw new IllegalArgumentException("L'intensità deve essere compresa tra 0.0 e 1.0");
+        }
+
+        if (alpha > 255 || alpha < 0) {
+            throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
+        }
+
         int rColor = (color & RED_MASK) >> 16;
         int gColor = (color & GREEN_MASK) >> 8;
         int bColor = (color & BLUE_MASK);
@@ -58,6 +66,10 @@ public final class Color {
      *         parametro
      */
     public static int alphaBlendingSelect(final int color, final int alpha, final int lightColor) {
+
+        if (alpha > 255 || alpha < 0) {
+            throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
+        }
 
         int rColor = (color & RED_MASK) >> 16;
         int gColor = (color & GREEN_MASK) >> 8;

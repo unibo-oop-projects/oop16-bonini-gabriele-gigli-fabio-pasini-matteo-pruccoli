@@ -20,6 +20,9 @@ public class LightTile extends Vector2Impl<Integer> {
      */
     public LightTile(final Vector2<Integer> position, final double intensity) {
         super(position);
+        if (intensity > 1.0 || intensity < 0.0) {
+            throw new IllegalArgumentException("L'intensità deve essere compresa tra 0.0 e 1.0");
+        }
         this.intensity = intensity;
     }
 
