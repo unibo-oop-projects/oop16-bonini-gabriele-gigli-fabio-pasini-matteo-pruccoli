@@ -1,17 +1,17 @@
 package editor.listener;
 
-import static editor.GUIEditor.EDITOR;
-import static editor.GUIEditor.cmbCommandItem;
-import static editor.GUIEditor.cmbCommandMob;
-import static editor.GUIEditor.cmbCommandTile;
-import static editor.GUIEditor.menuCommandNew;
-import static editor.GUIEditor.menuCommandUndo;
-import static editor.GUIEditor.menuCommnadLoad;
-import static editor.GUIEditor.menuCommnadRedo;
-import static editor.GUIEditor.menuCommnadSave;
-import static editor.GUIEditor.menuCommnadSelectAll;
-import static editor.GUIEditor.rdbCommandClear;
-import static editor.GUIEditor.rdbCommandDraw;
+import static editor.GUIEditorImpl.EDITOR;
+import static editor.GUIEditorImpl.CMB_COMMAND_ITEM;
+import static editor.GUIEditorImpl.CMB_COMMAND_MOB;
+import static editor.GUIEditorImpl.CMB_COMMAND_TILE;
+import static editor.GUIEditorImpl.MENU_COMMAND_NEW;
+import static editor.GUIEditorImpl.MENU_COMMAND_UNDO;
+import static editor.GUIEditorImpl.MENU_COMMAND_LOAD;
+import static editor.GUIEditorImpl.MENU_COMMAND_REDO;
+import static editor.GUIEditorImpl.MENU_COMMAND_SAVE;
+import static editor.GUIEditorImpl.MENU_COMMAND_SELECT_ALL;
+import static editor.GUIEditorImpl.RDB_COMMAND_CLEAR;
+import static editor.GUIEditorImpl.RDB_COMMAND_DRAW;
 
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
@@ -25,7 +25,9 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
 import editor.EditorImpl;
-import editor.GUIEditor;
+import editor.GUIEditorImpl;
+import editor.GUIEditorImpl.CMB;
+import editor.GUIEditorImpl.Tool;
 
 public class ActionListenerMenuItem implements ActionListener {
 
@@ -39,44 +41,44 @@ public class ActionListenerMenuItem implements ActionListener {
 
         switch (e.getActionCommand()) {
 
-        case menuCommnadLoad:
+        case MENU_COMMAND_LOAD:
             this.load();
             break;
-        case menuCommnadSave:
+        case MENU_COMMAND_SAVE:
             this.save();
             break;
 
-        case menuCommandNew:
+        case MENU_COMMAND_NEW:
             this.newLevel();
             break;
-        case menuCommandUndo:
+        case MENU_COMMAND_UNDO:
             editor.undo();
             break;
-        case menuCommnadRedo:
+        case MENU_COMMAND_REDO:
             editor.redo();
             break;
-        case menuCommnadSelectAll:
+        case MENU_COMMAND_SELECT_ALL:
             this.selectAll();
             break;
-        case rdbCommandClear:
-            EDITOR.setUsigTool(GUIEditor.Tool.CLEAR);
+        case RDB_COMMAND_CLEAR:
+            EDITOR.setUsigTool(GUIEditorImpl.Tool.CLEAR);
             break;
-        case rdbCommandDraw:
-            EDITOR.setUsigTool(GUIEditor.Tool.DRAW);
+        case RDB_COMMAND_DRAW:
+            EDITOR.setUsigTool(GUIEditorImpl.Tool.DRAW);
             break;
-        case cmbCommandItem:
+        case CMB_COMMAND_ITEM:
             if (EDITOR.getDeselectCMB()) {
-                EDITOR.setSelectedCMB(GUIEditor.CMB.OBJ);
+                EDITOR.setSelectedCMB(GUIEditorImpl.CMB.OBJ);
             }
             break;
-        case cmbCommandMob:
+        case CMB_COMMAND_MOB:
             if (EDITOR.getDeselectCMB()) {
-                EDITOR.setSelectedCMB(GUIEditor.CMB.MOB);
+                EDITOR.setSelectedCMB(GUIEditorImpl.CMB.MOB);
             }
             break;
-        case cmbCommandTile:
+        case CMB_COMMAND_TILE:
             if (EDITOR.getDeselectCMB()) {
-                EDITOR.setSelectedCMB(GUIEditor.CMB.TILE);
+                EDITOR.setSelectedCMB(GUIEditorImpl.CMB.TILE);
             }
             break;
         }
@@ -84,21 +86,20 @@ public class ActionListenerMenuItem implements ActionListener {
     }
 
     private void enableComponents() {
-        EDITOR.enableCmbMob(true);
-        EDITOR.setCmbMobsSelectedIndex(-1);
-        EDITOR.enableCmbObjects(true);
-        EDITOR.setCmbItemsSelectedIndex(-1);
-        EDITOR.enableCmbTile(true);
-        EDITOR.setCmbTilesSelectedIndex(-1);
+        EDITOR.enableCmb(CMB.MOB, true);
+        EDITOR.setCmbSelectedIndex(CMB.TILE, -1);
+        EDITOR.enableCmb(CMB.OBJ, true);
+        EDITOR.setCmbSelectedIndex(CMB.OBJ, -1);
+        EDITOR.enableCmb(CMB.TILE, true);
+        EDITOR.setCmbSelectedIndex(CMB.MOB, -1);
         EDITOR.enableMenuItemLoad(true);
         EDITOR.enableMenuItemNew(true);
         EDITOR.enableMenuItemRedo(true);
         EDITOR.enablemenuItemSave(true);
         EDITOR.enableMenuItemSelectAll(true);
         EDITOR.enableMenuItemUndo(true);
-        EDITOR.enableRdbClear(true);
-        EDITOR.enableRdbDraw(true);
-        EDITOR.enableRdbDraw(true);
+        EDITOR.enableRdbTool(Tool.DRAW, true);
+        EDITOR.enableRdbTool(Tool.CLEAR, true);
     }
 
     private void load() {
@@ -129,10 +130,10 @@ public class ActionListenerMenuItem implements ActionListener {
 
     private void selectAll() {
         EDITOR.setAllSelect(true);
-        EDITOR.setCmbMobsSelectedIndex(-1);
-        EDITOR.setCmbTilesSelectedIndex(-1);
-        EDITOR.enableCmbMob(false);
-        EDITOR.enableCmbObjects(false);
+        EDITOR.setCmbSelectedIndex(CMB.MOB, -1);
+        EDITOR.setCmbSelectedIndex(CMB.TILE, -1);
+        EDITOR.enableCmb(CMB.MOB, false);
+        EDITOR.enableCmb(CMB.OBJ, false);
     }
 
     private void save() {

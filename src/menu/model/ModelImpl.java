@@ -1,6 +1,6 @@
 package menu.model;
 
-import editor.GUIEditor;
+import editor.GUIEditorImpl;
 import game.Game;
 import menu.menu.Menu;
 import menu.menu.Option;
@@ -89,7 +89,7 @@ public class ModelImpl implements Model {
                 }
             }
             Game.getGame().setEditor(true);
-            GUIEditor.EDITOR.open();
+            GUIEditorImpl.EDITOR.open();
             break;
         default:
             break;

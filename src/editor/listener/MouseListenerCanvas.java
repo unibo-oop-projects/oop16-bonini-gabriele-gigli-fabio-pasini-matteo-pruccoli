@@ -4,10 +4,11 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 import editor.EditorImpl;
-import editor.GUIEditor;
+import editor.GUIEditorImpl;
+import editor.GUIEditorImpl.CMB;
 import util.Vector2Impl;
 
-import static editor.GUIEditor.EDITOR;
+import static editor.GUIEditorImpl.EDITOR;
 
 public class MouseListenerCanvas extends MouseAdapter {
     private EditorImpl editor = EditorImpl.EDITOR;
@@ -19,48 +20,64 @@ public class MouseListenerCanvas extends MouseAdapter {
     private int playerx = 0;
     private int playery = 0;
     private boolean dragging = false;
-    
-    public void mouseClicked(MouseEvent e) {
-      // tasto dx o rotella
-        GUIEditor.CMB typeCmb = EDITOR.getSelectedcmbType();
-      if (e.getButton() == 3 || e.getButton() == 2) {
-        editor.toolsActions(EDITOR.getUsignTool(), new Vector2Impl<Integer>(mouseX, mouseY),typeCmb, (typeCmb == GUIEditor.CMB.MOB) ? EDITOR.getCmbMobIndex() : ((typeCmb == GUIEditor.CMB.TILE) ? EDITOR.getCmbTileIndex() : EDITOR.getCmbItemIndex()), dragging);
-      }
+
+    @Override
+    public void mouseClicked(final MouseEvent e) {
+        // tasto dx o rotella
+        if (e.getButton() == 3 || e.getButton() == 2) {
+            this.toolsAction();
+        }
     }
 
-    public void mousePressed(MouseEvent e) {
-      //coordinate e quale btn premuto
-      startX = e.getX();
-      startY = e.getY();
+    @Override
+    public void mousePressed(final MouseEvent e) {
+        // coordinate e quale btn premuto
+        startX = e.getX();
+        startY = e.getY();
       playerx = editor.getPlayer().getX();
       playery = editor.getPlayer().getY();
       button = e.getButton();
     }
 
-    public void mouseMoved(MouseEvent e) {
+    @Override
+    public void mouseMoved(final MouseEvent e) {
       //tenere aggiornate coordinate mouse
       mouseX = e.getX();
-      mouseY = e.getY();
+        mouseY = e.getY();
     }
 
-    public void mouseDragged(MouseEvent e) {
-       /*quando clicco e muovo mouse*/
-      mouseX = e.getX();
-      mouseY = e.getY();
-      GUIEditor.CMB typeCmb = EDITOR.getSelectedcmbType();
-      if ((button == 3 || button == 2 ) && ((EDITOR.getUsignTool() == GUIEditor.Tool.DRAW && (EDITOR.getIndexSelectedMob() != -1 ) || (EDITOR.getIndexSelectedObject() != -1) || (EDITOR.getIndexSelectedTile() != -1) ) || EDITOR.getUsignTool() == GUIEditor.Tool.CLEAR)) {
-        dragging = true;
-        editor.toolsActions(EDITOR.getUsignTool(), new Vector2Impl<Integer>(mouseX, mouseY), typeCmb, (typeCmb == GUIEditor.CMB.MOB) ? EDITOR.getCmbMobIndex() : ((typeCmb == GUIEditor.CMB.TILE) ? EDITOR.getCmbTileIndex() : EDITOR.getCmbItemIndex()), dragging);
-      } else if (button == 1) {
-        editor.mapMovement(new Vector2Impl<>(mouseX, mouseY), new Vector2Impl<>(this.startX, this.startY), new Vector2Impl<>(playerx, playery), EDITOR.getSco());
-      }
+    @Override
+    public void mouseDragged(final MouseEvent e) {
+        /* quando clicco e muovo mouse */
+        mouseX = e.getX();
+        mouseY = e.getY();
+
+        if ((button == 3 || button == 2)
+                && ((EDITOR.getUsignTool() == GUIEditorImpl.Tool.DRAW && (EDITOR.getCmbIndex(CMB.MOB) != -1)
+                        || (EDITOR.getCmbIndex(CMB.OBJ) != -1) || (EDITOR.getCmbIndex(CMB.TILE) != -1))
+                        || EDITOR.getUsignTool() == GUIEditorImpl.Tool.CLEAR)) {
+            dragging = true;
+            this.toolsAction();
+        } else if (button == 1) {
+            editor.mapMovement(new Vector2Impl<>(mouseX, mouseY), new Vector2Impl<>(this.startX, this.startY),
+                    new Vector2Impl<>(playerx, playery), EDITOR.getScrollVelocity());
+        }
     }
 
-    public void mouseReleased(MouseEvent e) {
-      if (dragging) {
-        editor.updateHistory();
-        dragging = false;
-      }
+    @Override
+    public void mouseReleased(final MouseEvent e) {
+        if (dragging) {
+            editor.updateHistory();
+            dragging = false;
+        }
     }
 
+    private void toolsAction() {
+        GUIEditorImpl.CMB typeCmb = EDITOR.getSelectedcmbType();
+        editor.toolsActions(EDITOR.getUsignTool(), new Vector2Impl<Integer>(mouseX, mouseY), typeCmb,
+                (typeCmb == GUIEditorImpl.CMB.MOB) ? EDITOR.getCmbIndex(CMB.MOB)
+                        : ((typeCmb == GUIEditorImpl.CMB.TILE) ? EDITOR.getCmbIndex(CMB.TILE)
+                                : EDITOR.getCmbIndex(CMB.OBJ)),
+                dragging);
+    }
 }
