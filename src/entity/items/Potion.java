@@ -11,6 +11,8 @@ import util.Vector2Impl;
  * Implementazione pozione normale.
  */
 public class Potion extends ItemImpl {
+    private final int cost10 = 10;
+
     /**
      * costruttore per gioco.
      * 
@@ -39,11 +41,11 @@ public class Potion extends ItemImpl {
     public void update() {
         if (getLevel().getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                final int cost30 = 30;
-                if (getLevel().getPlayer().getHealth() + cost30 >= getLevel().getPlayer().getMaxHealth()) {
+
+                if (getLevel().getPlayer().getHealth() + cost10 >= getLevel().getPlayer().getMaxHealth()) {
                     getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
                 } else {
-                    getLevel().getPlayer().setHealth(getLevel().getPlayer().getHealth() + cost30);
+                    getLevel().getPlayer().setHealth(getLevel().getPlayer().getHealth() + cost10);
                 }
                 setRemove();
                 SoundImpl.POTION.play(false);

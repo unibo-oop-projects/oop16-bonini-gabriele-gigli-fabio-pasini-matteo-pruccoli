@@ -182,9 +182,9 @@ public final class Game extends Canvas implements Runnable {
                 keyboard.reset();
                 requestFocus();
             }
-            
+
             if (gameEnabled) {
-                gameEnabled=false;
+                gameEnabled = false;
                 gameReset();
                 panelMain.setPreferredSize(menuavvio.getPreferredSize());
                 menuavvio.setVisible(true);
@@ -221,6 +221,7 @@ public final class Game extends Canvas implements Runnable {
             }
 
             if (Game.GAME.getPlayer().getHealth() <= 0) {
+
                 gameOver = true;
 
             }
@@ -397,8 +398,8 @@ public final class Game extends Canvas implements Runnable {
 
     public void setEditor(boolean editor) {
         this.editor = editor;
-        if(!editor){
-            gameEnabled=true;
+        if (!editor) {
+            gameEnabled = true;
             EditorImpl.EDITOR.reset();
         }
     }
