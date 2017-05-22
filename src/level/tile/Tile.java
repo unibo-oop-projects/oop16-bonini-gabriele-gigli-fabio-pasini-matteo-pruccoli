@@ -29,13 +29,6 @@ public interface Tile {
     boolean isSolid();
 
     /**
-     * Ritorna lo stato di emissione della tile.
-     * 
-     * @return True se la tile emmette luce, false altrimenti.
-     */
-    boolean isEmitter();
-
-    /**
      * Ritorna lo stato di nuotabilità della tile.
      * 
      * @return True se la tile è nuotabile, false altrimenti.
@@ -48,7 +41,7 @@ public interface Tile {
      * @param swimmable
      *            stato di nuotabilità della tile.
      */
-    void setSwimmable(boolean swimmable);
+    Tile swimmable();
 
     /**
      * Setta lo stato di solidità della tile.
@@ -56,16 +49,7 @@ public interface Tile {
      * @param solid
      *            stato di solidità della tile.
      */
-    void setSolid(boolean solid);
-
-    /**
-     * Setta lo stato di emissivitàtà della tile.
-     * 
-     * @param emitter
-     *            stato di emissività della tile.
-     */
-
-    void setEmitter(boolean emitter);
+    Tile solid();
 
     /**
      * Ritorna la sprite associata alla tile.

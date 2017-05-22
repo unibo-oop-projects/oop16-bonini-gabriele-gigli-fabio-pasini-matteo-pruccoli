@@ -6,7 +6,7 @@ import level.Level;
 import util.Vector2;
 
 /** Classe WallTile. */
-public abstract class WallTile extends BasicSolidTile {
+public abstract class WallTile extends TileImpl {
 
     private Sprite[] sprites;
     private Sprite[] topSprites;
@@ -30,11 +30,23 @@ public abstract class WallTile extends BasicSolidTile {
      */
     public WallTile(final String name, final int levelColor, final Sprite[] sprites, final Sprite[] topSprites) {
         super(name, levelColor, null);
+        if (topSprites.length != 6) {
+            throw new IllegalArgumentException("L'array topSprites deve avere lunghezza 6");
+        }
+        if (sprites.length != 6 && this instanceof SimpleWallTile) {
+            throw new IllegalArgumentException(
+                    "L'array sprites deve avere lunghezza 6 per una tile di tipo SimpleWall");
+        }
+        if (sprites.length != 9 && this instanceof ComplexWallTile) {
+            throw new IllegalArgumentException(
+                    "L'array sprites deve avere lunghezza 9 per una tile di tipo ComplexWall");
+        }
         this.sprites = sprites;
         this.topSprites = topSprites;
+        this.solid();
     }
 
-    public abstract void renderTopSprite(final Vector2<Integer> position, final double luminosity);
+    public abstract void renderTopSprite(final Vector2<Integer> position);
 
     public SpriteType getSprite(final Vector2<Integer> position) {
         Level level = Game.getGame().getLevel();

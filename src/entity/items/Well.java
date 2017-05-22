@@ -3,6 +3,7 @@ package entity.items;
 import java.awt.Rectangle;
 
 import game.Game;
+import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import level.LevelImpl;
 import sound.SoundImpl;
@@ -25,8 +26,7 @@ public class Well extends ItemImpl {
         setSprite(SpriteImpl.WELL);
         final int cost14 = 14;
         final int cost10 = 10;
-        final int cost6 = 6;
-        setHitbox(new Rectangle(position.getX(), position.getY() + cost6, cost14, cost10));
+        setHitbox(new Rectangle(position.getX(), position.getY() -2, cost14, cost10));
     }
 
     /**
@@ -50,5 +50,13 @@ public class Well extends ItemImpl {
 
             }
         }
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) getSprite().getDimension().getHeight() / 2), this.getSprite(), 1.0,
+                        false, false);
     }
 }

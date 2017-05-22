@@ -15,6 +15,7 @@ public class TorchTile extends EmitterTile {
             final AnimatedSprite topSprite) {
         super(name, levelColor, sprite, lightRadius);
         this.topSprite = topSprite;
+        this.solid();
     }
     
     public void update() {
@@ -22,6 +23,9 @@ public class TorchTile extends EmitterTile {
     }
 
     public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
         super.render(position, luminosity);
         Game.getGame().getLevel().addTorchCoordinate(position);
     }

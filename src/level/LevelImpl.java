@@ -129,6 +129,9 @@ public class LevelImpl implements Level {
      * 
      */
     public LevelImpl(final String levelPath, final String mobsItemsPath, int luminosity) {
+        if (luminosity > 255 || luminosity < -1) {
+            throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
+        }
         this.luminosity = luminosity;
         BufferedImage image;
         BufferedImage image1;
@@ -165,6 +168,12 @@ public class LevelImpl implements Level {
      */
 
     public LevelImpl(final int[] tiles, final int[] mobsItems, final Dimension dimension, int luminosity) {
+        if (luminosity > 255 || luminosity < -1) {
+            throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
+        }
+        if (tiles.length != dimension.getHeight() * dimension.getWidth()) {
+            throw new IllegalArgumentException("Dimensione livello non corretta");
+        }
         this.luminosity = luminosity;
         this.tiles = tiles.clone();
         this.mobsItems = mobsItems.clone();
@@ -172,6 +181,8 @@ public class LevelImpl implements Level {
         addMobs();
         if (playerPos != null) {
             this.add(new Player(playerPos, null));
+        } else {
+            throw new IllegalArgumentException("Il livello deve contenere un player");
         }
         editor = true;
         findMaxRadius();
@@ -201,13 +212,10 @@ public class LevelImpl implements Level {
             for (int i2 = 0; i2 < ITEMS.size(); i2++) {
                 if (mobsItems[i] == ITEMS.get(i2).getLevelColor()) {
                     try {
-                        if (!(getTile(new Vector2Impl<Integer>((i % (int) dimension.getWidth()),
-                                (i / (int) dimension.getWidth())))).isSolid()) {
-                            this.add(ITEMS.get(i2).getClass().getConstructor(Vector2.class)
-                                    .newInstance(new Vector2Impl<Integer>(
-                                            (i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
-                                            (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE)));
-                        }
+                        this.add(ITEMS.get(i2).getClass().getConstructor(Vector2.class).newInstance(
+                                new Vector2Impl<Integer>((i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
+                                        (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE)));
+
                     } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                             | InvocationTargetException | NoSuchMethodException | SecurityException e) {
                         e.printStackTrace();
@@ -290,6 +298,9 @@ public class LevelImpl implements Level {
 
     @Override
     public void update(final int fixedLuminosity) {
+        if (fixedLuminosity < -1 || fixedLuminosity > 255) {
+            throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
+        }
         if (time++ >= Integer.MAX_VALUE - 1) {
             time = 0;
         }
@@ -506,13 +517,13 @@ public class LevelImpl implements Level {
 
         for (Vector2<Integer> c : wallCoordinates) {
             if (getTile(c) instanceof WallTile) {
-                ((WallTile) getTile(c)).renderTopSprite(c, 1.0);
+                ((WallTile) getTile(c)).renderTopSprite(c);
             }
         }
 
         for (Vector2<Integer> c : treeCoordinates) {
             if (getTile(c) instanceof TreeTile) {
-                ((TreeTile) getTile(c)).renderTopSprite(c, 1.0);
+                ((TreeTile) getTile(c)).renderTopSprite(c);
             }
         }
 
@@ -601,27 +612,21 @@ public class LevelImpl implements Level {
         wallCoordinates.add(position);
     }
 
-    public List<Vector2<Integer>> getTorchCoordinates() {
-        return torchCoordinates;
-    }
-
-    public List<Vector2<Integer>> getTreeCoordinates() {
-        return treeCoordinates;
-    }
-
-    public List<Vector2<Integer>> getWallCoordinates() {
-        return wallCoordinates;
-    }
-
     public int getLuminosity() {
         return luminosity;
     }
 
     public void setLuminosity(final int luminosity) {
+        if (luminosity < -1 || luminosity > 255) {
+            throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
+        }
         this.luminosity = luminosity;
     }
 
     public void setBrightness(final int brightness) {
+        if (brightness < 0 || brightness > 255) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0 e 255");
+        }
         this.brightness = brightness;
     }
 
