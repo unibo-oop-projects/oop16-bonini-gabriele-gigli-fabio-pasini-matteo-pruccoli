@@ -3,6 +3,7 @@ package entity.items;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 
+import game.Game;
 import graphics.AnimatedSprite;
 import graphics.SpriteSheetImpl;
 import util.Vector2;
@@ -40,7 +41,7 @@ public class GoldChest extends Chest {
     public void update() {
         super.update();
         if (isOpened()) {
-            getLevel().getPlayer().setWinGame(true);
+            Game.getGame().setGameWin(true);
 
         }
 

@@ -108,4 +108,6 @@ public interface Screen {
      */
     void setRain(boolean rain);
 
+    void setEndGame(boolean b);
+
 }

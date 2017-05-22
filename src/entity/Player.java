@@ -31,8 +31,6 @@ public class Player extends MobImpl {
     private int maxHealth;
     private boolean gotKey = false;
     private boolean injured = false; // HA 1 CUORE
-    private boolean winGame = false;
-    private boolean gameOver = false;
 
     private int[] ammo = new int[2];
     private boolean gatherAmmo = false;
@@ -111,9 +109,7 @@ public class Player extends MobImpl {
                 SpriteImpl.RAIN1.update();
             }
 
-            if (getHealth() <= 0) {
-                setGameOver(true);
-            }
+           
 
             if (injured) {
                 SpriteImpl.HEART.update();
@@ -464,44 +460,6 @@ public class Player extends MobImpl {
      */
     public int getExp() {
         return exp;
-    }
-
-    /**
-     * Ritorna vittoria del gioco, booleano.
-     * 
-     * @return booleano se ha vinto.
-     */
-    public boolean isWinGame() {
-        return winGame;
-    }
-
-    /**
-     * Setta winGame per vincere il gioco.
-     * 
-     * @param winGame
-     *            booleano di vittoria gioco.
-     */
-    public void setWinGame(final boolean winGame) {
-        this.winGame = winGame;
-    }
-
-    /**
-     * Ritorna sconfitta del gioco, booleano.
-     * 
-     * @return booleano true se ha perso.
-     */
-    public boolean isGameOver() {
-        return gameOver;
-    }
-
-    /**
-     * Setta gameOver nel caso di salute pari a zero.
-     * 
-     * @param gameOver
-     *            booleano di sconfitta player.
-     */
-    public void setGameOver(final boolean gameOver) {
-        this.gameOver = gameOver;
     }
 
     /**

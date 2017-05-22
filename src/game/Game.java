@@ -70,11 +70,12 @@ public final class Game extends Canvas implements Runnable {
     private boolean lastDay;
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
     private int lastTime;
-    private LevelImpl.Level namelevel;
-    
+    private LevelImpl.Level namelevel; 
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
     private Cursor cursor = MyCursor.SWORD_T_DX;
+    private boolean gameOver = false;
+    private boolean gameWin = false;
 
     private Game() {
 
@@ -157,15 +158,15 @@ public final class Game extends Canvas implements Runnable {
             // Controllo per quando il gioco è finito e,dopo l' animazione(già
             // stata fatta), va riavviato.
             if (ScreenImpl.getScreen().isEndGame()) {
+        	ScreenImpl.getScreen().setEndGame(false);
+        	gameReset();
                 panelMain.setPreferredSize(menuavvio.getPreferredSize());
                 menuavvio.setVisible(true);
-                setVisible(false);
-                menuavvio.enableCommand(true);
+                setVisible(false);                
                 openmenu();
                 menuavvio.setVisible(false);
                 menuavvio.setVisible(false);
-                setVisible(true);
-                menuavvio.enableCommand(false);
+                setVisible(true);             
 
             }
 
@@ -204,6 +205,10 @@ public final class Game extends Canvas implements Runnable {
                 frames++;
             }
 
+            if(Game.GAME.getPlayer().getHealth()<0){
+        	gameOver = true;
+        	
+            }
             if (System.currentTimeMillis() - timer > 1000) {
                 timer = timer + 1000;
                 // System.out.println(updates + " ups, " + frames + " fps");
@@ -348,7 +353,7 @@ public final class Game extends Canvas implements Runnable {
             lastBrightness = this.level.getBrightness();
             lastDay = this.level.isDay();
             lastMovement.set(player.getLastMovement());
-            lastTime= this.level.getTime();
+            lastTime = this.level.getTime();
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
         if (level != LevelImpl.Level.MAIN) {
@@ -422,7 +427,21 @@ public final class Game extends Canvas implements Runnable {
         return namelevel;
     }
 
-    public void setNamelevel(LevelImpl.Level namelevel) {
+    public void setNamelevel(final LevelImpl.Level namelevel) {
         this.namelevel = namelevel;
     }
+    
+    public boolean getGameOver(){
+	return gameOver;
+    }
+    public boolean getGamewin(){
+   	return gameWin;
+       }
+    public void setGameWin(final boolean win){
+   	gameWin = win;
+       }
+    public void gameReset(){
+	setLevel(LevelImpl.Level.MAIN);
+    }
+
 }

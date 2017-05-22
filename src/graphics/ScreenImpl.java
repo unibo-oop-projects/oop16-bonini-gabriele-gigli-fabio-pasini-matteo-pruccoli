@@ -175,7 +175,7 @@ public final class ScreenImpl implements Screen {
             }
         }
 
-        if (!player.isWinGame()) {
+        if (!Game.getGame().getGamewin()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
                 for (int y = 0; y < SpriteImpl.HEART.getDimension().getHeight(); y++) {
                     for (int x = 0; x < SpriteImpl.HEART.getDimension().getWidth(); x++) {
@@ -277,7 +277,7 @@ public final class ScreenImpl implements Screen {
             rainStop();
         }
 
-        if (!(player.isGameOver()) && !(player.isWinGame())) {
+        if (!(Game.getGame().getGameOver()) && !(Game.getGame().getGamewin())) {
             g.drawString("" + player.getAmmo()[0], xHud, yHud);
             g.drawString("" + player.getAmmo()[1], xHud, yHud2);
         }
@@ -333,22 +333,22 @@ public final class ScreenImpl implements Screen {
         }
 
         // Animazioni GameOver e WinGame
-        if (!(player.isGameOver())) {
+        if (!(Game.getGame().getGameOver())) {
             oldTime2 = level.getTime();
         }
 
-        if (!(player.isWinGame())) {
+        if (!(Game.getGame().getGamewin())) {
             oldTime3 = level.getTime();
         }
 
-        if (player.isGameOver()) {
+        if (Game.getGame().getGameOver()) {
             drawGameOver(g);
             if ((level.getTime() - oldTime2) >= time80) {
                 endGame = true;
             }
         }
 
-        if (player.isWinGame()) {
+        if (Game.getGame().getGamewin()) {
             drawGameWin(g);
             if ((level.getTime() - oldTime3) >= time80) {
                 endGame = true;
@@ -431,6 +431,9 @@ public final class ScreenImpl implements Screen {
     @Override
     public void setRain(final boolean rain) {
         this.rain = rain;
+    }
+    public void setEndGame(final boolean end){
+	endGame = end;
     }
 
 }
