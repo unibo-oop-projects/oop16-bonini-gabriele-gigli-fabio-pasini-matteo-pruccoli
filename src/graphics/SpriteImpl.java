@@ -531,8 +531,7 @@ public class SpriteImpl implements Sprite {
      * Sprite animato della pioggia.
      * 
      */
-    public static final AnimatedSprite RAIN = new AnimatedSprite(DIM300X168, 2, 15, SpriteSheetImpl.RAIN);
-    public static final AnimatedSprite RAIN1 = new AnimatedSprite(DIM300X168, 16, 5, SpriteSheetImpl.RAIN1);
+    public static final AnimatedSprite RAIN = new AnimatedSprite(DIM300X168, 16, 5, SpriteSheetImpl.RAIN);
 
     /** Sprite animato dello scorrere dell'acqua. */
     public static final AnimatedSprite WATER_ANIMATION = new AnimatedSprite(DIM8, 4, 50, SpriteSheetImpl.WATER);

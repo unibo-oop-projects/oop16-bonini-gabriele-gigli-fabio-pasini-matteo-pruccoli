@@ -70,7 +70,7 @@ public final class Game extends Canvas implements Runnable {
     private boolean lastDay;
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
     private int lastTime;
-    private LevelImpl.Level namelevel; 
+    private LevelImpl.Level namelevel;
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
     private Cursor cursor = MyCursor.SWORD_T_DX;
@@ -148,25 +148,18 @@ public final class Game extends Canvas implements Runnable {
             delta += (now - lastTime) / ns;
             lastTime = now;
 
-            //
-            //
-            //
-            //
-
-            // N
-
             // Controllo per quando il gioco è finito e,dopo l' animazione(già
             // stata fatta), va riavviato.
             if (ScreenImpl.getScreen().isEndGame()) {
-        	ScreenImpl.getScreen().setEndGame(false);
-        	gameReset();
+                ScreenImpl.getScreen().setEndGame(false);
+                gameReset();
                 panelMain.setPreferredSize(menuavvio.getPreferredSize());
                 menuavvio.setVisible(true);
-                setVisible(false);                
+                setVisible(false);
                 openmenu();
                 menuavvio.setVisible(false);
                 menuavvio.setVisible(false);
-                setVisible(true);             
+                setVisible(true);
 
             }
 
@@ -205,9 +198,9 @@ public final class Game extends Canvas implements Runnable {
                 frames++;
             }
 
-            if(Game.GAME.getPlayer().getHealth()<0){
-        	gameOver = true;
-        	
+            if (Game.GAME.getPlayer().getHealth() < 0) {
+                gameOver = true;
+
             }
             if (System.currentTimeMillis() - timer > 1000) {
                 timer = timer + 1000;
@@ -430,18 +423,21 @@ public final class Game extends Canvas implements Runnable {
     public void setNamelevel(final LevelImpl.Level namelevel) {
         this.namelevel = namelevel;
     }
-    
-    public boolean getGameOver(){
-	return gameOver;
+
+    public boolean getGameOver() {
+        return gameOver;
     }
-    public boolean getGamewin(){
-   	return gameWin;
-       }
-    public void setGameWin(final boolean win){
-   	gameWin = win;
-       }
-    public void gameReset(){
-	setLevel(LevelImpl.Level.MAIN);
+
+    public boolean getGamewin() {
+        return gameWin;
+    }
+
+    public void setGameWin(final boolean win) {
+        gameWin = win;
+    }
+
+    public void gameReset() {
+        setLevel(LevelImpl.Level.MAIN);
     }
 
 }

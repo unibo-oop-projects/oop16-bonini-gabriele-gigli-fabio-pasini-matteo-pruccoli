@@ -20,15 +20,12 @@ public class SpriteSheetImpl implements SpriteSheet {
     private static final SpriteSheetImpl BLOODSET = new SpriteSheetImpl("/spritesheets/blood.png",
             new Dimension(600, 168));
     private static final SpriteSheetImpl RAINSET = new SpriteSheetImpl("/spritesheets/rain.png",
-            new Dimension(600, 168));
-    private static final SpriteSheetImpl RAINSET1 = new SpriteSheetImpl("/spritesheets/rain1.png",
             new Dimension(1200, 672));
 
     /** SpriteSheet contenente la pioggia. */
     public static final SpriteSheet RAIN = new SpriteSheetImpl(RAINSET, new Vector2Impl<Integer>(0, 0),
-            new Dimension(2, 1), new Dimension(300, 168));
-    public static final SpriteSheet RAIN1 = new SpriteSheetImpl(RAINSET1, new Vector2Impl<Integer>(0, 0),
             new Dimension(4, 4), new Dimension(300, 168));
+    /** SpriteSheet contenente la cascata. */
     public static final SpriteSheet WATERFALL = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(1, 24),
             new Dimension(6, 1), new Dimension(8, 8));
     /** SpriteSheet contenente la cornice di salute al limite del giocatore. */

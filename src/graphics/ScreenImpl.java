@@ -37,6 +37,8 @@ public final class ScreenImpl implements Screen {
     private final int yoffsetPlayer = 40;
     private final int time60 = 60;
     private final int time80 = 80;
+    private static final int XHEART = 290;
+    private static final int YHEART = 15;
 
     private final int lumGameOver = 210;
     private static final String FONT_PATH = "res/font/myFont.ttf";
@@ -50,10 +52,16 @@ public final class ScreenImpl implements Screen {
     private int oldTime2;
     private int oldTime3;
 
+    private static final int MAX_BRIGHTNESS = 210;
+    private static final int RAIN_BRIGHTNESS = 40;
+
     private boolean thunder = false;
     private int timeStartedThunder;
     private static final int FLASH_TIME = 25;
-    private static final int time120 = 120;
+    private static final int CRASH_TIME = 120;
+    private static final int SEC60 = 3600;
+    private static final int SEC40 = 2400;
+    private static final int SEC10 = 600;
 
     private Font font;
     private Font font2;
@@ -62,10 +70,9 @@ public final class ScreenImpl implements Screen {
     private boolean rain = false;
     private int lum;
     private int lastBrigh;
-    
-    
+
     private Random random = new Random();
-    private int randomRain = random.nextInt(3600) + 3600;// 60-120 sec
+    private int randomRain = random.nextInt(SEC60) + SEC60; // 60-120 secondi
     private int timeRain;
 
     private int randomThunder;
@@ -152,7 +159,7 @@ public final class ScreenImpl implements Screen {
         if (rain) {
 
             if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-                render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN1, 0.0, false, true);
+                render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN, 0.0, false, true);
 
                 if (!thunder) {
                     lum = level.getLuminosity();
@@ -169,7 +176,7 @@ public final class ScreenImpl implements Screen {
             if (level.getTime() > FLASH_TIME + timeStartedThunder) {
                 level.setLuminosity(lum);
             }
-            if (level.getTime() > time120 + timeStartedThunder) {
+            if (level.getTime() > CRASH_TIME + timeStartedThunder) {
                 thunderStop();
 
             }
@@ -210,14 +217,17 @@ public final class ScreenImpl implements Screen {
     private void rainStart() {
         Level level = Game.getGame().getLevel();
         setRain(true);
-        randomThunder = random.nextInt(600) + 600 + Game.getGame().getLevel().getTime();
-        timeStartedRain = level.getTime();// Tempo che inizia, che uso per
-                                          // sapere quanto dura la pioggia.
-        timeRain = random.nextInt(2400) + 2400; // 40-80 sec Tempo durata
- // pioggia
+        // Tempo di inizio del primo tuono.
+        randomThunder = random.nextInt(SEC10) + SEC10 + Game.getGame().getLevel().getTime();
+
+        // Time di quando è iniziato a piovere.
+        timeStartedRain = level.getTime();
+
+        timeRain = random.nextInt(SEC40) + SEC40; // 40-80 sec Tempo durata
         lastBrigh = level.getBrightness();
-        level.setLuminosity(level.getBrightness() + 40 > 210 ? 210 : level.getBrightness() + 40);
-        SoundImpl.BACKGROUND.stop();
+        level.setLuminosity(level.getBrightness() + RAIN_BRIGHTNESS > MAX_BRIGHTNESS ? MAX_BRIGHTNESS
+                : level.getBrightness() + RAIN_BRIGHTNESS);
+
         if (SoundImpl.RAIN.isStopped()) {
             SoundImpl.RAIN.play(true);
         }
@@ -227,15 +237,15 @@ public final class ScreenImpl implements Screen {
         setRain(false);
         Game.getGame().getLevel().setLuminosity(-1); // gfg
         SoundImpl.RAIN.stop();
-        randomRain = random.nextInt(3600) + 3600 + Game.getGame().getLevel().getTime();
-        
+        randomRain = random.nextInt(SEC60) + SEC60 + Game.getGame().getLevel().getTime();
+
         Game.getGame().getLevel().setBrightness(lastBrigh);
     }
 
     private void thunderStart() {
         thunder = true;
         Game.getGame().getLevel().setLuminosity(0);
-        SoundImpl.RAIN.stop();
+
         timeStartedThunder = Game.getGame().getLevel().getTime();
         if (SoundImpl.THUNDER.isStopped()) {
             SoundImpl.THUNDER.play(false);
@@ -248,7 +258,7 @@ public final class ScreenImpl implements Screen {
             SoundImpl.RAIN.play(true);
         }
         thunder = false;
-        randomThunder = random.nextInt(600) + 600  + Game.getGame().getLevel().getTime();
+        randomThunder = random.nextInt(SEC10) + SEC10 + Game.getGame().getLevel().getTime();
 
     }
 
@@ -324,7 +334,7 @@ public final class ScreenImpl implements Screen {
                     g.setFont(DEFAULT_FONT);
                     System.out.println(e);
                 }
-                g.drawString("max", 290, 15);
+                g.drawString("max", XHEART, YHEART);
 
             }
             if ((level.getTime() - oldTimePotion) >= time60) {
@@ -432,8 +442,10 @@ public final class ScreenImpl implements Screen {
     public void setRain(final boolean rain) {
         this.rain = rain;
     }
-    public void setEndGame(final boolean end){
-	endGame = end;
+
+    @Override
+    public void setEndGame(final boolean end) {
+        endGame = end;
     }
 
 }
