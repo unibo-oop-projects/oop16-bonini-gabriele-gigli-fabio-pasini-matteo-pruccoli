@@ -10,6 +10,7 @@ import entity.projectile.RedSuperProjectile;
 import entity.projectile.SuperProjectile;
 import game.Game;
 import graphics.AnimatedSprite;
+import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
 import graphics.SpriteSheetImpl;
@@ -31,8 +32,12 @@ public class Player extends MobImpl {
     private boolean gotKey = false;
     private boolean injured = false; // HA 1 CUORE
     private boolean winGame = false;
+    private boolean gameOver = false;
 
     private int[] ammo = new int[2];
+    private boolean gatherAmmo = false;
+    private boolean drinkPotion = false;
+
     private int exp = 0;
     private int nextLevel;
     private int levelPlayer = 0;
@@ -101,6 +106,16 @@ public class Player extends MobImpl {
         if (!Game.getGame().isEditor()) {
             final int cost30 = 30;
             oneHeart = maxHealth / 10.0;
+
+            if (ScreenImpl.getScreen().isRain()) {
+                SpriteImpl.RAIN.update();
+                SpriteImpl.RAIN1.update();
+            }
+
+            if (getHealth() <= 0) {
+                setGameOver(true);
+            }
+
             if (injured) {
                 SpriteImpl.HEART.update();
                 SpriteImpl.BLOOD.update();
@@ -114,15 +129,18 @@ public class Player extends MobImpl {
                 }
             }
 
-            if (this.getHealth() <= oneHeart) { // 1 CUORE
+            if (getHealth() <= oneHeart) { // 1 CUORE
                 injured = true;
+                SoundImpl.RAIN.stop();
                 SoundImpl.BACKGROUND.stop();
                 if (SoundImpl.HEART.isStopped()) {
                     SoundImpl.HEART.play(true);
                 }
             } else {
-                if (SoundImpl.BACKGROUND.isStopped()) {
-                    SoundImpl.BACKGROUND.play(true);
+                if (!ScreenImpl.getScreen().isRain()) {
+                    if (SoundImpl.BACKGROUND.isStopped()) {
+                        SoundImpl.BACKGROUND.play(true);
+                    }
                 }
                 SoundImpl.HEART.stop();
                 SpriteImpl.HEART.setFrame(0);
@@ -449,9 +467,8 @@ public class Player extends MobImpl {
         return exp;
     }
 
-
     /**
-     * Ritorna vittoria del gioco booleano.
+     * Ritorna vittoria del gioco, booleano.
      * 
      * @return booleano se ha vinto.
      */
@@ -469,4 +486,61 @@ public class Player extends MobImpl {
         this.winGame = winGame;
     }
 
+    /**
+     * Ritorna sconfitta del gioco, booleano.
+     * 
+     * @return booleano true se ha perso.
+     */
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    /**
+     * Setta gameOver nel caso di salute pari a zero.
+     * 
+     * @param gameOver
+     *            booleano di sconfitta player.
+     */
+    public void setGameOver(final boolean gameOver) {
+        this.gameOver = gameOver;
+    }
+
+    /**
+     * Ritorna se ha raccolto ammo.
+     * 
+     * @return true se raccolte munizioni.
+     */
+    public boolean isGatherAmmo() {
+        return gatherAmmo;
+    }
+
+    /**
+     * Setta raccolte ammo.
+     * 
+     * @param gatherAmmo
+     *            booleano raccolta munizioni.
+     */
+    public void setGatherAmmo(final boolean gatherAmmo) {
+        this.gatherAmmo = gatherAmmo;
+    }
+
+    /**
+     * Ritorna se ha bevuto potion.
+     * 
+     * @return true se bevuto potion.
+     */
+    public boolean isDrinkPotion() {
+        return drinkPotion;
+    }
+
+    /**
+     * Setta drink potion a true o false.
+     * 
+     * @param drink
+     *            booleano bevuta pozione.
+     */
+    public void setDrinkPotion(final boolean drink) {
+        this.drinkPotion = drink;
+
+    }
 }

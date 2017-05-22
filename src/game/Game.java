@@ -67,8 +67,6 @@ public final class Game extends Canvas implements Runnable {
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
         setLevel(LevelImpl.Level.MAIN);
-        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
 
         mouse = new MouseInputImpl();
         addMouseListener(mouse);
@@ -132,6 +130,27 @@ public final class Game extends Canvas implements Runnable {
             now = System.nanoTime();
             delta += (now - lastTime) / ns;
             lastTime = now;
+
+            //
+            //
+            //
+            //
+            
+            //  N
+            
+            //Controllo per quando il gioco è finito e,dopo l' animazione(già stata fatta), va riavviato.
+            if (ScreenImpl.getScreen().isEndGame()) {
+                panelMain.setPreferredSize(menuavvio.getPreferredSize());
+                menuavvio.setVisible(true);
+                setVisible(false);
+                menuavvio.enableCommand(true);
+                openmenu();
+                menuavvio.setVisible(false);
+                menuavvio.setVisible(false);
+                setVisible(true);
+                menuavvio.enableCommand(false);
+
+            }
 
             if (keyboard.isPressedEsc()) {
                 panelMain.setPreferredSize(menugioco.getPreferredSize());
@@ -339,7 +358,7 @@ public final class Game extends Canvas implements Runnable {
     public void setEditor(boolean editor) {
         this.editor = editor;
     }
-    
+
     public void setMyCursor(CURSOR cursor) {
         switch (cursor) {
         case CURSORS_SWORD_T_DX:
@@ -360,7 +379,7 @@ public final class Game extends Canvas implements Runnable {
         }
         this.setCursor(this.cursor);
     }
-
+    
     public Player getPlayer() {
         return player;
     }

@@ -12,7 +12,6 @@ import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
-import level.tile.SandTile;
 import level.tile.TileImpl;
 import sound.SoundImpl;
 import util.Vector2;
@@ -168,7 +167,8 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 getLevel().getPlayer().setExp(100);
             }
         }
-        if (getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 0))) instanceof SandTile) {
+        if (getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 0))).getName()
+                .equals("Sand")) {
             getLevel().addSandStep(tileCoordinate(
                     new Vector2Impl<Integer>(getPosition().getX() + renderXOffset,
                             getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),

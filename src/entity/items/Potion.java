@@ -47,6 +47,7 @@ public class Potion extends ItemImpl {
                 }
                 setRemove();
                 SoundImpl.POTION.play(false);
+                getLevel().getPlayer().setDrinkPotion(true);
             }
         }
     }

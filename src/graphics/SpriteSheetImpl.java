@@ -15,11 +15,22 @@ public class SpriteSheetImpl implements SpriteSheet {
     private SpriteImpl[] sprites;
     /** SpriteSheet principali, contenente tiles e oggetti di gioco. */
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png",
-            new Dimension(128, 210));
+            new Dimension(128, 272));
 
     private static final SpriteSheetImpl BLOODSET = new SpriteSheetImpl("/spritesheets/blood.png",
             new Dimension(600, 168));
+    private static final SpriteSheetImpl RAINSET = new SpriteSheetImpl("/spritesheets/rain.png",
+            new Dimension(600, 168));
+    private static final SpriteSheetImpl RAINSET1 = new SpriteSheetImpl("/spritesheets/rain1.png",
+            new Dimension(1200, 672));
 
+    /** SpriteSheet contenente la pioggia. */
+    public static final SpriteSheet RAIN = new SpriteSheetImpl(RAINSET, new Vector2Impl<Integer>(0, 0),
+            new Dimension(2, 1), new Dimension(300, 168));
+    public static final SpriteSheet RAIN1 = new SpriteSheetImpl(RAINSET1, new Vector2Impl<Integer>(0, 0),
+            new Dimension(4, 4), new Dimension(300, 168));
+    public static final SpriteSheet WATERFALL = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(1, 24),
+            new Dimension(6, 1), new Dimension(8, 8));
     /** SpriteSheet contenente la cornice di salute al limite del giocatore. */
     public static final SpriteSheet BLOOD = new SpriteSheetImpl(BLOODSET, new Vector2Impl<Integer>(0, 0),
             new Dimension(2, 1), new Dimension(300, 168));
@@ -140,12 +151,40 @@ public class SpriteSheetImpl implements SpriteSheet {
      */
     public static final SpriteSheet PATH_ROCK_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 12),
             new Dimension(4, 3), new Dimension(8, 8));
+
+    /**
+     * SpriteSheet , estratto da tileset, delle tile di contatto tra plateau e
+     * grass.
+     */
+    public static final SpriteSheet PLATEAU_GRASS = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 28),
+            new Dimension(4, 3), new Dimension(8, 8));
+    /**
+     * SpriteSheet , estratto da tileset, delle tile di contatto tra plateau e
+     * sand.
+     */
+    public static final SpriteSheet PLATEAU_SAND = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 28),
+            new Dimension(4, 3), new Dimension(8, 8));
+
+    /**
+     * SpriteSheet , estratto da tileset, delle tile di contatto tra plateau e
+     * water.
+     */
+    public static final SpriteSheet PLATEAU_WATER = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(8, 31),
+            new Dimension(4, 3), new Dimension(8, 8));
     /**
      * SpriteSheet , estratto da tileset, delle tile del ponte sospeso
      * sull'acqua.
      */
-    public static final SpriteSheet BRIDGE = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 9),
+    public static final SpriteSheet VERTICAL_BRIDGE = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(10, 9),
             new Dimension(4, 2), new Dimension(8, 8));
+
+    /**
+     * SpriteSheet , estratto da tileset, delle tile del ponte sospeso
+     * sull'acqua.
+     */
+    public static final SpriteSheet HORIZONTAL_BRIDGE = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(0, 22),
+            new Dimension(4, 2), new Dimension(8, 8));
+
     /** SpriteSheet , estratto da tileset, delle tile di pavimento. */
     public static final SpriteSheet FLOOR = new SpriteSheetImpl(TILESET, new Vector2Impl<Integer>(12, 12),
             new Dimension(4, 2), new Dimension(8, 8));

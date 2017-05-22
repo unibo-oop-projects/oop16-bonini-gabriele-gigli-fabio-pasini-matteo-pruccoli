@@ -9,7 +9,6 @@ import util.Vector2Impl;
  * implementazione di un item generico.
  */
 public abstract class ItemImpl extends EntityImpl implements Items {
-
     private final String name;
     private final int levelColor;
     private boolean solid;
