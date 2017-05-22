@@ -45,7 +45,7 @@ public class ActionListenerMenuItem implements ActionListener {
             this.load();
             break;
         case MENU_COMMAND_SAVE:
-            this.save();
+               GUIEditorImpl.EDITOR.save();
             break;
 
         case MENU_COMMAND_NEW:
@@ -134,19 +134,6 @@ public class ActionListenerMenuItem implements ActionListener {
         EDITOR.setCmbSelectedIndex(CMB.TILE, -1);
         EDITOR.enableCmb(CMB.MOB, false);
         EDITOR.enableCmb(CMB.OBJ, false);
-    }
-
-    private void save() {
-        if (editor.getLevel().getPlayer() == null) {
-            JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
-                    "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
-        } else {
-            JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
-            int input = j.showSaveDialog(null);
-            if (input == JFileChooser.APPROVE_OPTION) {
-                editor.save(j.getSelectedFile());
-            }
-        }
     }
 
 }

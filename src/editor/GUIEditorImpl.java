@@ -15,11 +15,13 @@ import java.util.function.Consumer;
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JSlider;
@@ -355,6 +357,18 @@ public class GUIEditorImpl implements GUIEditor {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
+    public void save() {
+        if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
+            JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
+                    "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
+        } else {
+            JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
+            int input = j.showSaveDialog(null);
+            if (input == JFileChooser.APPROVE_OPTION) {
+                EditorImpl.EDITOR.save(j.getSelectedFile());
+            }
+        }
+    }
     private JMenuBar createJMenuBar() {
 
         file = setFile();
