@@ -197,4 +197,11 @@ public interface Level {
 
     int getTime();
 
+    void setTime(int time);
+
+    List<Vector2<Integer>> getTorchCoordinates();
+
+    List<Vector2<Integer>> getTreeCoordinates();
+
+    List<Vector2<Integer>> getWallCoordinates();
 }

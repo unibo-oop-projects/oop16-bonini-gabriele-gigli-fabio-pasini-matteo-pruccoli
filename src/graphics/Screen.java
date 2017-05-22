@@ -108,4 +108,12 @@ public interface Screen {
      */
     void setRain(boolean rain);
 
+    /**
+     * Setta endGame a true o false.
+     * 
+     * @param b
+     *            booleano per setting
+     */
+    void setEndGame(boolean b);
+
 }

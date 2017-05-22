@@ -15,11 +15,13 @@ import java.util.function.Consumer;
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JSlider;
@@ -52,8 +54,8 @@ public class GUIEditorImpl implements GUIEditor {
     public static final String CMB_COMMAND_TILE = "cmbTile";
 
     private JPanel option;
-    private Canvas mappa = new Canvas();
-    private JPanel main = new JPanel();
+    private Canvas mappa;
+    private JPanel main;
     private boolean allSelected = false;
 
     private JMenu file;
@@ -75,10 +77,11 @@ public class GUIEditorImpl implements GUIEditor {
     private JComboBox<String> cmbObject;
     private JCheckBox chkBox;
     private boolean exit = false;
-    private GUIFactoryEditor factory = new GUIFactoryEditorImpl();
+    private GUIFactoryEditor factory;
     private Tool tool = null;
     private CMB selectedCMB = null;
     private boolean deselectCMB = true;
+    private JFrame frame;
 
     public enum Tool {
         DRAW, CLEAR;
@@ -89,20 +92,6 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     public GUIEditorImpl() {
-
-        main.setLayout(new BorderLayout());
-
-        option = createOpzioni();
-        main.add(option, BorderLayout.WEST);
-        main.add(mappa, BorderLayout.EAST);
-
-        mappa.setBackground(new Color(0xffffff));
-        mappa.setPreferredSize(new Dimension(Game.getGame().getWindowWidth(), Game.getGame().getWindowHeight()));
-        mappa.setVisible(true);
-        MouseListenerCanvas list = new MouseListenerCanvas();
-        mappa.addMouseListener(list);
-        mappa.addMouseMotionListener(list);
-        tool = Tool.DRAW;
 
     }
 
@@ -278,7 +267,6 @@ public class GUIEditorImpl implements GUIEditor {
         }
     }
 
-    
     @Override
     public int getCmbIndex(final CMB cmb) {
         switch (cmb) {
@@ -318,17 +306,19 @@ public class GUIEditorImpl implements GUIEditor {
         return this.tool;
     }
 
-   
-
     @Override
     public boolean getDeselectCMB() {
         return this.deselectCMB;
     }
-    
-   
+
     @Override
     public boolean getExit() {
         return this.exit;
+    }
+
+    @Override
+    public void DisposeFrame() {
+        frame.dispose();
     }
 
     @Override
@@ -343,16 +333,42 @@ public class GUIEditorImpl implements GUIEditor {
 
     @Override
     public void open() {
-        JFrame frame = new JFrame();
+
+        frame = new JFrame();
+        factory = new GUIFactoryEditorImpl();
+        mappa = new Canvas();
+        main = new JPanel();
         frame.addWindowListener(new WindowsListenerFrame());
         frame.addMouseListener(new MouseListenerFrame());
         frame.setJMenuBar(createJMenuBar());
         frame.setResizable(false);
         frame.setVisible(true);
+        main.setLayout(new BorderLayout());
+        option = createOpzioni();
+        main.add(option, BorderLayout.WEST);
+        main.add(mappa, BorderLayout.EAST);
+        mappa.setPreferredSize(new Dimension(Game.getGame().getWindowWidth(), Game.getGame().getWindowHeight()));
+        mappa.setVisible(true);
+        MouseListenerCanvas list = new MouseListenerCanvas();
+        mappa.addMouseListener(list);
+        mappa.addMouseMotionListener(list);
+        tool = Tool.DRAW;
         frame.add(main);
         frame.pack();
-        mappa.setVisible(true);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+    }
+
+    public void save() {
+        if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
+            JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
+                    "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
+        } else {
+            JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
+            int input = j.showSaveDialog(null);
+            if (input == JFileChooser.APPROVE_OPTION) {
+                EditorImpl.EDITOR.save(j.getSelectedFile());
+            }
+        }
     }
 
     private JMenuBar createJMenuBar() {
@@ -462,8 +478,15 @@ public class GUIEditorImpl implements GUIEditor {
         clear.setEnabled(false);
         group.add(draw);
         draw.setEnabled(false);
-        clear.setEnabled(false);
-
         return factory.createJMenu("Tools", draw, clear);
     }
+
+    @Override
+    public void reset() {
+        allSelected = false;
+        exit = false;
+        tool = Tool.DRAW;
+        deselectCMB = true;
+    }
+
 }

@@ -31,8 +31,6 @@ public class Player extends MobImpl {
     private int maxHealth;
     private boolean gotKey = false;
     private boolean injured = false; // HA 1 CUORE
-    private boolean winGame = false;
-    private boolean gameOver = false;
 
     private int[] ammo = new int[2];
     private boolean gatherAmmo = false;
@@ -67,7 +65,7 @@ public class Player extends MobImpl {
         final int cost6 = 6;
         final int cost15 = 15;
         final int cost20 = 20;
-        final int cost40 = 40;
+        final int cost5 = 5;
         getAnimations().add(AnimatedSprite.createAnimation(4,
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
                 new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
@@ -83,7 +81,7 @@ public class Player extends MobImpl {
         setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
         maxHealth = getHealth();
         setDamage(cost20);
-        setAmmo(cost40, cost15);
+        setAmmo(cost15, cost5);
     }
 
     /**
@@ -109,11 +107,6 @@ public class Player extends MobImpl {
 
             if (ScreenImpl.getScreen().isRain()) {
                 SpriteImpl.RAIN.update();
-                SpriteImpl.RAIN1.update();
-            }
-
-            if (getHealth() <= 0) {
-                setGameOver(true);
             }
 
             if (injured) {
@@ -375,7 +368,6 @@ public class Player extends MobImpl {
             levelPlayer = levelPlayer + 1;
             nextLevel = nextLevel + levelPlayer * 100;
             SoundImpl.LEVELUP.play(false);
-            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
 
             if (levelPlayer > 1) {
                 getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + dannolevelup);
@@ -465,44 +457,6 @@ public class Player extends MobImpl {
      */
     public int getExp() {
         return exp;
-    }
-
-    /**
-     * Ritorna vittoria del gioco, booleano.
-     * 
-     * @return booleano se ha vinto.
-     */
-    public boolean isWinGame() {
-        return winGame;
-    }
-
-    /**
-     * Setta winGame per vincere il gioco.
-     * 
-     * @param winGame
-     *            booleano di vittoria gioco.
-     */
-    public void setWinGame(final boolean winGame) {
-        this.winGame = winGame;
-    }
-
-    /**
-     * Ritorna sconfitta del gioco, booleano.
-     * 
-     * @return booleano true se ha perso.
-     */
-    public boolean isGameOver() {
-        return gameOver;
-    }
-
-    /**
-     * Setta gameOver nel caso di salute pari a zero.
-     * 
-     * @param gameOver
-     *            booleano di sconfitta player.
-     */
-    public void setGameOver(final boolean gameOver) {
-        this.gameOver = gameOver;
     }
 
     /**

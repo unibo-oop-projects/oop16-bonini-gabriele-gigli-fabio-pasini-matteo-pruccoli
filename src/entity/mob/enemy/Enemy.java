@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-import entity.Player;
 import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
@@ -27,7 +26,8 @@ public class Enemy extends MobImpl {
     private int stuckTimer;
     private boolean stuck;
     private Vector2<Integer> lastPosition;
-    private Vector2Impl<Integer> playerPosition;
+    private Vector2<Integer> playerPosition;
+
     // per creare enemy
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
@@ -57,7 +57,7 @@ public class Enemy extends MobImpl {
 
     @Override
     public void update() {
-        playerPosition = new Vector2Impl<>(getLevel().getPlayer().getPosition());
+        playerPosition = getLevel().getPlayer().getPosition();
         if (!Game.getGame().isEditor()) {
             // se attacca o cammina poi in caso aggiorna attacco
             if (getWalking() || getAttacking()) {
@@ -98,7 +98,7 @@ public class Enemy extends MobImpl {
             if (path != null && path.size() > 0) {
                 // primo passo da fare
                 Node step = path.get(path.size() - 1);
-                // controllo tramite la posizione in pixel la locazione del mob
+                // controllo traite la posizione in pixel la locazione del mob
                 // rispetto al player, in questo caso guardo se sono sopra
                 if (getPosition().getY() < step.getPosition().getY() * TileImpl.TILE_SIZE) {
                     super.setMyAnimation(Animation.DOWN);
@@ -131,12 +131,18 @@ public class Enemy extends MobImpl {
                         }
                     }
                 } else if (getTimer() <= 0) {
+                    // se non collido e non sto attack muovo verso player
                     moveToPlayer(stuck);
                 }
             } else {
+                // Se il nemico si blocca perchè incastrato nella hitbox del
+                // player da più di mezzo secondo allora il nemico si allontana
+                // dal player per mezzo secondo.
                 moveToPlayer(stuck);
             }
+
         }
+        // INCREMENTA TIMER
         super.update();
         if (stuck) {
             stuckTimer--;
@@ -150,9 +156,8 @@ public class Enemy extends MobImpl {
             lastPosition = new Vector2Impl<Integer>(getPosition());
             getMovement().set(0, 0);
             setWalking(true);
-        } else if ((getTime() & 1) == 0) {
+        } else if ((getTime() & 1) == 0)
             setWalking(false);
-        }
     }
 
     private void attackPlayer() {
