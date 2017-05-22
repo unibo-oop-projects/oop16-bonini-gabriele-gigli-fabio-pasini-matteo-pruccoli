@@ -6,7 +6,7 @@ import java.awt.event.WindowEvent;
 import javax.swing.JOptionPane;
 
 import editor.EditorImpl;
-import editor.GUIEditor;
+import editor.GUIEditorImpl;
 
 public class WindowsListenerFrame extends WindowAdapter {
 
@@ -17,12 +17,12 @@ public class WindowsListenerFrame extends WindowAdapter {
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
                 // save();
-                GUIEditor.EDITOR.setExit(true);
+                GUIEditorImpl.EDITOR.setExit(true);
             } else if (input == JOptionPane.NO_OPTION) {
-                GUIEditor.EDITOR.setExit(true);
+                GUIEditorImpl.EDITOR.setExit(true);
             }
         } else {
-            GUIEditor.EDITOR.setExit(true);
+            GUIEditorImpl.EDITOR.setExit(true);
         }
     }
 }

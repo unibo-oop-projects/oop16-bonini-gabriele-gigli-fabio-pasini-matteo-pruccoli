@@ -81,7 +81,7 @@ public interface Editor {
      *            Indica se si sta spostando il mouse tenendo permuto un tasto.
      */
 
-    void toolsActions(GUIEditor.Tool tool, Vector2<Integer> mousePosition, GUIEditor.CMB type, int index,
+    void toolsActions(GUIEditorImpl.Tool tool, Vector2<Integer> mousePosition, GUIEditorImpl.CMB type, int index,
             boolean dragging);
 
     /**

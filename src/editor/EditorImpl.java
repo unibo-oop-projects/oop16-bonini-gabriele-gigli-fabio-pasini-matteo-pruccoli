@@ -80,7 +80,7 @@ public class EditorImpl implements Editor {
         createLevel();
         updateHistory();
         if (level.getPlayer() != null) {
-            GUIEditor.EDITOR.removePlayer();
+            GUIEditorImpl.EDITOR.removePlayer();
             playerRemoved = 1;
         }
     }
@@ -93,7 +93,7 @@ public class EditorImpl implements Editor {
         mobsItems = mobsItemsHistory.get(historyIndex).clone();
         createLevel();
         if (historyIndex == 0) {
-            GUIEditor.EDITOR.enableMenuItemUndo(false);
+            GUIEditorImpl.EDITOR.enableMenuItemUndo(false);
         }
         undo = true;
     }
@@ -105,7 +105,7 @@ public class EditorImpl implements Editor {
         mobsItems = mobsItemsHistory.get(historyIndex).clone();
         createLevel();
         if (historyIndex == tilesHistory.size() - 1) {
-            GUIEditor.EDITOR.enableMenuItemRedo(false);
+            GUIEditorImpl.EDITOR.enableMenuItemRedo(false);
         }
         undo = false;
     }
@@ -113,7 +113,7 @@ public class EditorImpl implements Editor {
     @Override
     public void update() {
         if (level != null) {
-            level.update((MAX_LUMINOSITY_VALUE - GUIEditor.EDITOR.getLuminosity()) * 10);
+            level.update((MAX_LUMINOSITY_VALUE - GUIEditorImpl.EDITOR.getLuminosity()) * 10);
         }
     }
 
@@ -122,16 +122,16 @@ public class EditorImpl implements Editor {
         BufferStrategy bs = null;
         Graphics g = null;
         if (level != null) {
-            bs = GUIEditor.EDITOR.getCanvas().getBufferStrategy();
+            bs = GUIEditorImpl.EDITOR.getCanvas().getBufferStrategy();
             if (bs == null) {
-                GUIEditor.EDITOR.getCanvas().createBufferStrategy(3);
+                GUIEditorImpl.EDITOR.getCanvas().createBufferStrategy(3);
                 return;
             }
             Vector2<Integer> scroll = new Vector2Impl<>(
                     player.getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
                     player.getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
             level.render(scroll);
-            if (GUIEditor.EDITOR.getAllSelected()) {
+            if (GUIEditorImpl.EDITOR.getAllSelected()) {
                 for (int i = 0; i < pixels.length; i++) {
                     pixels[i] = ScreenImpl.getScreen().getOriginalPixels()[i];
                     pixels[i] = Color.alphaBlendingSelect(pixels[i], ALPHA, BLUE_COLOR);
@@ -142,9 +142,9 @@ public class EditorImpl implements Editor {
                 }
             }
             g = bs.getDrawGraphics();
-            g.drawImage(image, 0, 0, GUIEditor.EDITOR.getCanvas().getWidth(), GUIEditor.EDITOR.getCanvas().getHeight(),
+            g.drawImage(image, 0, 0, GUIEditorImpl.EDITOR.getCanvas().getWidth(), GUIEditorImpl.EDITOR.getCanvas().getHeight(),
                     null);
-            if (GUIEditor.EDITOR.getChkGridSelected()) {
+            if (GUIEditorImpl.EDITOR.getChkGridSelected()) {
                 for (int i = 0; i < (int) DIMENSION.getWidth() / TileImpl.TILE_SIZE + 1; i++) {
                     g.drawLine(
                             i * TileImpl.TILE_SIZE * SCALE
@@ -170,7 +170,7 @@ public class EditorImpl implements Editor {
             g.dispose();
             bs.show();
         }
-        if (GUIEditor.EDITOR.getExit()) {
+        if (GUIEditorImpl.EDITOR.getExit()) {
             if (bs != null) {
                 bs.dispose();
             }
@@ -225,16 +225,16 @@ public class EditorImpl implements Editor {
     }
 
     @Override
-    public void toolsActions(final GUIEditor.Tool tool, final Vector2<Integer> mousePosition, final GUIEditor.CMB type,
+    public void toolsActions(final GUIEditorImpl.Tool tool, final Vector2<Integer> mousePosition, final GUIEditorImpl.CMB type,
             final int index, final boolean dragging) {
         int[] tilesCopy = tiles.clone();
         int[] mobsItemsCopy = mobsItems.clone();
-        if (tool == GUIEditor.Tool.DRAW) {
-            if (type == GUIEditor.CMB.TILE) {
-                if (GUIEditor.EDITOR.getAllSelected()) {
+        if (tool == GUIEditorImpl.Tool.DRAW) {
+            if (type == GUIEditorImpl.CMB.TILE) {
+                if (GUIEditorImpl.EDITOR.getAllSelected()) {
                     Arrays.fill(tiles, TileImpl.getTiles().get(index).getLevelColor());
                     level.setTiles(tiles);
-                    GUIEditor.EDITOR.deselect();
+                    GUIEditorImpl.EDITOR.deselect();
                 } else {
                     tiles[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
                             / TileImpl.TILE_SIZE
@@ -243,7 +243,7 @@ public class EditorImpl implements Editor {
                                             .getLevelColor();
                     level.setTiles(tiles);
                 }
-            } else if (type == GUIEditor.CMB.MOB) {
+            } else if (type == GUIEditorImpl.CMB.MOB) {
                 mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
                         / TileImpl.TILE_SIZE
                         + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
@@ -251,10 +251,10 @@ public class EditorImpl implements Editor {
                                         .get(index + playerRemoved).getLevelColor();
                 createLevel();
                 if (LevelImpl.MOBS.get(index + playerRemoved) instanceof Player) {
-                    GUIEditor.EDITOR.removePlayer();
+                    GUIEditorImpl.EDITOR.removePlayer();
                     playerRemoved = 1;
                 }
-            } else if (type == GUIEditor.CMB.OBJ) {
+            } else if (type == GUIEditorImpl.CMB.OBJ) {
                 mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
                         / TileImpl.TILE_SIZE
                         + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
@@ -263,12 +263,12 @@ public class EditorImpl implements Editor {
                 createLevel();
             }
         } else {
-            if (GUIEditor.EDITOR.getAllSelected()) {
+            if (GUIEditorImpl.EDITOR.getAllSelected()) {
                 Arrays.fill(tiles, VOID_COLOR);
                 Arrays.fill(mobsItems, VOID_COLOR);
                 createLevel();
-                GUIEditor.EDITOR.deselect();
-                GUIEditor.EDITOR.addPlayer();
+                GUIEditorImpl.EDITOR.deselect();
+                GUIEditorImpl.EDITOR.addPlayer();
                 playerRemoved = 0;
             } else {
                 boolean b = false;
@@ -296,8 +296,9 @@ public class EditorImpl implements Editor {
                             + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
                                     / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] == LevelImpl.MOBS.get(0)
                                             .getLevelColor()) {
-                        GUIEditor.EDITOR.addPlayer();
+                        GUIEditorImpl.EDITOR.addPlayer();
                         playerRemoved=0;
+
                     }
                     mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
                             / TileImpl.TILE_SIZE
