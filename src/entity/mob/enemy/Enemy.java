@@ -122,7 +122,7 @@ public class Enemy extends MobImpl {
                 // getTimer = freq attack, se sto collidendo col player
                 if (getTimer() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
                     if (!HitPlayer() && getTimer() <= 0) {
-                        moveTowardsPlayer();
+                        moveToPlayer();
                         if (getPosition().equals(lastPosition)) {
                             stuckTimer++;
                         }
@@ -131,10 +131,10 @@ public class Enemy extends MobImpl {
                         }
                     }
                 } else if (getTimer() <= 0) {
-                    moveTowardsPlayer();
+                    moveToPlayer();
                 }
             } else {
-                moveTowardsPlayer();
+                //moveAgainstPlayer();
             }
         }
         // INCREMENTA TIMER
@@ -335,7 +335,7 @@ public class Enemy extends MobImpl {
         return false;
     }
 
-    private void moveTowardsPlayer() {
+    private void moveToPlayer() {
         int movementX = 0;
         int movementY = 0;
         if (playerPosition.getY() < getPosition().getY()) {
