@@ -121,8 +121,8 @@ public class Enemy extends MobImpl {
             } else if (!stuck) {
                 // getTimer = freq attack, se sto collidendo col player
                 if (getTimer() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
-                    if (!HitPlayer() && getTimer() <= 0) {
-                        moveTowardsPlayer();
+                    if (!hitPlayer() && getTimer() <= 0) {
+                        moveToPlayer(stuck);
                         if (getPosition().equals(lastPosition)) {
                             stuckTimer++;
                         }
@@ -131,13 +131,12 @@ public class Enemy extends MobImpl {
                         }
                     }
                 } else if (getTimer() <= 0) {
-                    moveTowardsPlayer();
+                    moveToPlayer(stuck);
                 }
             } else {
-                moveTowardsPlayer();
+                moveToPlayer(stuck);
             }
         }
-        // INCREMENTA TIMER
         super.update();
         if (stuck) {
             stuckTimer--;
@@ -296,7 +295,7 @@ public class Enemy extends MobImpl {
         return null;
     }
 
-    private Node vecInList(List<Node> list, Vector2<Integer> vector) {
+    private Node vecInList(final List<Node> list, final Vector2<Integer> vector) {
         for (Node n : list) {
             if (n.getPosition().equals(vector)) {
                 return n;
@@ -305,7 +304,7 @@ public class Enemy extends MobImpl {
         return null;
     }
 
-    private boolean HitPlayer() {
+    private boolean hitPlayer() {
         final int lastX = getLastMovement().getX();
         final int lastY = getLastMovement().getY();
         if (lastY < 0 && playerPosition.getY() < getPosition().getY()
@@ -335,7 +334,7 @@ public class Enemy extends MobImpl {
         return false;
     }
 
-    private void moveTowardsPlayer() {
+    private void moveToPlayer(final boolean stuck) {
         int movementX = 0;
         int movementY = 0;
         if (playerPosition.getY() < getPosition().getY()) {
@@ -352,6 +351,7 @@ public class Enemy extends MobImpl {
             setMyAnimation(Animation.RIGHT);
             movementX += (getTime() % 2);
         }
+        movementX = movementX * (stuck ? -1 : + 1);
         getMovement().setX(getMovement().getX() + movementX);
         getMovement().setY(getMovement().getY() + movementY);
     }
