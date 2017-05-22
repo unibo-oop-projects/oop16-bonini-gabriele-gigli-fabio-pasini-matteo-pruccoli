@@ -108,7 +108,6 @@ public class Player extends MobImpl {
             oneHeart = maxHealth / 10.0;
 
             if (ScreenImpl.getScreen().isRain()) {
-                SpriteImpl.RAIN.update();
                 SpriteImpl.RAIN1.update();
             }
 

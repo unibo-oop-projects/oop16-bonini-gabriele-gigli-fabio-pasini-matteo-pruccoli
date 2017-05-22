@@ -29,12 +29,25 @@ import util.Vector2Impl;
 /**
  * Creazione oggetto statico game e game loop.
  */
+
 public final class Game extends Canvas implements Runnable {
 
     private static final long serialVersionUID = 1L;
-    public static int WIDTH = 300;
-    public static int HEIGHT = WIDTH * 9 / 16;
-    public static int SCALE = 3;
+    /**
+     * ghjkgh.
+     * 
+     */
+    public static final int WIDTH = 300;
+    /**
+     * ghfjgf.
+     * 
+     */
+    public static final int HEIGHT = WIDTH * 9 / 16;
+    /**
+     * nhg.
+     * 
+     */
+    public static final int SCALE = 3;
     private static final Game GAME = new Game();
 
     private Thread thread;
@@ -56,10 +69,13 @@ public final class Game extends Canvas implements Runnable {
     private int lastBrightness;
     private boolean lastDay;
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
-
+    private int lastTime;
+    private LevelImpl.Level namelevel;
+    
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
     private Cursor cursor = MyCursor.SWORD_T_DX;
+
     private Game() {
 
         Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
@@ -135,10 +151,11 @@ public final class Game extends Canvas implements Runnable {
             //
             //
             //
-            
-            //  N
-            
-            //Controllo per quando il gioco è finito e,dopo l' animazione(già stata fatta), va riavviato.
+
+            // N
+
+            // Controllo per quando il gioco è finito e,dopo l' animazione(già
+            // stata fatta), va riavviato.
             if (ScreenImpl.getScreen().isEndGame()) {
                 panelMain.setPreferredSize(menuavvio.getPreferredSize());
                 menuavvio.setVisible(true);
@@ -189,7 +206,7 @@ public final class Game extends Canvas implements Runnable {
 
             if (System.currentTimeMillis() - timer > 1000) {
                 timer = timer + 1000;
-                //System.out.println(updates + " ups, " + frames + " fps");
+                // System.out.println(updates + " ups, " + frames + " fps");
                 frame.setTitle("Jgame ups " + updates + "| frame " + frames);
                 updates = 0;
                 frames = 0;
@@ -325,11 +342,13 @@ public final class Game extends Canvas implements Runnable {
      *            setta il lever iniziale
      */
     public void setLevel(final LevelImpl.Level level) {
+        setNamelevel(level);
         if (level != LevelImpl.Level.MAIN) {
             lastPosition = this.level.getPlayer().getPosition();
             lastBrightness = this.level.getBrightness();
             lastDay = this.level.isDay();
             lastMovement.set(player.getLastMovement());
+            lastTime= this.level.getTime();
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
         if (level != LevelImpl.Level.MAIN) {
@@ -342,6 +361,7 @@ public final class Game extends Canvas implements Runnable {
                         lastPosition.getY() - lastMovement.getY() * 10));
                 this.level.setBrightness(lastBrightness);
                 this.level.setDay(lastDay);
+                this.level.setTime(lastTime);
             }
         }
         this.level.add(player);
@@ -379,7 +399,7 @@ public final class Game extends Canvas implements Runnable {
         }
         this.setCursor(this.cursor);
     }
-    
+
     public Player getPlayer() {
         return player;
     }
@@ -396,5 +416,13 @@ public final class Game extends Canvas implements Runnable {
         GAME.frame.setVisible(true);
 
         GAME.start();
+    }
+
+    public LevelImpl.Level getNamelevel() {
+        return namelevel;
+    }
+
+    public void setNamelevel(LevelImpl.Level namelevel) {
+        this.namelevel = namelevel;
     }
 }

@@ -139,6 +139,11 @@ public class GUIEditor {
     public int getCmbTileIndex() {
         return this.cmbTile.getSelectedIndex();
     }
+    
+    public void setDrawChkSelected(final boolean selected){
+        draw.setSelected(selected);
+    }
+    
 
     public boolean getAllSelected() {
         return this.allSelected;
@@ -191,14 +196,21 @@ public class GUIEditor {
 
     public void setCmbMobsSelectedIndex(final int index) {
         this.cmbMob.setSelectedIndex(index);
+        setTool(Tool.DRAW);
+        setDrawChkSelected(true);
+        
     }
 
     public void setCmbTilesSelectedIndex(final int index) {
         this.cmbTile.setSelectedIndex(index);
+        setTool(Tool.DRAW);
+        setDrawChkSelected(true);
     }
 
     public void setCmbItemsSelectedIndex(final int index) {
         this.cmbObject.setSelectedIndex(index);
+        setTool(Tool.DRAW);
+        setDrawChkSelected(true);
     }
 
     public void setAllSelect(final boolean selected) {
@@ -399,6 +411,10 @@ public class GUIEditor {
         clear.setEnabled(false);
 
         return factory.createJMenu("Tools", draw, clear);
+    }
+
+    private void setTool(Tool tool) {
+        this.tool = tool;
     }
 
     public void open() {

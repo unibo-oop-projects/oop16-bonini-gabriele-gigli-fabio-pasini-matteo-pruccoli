@@ -197,4 +197,6 @@ public interface Level {
 
     int getTime();
 
+    void setTime(int time);
+
 }

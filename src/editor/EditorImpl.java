@@ -69,7 +69,7 @@ public class EditorImpl implements Editor {
             image1 = ImageIO.read(EditorImpl.class.getResource("/levels/mobs-items/" + fileName));
             dimension.setSize(image.getWidth(), image.getHeight());
             tiles = new int[(int) (dimension.getWidth() * dimension.getHeight())];
-            mobsItems = new int[(int) (dimension.getHeight() * dimension.getHeight())];
+            mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
                     (int) dimension.getWidth());
             image1.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), mobsItems, 0,
@@ -297,6 +297,7 @@ public class EditorImpl implements Editor {
                                     / TileImpl.TILE_SIZE) * (int) dimension.getWidth()] == LevelImpl.MOBS.get(0)
                                             .getLevelColor()) {
                         GUIEditor.EDITOR.addPlayer();
+                        playerRemoved=0;
                     }
                     mobsItems[(player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
                             / TileImpl.TILE_SIZE
