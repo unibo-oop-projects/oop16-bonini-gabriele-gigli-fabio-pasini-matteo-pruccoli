@@ -42,6 +42,7 @@ import level.tile.TileImpl;
 import level.tile.TorchTile;
 import level.tile.TreeTile;
 import level.tile.WallTile;
+import menu.menu.Difficulty;
 import util.LightTile;
 import util.Vector2;
 import util.Vector2Impl;
@@ -85,7 +86,7 @@ public class LevelImpl implements Level {
             new VoidItem(0xFFFF00DC, "Bed", SpriteImpl.BED), new VoidItem(0xFFFF006E, "Bedtable", SpriteImpl.BEDTABLE),
             new VoidItem(0xFFFF0078, "Desk", SpriteImpl.DESK));
 
-    private static final int DAY_DURATION = 4;
+    private static final int DAY_DURATION = 20;
 
     /**
      * commtento
@@ -577,7 +578,13 @@ public class LevelImpl implements Level {
     }
 
     @Override
-    public void setDamage(final int damage) {
+    public void setDamage(final Difficulty diff) {
+        int damage;
+        if (diff == Difficulty.EASY) {
+            damage = 10;
+        } else {
+            damage = 100;
+        }
         for (Mob m : mobs) {
             if (!(m instanceof Player)) {
                 m.setDamage(damage);

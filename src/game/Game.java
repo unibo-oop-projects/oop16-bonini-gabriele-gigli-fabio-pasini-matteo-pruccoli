@@ -63,7 +63,7 @@ public final class Game extends Canvas implements Runnable {
     private Player player;
     private KeyBoardInputImpl keyboard;
     private MenuImpl menuavvio = new MenuBuilderImpl().startMenu();
-    private MenuImpl menugioco = new MenuBuilderImpl().stettingsMenu();
+    private MenuImpl menugioco = new MenuBuilderImpl().settingsMenu();
     private MouseInputImpl mouse;
     private Vector2<Integer> lastPosition;
     private int lastBrightness;
