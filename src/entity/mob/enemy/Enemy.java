@@ -29,7 +29,6 @@ public class Enemy extends MobImpl {
     private boolean stuck;
     private Vector2<Integer> lastPosition;
     private Vector2<Integer> playerPosition;
-    private boolean isSolidEntityVect = false;
     /**
      * Crea un nuovo enemy nel punto position.
      * @param position coordinate dove posziona l'enemy alla creazione
@@ -178,7 +177,6 @@ public class Enemy extends MobImpl {
     }
 
     private void setEnemyMovement(final Vector2<Integer> move) {
-        System.out.println(getMovement().getX() + " " + getMovement().getY());
         getMovement().set(move);
     }
 
