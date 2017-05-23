@@ -14,7 +14,7 @@ public abstract class EmitterTile extends TileImpl {
 
     /**
      * Crea una EmitterTile a partire da un nome , una sprite ed un colore
-     * associato alla tile.
+     * associato alla tile ed un lightRadius.
      * 
      * @param name
      *            Nome della tile.

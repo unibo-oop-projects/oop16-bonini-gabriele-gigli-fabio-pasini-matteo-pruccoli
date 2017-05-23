@@ -4,13 +4,10 @@ import java.awt.Rectangle;
 
 import graphics.Sprite;
 import graphics.SpriteImpl;
-import sound.SoundImpl;
 import util.Vector2;
-import util.Vector2Impl;
 
 /** Classe Oggetto solo estetico. */
 public class VoidItem extends ItemImpl {
-    private Sprite sprite1;
 
     /**
      * costruttore per gioco.
@@ -19,7 +16,7 @@ public class VoidItem extends ItemImpl {
      *            posizione di spawn
      */
     public VoidItem(final Vector2<Integer> position) {
-        super(position, false);
+        super(position, true);
         setSprite(SpriteImpl.BED);
         setHitbox(new Rectangle(position.getX(), position.getY(), 16, 16));
     }
@@ -34,18 +31,11 @@ public class VoidItem extends ItemImpl {
      * @param sprite
      *            sprite dell'oggetto
      */
-    public VoidItem(final int levelColor, final String name, final Sprite sprite) {
+    public VoidItem(final int levelColor, final String name) {
         super(levelColor, name);
-        this.sprite1 = sprite;
     }
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                setSolid(true);
-                SoundImpl.POTION.play(false);
-            }
-        }
     }
 }

@@ -13,17 +13,21 @@ public class BlockTile extends TileImpl {
     private Sprite[] sprites;
 
     /**
-     * Crea una BlockTile a partire da un nome , una sprite ed un colore
-     * associato alla tile.
+     * Crea una BlockTile a partire da un nome , una sprite,un array di sprites
+     * ed un colore associato alla tile.
      * 
      * @param name
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
+     * @param sprites
+     *            Sprites renderizzabili dalla tile.
+     * @param sprite
+     *            Sprite di default della tile.
      */
-    public BlockTile(final String name, final int levelColor, Sprite[] sprites, Sprite sprite) {
+    public BlockTile(final String name, final int levelColor, final Sprite[] sprites, final Sprite sprite) {
         super(name, levelColor, null);
-        if (sprites.length!=8) {
+        if (sprites.length != 8) {
             throw new IllegalArgumentException("L'array di sprites deve avere lunghezza 8");
         }
         this.sprite = sprite;
@@ -35,10 +39,6 @@ public class BlockTile extends TileImpl {
      * 
      * @param position
      *            Posizione della tile.
-     * @param sprites
-     *            Array contenete le sprites che possono appartenere alla tile.
-     * @param sprite
-     *            Sprite default della tile.
      * @return Sprite in base a posizione della tile nel livello.
      */
     public Sprite getSprite(final Vector2<Integer> position) {

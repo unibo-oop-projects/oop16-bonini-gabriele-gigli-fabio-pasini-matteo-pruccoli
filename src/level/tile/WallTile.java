@@ -10,8 +10,13 @@ public abstract class WallTile extends TileImpl {
 
     private Sprite[] sprites;
     private Sprite[] topSprites;
+    private static final int TOP_SPRITES_SIZE = 6;
+    private static final int SPRITES_SIZE = 6;
+    private static final int SPRITES_SIZE_COMPLEX = 9;
 
+    /** Enum rappresentante tutti i possibili tipi di sprites renderizzabili. */
     public enum SpriteType {
+        /** Tipi di sprites renderizzabili. */
         HORIZONTAL, VERTICAL, ANGLE_UP_RIGHT, ANGLE_UP_LEFT, ANGLE_DOWN_RIGHT, ANGLE_DOWN_LEFT, ANGLE_DOWN_RIGHT1, ANGLE_DOWN_LEFT1, HORIZONTAL1;
     }
 
@@ -23,21 +28,22 @@ public abstract class WallTile extends TileImpl {
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
-     * @param sprite
-     *            Sprite associata alla tile.
      * @param sprites
      *            Sprites che la tile può renderizzare.
+     * @param topSprites
+     *            Sprites superiori che la tile può renderizzare.
      */
     public WallTile(final String name, final int levelColor, final Sprite[] sprites, final Sprite[] topSprites) {
         super(name, levelColor, null);
-        if (topSprites.length != 6) {
+        if (topSprites.length != TOP_SPRITES_SIZE) {
             throw new IllegalArgumentException("L'array topSprites deve avere lunghezza 6");
         }
-        if (sprites.length != 6 && this instanceof SimpleWallTile) {
+        if (sprites.length != SPRITES_SIZE && this instanceof SimpleWallTile) {
             throw new IllegalArgumentException(
                     "L'array sprites deve avere lunghezza 6 per una tile di tipo SimpleWall");
         }
-        if (sprites.length != 9 && this instanceof ComplexWallTile) {
+
+        if (sprites.length != SPRITES_SIZE_COMPLEX && this instanceof ComplexWallTile) {
             throw new IllegalArgumentException(
                     "L'array sprites deve avere lunghezza 9 per una tile di tipo ComplexWall");
         }
@@ -46,8 +52,21 @@ public abstract class WallTile extends TileImpl {
         this.solid();
     }
 
+    /**
+     * Renderizza la sprite superiore alla tile.
+     * 
+     * @param position
+     *            Coordinate della tile.
+     */
     public abstract void renderTopSprite(final Vector2<Integer> position);
 
+    /**
+     * Ritorna una sprite dinamicamente in base alla posizione della tile.
+     * 
+     * @param position
+     *            Posizione della tile.
+     * @return Sprite in base a posizione della tile nel livello.
+     */
     public SpriteType getSprite(final Vector2<Integer> position) {
         Level level = Game.getGame().getLevel();
         boolean up = level.getTile2(position,
@@ -86,6 +105,13 @@ public abstract class WallTile extends TileImpl {
 
     }
 
+    /**
+     * Ritorna una sprite dinamicamente in base alla posizione della tile.
+     * 
+     * @param position
+     *            Posizione della tile.
+     * @return Sprite in base a posizione della tile nel livello.
+     */
     public SpriteType getSpriteComplex(final Vector2<Integer> position) {
         Level level = Game.getGame().getLevel();
         boolean up = level.getTile2(position,
@@ -139,6 +165,14 @@ public abstract class WallTile extends TileImpl {
 
     }
 
+    /**
+     * Ritorna una sprite superiore dinamicamente in base alla posizione della
+     * tile.
+     * 
+     * @param position
+     *            Posizione della tile.
+     * @return Sprite in base a posizione della tile nel livello.
+     */
     public SpriteType getTopSprite(final Vector2<Integer> position) {
         Level level = Game.getGame().getLevel();
         boolean up = level.getTile2(position,
@@ -184,6 +218,12 @@ public abstract class WallTile extends TileImpl {
     public Sprite[] getSprites() {
         return sprites;
     }
+
+    /**
+     * Ritorna le sprites superiori che la tile può renderizzare.
+     * 
+     * @return Array di sprites superiori renderizzabli dalla tile.
+     */
 
     public Sprite[] getTopSprites() {
         return topSprites;

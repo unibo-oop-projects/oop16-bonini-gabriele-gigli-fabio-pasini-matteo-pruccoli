@@ -508,10 +508,8 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         timer = settertimer;
     }
 
-    /**
-     * @return se si puo nuotare sopra
-     */
-    protected boolean isCanSwim() {
+   @Override
+    public boolean isCanSwim() {
         return canSwim;
     }
 
