@@ -82,7 +82,8 @@ public class GUIEditorImpl implements GUIEditor {
     private CMB selectedCMB = null;
     private boolean deselectCMB = true;
     private JFrame frame;
-
+    private boolean modifiedAfterSave = false;
+    
     public enum Tool {
         DRAW, CLEAR;
     }
@@ -95,6 +96,10 @@ public class GUIEditorImpl implements GUIEditor {
 
     }
 
+    @Override
+    public void setModifiedAfterSave(final boolean modified) {
+        this.modifiedAfterSave = modified;
+    }
     @Override
     public void setAllSelected(final boolean selected) {
         this.allSelected = selected;
@@ -173,6 +178,20 @@ public class GUIEditorImpl implements GUIEditor {
             break;
         case CLEAR:
             this.clear.setEnabled(enable);
+            break;
+        default:
+            break;
+        }
+    }
+    
+    @Override
+    public void selectRDBTool (final Tool tool, final boolean enable) {
+        switch (tool) {
+        case DRAW:
+            this.draw.setSelected(enable);
+            break;
+        case CLEAR:
+            this.clear.setSelected(enable);
             break;
         default:
             break;
@@ -267,6 +286,10 @@ public class GUIEditorImpl implements GUIEditor {
         }
     }
 
+    @Override
+    public boolean getModifiedAfterSave(){
+        return this.modifiedAfterSave;
+    }
     @Override
     public int getCmbIndex(final CMB cmb) {
         switch (cmb) {
@@ -368,6 +391,7 @@ public class GUIEditorImpl implements GUIEditor {
             if (input == JFileChooser.APPROVE_OPTION) {
                 EditorImpl.EDITOR.save(j.getSelectedFile());
             }
+            this.modifiedAfterSave = false;
         }
     }
 

@@ -68,4 +68,10 @@ public interface GUIEditor {
     void DisposeFrame();
 
     void reset();
+    
+    void selectRDBTool (Tool tool, boolean enable);
+    
+    void setModifiedAfterSave(boolean modified);
+    
+    boolean getModifiedAfterSave();
 }
