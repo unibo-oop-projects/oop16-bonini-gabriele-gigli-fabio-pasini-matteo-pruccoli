@@ -70,4 +70,14 @@ public interface Menu {
      * @return ritorna la difficoltà impostata nel menu.
      */
     Difficulty getDiff();
+
+    /**
+     * Seleziona una diversa opzione.
+     * 
+     * @param up
+     *            true se voglio selezionare la voce sopra
+     * @param currentIndex
+     *            indice selezionato attualmente
+     */
+    void changeSelected(boolean up, int currentIndex);
 }

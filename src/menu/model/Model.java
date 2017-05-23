@@ -6,19 +6,37 @@ package menu.model;
 public interface Model {
 
     /**
-     * @param up
-     *            indica se spostarsi verso l'alto (up=true), o verso il basso
-     *            tra le voci del menu.
+     * @return l'indice della voce del menù corrente
      */
-    void changeSelected(final boolean up);
+    int getIndex();
 
     /**
-     * Chiude il menu.
+     * setta il valore dellindice.
+     * 
+     * @param value
+     *            valore indice
      */
-    void escMenu();
+    void setIndex(int value);
 
     /**
-     * Esegue uno specifico comando.
+     * @return true se il menu sta mostrando i comandi di gioco.
      */
-    void enter();
+    boolean isShowCommand();
+
+    /**
+     * setta lo stato del menu su mostra comandi.
+     * @param show mostra
+     */
+    void setShowCommand(boolean show);
+
+    /**
+     * @return true se il menu sta mostrando le statistiche di gioco.
+     */
+    boolean isShowStats();
+
+    /**
+     * setta lo stato del menu su mostra statistiche.
+     * @param show mostra
+     */
+    void setShowStats(boolean show);
 }

@@ -7,6 +7,8 @@ import javax.swing.JPanel;
 import editor.guiEditor.GUIFactoryEditorImpl;
 import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;
+import menu.model.Model;
+import menu.model.ModelImpl;
 import statistics.StatisticsImpl;
 
 /**
@@ -29,6 +31,7 @@ public class MenuImpl extends JPanel implements Menu {
     private final GUIFactoryMenuImpl menuFactory = new GUIFactoryMenuImpl();
     private Difficulty diff = Difficulty.EASY;
     private JLabel lblbDiff = menuFactory.createLabel(diff.toString());
+    private Model model = new ModelImpl();
     /**
      * @param arg
      *            comandi da assegnare allo specifico menu
@@ -122,6 +125,19 @@ public class MenuImpl extends JPanel implements Menu {
         return this.diff;
     }
 
+    @Override
+    public void changeSelected(final boolean up, final int currentIndex) {
+        int go = up ? -1 : +1;
+        String newString;
+        String oldString = getLabel(currentIndex).getText().substring(Option.SELECTED.toString().length());
+        
+        if (!(up && currentIndex <= 0) && !(!up && currentIndex >= this.getOptionSize() - 1)) {
+            newString = Option.SELECTED.toString() + getLabel(currentIndex + go).getText();
+            getLabel(currentIndex).setText(oldString);
+            getLabel(currentIndex + go).setText(newString);
+        }
+
+    }
     private JPanel setMenuCommands() {
         final int nRows = 3;
         final int nColumns = 1;
