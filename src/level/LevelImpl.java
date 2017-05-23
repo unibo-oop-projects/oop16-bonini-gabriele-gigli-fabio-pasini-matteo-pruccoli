@@ -7,6 +7,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 
 import javax.imageio.ImageIO;
 
@@ -181,7 +182,7 @@ public class LevelImpl implements Level {
         addMobs();
         if (playerPos != null) {
             this.add(new Player(playerPos, null));
-        } else {
+        } else if (!Game.getGame().isEditor()){
             throw new IllegalArgumentException("Il livello deve contenere un player");
         }
         editor = true;
@@ -412,6 +413,9 @@ public class LevelImpl implements Level {
         return result;
     }
 
+    public List<Mob> getAllMobs() {
+        return new ArrayList<>(this.mobs);
+    }
     @Override
     public List<Items> getItems(final Entity e, final int radius) {
         List<Items> result = new ArrayList<>();
@@ -643,7 +647,21 @@ public class LevelImpl implements Level {
     }
 
     @Override
-    public void setTime(int time) {
+    public void setTime(final int time) {
         this.time = time;
+    }
+    
+    @Override
+    public List<Items> getSolidItem() {
+        List<Items> list = new ArrayList<>();
+        this.items.forEach(new Consumer<Items>() {
+            @Override
+            public void accept(Items t) {
+                if (t.isSolid()) {
+                    list.add(t);
+                }
+            }
+        });
+        return list;
     }
 }

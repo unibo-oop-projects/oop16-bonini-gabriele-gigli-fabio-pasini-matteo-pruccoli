@@ -206,6 +206,7 @@ public class EditorImpl implements Editor {
             mobsItemsHistory.removeAll(
                     mobsItemsHistory.subList(undoIndex, undoIndex + mobsItemsHistory.size() - historyIndex - 1));
         }
+        GUIEditorImpl.EDITOR.setModifiedAfterSave(true);
     }
 
     @Override

@@ -166,7 +166,7 @@ public class Player extends MobImpl {
 
             if (input != null) {
 
-                if (input.isPressedSpace() && getTimer() <= 0 && !getSwimming() && !shooting) {
+                if (input.isPressedSpace() && getTimerAttack() <= 0 && !getSwimming() && !shooting) {
                     setAttacking(true);
                     setTimer(cost30);
                     SoundImpl.PUNCH.play(false);

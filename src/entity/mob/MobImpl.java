@@ -469,7 +469,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      * 
      * @return timer
      */
-    public int getTimer() {
+    public int getTimerAttack() {
         return this.timer;
     }
 
