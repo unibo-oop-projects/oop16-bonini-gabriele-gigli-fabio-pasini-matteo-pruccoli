@@ -566,6 +566,11 @@ public class SpriteImpl implements Sprite {
      */
     public static Sprite spriteFromSpriteSheet(final Dimension dimension, final Vector2<Integer> position,
             final SpriteSheet sheet) {
+        if (dimension.getWidth() > sheet.getDimension().getWidth()
+                || dimension.getHeight() > sheet.getDimension().getHeight()) {
+            throw new IllegalArgumentException(
+                    "Il nuovo sprite ha dimensione maggiore dello spritesheet da cui viene creato.");
+        }
         SpriteImpl s = new SpriteImpl(dimension);
         s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         s.sheet = sheet;
@@ -584,6 +589,7 @@ public class SpriteImpl implements Sprite {
      * @return la Sprite
      */
     public static Sprite spriteFromColor(final Dimension dimension, final int color) {
+
         SpriteImpl s = new SpriteImpl(dimension);
         s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         for (int i = 0; i < dimension.getWidth() * dimension.getHeight(); i++) {
@@ -620,6 +626,12 @@ public class SpriteImpl implements Sprite {
      */
     public static Sprite spriteFromSprite(final Dimension dimension, final Vector2<Integer> position,
             final Sprite sprite) {
+        if (dimension.getWidth() > sprite.getDimension().getWidth()
+                || dimension.getHeight() > sprite.getDimension().getHeight()) {
+            throw new IllegalArgumentException(
+                    "Il nuovo sprite ha dimensione maggiore dello sprite da cui viene creato.");
+        }
+
         SpriteImpl s = new SpriteImpl(dimension);
         s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         s.loadFromSprite(new Vector2Impl<Integer>(position.getX() * (int) dimension.getWidth(),

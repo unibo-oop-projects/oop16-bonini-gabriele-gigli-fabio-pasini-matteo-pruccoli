@@ -8,7 +8,7 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
 /**
- *
+ * Classe MyCurson.
  */
 public class MyCursor {
 
@@ -18,6 +18,7 @@ public class MyCursor {
     public static Cursor SWORD_B_DX = new MyCursor(CURSOR.CURSORS_SWORD_B_DX.getPath()).createCursor();
     public static Cursor SWORD_B_SX = new MyCursor(CURSOR.CURSORS_SWORD_B_SX.getPath()).createCursor();
     public static Cursor SWORD_T_SX = new MyCursor(CURSOR.CURSORS_SWORD_T_SX.getPath()).createCursor();
+
     /**
      * Costruttore.
      * 

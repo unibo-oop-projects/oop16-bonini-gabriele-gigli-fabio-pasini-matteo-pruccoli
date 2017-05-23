@@ -20,11 +20,11 @@ public enum Option {
     /**
      * Imposta difficoltà.
      */
-    DIFF("Difficulty"), 
+    DIFF("Difficulty"),
     /**
      * Mostra statistiche.
      */
-    STATS("Statistics"), 
+    STATS("Statistics"),
     /**
      * Avvia editor.
      */

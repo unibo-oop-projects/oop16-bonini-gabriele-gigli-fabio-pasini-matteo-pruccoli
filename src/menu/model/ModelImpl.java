@@ -2,6 +2,7 @@ package menu.model;
 
 import editor.GUIEditorImpl;
 import game.Game;
+import menu.menu.Difficulty;
 import menu.menu.Menu;
 import menu.menu.Option;
 
@@ -16,7 +17,6 @@ public class ModelImpl implements Model {
     private static final int GO_DOWN = 1;
     private boolean showCommand = false;
     private boolean showStats = false;
-
     /**
      * Costruttore model.
      * 
@@ -61,7 +61,7 @@ public class ModelImpl implements Model {
     public void enter() {
         switch (this.myMenu.getOption(index)) {
         case DIFF:
-            System.out.println("difficoltà");
+            this.setDiff();
             break;
         case START:
             synchronized (Game.getGame()) {
@@ -94,6 +94,24 @@ public class ModelImpl implements Model {
         default:
             break;
 
+        }
+    }
+
+    private void setDiff() {
+        System.out.println(myMenu.getDiff());
+        switch (myMenu.getDiff()) {
+        case EASY:
+            myMenu.setDiff(Difficulty.HARD);
+            Game.getGame().getLevel().setDamage(Difficulty.HARD);
+            break;
+        case HARD:
+            myMenu.setDiff(Difficulty.EASY);
+            Game.getGame().getLevel().setDamage(Difficulty.EASY);
+            break;
+        default:
+            myMenu.setDiff(Difficulty.HARD);
+            Game.getGame().getLevel().setDamage(Difficulty.HARD);
+            break;
         }
     }
 

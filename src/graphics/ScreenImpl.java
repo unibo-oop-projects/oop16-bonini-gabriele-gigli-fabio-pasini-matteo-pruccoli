@@ -36,7 +36,7 @@ public final class ScreenImpl implements Screen {
     private final int xoffsetGather = 30;
     private final int yoffsetPlayer = 40;
     private final int time60 = 60;
-    private final int time80 = 80;
+    private final int time150 = 150;
     private static final int XHEART = 290;
     private static final int YHEART = 15;
 
@@ -343,14 +343,14 @@ public final class ScreenImpl implements Screen {
 
         if (Game.getGame().getGameOver()) {
             drawGameOver(g);
-            if ((level.getTime() - oldTime2) >= time80) {
+            if ((level.getTime() - oldTime2) >= time150) {
                 endGame = true;
             }
         }
 
         if (Game.getGame().getGamewin()) {
             drawGameWin(g);
-            if ((level.getTime() - oldTime3) >= time80) {
+            if ((level.getTime() - oldTime3) >= time150) {
                 endGame = true;
             }
         }

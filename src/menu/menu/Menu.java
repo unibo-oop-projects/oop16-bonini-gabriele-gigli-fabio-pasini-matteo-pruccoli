@@ -57,4 +57,17 @@ public interface Menu {
      *            true se li abilito
      */
     void enableCommand(boolean enable);
+
+    /**
+     * Setta difficoltà del livello.
+     * 
+     * @param diff
+     *            livello difficoltà
+     */
+    void setDiff(Difficulty diff);
+
+    /**
+     * @return ritorna la difficoltà impostata nel menu.
+     */
+    Difficulty getDiff();
 }

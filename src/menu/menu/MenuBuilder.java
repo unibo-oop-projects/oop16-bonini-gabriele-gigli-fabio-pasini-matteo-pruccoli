@@ -17,5 +17,6 @@ public interface MenuBuilder {
      * 
      * @return Menu
      */
-    MenuImpl stettingsMenu();
+    MenuImpl settingsMenu();
+
 }

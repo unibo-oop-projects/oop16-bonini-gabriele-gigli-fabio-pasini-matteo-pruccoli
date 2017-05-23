@@ -2,13 +2,13 @@ package level;
 
 import java.awt.Dimension;
 import java.util.List;
-
 import entity.Entity;
 import entity.Player;
 import entity.items.Items;
 import entity.mob.Mob;
 import entity.projectile.Projectile;
 import level.tile.Tile;
+import menu.menu.Difficulty;
 import util.Vector2;
 
 /** Interfaccia Level. */
@@ -144,10 +144,10 @@ public interface Level {
     /**
      * Setta il danno di tutti i nemici presenti nel livello.
      * 
-     * @param damage
+     * @param diff
      *            Valore di danno da assegnare ai nemici.
      */
-    void setDamage(int damage);
+    void setDamage(Difficulty diff);
 
     /**
      * Ritorna il numero di Tile presenti nel livello.

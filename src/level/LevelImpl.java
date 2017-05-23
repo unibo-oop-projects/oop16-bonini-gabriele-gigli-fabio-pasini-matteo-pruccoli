@@ -41,6 +41,7 @@ import level.tile.TileImpl;
 import level.tile.TorchTile;
 import level.tile.TreeTile;
 import level.tile.WallTile;
+import menu.menu.Difficulty;
 import sound.SoundImpl;
 import util.LightTile;
 import util.Vector2;
@@ -86,7 +87,7 @@ public class LevelImpl implements Level {
             new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"),
             new VoidItem(0xFFFF00DC, "Bed"));
 
-    private static final int DAY_DURATION = 4;
+    private static final int DAY_DURATION = 20;
 
     /**
      * Enum in cui sono definiti tutti i livelli selezionabili.
@@ -619,7 +620,13 @@ public class LevelImpl implements Level {
     }
 
     @Override
-    public void setDamage(final int damage) {
+    public void setDamage(final Difficulty diff) {
+        int damage;
+        if (diff == Difficulty.EASY) {
+            damage = 10;
+        } else {
+            damage = 30; // Danno triplicato.
+        }
         for (Mob m : mobs) {
             if (!(m instanceof Player)) {
                 m.setDamage(damage);

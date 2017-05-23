@@ -4,7 +4,6 @@ import java.awt.GridLayout;
 import java.util.ArrayList;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import editor.guiEditor.GUIFactoryEditorImpl;
 import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;
@@ -16,30 +15,40 @@ import statistics.StatisticsImpl;
  */
 public class MenuImpl extends JPanel implements Menu {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
     private ArrayList<JLabel> optionLabel = new ArrayList<>();
     private ArrayList<Option> optionEnum = new ArrayList<>();
     private JPanel menuPanel = new JPanel();
     private JPanel commandPanel;
     private InputListener listener;
     private JPanel statsPanel;
-    /**
-     * 
-     */
-    private static final long serialVersionUID = 1L;
+    private boolean canSetDiff = false;
     private final GUIFactoryMenuImpl menuFactory = new GUIFactoryMenuImpl();
-
+    private Difficulty diff = Difficulty.EASY;
+    private JLabel lblbDiff = menuFactory.createLabel(diff.toString());
     /**
      * @param arg
      *            comandi da assegnare allo specifico menu
      */
     public MenuImpl(final Option... arg) {
         for (Option x : arg) {
+            if (x.equals(Option.DIFF)) {
+                this.canSetDiff = true;
+            }
             optionLabel.add(menuFactory.createLabel(x.toString()));
             optionEnum.add(x);
         }
-        menuPanel.setLayout(new GridLayout(optionLabel.size(), 1));
+        int sizeLayout = optionLabel.size() + (canSetDiff ? 1 : 0);
+        menuPanel.setLayout(new GridLayout(sizeLayout, 1));
+
         for (JLabel x : optionLabel) {
             menuPanel.add(x);
+            if (x.getText().equals(Option.DIFF.toString())) {
+                menuPanel.add(lblbDiff);
+            }
         }
 
         optionLabel.get(0).setText(Option.SELECTED.toString() + optionLabel.get(0).getText());
@@ -100,6 +109,17 @@ public class MenuImpl extends JPanel implements Menu {
             statsPanel.setVisible(false);
             menuPanel.setVisible(true);
         }
+    }
+
+    @Override
+    public void setDiff(final Difficulty diff) {
+        this.lblbDiff.setText(diff.toString());
+        this.diff = diff;
+    }
+
+    @Override
+    public Difficulty getDiff() {
+        return this.diff;
     }
 
     private JPanel setMenuCommands() {

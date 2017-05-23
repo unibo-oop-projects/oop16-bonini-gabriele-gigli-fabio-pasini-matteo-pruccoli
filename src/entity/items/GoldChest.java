@@ -1,7 +1,6 @@
 package entity.items;
 
 import java.awt.Dimension;
-import java.awt.Rectangle;
 
 import game.Game;
 import graphics.AnimatedSprite;
