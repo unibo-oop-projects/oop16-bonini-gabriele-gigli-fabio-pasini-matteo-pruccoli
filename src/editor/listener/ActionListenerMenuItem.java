@@ -53,12 +53,10 @@ public class ActionListenerMenuItem implements ActionListener {
         case MENU_COMMAND_UNDO:
             editor.undo();
             GUIEditorImpl.EDITOR.enableMenuItemRedo(true);
-            EDITOR.setModifiedAfterSave(true);
             break;
         case MENU_COMMAND_REDO:
             editor.redo();
             GUIEditorImpl.EDITOR.enableMenuItemUndo(true);
-            EDITOR.setModifiedAfterSave(true);
             break;
         case MENU_COMMAND_SELECT_ALL:
             this.selectAll();
@@ -126,6 +124,7 @@ public class ActionListenerMenuItem implements ActionListener {
             editor.loadLevel(j.getSelectedFile().getName());
             enableComponents();
         }
+        EDITOR.setModifiedAfterSave(false);
     }
 
     private void newLevel() {
@@ -141,6 +140,7 @@ public class ActionListenerMenuItem implements ActionListener {
         } else {
             this.createNewLevel();
         }
+        EDITOR.setModifiedAfterSave(false);
 
     }
 

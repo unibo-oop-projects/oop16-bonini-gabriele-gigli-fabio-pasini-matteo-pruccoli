@@ -385,11 +385,13 @@ public class GUIEditorImpl implements GUIEditor {
         if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
             JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
+                    this.setExit(false);
         } else {
             JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
             int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {
                 EditorImpl.EDITOR.save(j.getSelectedFile());
+                this.setExit(true);
             }
             this.modifiedAfterSave = false;
         }
@@ -511,6 +513,7 @@ public class GUIEditorImpl implements GUIEditor {
         exit = false;
         tool = Tool.DRAW;
         deselectCMB = true;
+        this.setModifiedAfterSave(false);
     }
 
 }

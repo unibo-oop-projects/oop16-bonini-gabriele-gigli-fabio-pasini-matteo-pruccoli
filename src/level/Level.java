@@ -198,4 +198,8 @@ public interface Level {
     int getTime();
 
     void setTime(int time);
+    
+    List<Mob> getAllMobs();
+    
+    List<Items> getSolidItem();
 }

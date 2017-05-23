@@ -17,7 +17,6 @@ public class WindowsListenerFrame extends WindowAdapter {
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
                 GUIEditorImpl.EDITOR.save();
-                GUIEditorImpl.EDITOR.setExit(true);
             } else if (input == JOptionPane.NO_OPTION) {
                 GUIEditorImpl.EDITOR.setExit(true);
             }

@@ -22,14 +22,13 @@ import util.Vector2Impl;
  * Classe Enemy.
  */
 public class Enemy extends MobImpl {
-    private static final int DISTANCE_TO_ATTACK = 30;
+    private static final int DISTANCE_TO_ATTACK = 15;
     private List<Node> path = null;
     private List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
     private int stuckTimer;
     private boolean stuck;
     private Vector2<Integer> lastPosition;
     private Vector2<Integer> playerPosition;
-
     /**
      * Crea un nuovo enemy nel punto position.
      * @param position coordinate dove posziona l'enemy alla creazione
@@ -69,7 +68,7 @@ public class Enemy extends MobImpl {
         playerPosition = getLevel().getPlayer().getPosition();
         if (!Game.getGame().isEditor()) {
             if (getWalking() || getAttacking()) {
-                getAnimation().update();
+                getAnimation().update(); 
                 if (getAttacking() && getAnimation().getCount() == 1) {
                     getAnimation().resetCount();
                     setAttacking(false);
@@ -78,7 +77,6 @@ public class Enemy extends MobImpl {
             } else {
                 getAnimation().setFrame(0);
             }
-
             Vector2<Integer> start = tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 0));
             Vector2<Integer> destination = tileCoordinate(Game.getGame().getPlayer().getPosition(),
                     new Vector2Impl<Integer>(0, 0));
@@ -100,8 +98,8 @@ public class Enemy extends MobImpl {
                 super.randomMove();
             } else if (!stuck) {
                 // getTimer = freq attack, se sto collidendo col player
-                if (getTimer() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
-                    if (!hitPlayer() && getTimer() <= 0) {
+                if (getTimerAttack() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
+                    if (!hitPlayer() && getTimerAttack() <= 0) {
                         nextStep(playerPosition, stuck);
                         if (getPosition().equals(lastPosition)) {
                             stuckTimer++;
@@ -110,7 +108,7 @@ public class Enemy extends MobImpl {
                             stuck = true;
                         }
                     }
-                } else if (getTimer() <= 0) {
+                } else if (getTimerAttack() <= 0) {
                     // se non collido e non sto attack muovo verso player
                     nextStep(playerPosition, stuck);
                 }
@@ -122,7 +120,7 @@ public class Enemy extends MobImpl {
             }
         }
         super.update();
-        this.updatStuckeTimer();
+        this.updatStuckTimer();
         this.setWalking();
     }
 
@@ -138,7 +136,7 @@ public class Enemy extends MobImpl {
         }
     }
 
-    private void updatStuckeTimer() {
+    private void updatStuckTimer() {
         if (stuck) {
             stuckTimer--;
         }
@@ -173,7 +171,6 @@ public class Enemy extends MobImpl {
             super.setMyAnimation(Animation.LEFT);
             move.setX(-((getTime() % 2)));
         }
-
         int stuckXMove = stuck ? -1 : 1;
         move.setX(move.getX() * stuckXMove);
         setEnemyMovement(move);
@@ -219,17 +216,17 @@ public class Enemy extends MobImpl {
 
     private void refreshAnimation(final boolean attacking) {
         switch (getDirection()) {
-        case UP:
-            super.setMyAnimation(attacking ? Animation.ATTACK_UP : Animation.UP);
-            break;
-        case DOWN:
-            super.setMyAnimation(attacking ? Animation.ATTACK_DOWN : Animation.DOWN);
-            break;
         case LEFT:
             super.setMyAnimation(attacking ? Animation.ATTACK_LEFT : Animation.LEFT);
             break;
         case RIGHT:
             super.setMyAnimation(attacking ? Animation.ATTACK_RIGHT : Animation.RIGHT);
+            break;
+        case UP:
+            super.setMyAnimation(attacking ? Animation.ATTACK_UP : Animation.UP);
+            break;
+        case DOWN:
+            super.setMyAnimation(attacking ? Animation.ATTACK_DOWN : Animation.DOWN);
             break;
         default:
             super.setMyAnimation(attacking ? Animation.ATTACK_UP : Animation.UP);
@@ -293,7 +290,6 @@ public class Enemy extends MobImpl {
                 if (at == null) {
                     continue;
                 }
-
                 if (at.isSolid() || at.isSwimmable()) {
                     if (i == 1) {
                         solid[0] = true;
@@ -368,5 +364,4 @@ public class Enemy extends MobImpl {
         }
         return null;
     }
-
 }

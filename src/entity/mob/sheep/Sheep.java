@@ -19,10 +19,6 @@ public class Sheep extends MobImpl {
     private int beUpdate = 0;
     private double distance;
 
-    private enum Animation {
-        DOWN, UP, LEFT, RIGHT;
-    }
-
     public Sheep(final Vector2<Integer> position) {
         super(position, false);
         // 1 tipo di animazione es(moving)
