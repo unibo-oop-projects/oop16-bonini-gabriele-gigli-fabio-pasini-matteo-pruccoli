@@ -138,8 +138,9 @@ public class ActionListenerMenuItem implements ActionListener {
             } else if (input == JOptionPane.NO_OPTION) {
                 this.createNewLevel();
             }
+        } else {
+            this.createNewLevel();
         }
-        this.createNewLevel();
 
     }
 
