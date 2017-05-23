@@ -183,7 +183,7 @@ public class LevelImpl implements Level {
         addMobs();
         if (playerPos != null) {
             this.add(new Player(playerPos, null));
-        } else if (!Game.getGame().isEditor()){
+        } else if (!Game.getGame().isEditor()) {
             throw new IllegalArgumentException("Il livello deve contenere un player");
         }
         editor = true;
@@ -417,6 +417,7 @@ public class LevelImpl implements Level {
     public List<Mob> getAllMobs() {
         return new ArrayList<>(this.mobs);
     }
+
     @Override
     public List<Items> getItems(final Entity e, final int radius) {
         List<Items> result = new ArrayList<>();
@@ -583,7 +584,7 @@ public class LevelImpl implements Level {
         if (diff == Difficulty.EASY) {
             damage = 10;
         } else {
-            damage = 100;
+            damage = 30; // Danno triplicato.
         }
         for (Mob m : mobs) {
             if (!(m instanceof Player)) {
@@ -657,7 +658,7 @@ public class LevelImpl implements Level {
     public void setTime(final int time) {
         this.time = time;
     }
-    
+
     @Override
     public List<Items> getSolidItem() {
         List<Items> list = new ArrayList<>();
