@@ -375,7 +375,7 @@ public class SpriteImpl implements Sprite {
     public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(0, 6),
             SpriteSheetImpl.TILESET);
     /** Sprite bastone su sand. */
-    public static final Sprite SHAFTSAND = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(0, 7),
+    public static final Sprite SHAFTSAND = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(1, 6),
             SpriteSheetImpl.TILESET);
 
     /** Sprite scala a pioli. */
@@ -463,11 +463,11 @@ public class SpriteImpl implements Sprite {
     public static final Sprite TREETOP2 = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(4, 0),
             SpriteSheetImpl.TILESET);
     /** Sprites ambientale treep chioma albero di tipo 3. */
-    public static final Sprite TREETOP3 = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(6, 2),
-            SpriteSheetImpl.TILESET);
+    public static final Sprite TREETOP3 = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
+            new Vector2Impl<Integer>(7, 3), SpriteSheetImpl.TILESET);
     /** Sprites ambientale treep chioma albero di tipo 3. */
     public static final Sprite TREETOP4 = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
-            new Vector2Impl<Integer>(7, 3), SpriteSheetImpl.TILESET);
+            new Vector2Impl<Integer>(4, 8), SpriteSheetImpl.TILESET);
 
     /** Sprite del palo di Torch. */
     public static final Sprite TORCH = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(7, 2),

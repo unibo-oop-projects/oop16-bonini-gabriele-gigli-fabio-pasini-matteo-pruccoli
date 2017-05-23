@@ -6,6 +6,7 @@ import java.awt.Rectangle;
 import game.Game;
 import graphics.AnimatedSprite;
 import graphics.SpriteSheetImpl;
+import sound.SoundImpl;
 import util.Vector2;
 
 /**
@@ -40,7 +41,6 @@ public class GoldChest extends Chest {
         super.update();
         if (isOpened()) {
             Game.getGame().setGameWin(true);
-
         }
 
     }

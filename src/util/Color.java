@@ -31,7 +31,7 @@ public final class Color {
             throw new IllegalArgumentException("L'intensità deve essere compresa tra 0.0 e 1.0");
         }
 
-        if (alpha > 255 || alpha < 0) {
+        if (alpha > MAX_RGB || alpha < 0) {
             throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
         }
 
@@ -67,7 +67,7 @@ public final class Color {
      */
     public static int alphaBlendingSelect(final int color, final int alpha, final int lightColor) {
 
-        if (alpha > 255 || alpha < 0) {
+        if (alpha > MAX_RGB || alpha < 0) {
             throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
         }
 

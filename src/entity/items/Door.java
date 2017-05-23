@@ -17,6 +17,7 @@ public abstract class Door extends ItemImpl {
 
     private AnimatedSprite sprite;
     private boolean animationStarted;
+    private boolean soundStarted;
 
     /**
      * costruttore per gioco.
@@ -73,5 +74,13 @@ public abstract class Door extends ItemImpl {
      */
     public void setAnimationStarted(final boolean animationStarted) {
         this.animationStarted = animationStarted;
+    }
+    
+    public void setSoundStarted(final boolean soundStarted){
+        this.soundStarted=soundStarted;
+    }
+    
+    public boolean isSoundStarted(){
+        return soundStarted;
     }
 }

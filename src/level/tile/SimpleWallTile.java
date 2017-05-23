@@ -6,9 +6,23 @@ import graphics.Sprite;
 import util.Vector2;
 import util.Vector2Impl;
 
+/** Classe SimpleWallTile. */
 public class SimpleWallTile extends WallTile {
 
-    public SimpleWallTile(String name, int levelColor, Sprite[] sprites, Sprite[] topSprites) {
+    /**
+     * Costruttore per creare una tile dato un nome, il colore associato , un
+     * array di sprites ed un array di ssprites superiori.
+     * 
+     * @param name
+     *            Nome della tile.
+     * @param levelColor
+     *            Colore associato alla tile.
+     * @param sprites
+     *            Array di sprites renderizzabili dalla tile.
+     * @param topSprites
+     *            Array di sprites superiori renderizzabili dalla tile.
+     */
+    public SimpleWallTile(final String name, final int levelColor, final Sprite[] sprites, final Sprite[] topSprites) {
         super(name, levelColor, sprites, topSprites);
     }
 

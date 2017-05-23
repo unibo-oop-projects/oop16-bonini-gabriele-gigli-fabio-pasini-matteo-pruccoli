@@ -38,16 +38,14 @@ public interface Tile {
     /**
      * Setta lo stato di nuotabilità della tile.
      * 
-     * @param swimmable
-     *            stato di nuotabilità della tile.
+     * @return tile.
      */
     Tile swimmable();
 
     /**
      * Setta lo stato di solidità della tile.
      * 
-     * @param solid
-     *            stato di solidità della tile.
+     * @return tile.
      */
     Tile solid();
 
