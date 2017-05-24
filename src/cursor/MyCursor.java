@@ -14,6 +14,8 @@ public class MyCursor {
 
     private Cursor c;
     private Toolkit toolkit = Toolkit.getDefaultToolkit();
+    public static Cursor SNIPER = new MyCursor("/cursors/mirino.png").createCursor();
+
     public static Cursor SWORD_T_DX = new MyCursor(CURSOR.CURSORS_SWORD_T_DX.getPath()).createCursor();
     public static Cursor SWORD_B_DX = new MyCursor(CURSOR.CURSORS_SWORD_B_DX.getPath()).createCursor();
     public static Cursor SWORD_B_SX = new MyCursor(CURSOR.CURSORS_SWORD_B_SX.getPath()).createCursor();
