@@ -5,7 +5,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /**
- * Implementazione porta.
+ * Implementazione Porta con chiave necessaria.
  */
 public class KeyDoor extends Door {
 
@@ -39,6 +39,14 @@ public class KeyDoor extends Door {
     public void update() {
         if (getLevel().getPlayer() != null) {
             if (!opened) {
+                // Se collide con un y +4 ,ed è senza chiave, compare il font su
+                // schermo.
+                if (mobCollision(new Vector2Impl<Integer>(0, 4), false) == getLevel().getPlayer()) {
+                    if (!getLevel().getPlayer().getGotKey()) {
+                        getLevel().getPlayer().setHasnotKey(true);
+                    }
+                }
+
                 if (getLevel().getPlayer().getGotKey()) {
                     setSolid(false);
                 }
@@ -61,4 +69,5 @@ public class KeyDoor extends Door {
             }
         }
     }
+
 }

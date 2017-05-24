@@ -19,7 +19,7 @@ import util.Color;
 import util.Vector2;
 import util.Vector2Impl;
 
-/** Classe SpriteSheet. */
+/** Classe Screen. */
 
 public final class ScreenImpl implements Screen {
 
@@ -35,6 +35,7 @@ public final class ScreenImpl implements Screen {
     private final int xoffsetLevelUp = 70;
     private final int xoffsetGather = 30;
     private final int yoffsetPlayer = 40;
+    private final int xoffsetNotKey = 150;
     private final int time60 = 60;
     private final int time150 = 150;
     private static final int XHEART = 290;
@@ -51,6 +52,7 @@ public final class ScreenImpl implements Screen {
     private int oldTimePotion;
     private int oldTime2;
     private int oldTime3;
+    private int oldTimeNotKey;
 
     private static final int MAX_BRIGHTNESS = 210;
     private static final int RAIN_BRIGHTNESS = 40;
@@ -81,6 +83,7 @@ public final class ScreenImpl implements Screen {
     private static final int WHITECOLOR = 0xFFFFFF;
     private final int cost5 = 5;
     private int timeStartedRain;
+
     private static final Vector2<Integer> POS_KEY = new Vector2Impl<Integer>(4, 40);
     private static final Vector2<Integer> POS_PROJ = new Vector2Impl<Integer>(5, 19);
     private static final Vector2<Integer> POS_SUPPROJ = new Vector2Impl<Integer>(5, 29);
@@ -181,24 +184,27 @@ public final class ScreenImpl implements Screen {
             }
         }
 
-        if (!Game.getGame().getGamewin()) {
+        // Se il gioco è terminato non renderizzo l'Hud
+        if (!Game.getGame().getGamewin() && !Game.getGame().getGameOver()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
                 render(new Vector2Impl<Integer>(i * (int) (SpriteImpl.HEART.getDimension().getWidth() - cost5), cost5),
                         SpriteImpl.HEART, 0.0, false, true);
             }
-        }
-        // Render Hud della chiave se raccolta
-        if (player.getGotKey()) {
-            render(POS_KEY, SpriteImpl.KEY, 0.0, false, true);
-        }
 
-        // Render Hud dei proiettili, con controllo con skin 1 o skin 2
-        render(POS_PROJ, SpriteImpl.PROJECTILE_HUD, 0.0, false, true);
+            // Render Hud della chiave se raccolta
+            if (player.getGotKey()) {
+                render(POS_KEY, SpriteImpl.KEY, 0.0, false, true);
+            }
 
-        if (player.getSkin() == 0 || player.getSkin() == 2) {
-            render(POS_SUPPROJ, SpriteImpl.SUPERPROJECTILE_HUD, 0.0, false, true);
-        } else if (player.getSkin() == 1) {
-            render(POS_SUPPROJ, SpriteImpl.REDSUPERPROJECTILE_HUD, 0.0, false, true);
+            // Render Hud dei proiettili, con controllo con skin 1 o skin 2
+            render(POS_PROJ, SpriteImpl.PROJECTILE_HUD, 0.0, false, true);
+
+            if (player.getSkin() == 0 || player.getSkin() == 2) {
+                render(POS_SUPPROJ, SpriteImpl.SUPERPROJECTILE_HUD, 0.0, false, true);
+            } else if (player.getSkin() == 1) {
+                render(POS_SUPPROJ, SpriteImpl.REDSUPERPROJECTILE_HUD, 0.0, false, true);
+
+            }
 
         }
 
@@ -289,9 +295,22 @@ public final class ScreenImpl implements Screen {
         if (player.isLevelUpAnimation()) {
             g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
                     level.getPlayerOffset().getY() - yoffsetPlayer);
-            
+
             if ((level.getTime() - oldTimeLevelUp) >= time60) {
                 player.setLevelUpAnimation(false);
+            }
+        }
+
+        // ------------Animazione richiesta Key
+        if (!player.isHasnotKey()) {
+            oldTimeNotKey = level.getTime();
+        }
+        if (player.isHasnotKey()) {
+            g.drawString("YOU NEED A KEY!", level.getPlayerOffset().getX() - xoffsetNotKey,
+                    level.getPlayerOffset().getY() - yoffsetPlayer);
+
+            if ((level.getTime() - oldTimeNotKey) >= time60) {
+                player.setHasnotKey(false);
             }
         }
 

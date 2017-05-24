@@ -2,6 +2,7 @@ package entity.items;
 
 import java.awt.Rectangle;
 
+import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import sound.SoundImpl;
 import util.Vector2;
@@ -33,6 +34,14 @@ public class Key extends ItemImpl {
      */
     public Key(final int levelColor, final String name) {
         super(levelColor, name);
+    }
+
+    // Metodo render per la key, che nonostante sia nella grotta, deve brillare.
+    // Quindi ha intensity 0.0
+    @Override
+    public void render() {
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()),
+                this.getSprite(), 0.0, false, false);
     }
 
     @Override
