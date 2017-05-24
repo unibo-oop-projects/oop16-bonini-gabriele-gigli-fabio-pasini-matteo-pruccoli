@@ -17,4 +17,19 @@ public interface ModelEditor {
     void setModifiedAfterSave(boolean modifiedAfterSave);
     
     boolean getModifiedAfterSave();
+    
+    void setLumos(int lumos);
+    int getLumos();
+    
+    void setVelocityScroll(int velocity);
+    
+    int getVelocityScroll();
+    
+    void setShoGrid(boolean show);
+    
+    boolean getShowGrid();
+    
+    void setDeselectCMB(boolean deselect);
+    
+    boolean getDeselectCMB();
 }
