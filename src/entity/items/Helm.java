@@ -44,7 +44,8 @@ public class Helm extends ItemImpl {
                 getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + cost20);
                 getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
                 setRemove();
-                SoundImpl.POTION.play(false);
+                SoundImpl.HELM.play(false);
+                getLevel().getPlayer().setDrinkPotion(true);
             }
         }
     }

@@ -72,6 +72,12 @@ public final class SoundImpl implements Sound {
      * . suono per il raccoglimento della chiave
      */
     public static final Sound KEY = new SoundImpl("/sound/key.wav");
+    
+
+    /**
+     * . suono per il raccoglimento dell' elmo
+     */
+    public static final Sound HELM = new SoundImpl("/sound/helm.wav");
 
     private AudioClip sound;
 
