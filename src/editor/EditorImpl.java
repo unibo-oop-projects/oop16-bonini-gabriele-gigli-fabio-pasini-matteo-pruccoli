@@ -192,6 +192,7 @@ public class EditorImpl implements Editor {
     @Override
     public void createLevel() {
         level = new LevelImpl(tiles, mobsItems, dimension, -1);
+        level.setBrightness((MAX_LUMINOSITY_VALUE - ModelEditorImpl.model.getLumos()) * 10);
         Game.getGame().setLevel(level);
     }
 

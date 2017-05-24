@@ -375,6 +375,7 @@ public final class Game extends Canvas implements Runnable {
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
         if (level != LevelImpl.Level.MAIN) {
             player.setPosition(this.level.getPlayerPos());
+            this.level.setBrightness(level.getLuminosity());
         } else {
             if (player == null) {
                 player = new Player(this.level.getPlayerPos(), keyboard);
