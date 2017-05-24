@@ -472,6 +472,9 @@ public class SpriteImpl implements Sprite {
     /** Sprite del palo di Torch. */
     public static final Sprite TORCH = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(7, 2),
             SpriteSheetImpl.TILESET);
+    /** Sprite del palo di BlueTorch. */
+    public static final Sprite BLUETORCH = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(9, 2),
+            SpriteSheetImpl.TILESET);
     /** Sprite animata di Torchflame. */
     public static final AnimatedSprite TORCHFLAME = new AnimatedSprite(DIM8, 2, 15, SpriteSheetImpl.TORCHFLAME);
     /** Sprite animata di BlueTorchflame. */

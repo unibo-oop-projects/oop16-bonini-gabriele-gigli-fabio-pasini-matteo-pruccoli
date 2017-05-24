@@ -103,7 +103,7 @@ public class TileImpl implements Tile {
     /** Tile Torcia . */
     public static final Tile TORCH = new TorchTile("Torch", 0xFFFFFFFF, SpriteImpl.TORCH, 4, SpriteImpl.TORCHFLAME);
     /** Tile Torcia blu . */
-    public static final Tile BLUE_TORCH = new TorchTile("Blue Torch", 0xFFEEEEEE, SpriteImpl.TORCH, 4,
+    public static final Tile BLUE_TORCH = new TorchTile("Blue Torch", 0xFFEEEEEE, SpriteImpl.BLUETORCH, 4,
             SpriteImpl.BLUETORCHFLAME);
 
     /**
