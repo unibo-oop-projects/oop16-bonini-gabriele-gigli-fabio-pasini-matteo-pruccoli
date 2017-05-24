@@ -73,8 +73,8 @@ public class Enemy extends MobImpl {
 
     @Override
     public void update() {
-        playerPosition = getLevel().getPlayer().getPosition();
         if (!Game.getGame().isEditor()) {
+            playerPosition = getLevel().getPlayer().getPosition();
             if (getWalking() || getAttacking()) {
                 getAnimation().update();
                 if (getAttacking() && getAnimation().getCount() == 1) {
@@ -128,10 +128,11 @@ public class Enemy extends MobImpl {
                 // dal player per mezzo secondo.
                 nextStep(playerPosition, stuck);
             }
+
+            super.update();
+            this.updatStuckTimer();
+            this.setWalking();
         }
-        super.update();
-        this.updatStuckTimer();
-        this.setWalking();
 
     }
 

@@ -15,7 +15,6 @@ public interface GUIEditor {
 
     int getCmbIndex(CMB cmb);
 
-    
     void setSelectedCMB(CMB cmb);
 
     void setCmbIndex(CMB cmb, int index);
@@ -45,7 +44,7 @@ public interface GUIEditor {
     void DisposeFrame();
 
     void reset();
-    
-    void selectRDBTool (Tool tool, boolean enable);
+
+    void selectRDBTool(Tool tool, boolean enable);
 
 }

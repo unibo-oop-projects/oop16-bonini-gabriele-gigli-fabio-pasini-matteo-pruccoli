@@ -207,12 +207,12 @@ public class LevelImpl implements Level {
         }
         this.luminosity = luminosity;
         this.tiles = tiles.clone();
-        tilesIntensity = new double[(int) (dimension.getWidth() * dimension.getHeight())];
-        Arrays.fill(tilesIntensity, 1);
         this.mobsItems = mobsItems.clone();
         this.dimension = new Dimension(dimension);
-        addMobs();
+        tilesIntensity = new double[(int) (dimension.getWidth() * dimension.getHeight())];
+        Arrays.fill(tilesIntensity, 1);
         findLightIntensity();
+        addMobs();
         if (playerPos != null) {
             this.add(new Player(playerPos, null));
         } else if (!Game.getGame().isEditor()) {
@@ -730,5 +730,9 @@ public class LevelImpl implements Level {
             }
         });
         return list;
+    }
+
+    public double[] getTilesIntensity() {
+        return tilesIntensity;
     }
 }

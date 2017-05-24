@@ -1,10 +1,7 @@
 package editor;
-import static editor.GUIEditorImpl.GUI_EDITOR;
 
 import java.awt.BorderLayout;
 import java.awt.Canvas;
-import java.awt.Checkbox;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
@@ -30,8 +27,6 @@ import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import editor.GUIEditorImpl.CMB;
-import editor.GUIEditorImpl.Tool;
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
 import editor.listener.ActionListenerMenuItem;
@@ -63,8 +58,8 @@ public class GUIEditorImpl implements GUIEditor {
     public static final String CMB_COMMAND_TILE = "cmbTile";
 
     private JPanel option;
-    private Canvas mappa = new Canvas();
-    private JPanel main = new JPanel();
+    private Canvas mappa;
+    private JPanel main;
 
     private JMenu file;
     private JMenu edit;
@@ -84,9 +79,9 @@ public class GUIEditorImpl implements GUIEditor {
     private JComboBox<String> cmbMob;
     private JComboBox<String> cmbObject;
     private JCheckBox chkBox;
-    private GUIFactoryEditor factory = new GUIFactoryEditorImpl();;
+    private GUIFactoryEditor factory;
     private CMB selectedCMB = null;
-    private JFrame frame = new JFrame();
+    private JFrame frame;
     private ActionListener actionListener = new ActionListenerMenuItem();
 
     public enum Tool {
@@ -100,10 +95,13 @@ public class GUIEditorImpl implements GUIEditor {
     public GUIEditorImpl() {
 
     }
-    
+
     @Override
     public void open() {
-        
+        frame=new JFrame();
+        factory = new GUIFactoryEditorImpl();
+        mappa=new Canvas();
+        main = new JPanel();
         frame.setJMenuBar(createJMenuBar());
         frame.setResizable(false);
         frame.setVisible(true);
@@ -141,7 +139,7 @@ public class GUIEditorImpl implements GUIEditor {
         ModelEditorImpl.model.setDeselectCMB(true);
 
     }
-    
+
     @Override
     public void setCmbIndex(final CMB cmb, final int index) {
         switch (cmb) {
@@ -180,9 +178,9 @@ public class GUIEditorImpl implements GUIEditor {
             break;
         }
     }
-    
+
     @Override
-    public void selectRDBTool (final Tool tool, final boolean enable) {
+    public void selectRDBTool(final Tool tool, final boolean enable) {
         switch (tool) {
         case DRAW:
             this.draw.setSelected(enable);
@@ -309,19 +307,17 @@ public class GUIEditorImpl implements GUIEditor {
         return this.mappa;
     }
 
- 
-
     public void save(final boolean exit) {
         if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
             JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
-                    ModelEditorImpl.model.setExit(false);
+            ModelEditorImpl.model.setExit(false);
         } else {
             JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
             int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {
                 EditorImpl.EDITOR.save(j.getSelectedFile());
-                if(exit){
+                if (exit) {
                     ModelEditorImpl.model.setExit(true);
                 }
             }
@@ -362,7 +358,7 @@ public class GUIEditorImpl implements GUIEditor {
                 ModelEditorImpl.model.setVelocityScroll(vel.getValue());
             }
         });
-        
+
         chkBox = new JCheckBox("Griglia", false);
         chkBox.addChangeListener(new ChangeListener() {
             @Override
@@ -512,12 +508,13 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     public void setDraw() {
-    if (GUI_EDITOR.getCmbIndex(CMB.OBJ) == -1 && GUI_EDITOR.getCmbIndex(CMB.TILE) == -1 && GUI_EDITOR.getCmbIndex(CMB.MOB) == -1) {
-        ModelEditorImpl.model.setUsingTool(Tool.CLEAR);
-    } else {
-        ModelEditorImpl.model.setUsingTool(Tool.DRAW);
-        GUI_EDITOR.enableRdbTool(Tool.DRAW, true);
-        GUI_EDITOR.selectRDBTool(Tool.DRAW, true);
-    }
+        if (GUI_EDITOR.getCmbIndex(CMB.OBJ) == -1 && GUI_EDITOR.getCmbIndex(CMB.TILE) == -1
+                && GUI_EDITOR.getCmbIndex(CMB.MOB) == -1) {
+            ModelEditorImpl.model.setUsingTool(Tool.CLEAR);
+        } else {
+            ModelEditorImpl.model.setUsingTool(Tool.DRAW);
+            GUI_EDITOR.enableRdbTool(Tool.DRAW, true);
+            GUI_EDITOR.selectRDBTool(Tool.DRAW, true);
+        }
     }
 }

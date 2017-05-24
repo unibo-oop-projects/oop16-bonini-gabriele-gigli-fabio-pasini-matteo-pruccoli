@@ -388,20 +388,25 @@ public final class Game extends Canvas implements Runnable {
         }
         this.level.add(player);
     }
+
     /**
-     * @param level setter del level
+     * @param level
+     *            setter del level
      */
     public void setLevel(final Level level) {
         this.level = level;
     }
+
     /**
-     * @return se l'editor è attivo
+     * @return se l'editor ï¿½ attivo
      */
     public boolean isEditor() {
         return editor;
     }
+
     /**
-     * @param editor setta il timer attivo
+     * @param editor
+     *            setta il timer attivo
      */
     public void setEditor(final boolean editor) {
         this.editor = editor;
@@ -410,8 +415,10 @@ public final class Game extends Canvas implements Runnable {
             EditorImpl.EDITOR.reset();
         }
     }
+
     /**
-     * @param cursor setta il cursore
+     * @param cursor
+     *            setta il cursore
      */
     public void setMyCursor(final CURSOR cursor) {
         switch (cursor) {
@@ -433,15 +440,19 @@ public final class Game extends Canvas implements Runnable {
         }
         this.setCursor(this.cursor);
     }
+
     /**
      * @return getter il player
      */
     public Player getPlayer() {
         return player;
     }
+
     /**
-     *  main .
-     * @param args main
+     * main .
+     * 
+     * @param args
+     *            main
      */
     public static void main(final String[] args) {
         // non ridimensionabile dall'utente
@@ -456,36 +467,44 @@ public final class Game extends Canvas implements Runnable {
 
         GAME.start();
     }
+
     /**
      * @return il nome del liverllo
      */
     public LevelImpl.Level getNamelevel() {
         return namelevel;
     }
+
     /**
-     * @param namelevel setta il nome del level
+     * @param namelevel
+     *            setta il nome del level
      */
     public void setNamelevel(final LevelImpl.Level namelevel) {
         this.namelevel = namelevel;
     }
+
     /**
-     * @return se è game over
+     * @return se ï¿½ game over
      */
     public boolean getGameOver() {
         return gameOver;
     }
+
     /**
      * @return se game win
      */
     public boolean getGamewin() {
         return gameWin;
     }
+
     /**
-     * @param win setter se game è win
+     * @param win
+     *            setter se game ï¿½ win
      */
     public void setGameWin(final boolean win) {
         gameWin = win;
     }
+
     /**
      * resetta il game per iniziare una nuova partita.
      */

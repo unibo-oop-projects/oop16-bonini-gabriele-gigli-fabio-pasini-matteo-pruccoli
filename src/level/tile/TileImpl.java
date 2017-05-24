@@ -221,4 +221,13 @@ public class TileImpl implements Tile {
         return lightRadius;
     }
 
+    public static Tile getTile(final int color) {
+        for (Tile t : tiles) {
+            if (t.getLevelColor() == color) {
+                return t;
+            }
+        }
+        return null;
+    }
+
 }

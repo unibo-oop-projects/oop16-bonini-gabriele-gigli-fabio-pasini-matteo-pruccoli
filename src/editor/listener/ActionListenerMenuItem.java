@@ -96,6 +96,9 @@ public class ActionListenerMenuItem implements ActionListener {
             enableComponents();
         }
         ModelEditorImpl.model.setModifiedAfterSave(false);
+        GUI_EDITOR.setSelectedCMB(CMB.TILE);
+        GUI_EDITOR.setCmbIndex(CMB.TILE,0);
+        GUI_EDITOR.setDraw();
     }
 
     private void newLevel() {
@@ -112,7 +115,9 @@ public class ActionListenerMenuItem implements ActionListener {
             this.createNewLevel();
         }
         ModelEditorImpl.model.setModifiedAfterSave(false);
-
+        GUI_EDITOR.setSelectedCMB(CMB.TILE);
+        GUI_EDITOR.setCmbIndex(CMB.TILE,0);
+        GUI_EDITOR.setDraw();
     }
 
     private void createNewLevel() {

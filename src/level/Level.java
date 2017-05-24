@@ -276,4 +276,6 @@ public interface Level {
      */
 
     List<Items> getSolidItems();
+    
+    double[] getTilesIntensity();
 }

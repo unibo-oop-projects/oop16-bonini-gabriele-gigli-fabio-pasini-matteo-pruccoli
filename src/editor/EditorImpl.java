@@ -59,6 +59,8 @@ public class EditorImpl implements Editor {
         Arrays.fill(mobsItems, VOID_COLOR);
         createLevel();
         updateHistory();
+        playerRemoved = 0;
+        GUIEditorImpl.GUI_EDITOR.addPlayer();
     }
 
     @Override
