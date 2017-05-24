@@ -27,7 +27,7 @@ public class MouseInputImpl implements MouseListener, MouseMotionListener {
         mouseX = e.getX();
         mouseY = e.getY();
 
-        int xToChange = Game.getGame().getWindowWidth() / 2;
+       /* int xToChange = Game.getGame().getWindowWidth() / 2;
         int yToChange = Game.getGame().getWindowHeight() / 2;
 
         if (mouseX > xToChange && mouseY < yToChange) {
@@ -41,7 +41,7 @@ public class MouseInputImpl implements MouseListener, MouseMotionListener {
         }
         if (mouseX < xToChange && mouseY < yToChange) {
             Game.getGame().setMyCursor(CURSOR.CURSORS_SWORD_T_SX);
-        }
+        } */
     }
 
     @Override

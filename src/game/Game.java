@@ -73,7 +73,7 @@ public final class Game extends Canvas implements Runnable {
     private LevelImpl.Level namelevel;
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
-    private Cursor cursor = MyCursor.SWORD_T_DX;
+    private Cursor cursor = MyCursor.SNIPER;
     private boolean gameOver = false;
     private boolean gameWin = false;
     private boolean gameEnabled = false;
@@ -395,7 +395,7 @@ public final class Game extends Canvas implements Runnable {
         this.level = level;
     }
     /**
-     * @return se l'editor è attivo
+     * @return se l'editor ï¿½ attivo
      */
     public boolean isEditor() {
         return editor;
@@ -413,7 +413,7 @@ public final class Game extends Canvas implements Runnable {
     /**
      * @param cursor setta il cursore
      */
-    public void setMyCursor(final CURSOR cursor) {
+    /*public void setMyCursor(final CURSOR cursor) {
         switch (cursor) {
         case CURSORS_SWORD_T_DX:
             this.cursor = MyCursor.SWORD_T_DX;
@@ -432,7 +432,7 @@ public final class Game extends Canvas implements Runnable {
             break;
         }
         this.setCursor(this.cursor);
-    }
+    }*/
     /**
      * @return getter il player
      */
@@ -469,7 +469,7 @@ public final class Game extends Canvas implements Runnable {
         this.namelevel = namelevel;
     }
     /**
-     * @return se è game over
+     * @return se ï¿½ game over
      */
     public boolean getGameOver() {
         return gameOver;
@@ -481,7 +481,7 @@ public final class Game extends Canvas implements Runnable {
         return gameWin;
     }
     /**
-     * @param win setter se game è win
+     * @param win setter se game ï¿½ win
      */
     public void setGameWin(final boolean win) {
         gameWin = win;
