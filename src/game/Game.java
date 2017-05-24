@@ -12,8 +12,6 @@ import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-
-import cursor.CURSOR;
 import cursor.MyCursor;
 import editor.Editor;
 import editor.EditorImpl;
@@ -440,32 +438,6 @@ public final class Game extends Canvas implements Runnable {
             gameEnabled = true;
             EditorImpl.EDITOR.reset();
         }
-    }
-
-    /**
-     * @param cursor
-     *            setta il cursore
-     */
-    public void setMyCursor(final CURSOR cursor) {
-        switch (cursor) {
-        case CURSORS_SWORD_T_DX:
-            this.cursor = MyCursor.SWORD_T_DX;
-            break;
-        case CURSORS_SWORD_B_DX:
-            this.cursor = MyCursor.SWORD_B_DX;
-            break;
-        case CURSORS_SWORD_B_SX:
-            this.cursor = MyCursor.SWORD_B_SX;
-            break;
-        case CURSORS_SWORD_T_SX:
-            this.cursor = MyCursor.SWORD_T_SX;
-            break;
-        default:
-            this.cursor = MyCursor.SWORD_T_DX;
-            break;
-        }
-        this.setCursor(this.cursor);
-
     }
 
     /**
