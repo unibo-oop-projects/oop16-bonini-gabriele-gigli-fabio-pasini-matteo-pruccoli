@@ -59,6 +59,21 @@ public final class SoundImpl implements Sound {
      */
     public static final Sound THUNDER = new SoundImpl("/sound/thunder.wav");
 
+    /**
+     * . suono per cascata
+     */
+    public static final Sound WATERFALL = new SoundImpl("/sound/waterfall.wav");
+
+    /**
+     * . suono per l'apertura di una porta
+     */
+    public static final Sound DOOR_OPEN = new SoundImpl("/sound/opendoor.wav");
+
+    /**
+     * . suono per il raccoglimento della chiave
+     */
+    public static final Sound KEY = new SoundImpl("/sound/key.wav");
+
     private AudioClip sound;
 
     private boolean stopped = true;
@@ -83,6 +98,7 @@ public final class SoundImpl implements Sound {
         sound.stop();
     }
 
+  @Override
     public boolean isStopped() {
         return stopped;
     }

@@ -13,7 +13,7 @@ public class NormalProjectile extends Projectile {
     public static final int FIRE_RATE = 10;
     private final int costRange = 200;
     private final int speed = 4;
-    private final int costDamage = 15;
+    private final int costDamage = 30;
     private final int costHitbox = 2;
     private final int cost5 = 5;
 

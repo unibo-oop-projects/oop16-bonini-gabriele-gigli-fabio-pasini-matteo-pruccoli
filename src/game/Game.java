@@ -222,6 +222,7 @@ public final class Game extends Canvas implements Runnable {
 
             if (Game.GAME.getPlayer().getHealth() <= 0) {
 
+                SoundImpl.HEART.stop();
                 gameOver = true;
 
             }

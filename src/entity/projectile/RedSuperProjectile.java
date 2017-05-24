@@ -13,7 +13,7 @@ public class RedSuperProjectile extends Projectile {
     private AnimatedSprite animProj = SpriteImpl.REDSUPERPROJECTILE;
     private final int costRange = 400;
     private final int speed = 3;
-    private final int costDamage = 60;
+    private final int costDamage = 70;
     private final int costHitbox = 6;
     private final int cost12 = 12;
 

@@ -5,6 +5,7 @@ import java.util.List;
 
 import entity.items.Items;
 import entity.mob.Mob;
+import entity.mob.MobImpl;
 import graphics.Sprite;
 import level.Level;
 import level.tile.Tile;
@@ -203,7 +204,7 @@ public abstract class EntityImpl implements Entity {
                 .getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE),
                         Math.floorDiv(position.getY() + movement.getY(), TileImpl.TILE_SIZE)));
 
-        if (newTile.isSolid()) {
+        if (newTile.isSolid() || (this instanceof Mob && newTile.isSwimmable() && !((MobImpl) this).isCanSwim())) {
             return true;
         }
 

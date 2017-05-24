@@ -35,7 +35,6 @@ import entity.particle.Particle;
 import entity.projectile.Projectile;
 import game.Game;
 import graphics.ScreenImpl;
-import graphics.SpriteImpl;
 import level.tile.EmitterTile;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -43,6 +42,7 @@ import level.tile.TorchTile;
 import level.tile.TreeTile;
 import level.tile.WallTile;
 import menu.menu.Difficulty;
+import sound.SoundImpl;
 import util.LightTile;
 import util.Vector2;
 import util.Vector2Impl;
@@ -57,6 +57,7 @@ public class LevelImpl implements Level {
     private int time;
     private int brightness;
     private static final int MAX_BRIGHTNESS = 210;
+    private static final int MAX_LUMINOSITY = 255;
     private static final int STEP_VANISH_TIME = 80;
     private boolean day;
     private Player player;
@@ -74,6 +75,7 @@ public class LevelImpl implements Level {
     private boolean editor;
     private int maxRadius;
     private int luminosity;
+    private boolean waterfall = false;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
     public static final List<Mob> MOBS = Arrays.asList(new Player(0xFF00FF7B, "Player"), new Enemy(0xFFFF0000, "Enemy"),
             new Sheep(0xFFC86BFF, "Sheep"));
@@ -83,17 +85,20 @@ public class LevelImpl implements Level {
             new NormalChest(0xFFDAD45E, "NormalChest"), new GoldChest(0xFFFFFF23, "GoldChest"),
             new KeyDoor(0xFF854C30, "Key Door"), new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"),
             new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"),
-            new VoidItem(0xFFFF00DC, "Bed", SpriteImpl.BED), new VoidItem(0xFFFF006E, "Bedtable", SpriteImpl.BEDTABLE),
-            new VoidItem(0xFFFF0078, "Desk", SpriteImpl.DESK));
+            new VoidItem(0xFFFF00DC, "Bed"));
 
     private static final int DAY_DURATION = 20;
 
     /**
-     * commtento
+     * Enum in cui sono definiti tutti i livelli selezionabili.
      */
     public enum Level {
-        MAIN("/levels/level.png", "/levels/mobs-items/level.png", -1), PIT("/levels/pitLevel.png",
-                "/levels/mobs-items/pitLevel.png", 150), HOUSE("/levels/house.png", "/levels/mobs-items/house.png", 0);
+        /** Livello principale. */
+        MAIN("/levels/level.png", "/levels/mobs-items/level.png", -1),
+        /** Livello pozzo. */
+        PIT("/levels/pitLevel.png", "/levels/mobs-items/pitLevel.png", 150),
+        /** Livello casa. */
+        HOUSE("/levels/house.png", "/levels/mobs-items/house.png", 0);
 
         private String levelPath;
         private String mobsItemsPath;
@@ -105,14 +110,31 @@ public class LevelImpl implements Level {
             this.luminosity = luminosity;
         }
 
+        /**
+         * Ritorna il percorso del file in cui è definito il livello.
+         * 
+         * @return Percorso file mobs/items.
+         */
         public String getlevelPath() {
             return levelPath;
         }
 
+        /**
+         * Ritorna il percorso del file in cui sono definiti i mobs/items
+         * presenti nel livello.
+         * 
+         * @return Percorso file livello.
+         */
         public String getmobsItemsPath() {
             return mobsItemsPath;
         }
 
+        /**
+         * Ritorna la luminosità del livello.
+         * 
+         * @return la luminosità fissata del livello o -1 se la luminosità è
+         *         variabile
+         */
         public int getLuminosity() {
             return luminosity;
         }
@@ -128,10 +150,13 @@ public class LevelImpl implements Level {
      * @param mobsItemsPath
      *            Percorso del file png in cui i colori sono assiciato ad
      *            oggetti/mobs.
+     * @param luminosity
+     *            Luminosità fissata del livello oppure -1 se la luminosità è
+     *            variabile.
      * 
      */
-    public LevelImpl(final String levelPath, final String mobsItemsPath, int luminosity) {
-        if (luminosity > 255 || luminosity < -1) {
+    public LevelImpl(final String levelPath, final String mobsItemsPath, final int luminosity) {
+        if (luminosity > MAX_LUMINOSITY || luminosity < -1) {
             throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
         }
         this.luminosity = luminosity;
@@ -167,10 +192,14 @@ public class LevelImpl implements Level {
      *            Array contenete i colori degli oggetti/mobs.
      * @param dimension
      *            Dimensioni de livello da creare.
+     * @param luminosity
+     *            Luminosità fissata del livello oppure -1 se la luminosità è
+     *            variabile.
+     * 
      */
 
-    public LevelImpl(final int[] tiles, final int[] mobsItems, final Dimension dimension, int luminosity) {
-        if (luminosity > 255 || luminosity < -1) {
+    public LevelImpl(final int[] tiles, final int[] mobsItems, final Dimension dimension, final int luminosity) {
+        if (luminosity > MAX_LUMINOSITY || luminosity < -1) {
             throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
         }
         if (tiles.length != dimension.getHeight() * dimension.getWidth()) {
@@ -183,7 +212,7 @@ public class LevelImpl implements Level {
         addMobs();
         if (playerPos != null) {
             this.add(new Player(playerPos, null));
-        } else if (!Game.getGame().isEditor()){
+        } else if (!Game.getGame().isEditor()) {
             throw new IllegalArgumentException("Il livello deve contenere un player");
         }
         editor = true;
@@ -300,7 +329,7 @@ public class LevelImpl implements Level {
 
     @Override
     public void update(final int fixedLuminosity) {
-        if (fixedLuminosity < -1 || fixedLuminosity > 255) {
+        if (fixedLuminosity < -1 || fixedLuminosity > MAX_LUMINOSITY) {
             throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
         }
         if (time++ >= Integer.MAX_VALUE - 1) {
@@ -335,6 +364,15 @@ public class LevelImpl implements Level {
             } else {
                 sandStepsTimers.set(i, sandStepsTimers.get(i) - 1);
             }
+        }
+
+        if (waterfall) {
+            waterfall = false;
+            if (SoundImpl.WATERFALL.isStopped()) {
+                SoundImpl.WATERFALL.play(true);
+            }
+        } else {
+            SoundImpl.WATERFALL.stop();
         }
     }
 
@@ -414,9 +452,11 @@ public class LevelImpl implements Level {
         return result;
     }
 
+    @Override
     public List<Mob> getAllMobs() {
         return new ArrayList<>(this.mobs);
     }
+
     @Override
     public List<Items> getItems(final Entity e, final int radius) {
         List<Items> result = new ArrayList<>();
@@ -482,10 +522,12 @@ public class LevelImpl implements Level {
                 / TileImpl.TILE_SIZE;
 
         Tile t;
-
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
                 t = getTile(new Vector2Impl<Integer>(x, y));
+                if (t.getName() == "Waterfall") {
+                    waterfall = true;
+                }
                 if (!(t instanceof EmitterTile)) {
                     t.render(new Vector2Impl<Integer>(x, y), 1.0);
                 }
@@ -583,7 +625,7 @@ public class LevelImpl implements Level {
         if (diff == Difficulty.EASY) {
             damage = 10;
         } else {
-            damage = 100;
+            damage = 30; // Danno triplicato.
         }
         for (Mob m : mobs) {
             if (!(m instanceof Player)) {
@@ -597,58 +639,63 @@ public class LevelImpl implements Level {
         return dimension;
     }
 
-    /**
-     * Ritorna la luminosità del livello.
-     * 
-     * @return Intensità luminosa del livello.
-     */
-
+    @Override
     public int getBrightness() {
         return brightness;
     }
 
+    @Override
     public Vector2<Integer> getPlayerPos() {
         return playerPos;
     }
 
+    @Override
     public void addTorchCoordinate(final Vector2<Integer> position) {
         torchCoordinates.add(position);
     }
 
+    @Override
     public void addTreeCoordinate(final Vector2<Integer> position) {
         treeCoordinates.add(position);
     }
 
+    @Override
     public void addWallCoordinate(final Vector2<Integer> position) {
         wallCoordinates.add(position);
     }
 
+    @Override
     public int getLuminosity() {
         return luminosity;
     }
 
+    @Override
     public void setLuminosity(final int luminosity) {
-        if (luminosity < -1 || luminosity > 255) {
+        if (luminosity < -1 || luminosity > MAX_LUMINOSITY) {
             throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
         }
         this.luminosity = luminosity;
     }
 
+    @Override
     public void setBrightness(final int brightness) {
-        if (brightness < 0 || brightness > 255) {
-            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0 e 255");
+        if (brightness < 0 || brightness > MAX_BRIGHTNESS) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0 e MAX_BRIGHTNESS");
         }
         this.brightness = brightness;
     }
 
+    @Override
     public boolean isDay() {
         return day;
     }
 
+    @Override
     public void setDay(final boolean day) {
         this.day = day;
     }
 
+    @Override
     public int getTime() {
         return time;
     }
@@ -657,13 +704,13 @@ public class LevelImpl implements Level {
     public void setTime(final int time) {
         this.time = time;
     }
-    
+
     @Override
-    public List<Items> getSolidItem() {
+    public List<Items> getSolidItems() {
         List<Items> list = new ArrayList<>();
         this.items.forEach(new Consumer<Items>() {
             @Override
-            public void accept(Items t) {
+            public void accept(final Items t) {
                 if (t.isSolid()) {
                     list.add(t);
                 }

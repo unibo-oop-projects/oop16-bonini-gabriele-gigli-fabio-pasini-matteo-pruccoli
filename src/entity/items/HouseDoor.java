@@ -4,6 +4,7 @@ import java.awt.Rectangle;
 
 import game.Game;
 import level.LevelImpl;
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -43,6 +44,10 @@ public class HouseDoor extends Door {
                 setAnimationStarted(true);
             }
             if (getAnimationStarted()) {
+                if(!isSoundStarted()){
+                    setSoundStarted(true);
+                    SoundImpl.DOOR_OPEN.play(false);
+                }
                 getSprite().update();
                 if (getSprite().getCount() == 1) {
                     setRemove();

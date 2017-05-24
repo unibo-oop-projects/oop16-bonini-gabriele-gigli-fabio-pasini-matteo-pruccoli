@@ -22,16 +22,19 @@ import util.Vector2Impl;
  * Classe Enemy.
  */
 public class Enemy extends MobImpl {
-    private static final int DISTANCE_TO_ATTACK = 15;
+    private static final int DISTANCE_TO_ATTACK = 30;
     private List<Node> path = null;
     private List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
     private int stuckTimer;
     private boolean stuck;
     private Vector2<Integer> lastPosition;
     private Vector2<Integer> playerPosition;
+
     /**
      * Crea un nuovo enemy nel punto position.
-     * @param position coordinate dove posziona l'enemy alla creazione
+     * 
+     * @param position
+     *            coordinate dove posziona l'enemy alla creazione
      */
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
@@ -42,7 +45,7 @@ public class Enemy extends MobImpl {
         getAnimations()
                 .add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
                         new int[] { 5, 5 }, SpriteSheetImpl.ENEMY2));
-        setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+        super.setMyAnimation(Animation.DOWN);
 
         setSprite((getAnimation().getSprite()));
         // per spostare dal centro altrimenti si incastrerebbe nelle tile
@@ -50,9 +53,14 @@ public class Enemy extends MobImpl {
     }
 
     /**
-     * crea un nuovo nemico con delle impostazioni definite per identificarlo all'interno di level.
-     * @param levelColor indica a quale colore associare la classe enemy durante il caricamento delle entità.
-     * @param name identifica l'enemy
+     * crea un nuovo nemico con delle impostazioni definite per identificarlo
+     * all'interno di level.
+     * 
+     * @param levelColor
+     *            indica a quale colore associare la classe enemy durante il
+     *            caricamento delle entità.
+     * @param name
+     *            identifica l'enemy
      */
     public Enemy(final int levelColor, final String name) {
         super(levelColor, name);
@@ -68,7 +76,7 @@ public class Enemy extends MobImpl {
         playerPosition = getLevel().getPlayer().getPosition();
         if (!Game.getGame().isEditor()) {
             if (getWalking() || getAttacking()) {
-                getAnimation().update(); 
+                getAnimation().update();
                 if (getAttacking() && getAnimation().getCount() == 1) {
                     getAnimation().resetCount();
                     setAttacking(false);
@@ -82,7 +90,7 @@ public class Enemy extends MobImpl {
                     new Vector2Impl<Integer>(0, 0));
             double distance = Vector2Impl.getDistance(getPosition(), Game.getGame().getPlayer().getPosition());
             if (getTime() % 4 == 0) {
-                if (distance <= 200 && distance >= Enemy.DISTANCE_TO_ATTACK && !getLevel().getPlayer().isSwimming()) {
+                if (distance <= 100 && distance >= Enemy.DISTANCE_TO_ATTACK && !getLevel().getPlayer().isSwimming()) {
                     path = findPath(start, destination);
                 } else {
                     path = null;
@@ -92,9 +100,10 @@ public class Enemy extends MobImpl {
             if (path != null && path.size() > 0) {
                 // primo passo da fare
                 Node step = path.get(path.size() - 1);
-                Vector2<Integer> nextStep = new Vector2Impl<>(step.getPosition().getX() * TileImpl.TILE_SIZE, step.getPosition().getY() * TileImpl.TILE_SIZE);
+                Vector2<Integer> nextStep = new Vector2Impl<>(step.getPosition().getX() * TileImpl.TILE_SIZE,
+                        step.getPosition().getY() * TileImpl.TILE_SIZE);
                 nextStep(nextStep, false);
-            } else if (getLevel().getPlayer().isSwimming()) {
+            } else if (getLevel().getPlayer().isSwimming() || distance > 100) {
                 super.randomMove();
             } else if (!stuck) {
                 // getTimer = freq attack, se sto collidendo col player
@@ -233,8 +242,9 @@ public class Enemy extends MobImpl {
             break;
         }
     }
-  /************************************************************************************************************************/  
-    
+
+    /************************************************************************************************************************/
+
     private List<Node> findPath(final Vector2<Integer> start, final Vector2<Integer> goal) {
         // fonte https://en.wikipedia.org/wiki/A*_search_algorithm
         List<Node> openList = new ArrayList<>(); // contiene i nodi che sto
@@ -267,7 +277,7 @@ public class Enemy extends MobImpl {
             openList.remove(current);
             closedList.add(current);
             // 1000 tile limit
-            if (closedList.size() > 200) {
+            if (closedList.size() > 1000) {
                 break;
             }
 

@@ -65,21 +65,19 @@ public class EditorImpl implements Editor {
         BufferedImage image;
         BufferedImage image1;
         try {
-            if(!((new File(System.getProperty("user.dir") + "/res/levels/" + fileName)).exists())){
-                throw new IllegalArgumentException("File per la creazione del livello non esistente");
-            }
-            if(!((new File(System.getProperty("user.dir") + "/res/levels/mobs-items/" + fileName)).exists())){
-                throw new IllegalArgumentException("File per l'aggiunta di mobs/oggetti non esistente");
-            }
             image = ImageIO.read(EditorImpl.class.getResource("/levels/" + fileName));
-            image1 = ImageIO.read(EditorImpl.class.getResource("/levels/mobs-items/" + fileName));
             dimension.setSize(image.getWidth(), image.getHeight());
             tiles = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
                     (int) dimension.getWidth());
-            image1.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), mobsItems, 0,
-                    (int) dimension.getWidth());
+            if ((new File(System.getProperty("user.dir") + "/res/levels/mobs-items/" + fileName)).exists()) {
+                image1 = ImageIO.read(EditorImpl.class.getResource("/levels/mobs-items/" + fileName));
+                image1.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), mobsItems, 0,
+                        (int) dimension.getWidth());
+            } else {
+                Arrays.fill(mobsItems, VOID_COLOR);
+            }
         } catch (IOException i) {
             i.printStackTrace();
         }
@@ -215,10 +213,16 @@ public class EditorImpl implements Editor {
                 BufferedImage.TYPE_INT_ARGB);
         BufferedImage image1 = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
                 BufferedImage.TYPE_INT_ARGB);
+        int[] array = tiles.clone();
+        for (int i = 0; i < mobsItems.length; i++) {
+            if (mobsItems[i] != VOID_COLOR) {
+                array[i] = mobsItems[i];
+            }
+        }
         for (int y = 0; y < (int) dimension.getHeight(); y++) {
             for (int x = 0; x < (int) dimension.getWidth(); x++) {
                 int argb = tiles[x + y * (int) dimension.getWidth()];
-                int argb1 = mobsItems[x + y * (int) dimension.getWidth()];
+                int argb1 = array[x + y * (int) dimension.getWidth()];
                 image.setRGB(x, y, argb);
                 image1.setRGB(x, y, argb1);
             }

@@ -15,7 +15,7 @@ public class SuperProjectile extends Projectile {
     private AnimatedSprite animProj = SpriteImpl.SUPERPROJECTILE;
     private final int costRange = 300;
     private final int speed = 3;
-    private final int costDamage = 45;
+    private final int costDamage = 55;
     private final int costHitbox = 6;
     private final int cost12 = 12;
 

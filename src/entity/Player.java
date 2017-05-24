@@ -38,6 +38,7 @@ public class Player extends MobImpl {
 
     private int exp = 0;
     private int nextLevel;
+    private final int cost300 = 300;
     private int levelPlayer = 0;
     private boolean levelUpAnimation = false;
     private double oneHeart = maxHealth / 10.0;
@@ -59,7 +60,7 @@ public class Player extends MobImpl {
      */
     public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
         super(position, true);
-        final int cost300 = 300;
+
         this.input = input;
         nextLevel = cost300;
         final int cost6 = 6;

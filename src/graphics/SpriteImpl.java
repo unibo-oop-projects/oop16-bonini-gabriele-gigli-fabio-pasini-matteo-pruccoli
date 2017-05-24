@@ -375,7 +375,7 @@ public class SpriteImpl implements Sprite {
     public static final Sprite SHAFT = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(0, 6),
             SpriteSheetImpl.TILESET);
     /** Sprite bastone su sand. */
-    public static final Sprite SHAFTSAND = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(0, 7),
+    public static final Sprite SHAFTSAND = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(1, 6),
             SpriteSheetImpl.TILESET);
 
     /** Sprite scala a pioli. */
@@ -463,14 +463,17 @@ public class SpriteImpl implements Sprite {
     public static final Sprite TREETOP2 = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(4, 0),
             SpriteSheetImpl.TILESET);
     /** Sprites ambientale treep chioma albero di tipo 3. */
-    public static final Sprite TREETOP3 = SpriteImpl.spriteFromSpriteSheet(DIM16, new Vector2Impl<Integer>(6, 2),
-            SpriteSheetImpl.TILESET);
+    public static final Sprite TREETOP3 = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
+            new Vector2Impl<Integer>(7, 3), SpriteSheetImpl.TILESET);
     /** Sprites ambientale treep chioma albero di tipo 3. */
     public static final Sprite TREETOP4 = SpriteImpl.spriteFromSpriteSheet(new Dimension(16, 24),
-            new Vector2Impl<Integer>(7, 3), SpriteSheetImpl.TILESET);
+            new Vector2Impl<Integer>(4, 8), SpriteSheetImpl.TILESET);
 
     /** Sprite del palo di Torch. */
     public static final Sprite TORCH = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(7, 2),
+            SpriteSheetImpl.TILESET);
+    /** Sprite del palo di BlueTorch. */
+    public static final Sprite BLUETORCH = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(9, 2),
             SpriteSheetImpl.TILESET);
     /** Sprite animata di Torchflame. */
     public static final AnimatedSprite TORCHFLAME = new AnimatedSprite(DIM8, 2, 15, SpriteSheetImpl.TORCHFLAME);
@@ -566,6 +569,11 @@ public class SpriteImpl implements Sprite {
      */
     public static Sprite spriteFromSpriteSheet(final Dimension dimension, final Vector2<Integer> position,
             final SpriteSheet sheet) {
+        if (dimension.getWidth() > sheet.getDimension().getWidth()
+                || dimension.getHeight() > sheet.getDimension().getHeight()) {
+            throw new IllegalArgumentException(
+                    "Il nuovo sprite ha dimensione maggiore dello spritesheet da cui viene creato.");
+        }
         SpriteImpl s = new SpriteImpl(dimension);
         s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         s.sheet = sheet;
@@ -584,6 +592,7 @@ public class SpriteImpl implements Sprite {
      * @return la Sprite
      */
     public static Sprite spriteFromColor(final Dimension dimension, final int color) {
+
         SpriteImpl s = new SpriteImpl(dimension);
         s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         for (int i = 0; i < dimension.getWidth() * dimension.getHeight(); i++) {
@@ -620,6 +629,12 @@ public class SpriteImpl implements Sprite {
      */
     public static Sprite spriteFromSprite(final Dimension dimension, final Vector2<Integer> position,
             final Sprite sprite) {
+        if (dimension.getWidth() > sprite.getDimension().getWidth()
+                || dimension.getHeight() > sprite.getDimension().getHeight()) {
+            throw new IllegalArgumentException(
+                    "Il nuovo sprite ha dimensione maggiore dello sprite da cui viene creato.");
+        }
+
         SpriteImpl s = new SpriteImpl(dimension);
         s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         s.loadFromSprite(new Vector2Impl<Integer>(position.getX() * (int) dimension.getWidth(),

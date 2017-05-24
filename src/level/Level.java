@@ -175,31 +175,118 @@ public interface Level {
 
     List<Vector2<Integer>> getSandSteps();
 
-    public Vector2<Integer> getPlayerPos();
+    /**
+     * Ritorna la posizione iniziale del player nel livello.
+     * 
+     * @return posizione iniziale del player.
+     */
+    Vector2<Integer> getPlayerPos();
+
+    /**
+     * Aggiunge la posizione di una torcia alla lista torchCoordinates.
+     * 
+     * @param position
+     *            Coordinate della torcia.
+     */
 
     void addTorchCoordinate(Vector2<Integer> position);
 
+    /**
+     * Aggiunge la posizione di un albero alla lista treeCoordinates.
+     * 
+     * @param position
+     *            Coordinate dell'albero.
+     */
     void addTreeCoordinate(Vector2<Integer> position);
+
+    /**
+     * Aggiunge la posizione di un muro alla lista WallCoordinates.
+     * 
+     * @param position
+     *            Coordinate del muro.
+     */
 
     void addWallCoordinate(Vector2<Integer> position);
 
+    /**
+     * Ritorna la luminosità del livello.
+     * 
+     * @return luminosità del livello.
+     */
     int getLuminosity();
+
+    /**
+     * Setta la luminosità del livello.
+     * 
+     * @param luminosity
+     *            Valore di luminosità.
+     */
 
     void setLuminosity(int luminosity);
 
+    /**
+     * Ritorna la luminosità del livello.
+     * 
+     * @return Intensità luminosa del livello.
+     */
     int getBrightness();
+
+    /**
+     * Setta la luminosità del livello.
+     * 
+     * @param brightness
+     *            Valore di luminosità.
+     */
 
     void setBrightness(int brightness);
 
+    /**
+     * Ritorna il valore della variabile day.
+     * 
+     * @return Valore che indica se è giotno o notte.
+     */
+
     boolean isDay();
+
+    /**
+     * Setta la variabile day.
+     * 
+     * @param day
+     *            True se è giorno false altrimenti.
+     */
 
     void setDay(boolean day);
 
+    /**
+     * Ritorna il valore della variabile che tiene conto del tempo.
+     * 
+     * @return Varibile timer.
+     */
+
     int getTime();
 
+    /**
+     * Setta il contatore temporale.
+     * 
+     * @param time
+     *            Valore del contatore.
+     */
+
     void setTime(int time);
-    
+
+    /**
+     * Ritorna la lista di tutti i mob presenti nel livello.
+     * 
+     * @return Lista di mob nel livello.
+     */
+
     List<Mob> getAllMobs();
-    
-    List<Items> getSolidItem();
+
+    /**
+     * Ritorna la lista di tutti gli oggetti solidi presenti nel livello.
+     * 
+     * @return Lista di oggetti solidi nel livello.
+     */
+
+    List<Items> getSolidItems();
 }

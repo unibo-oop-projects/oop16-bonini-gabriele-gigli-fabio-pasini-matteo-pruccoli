@@ -14,6 +14,9 @@ import util.Vector2Impl;
  * Implementazione Pozzo.
  */
 public class Well extends ItemImpl {
+    private final int cost14 = 14;
+    private final int cost10 = 10;
+
     /**
      * costruttore per gioco.
      * 
@@ -24,9 +27,8 @@ public class Well extends ItemImpl {
 
         super(position, false);
         setSprite(SpriteImpl.WELL);
-        final int cost14 = 14;
-        final int cost10 = 10;
-        setHitbox(new Rectangle(position.getX(), position.getY() -2, cost14, cost10));
+
+        setHitbox(new Rectangle(position.getX(), position.getY() - 2, cost14, cost10));
     }
 
     /**
@@ -45,9 +47,7 @@ public class Well extends ItemImpl {
     public void update() {
         if (getLevel().getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                SoundImpl.POTION.play(false);
                 Game.getGame().setLevel(LevelImpl.Level.PIT);
-
             }
         }
     }

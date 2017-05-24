@@ -1,5 +1,6 @@
 package entity.items;
 
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -46,6 +47,10 @@ public class KeyDoor extends Door {
                     setAnimationStarted(true);
                 }
                 if (getAnimationStarted()) {
+                    if(!isSoundStarted()){
+                        setSoundStarted(true);
+                        SoundImpl.DOOR_OPEN.play(false);
+                    }
                     getSprite().update();
                     if (getSprite().getCount() == 1) {
                         opened = true;

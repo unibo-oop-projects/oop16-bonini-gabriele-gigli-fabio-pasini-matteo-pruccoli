@@ -15,6 +15,8 @@ public class TerrainTile extends TileImpl {
     private Sprite[] sprites;
     private Sprite[][] transitionSprites;
     private Tile[] transitionTiles;
+    private static final int NUM_SPRITES_SAND = 5;
+    private static final int NUM_TRANSITION_SPRITES = 12;
 
     /** Enum rappresentante tutte le tile di transizione. */
     protected enum Cardinal {
@@ -42,16 +44,22 @@ public class TerrainTile extends TileImpl {
      *            Nome della tile.
      * @param levelColor
      *            Colore associato alla tile.
+     * @param sprites
+     *            Sprites standard della tile.
+     * @param transitionSprites
+     *            Matrice contenete le sprites di transizione.
+     * @param transitionTiles
+     *            Array contenete le tile di transizione.
      */
     public TerrainTile(final String name, final int levelColor, final Sprite[] sprites,
             final Sprite[][] transitionSprites, final Tile[] transitionTiles) {
         super(name, levelColor, null);
-        if (!(sprites.length == 4 || (sprites.length == 5 && name.equals("Sand")))) {
+        if (!(sprites.length == 4 || (sprites.length == NUM_SPRITES_SAND && name.equals("Sand")))) {
             throw new IllegalArgumentException(
                     "L'array di sprites deve avere lunghezza 4 oppure 5 se la tile è di tipo sand");
         }
         for (Sprite[] s : transitionSprites) {
-            if (s.length != 12) {
+            if (s.length != NUM_TRANSITION_SPRITES) {
                 throw new IllegalArgumentException("Gli array transitionSprites devono avere lunghezza 12");
             }
         }
@@ -70,12 +78,6 @@ public class TerrainTile extends TileImpl {
      * 
      * @param position
      *            Posizione della tile.
-     * @param sprites
-     *            Sprites standard della tile.
-     * @param transitionSprites
-     *            Matrice contenete le sprites di transizione.
-     * @param transitionTile
-     *            Array contenete le tile di transizione.
      * @return Sprite basata sulla posizione della tile.
      */
     public Sprite getSprite(final Vector2<Integer> position) {

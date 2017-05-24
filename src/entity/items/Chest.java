@@ -12,8 +12,12 @@ import util.Vector2Impl;
 public abstract class Chest extends ItemImpl {
     private AnimatedSprite sprite;
     private boolean animationStarted;
+    private boolean soundStarted;
     private final int lastframe = 3;
     private boolean opened = false;
+    private static final int YHITB = 5;
+    private final int cost16 = 16;
+    private final int cost15 = 15;
 
     /**
      * costruttore per gioco.
@@ -23,8 +27,8 @@ public abstract class Chest extends ItemImpl {
      */
     public Chest(final Vector2<Integer> position) {
         super(position, false);
-        final int cost15 = 15;
-        setHitbox(new Rectangle(position.getX(), position.getY() -5, 16, cost15));
+
+        setHitbox(new Rectangle(position.getX(), position.getY() - YHITB, cost16, cost15));
     }
 
     /**
@@ -49,13 +53,15 @@ public abstract class Chest extends ItemImpl {
                     animationStarted = true;
                 }
                 if (animationStarted) {
+                    if(!soundStarted){
+                        soundStarted=true;
+                        SoundImpl.DOOR_OPEN.play(false);
+                    }
                     sprite.update();
 
                     if (sprite.getCount() == 1) {
                         opened = true;
-                        sprite.setFrame(lastframe);
-                        SoundImpl.POTION.play(false);
-
+                        sprite.setFrame(lastframe);                       
                     }
                 }
             }
@@ -64,8 +70,10 @@ public abstract class Chest extends ItemImpl {
 
     @Override
     public void render() {
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()-(int)sprite.getDimension().getHeight()/2),
-                this.sprite.getSprite(), 1.0, false, false);
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) sprite.getDimension().getHeight() / 2), this.sprite.getSprite(),
+                        1.0, false, false);
     }
 
     /**
