@@ -7,7 +7,6 @@ import game.Game;
 import menu.menu.Difficulty;
 import menu.menu.Menu;
 import menu.model.Model;
-import menu.model.ModelImpl;
 
 /**
  * listener per la classe menu.
@@ -18,11 +17,13 @@ public class InputListener extends KeyAdapter {
 
     /**
      * @param menu
-     *            : menu a quale fa riferimento la classe InputListener
+     *            menu a quale fa riferimento la classe InputListener
+     * @param model
+     *            model del menu
      */
-    public InputListener(final Menu menu) {
+    public InputListener(final Menu menu, final Model model) {
         myMenu = menu;
-        model = new ModelImpl();
+        this.model = model;
     }
 
     @Override
@@ -46,8 +47,8 @@ public class InputListener extends KeyAdapter {
 
     private void myChangeSelected(final boolean up) {
         if (!(up && model.getIndex() <= 0) && !(!up && model.getIndex() >= myMenu.getOptionSize() - 1)) {
-            myMenu.changeSelected(up, model.getIndex());
-            model.setIndex(model.getIndex() + (up ? -1 : +1));
+            myMenu.changeSelected(up);
+            model.setIndex(model.getIndex() + (up ? -1 : 1));
         }
     }
 
@@ -57,30 +58,18 @@ public class InputListener extends KeyAdapter {
             this.setDiff();
             break;
         case START:
-            synchronized (Game.getGame()) {
-                try {
-                    Game.getGame().wakeUp();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
+            this.myStart();
             break;
         case COMMAND:
             model.setShowCommand(true);
-            myMenu.showCommand(true);
+            myMenu.showCommand();
             break;
         case STATS:
             model.setShowStats(true);
-            myMenu.showStats(true);
+            myMenu.showStats();
             break;
         case EDITOR:
-            synchronized (Game.getGame()) {
-                try {
-                    Game.getGame().wakeUp();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
+            this.myStart();
             Game.getGame().setEditor(true);
             GUIEditorImpl.EDITOR.open();
             break;
@@ -90,31 +79,41 @@ public class InputListener extends KeyAdapter {
         }
     }
 
+    private void myStart() {
+        synchronized (Game.getGame()) {
+            try {
+                Game.getGame().wakeUp();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
     private void setDiff() {
-        switch (myMenu.getDiff()) {
+        switch (model.getDifficulty()) {
         case EASY:
-            myMenu.setDiff(Difficulty.HARD);
+            model.setDifficulty(Difficulty.HARD);
             Game.getGame().getLevel().setDamage(Difficulty.HARD);
             break;
         case HARD:
-            myMenu.setDiff(Difficulty.EASY);
+            model.setDifficulty(Difficulty.EASY);
             Game.getGame().getLevel().setDamage(Difficulty.EASY);
             break;
         default:
-            myMenu.setDiff(Difficulty.HARD);
+            model.setDifficulty(Difficulty.HARD);
             Game.getGame().getLevel().setDamage(Difficulty.HARD);
             break;
         }
+        myMenu.setDiff();
     }
 
     private void escape() {
         if (model.isShowCommand()) {
-            myMenu.showCommand(false);
             model.setShowCommand(false);
+            myMenu.showCommand(); 
         }
         if (model.isShowStats()) {
-            myMenu.showStats(false);
             model.setShowStats(false);
+            myMenu.showStats();
         }
     }
 }

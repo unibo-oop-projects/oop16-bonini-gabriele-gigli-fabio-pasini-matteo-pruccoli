@@ -36,19 +36,13 @@ public interface Menu {
 
     /**
      * Mostra il menù dei comandi di gioco.
-     * 
-     * @param show
-     *            true se voglio mostrarlo
      */
-    void showCommand(boolean show);
+    void showCommand();
 
     /**
      * Mostra il menù con le statistiche di gioco.
-     * 
-     * @param show
-     *            true se voglio mostrarlo
      */
-    void showStats(boolean show);
+    void showStats();
 
     /**
      * Abilita il listener per i comandi del menù.
@@ -59,25 +53,15 @@ public interface Menu {
     void enableCommand(boolean enable);
 
     /**
-     * Setta difficoltà del livello.
-     * 
-     * @param diff
-     *            livello difficoltà
+     * Aggiorna livello difficoltà.
      */
-    void setDiff(Difficulty diff);
-
-    /**
-     * @return ritorna la difficoltà impostata nel menu.
-     */
-    Difficulty getDiff();
+    void setDiff();
 
     /**
      * Seleziona una diversa opzione.
      * 
      * @param up
      *            true se voglio selezionare la voce sopra
-     * @param currentIndex
-     *            indice selezionato attualmente
      */
-    void changeSelected(boolean up, int currentIndex);
+    void changeSelected(boolean up);
 }

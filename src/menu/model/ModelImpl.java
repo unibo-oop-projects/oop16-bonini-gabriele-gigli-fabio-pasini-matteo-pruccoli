@@ -1,5 +1,7 @@
 package menu.model;
 
+import menu.menu.Difficulty;
+
 /**
  * Implementazione interfaccia Model.
  */
@@ -8,7 +10,7 @@ public class ModelImpl implements Model {
     private int index;
     private boolean showCommand;
     private boolean showStats;
-
+    private Difficulty diff;
     /**
      * Costrutore inizializza indice a 0 e setta a false le visualizzazioni.
      */
@@ -16,6 +18,7 @@ public class ModelImpl implements Model {
         this.setIndex(0);
         this.setShowCommand(false);
         this.setShowStats(false);
+        this.setDifficulty(Difficulty.EASY);
     }
 
     @Override
@@ -48,4 +51,13 @@ public class ModelImpl implements Model {
         this.showStats = show;
     }
 
+    @Override
+    public Difficulty getDifficulty() {
+        return this.diff;
+    }
+
+    @Override
+    public void setDifficulty(final Difficulty difficulty) {
+        this.diff = difficulty;
+    }
 }

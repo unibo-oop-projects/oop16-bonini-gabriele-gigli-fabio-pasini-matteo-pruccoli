@@ -56,11 +56,14 @@ public class MenuImpl extends JPanel implements Menu {
 
         optionLabel.get(0).setText(Option.SELECTED.toString() + optionLabel.get(0).getText());
 
-        this.listener = new InputListener(this);
+        this.listener = new InputListener(this, model);
         this.add(menuPanel);
         commandPanel = this.setMenuCommands();
         this.add(commandPanel);
         commandPanel.setVisible(false);
+        model.setIndex(0);
+        model.setShowCommand(false);
+        model.setShowStats(false);
     }
 
     @Override
@@ -91,8 +94,8 @@ public class MenuImpl extends JPanel implements Menu {
     }
 
     @Override
-    public void showCommand(final boolean show) {
-        if (show) {
+    public void showCommand() {
+        if (model.isShowCommand()) {
             commandPanel.setVisible(true);
             menuPanel.setVisible(false);
         } else {
@@ -102,8 +105,8 @@ public class MenuImpl extends JPanel implements Menu {
     }
 
     @Override
-    public void showStats(final boolean show) {
-        if (show) {
+    public void showStats() {
+        if (model.isShowStats()) {
             statsPanel = setMenuStats();
             this.add(statsPanel);
             statsPanel.setVisible(true);
@@ -115,22 +118,17 @@ public class MenuImpl extends JPanel implements Menu {
     }
 
     @Override
-    public void setDiff(final Difficulty diff) {
-        this.lblbDiff.setText(diff.toString());
-        this.diff = diff;
+    public void setDiff() {
+        this.lblbDiff.setText(model.getDifficulty().toString());
+        this.diff = model.getDifficulty();
     }
 
     @Override
-    public Difficulty getDiff() {
-        return this.diff;
-    }
-
-    @Override
-    public void changeSelected(final boolean up, final int currentIndex) {
+    public void changeSelected(final boolean up) {
+        int currentIndex = model.getIndex();
         int go = up ? -1 : +1;
         String newString;
         String oldString = getLabel(currentIndex).getText().substring(Option.SELECTED.toString().length());
-        
         if (!(up && currentIndex <= 0) && !(!up && currentIndex >= this.getOptionSize() - 1)) {
             newString = Option.SELECTED.toString() + getLabel(currentIndex + go).getText();
             getLabel(currentIndex).setText(oldString);

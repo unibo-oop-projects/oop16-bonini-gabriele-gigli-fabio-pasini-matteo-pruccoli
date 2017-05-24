@@ -1,5 +1,7 @@
 package menu.model;
 
+import menu.menu.Difficulty;
+
 /**
  * Interfaccia del model per il menu.
  */
@@ -36,7 +38,23 @@ public interface Model {
 
     /**
      * setta lo stato del menu su mostra statistiche.
-     * @param show mostra
+     * 
+     * @param show
+     *            mostra
      */
     void setShowStats(boolean show);
+
+    /**
+     * Ritorna la difficoltà.
+     * @return difficoltà
+     */
+    Difficulty getDifficulty();
+
+    /**
+     * Setta la difficoltà.
+     * 
+     * @param difficulty
+     *            difficoltà
+     */
+    void setDifficulty(Difficulty difficulty);
 }
