@@ -44,7 +44,7 @@ public class ActionListenerMenuItem implements ActionListener {
             this.load();
             break;
         case MENU_COMMAND_SAVE:
-            GUIEditorImpl.EDITOR.save();
+            GUIEditorImpl.EDITOR.save(false);
             break;
 
         case MENU_COMMAND_NEW:
@@ -132,7 +132,7 @@ public class ActionListenerMenuItem implements ActionListener {
             int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
-                GUIEditorImpl.EDITOR.save();
+                GUIEditorImpl.EDITOR.save(false);
                 this.createNewLevel();
             } else if (input == JOptionPane.NO_OPTION) {
                 this.createNewLevel();

@@ -105,7 +105,6 @@ public class Player extends MobImpl {
         if (!Game.getGame().isEditor()) {
             final int cost30 = 30;
             oneHeart = maxHealth / 10.0;
-            System.out.println(levelPlayer);
 
             if (ScreenImpl.getScreen().isRain()) {
                 SpriteImpl.RAIN.update();

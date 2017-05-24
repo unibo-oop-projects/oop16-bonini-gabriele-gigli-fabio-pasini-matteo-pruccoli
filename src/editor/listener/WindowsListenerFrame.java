@@ -16,7 +16,7 @@ public class WindowsListenerFrame extends WindowAdapter {
             int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
-                GUIEditorImpl.EDITOR.save();
+                GUIEditorImpl.EDITOR.save(true);
             } else if (input == JOptionPane.NO_OPTION) {
                 GUIEditorImpl.EDITOR.setExit(true);
             }

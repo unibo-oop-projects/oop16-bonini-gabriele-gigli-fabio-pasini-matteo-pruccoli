@@ -301,23 +301,25 @@ public class LevelImpl implements Level {
         double radius, distance, light, lightIntensity = Double.MAX_VALUE;
 
         for (int i = 0; i < torchCoordinates.size(); i++) {
-            Vector2<Integer> l = torchCoordinates.get(i);
-            EmitterTile t = (EmitterTile) getTile(new Vector2Impl<Integer>(l.getX(), l.getY()));
-            distance = Vector2Impl.getDistance(
-                    new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
-                            l.getY() * TileImpl.TILE_SIZE),
-                    new Vector2Impl<Integer>(
-                            m.getPosition().getX()
-                                    + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
-                            m.getPosition().getY()));
-            radius = t.getLightRadius();
-            if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
-                light = distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2));
-            } else {
-                light = Double.MAX_VALUE;
-            }
-            if (light < lightIntensity) {
-                lightIntensity = light;
+            if (getTile(torchCoordinates.get(i)) instanceof TorchTile) {
+                Vector2<Integer> l = torchCoordinates.get(i);
+                EmitterTile t = (EmitterTile) getTile(new Vector2Impl<Integer>(l.getX(), l.getY()));
+                distance = Vector2Impl.getDistance(
+                        new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
+                                l.getY() * TileImpl.TILE_SIZE),
+                        new Vector2Impl<Integer>(
+                                m.getPosition().getX()
+                                        + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
+                                m.getPosition().getY()));
+                radius = t.getLightRadius();
+                if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
+                    light = distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2));
+                } else {
+                    light = Double.MAX_VALUE;
+                }
+                if (light < lightIntensity) {
+                    lightIntensity = light;
+                }
             }
         }
 
@@ -366,7 +368,7 @@ public class LevelImpl implements Level {
             }
         }
 
-        if (waterfall) {
+        if (waterfall && !Game.getGame().isEditor()) {
             waterfall = false;
             if (SoundImpl.WATERFALL.isStopped()) {
                 SoundImpl.WATERFALL.play(true);

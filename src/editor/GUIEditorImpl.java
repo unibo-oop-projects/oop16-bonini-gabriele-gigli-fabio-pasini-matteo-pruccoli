@@ -381,7 +381,7 @@ public class GUIEditorImpl implements GUIEditor {
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
     }
 
-    public void save() {
+    public void save(final boolean exit) {
         if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
             JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
@@ -391,7 +391,9 @@ public class GUIEditorImpl implements GUIEditor {
             int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {
                 EditorImpl.EDITOR.save(j.getSelectedFile());
-                this.setExit(true);
+                if(exit){
+                    this.setExit(true);
+                }
             }
             this.modifiedAfterSave = false;
         }

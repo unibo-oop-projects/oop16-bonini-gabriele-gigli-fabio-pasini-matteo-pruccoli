@@ -95,11 +95,14 @@ public abstract class WallTile extends TileImpl {
         if (down && left) {
             return SpriteType.ANGLE_UP_RIGHT;
         }
-        if (!right || !left) {
+        if ((!right || !left) && !up && !down) {
             return SpriteType.HORIZONTAL;
         }
-        if (!up || !down) {
+        if (!up) {
             return SpriteType.VERTICAL;
+        }
+        if (!down) {
+            return SpriteType.HORIZONTAL;
         }
         return null;
 
@@ -155,11 +158,14 @@ public abstract class WallTile extends TileImpl {
         if (down && left) {
             return SpriteType.ANGLE_UP_RIGHT;
         }
-        if (!right || !left) {
+        if ((!right || !left) && !up && !down) {
             return SpriteType.HORIZONTAL;
         }
-        if (!up || !down) {
+        if (!up) {
             return SpriteType.VERTICAL;
+        }
+        if (!down) {
+            return SpriteType.HORIZONTAL;
         }
         return null;
 
@@ -201,11 +207,14 @@ public abstract class WallTile extends TileImpl {
         if (down && left) {
             return SpriteType.ANGLE_UP_RIGHT;
         }
-        if (!right || !left) {
+        if ((!right || !left) && !up && !down) {
             return SpriteType.HORIZONTAL;
         }
-        if (!up || !down) {
+        if (!up) {
             return SpriteType.VERTICAL;
+        }
+        if (!down) {
+            return SpriteType.HORIZONTAL;
         }
         return null;
     }
