@@ -12,6 +12,7 @@ import java.util.Arrays;
 
 import javax.imageio.ImageIO;
 
+import editor.model.ModelEditorImpl;
 import entity.Player;
 import game.Game;
 import graphics.ScreenImpl;
@@ -135,7 +136,7 @@ public class EditorImpl implements Editor {
                     player.getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
                     player.getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
             level.render(scroll);
-            if (GUIEditorImpl.EDITOR.getAllSelected()) {
+            if (ModelEditorImpl.model.getAllSelected()) {
                 for (int i = 0; i < pixels.length; i++) {
                     pixels[i] = ScreenImpl.getScreen().getOriginalPixels()[i];
                     pixels[i] = Color.alphaBlendingSelect(pixels[i], ALPHA, BLUE_COLOR);
@@ -174,7 +175,7 @@ public class EditorImpl implements Editor {
             g.dispose();
             bs.show();
         }
-        if (GUIEditorImpl.EDITOR.getExit()) {
+        if (ModelEditorImpl.model.getExit()) {
             if (bs != null) {
                 bs.dispose();
             }
@@ -204,7 +205,7 @@ public class EditorImpl implements Editor {
             mobsItemsHistory.removeAll(
                     mobsItemsHistory.subList(undoIndex, undoIndex + mobsItemsHistory.size() - historyIndex - 1));
         }
-        GUIEditorImpl.EDITOR.setModifiedAfterSave(true);
+        ModelEditorImpl.model.setModifiedAfterSave(true);
     }
 
     @Override
@@ -250,7 +251,7 @@ public class EditorImpl implements Editor {
                             / TileImpl.TILE_SIZE) * (int) dimension.getWidth();
             if (tool == GUIEditorImpl.Tool.DRAW) {
                 if (type == GUIEditorImpl.CMB.TILE) {
-                    if (GUIEditorImpl.EDITOR.getAllSelected()) {
+                    if (ModelEditorImpl.model.getAllSelected()) {
                         Arrays.fill(tiles, TileImpl.getTiles().get(index).getLevelColor());
                         level.setTiles(tiles);
                         GUIEditorImpl.EDITOR.deselect();
@@ -270,7 +271,7 @@ public class EditorImpl implements Editor {
                     createLevel();
                 }
             } else {
-                if (GUIEditorImpl.EDITOR.getAllSelected()) {
+                if (ModelEditorImpl.model.getAllSelected()) {
                     Arrays.fill(tiles, VOID_COLOR);
                     Arrays.fill(mobsItems, VOID_COLOR);
                     createLevel();

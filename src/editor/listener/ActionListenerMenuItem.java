@@ -28,6 +28,7 @@ import editor.EditorImpl;
 import editor.GUIEditorImpl;
 import editor.GUIEditorImpl.CMB;
 import editor.GUIEditorImpl.Tool;
+import editor.model.ModelEditorImpl;
 
 public class ActionListenerMenuItem implements ActionListener {
 
@@ -62,13 +63,13 @@ public class ActionListenerMenuItem implements ActionListener {
             this.selectAll();
             break;
         case RDB_COMMAND_CLEAR:
-            EDITOR.setUsigTool(GUIEditorImpl.Tool.CLEAR);
+            ModelEditorImpl.model.setUsingTool(GUIEditorImpl.Tool.CLEAR);
             EDITOR.setCmbSelectedIndex(CMB.MOB, -1);
             EDITOR.setCmbSelectedIndex(CMB.OBJ, -1);
             EDITOR.setCmbSelectedIndex(CMB.TILE, -1);
             break;
         case RDB_COMMAND_DRAW:
-            EDITOR.setUsigTool(GUIEditorImpl.Tool.DRAW);
+            ModelEditorImpl.model.setUsingTool(GUIEditorImpl.Tool.DRAW);
             break;
         case CMB_COMMAND_ITEM:
             if (EDITOR.getDeselectCMB()) {
@@ -94,9 +95,9 @@ public class ActionListenerMenuItem implements ActionListener {
 
     private void setDraw() {
         if (EDITOR.getCmbIndex(CMB.OBJ) == -1 && EDITOR.getCmbIndex(CMB.TILE) == -1 && EDITOR.getCmbIndex(CMB.MOB) == -1) {
-            GUIEditorImpl.EDITOR.setUsigTool(Tool.CLEAR);
+            ModelEditorImpl.model.setUsingTool(Tool.CLEAR);
         } else {
-            GUIEditorImpl.EDITOR.setUsigTool(Tool.DRAW);
+            ModelEditorImpl.model.setUsingTool(Tool.DRAW);
             EDITOR.enableRdbTool(Tool.DRAW, true);
             EDITOR.selectRDBTool(Tool.DRAW, true);
         }
@@ -124,11 +125,11 @@ public class ActionListenerMenuItem implements ActionListener {
             editor.loadLevel(j.getSelectedFile().getName());
             enableComponents();
         }
-        EDITOR.setModifiedAfterSave(false);
+        ModelEditorImpl.model.setModifiedAfterSave(false);
     }
 
     private void newLevel() {
-        if (EDITOR.getModifiedAfterSave()){
+        if (ModelEditorImpl.model.getModifiedAfterSave()){
             int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
@@ -140,7 +141,7 @@ public class ActionListenerMenuItem implements ActionListener {
         } else {
             this.createNewLevel();
         }
-        EDITOR.setModifiedAfterSave(false);
+        ModelEditorImpl.model.setModifiedAfterSave(false);
 
     }
 
@@ -161,7 +162,7 @@ public class ActionListenerMenuItem implements ActionListener {
     }
 
     private void selectAll() {
-        EDITOR.setAllSelect(true);
+        ModelEditorImpl.model.setAllSelected(true);
         EDITOR.setCmbSelectedIndex(CMB.MOB, -1);
         EDITOR.setCmbSelectedIndex(CMB.TILE, -1);
         EDITOR.enableCmb(CMB.MOB, false);

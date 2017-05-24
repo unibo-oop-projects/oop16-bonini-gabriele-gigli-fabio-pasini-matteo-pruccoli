@@ -31,6 +31,7 @@ import editor.guiEditor.GUIFactoryEditorImpl;
 import editor.listener.MouseListenerCanvas;
 import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
+import editor.model.ModelEditorImpl;
 import entity.items.Items;
 import entity.mob.Mob;
 import game.Game;
@@ -56,7 +57,6 @@ public class GUIEditorImpl implements GUIEditor {
     private JPanel option;
     private Canvas mappa;
     private JPanel main;
-    private boolean allSelected = false;
 
     private JMenu file;
     private JMenu edit;
@@ -76,13 +76,10 @@ public class GUIEditorImpl implements GUIEditor {
     private JComboBox<String> cmbMob;
     private JComboBox<String> cmbObject;
     private JCheckBox chkBox;
-    private boolean exit = false;
     private GUIFactoryEditor factory;
-    private Tool tool = null;
     private CMB selectedCMB = null;
     private boolean deselectCMB = true;
     private JFrame frame;
-    private boolean modifiedAfterSave = false;
     
     public enum Tool {
         DRAW, CLEAR;
@@ -94,15 +91,6 @@ public class GUIEditorImpl implements GUIEditor {
 
     public GUIEditorImpl() {
 
-    }
-
-    @Override
-    public void setModifiedAfterSave(final boolean modified) {
-        this.modifiedAfterSave = modified;
-    }
-    @Override
-    public void setAllSelected(final boolean selected) {
-        this.allSelected = selected;
     }
 
     @Override
@@ -129,12 +117,7 @@ public class GUIEditorImpl implements GUIEditor {
         deselectCMB = true;
 
     }
-
-    @Override
-    public void setUsigTool(final Tool usingTool) {
-        this.tool = usingTool;
-    }
-
+    
     @Override
     public void setCmbSelectedIndex(final CMB cmb, final int index) {
         switch (cmb) {
@@ -153,21 +136,11 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     @Override
-    public void setAllSelect(final boolean selected) {
-        this.allSelected = selected;
-    }
-
-    @Override
-    public void setExit(final boolean exit) {
-        this.exit = exit;
-    }
-
-    @Override
     public void deselect() {
         enableCmb(CMB.MOB, true);
         enableCmb(CMB.OBJ, true);
         enableCmb(CMB.TILE, true);
-        setAllSelect(false);
+        ModelEditorImpl.model.setAllSelected(false);
     }
 
     @Override
@@ -287,10 +260,6 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     @Override
-    public boolean getModifiedAfterSave(){
-        return this.modifiedAfterSave;
-    }
-    @Override
     public int getCmbIndex(final CMB cmb) {
         switch (cmb) {
         case MOB:
@@ -304,10 +273,6 @@ public class GUIEditorImpl implements GUIEditor {
         }
     }
 
-    @Override
-    public boolean getAllSelected() {
-        return this.allSelected;
-    }
 
     @Override
     public CMB getSelectedcmbType() {
@@ -324,20 +289,12 @@ public class GUIEditorImpl implements GUIEditor {
         return this.scrollVelocity.getValue();
     }
 
-    @Override
-    public Tool getUsignTool() {
-        return this.tool;
-    }
 
     @Override
     public boolean getDeselectCMB() {
         return this.deselectCMB;
     }
 
-    @Override
-    public boolean getExit() {
-        return this.exit;
-    }
 
     @Override
     public void DisposeFrame() {
@@ -375,7 +332,7 @@ public class GUIEditorImpl implements GUIEditor {
         MouseListenerCanvas list = new MouseListenerCanvas();
         mappa.addMouseListener(list);
         mappa.addMouseMotionListener(list);
-        tool = Tool.DRAW;
+        ModelEditorImpl.model.setUsingTool(Tool.DRAW);
         frame.add(main);
         frame.pack();
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -385,17 +342,17 @@ public class GUIEditorImpl implements GUIEditor {
         if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
             JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
-                    this.setExit(false);
+                    ModelEditorImpl.model.setExit(false);
         } else {
             JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
             int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {
                 EditorImpl.EDITOR.save(j.getSelectedFile());
                 if(exit){
-                    this.setExit(true);
+                    ModelEditorImpl.model.setExit(true);
                 }
             }
-            this.modifiedAfterSave = false;
+            ModelEditorImpl.model.setModifiedAfterSave(false);
         }
     }
 
@@ -511,11 +468,11 @@ public class GUIEditorImpl implements GUIEditor {
 
     @Override
     public void reset() {
-        allSelected = false;
-        exit = false;
-        tool = Tool.DRAW;
+        ModelEditorImpl.model.setAllSelected(false);
+        ModelEditorImpl.model.setExit(false);
+        ModelEditorImpl.model.setUsingTool(Tool.DRAW);
         deselectCMB = true;
-        this.setModifiedAfterSave(false);
+        ModelEditorImpl.model.setModifiedAfterSave(false);
     }
 
 }

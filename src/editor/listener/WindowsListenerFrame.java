@@ -7,6 +7,7 @@ import javax.swing.JOptionPane;
 
 import editor.EditorImpl;
 import editor.GUIEditorImpl;
+import editor.model.ModelEditorImpl;
 
 public class WindowsListenerFrame extends WindowAdapter {
 
@@ -18,10 +19,10 @@ public class WindowsListenerFrame extends WindowAdapter {
             if (input == JOptionPane.OK_OPTION) {
                 GUIEditorImpl.EDITOR.save(true);
             } else if (input == JOptionPane.NO_OPTION) {
-                GUIEditorImpl.EDITOR.setExit(true);
+                ModelEditorImpl.model.setExit(true);
             }
         } else {
-            GUIEditorImpl.EDITOR.setExit(true);
+            ModelEditorImpl.model.setExit(true);
         }
     }
 }

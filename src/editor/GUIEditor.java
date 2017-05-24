@@ -15,15 +15,9 @@ public interface GUIEditor {
 
     int getCmbIndex(CMB cmb);
 
-    boolean getAllSelected();
-
     CMB getSelectedcmbType();
 
     int getLuminosity();
-
-    Tool getUsignTool();
-
-    void setAllSelected(boolean selected);
 
     void setSelectedCMB(CMB cmb);
 
@@ -31,11 +25,7 @@ public interface GUIEditor {
 
     boolean getDeselectCMB();
 
-    void setUsigTool(Tool usingTool);
-
     void setCmbSelectedIndex(CMB cmb, int index);
-
-    void setAllSelect(boolean selected);
 
     void enableRdbTool(Tool tool, boolean enable);
 
@@ -53,13 +43,9 @@ public interface GUIEditor {
 
     void enableCmb(CMB cmb, boolean enable);
 
-    boolean getExit();
-
     Canvas getCanvas();
 
     boolean getChkGridSelected();
-
-    void setExit(boolean exit);
 
     void deselect();
 
@@ -70,8 +56,5 @@ public interface GUIEditor {
     void reset();
     
     void selectRDBTool (Tool tool, boolean enable);
-    
-    void setModifiedAfterSave(boolean modified);
-    
-    boolean getModifiedAfterSave();
+
 }

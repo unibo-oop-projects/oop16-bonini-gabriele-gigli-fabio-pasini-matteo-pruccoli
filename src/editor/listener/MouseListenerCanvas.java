@@ -6,6 +6,7 @@ import java.awt.event.MouseEvent;
 import editor.EditorImpl;
 import editor.GUIEditorImpl;
 import editor.GUIEditorImpl.CMB;
+import editor.model.ModelEditorImpl;
 import util.Vector2Impl;
 
 import static editor.GUIEditorImpl.EDITOR;
@@ -53,9 +54,9 @@ public class MouseListenerCanvas extends MouseAdapter {
         mouseY = e.getY();
 
         if ((button == 3 || button == 2)
-                && ((EDITOR.getUsignTool() == GUIEditorImpl.Tool.DRAW && (EDITOR.getCmbIndex(CMB.MOB) != -1)
+                && ((ModelEditorImpl.model.getUsingTool() == GUIEditorImpl.Tool.DRAW && (EDITOR.getCmbIndex(CMB.MOB) != -1)
                         || (EDITOR.getCmbIndex(CMB.OBJ) != -1) || (EDITOR.getCmbIndex(CMB.TILE) != -1))
-                        || EDITOR.getUsignTool() == GUIEditorImpl.Tool.CLEAR)) {
+                        || ModelEditorImpl.model.getUsingTool() == GUIEditorImpl.Tool.CLEAR)) {
             dragging = true;
             this.toolsAction();
         } else if (button == 1) {
@@ -74,7 +75,7 @@ public class MouseListenerCanvas extends MouseAdapter {
 
     private void toolsAction() {
         GUIEditorImpl.CMB typeCmb = EDITOR.getSelectedcmbType();
-        editor.toolsActions(EDITOR.getUsignTool(), new Vector2Impl<Integer>(mouseX, mouseY), typeCmb,
+        editor.toolsActions(ModelEditorImpl.model.getUsingTool(), new Vector2Impl<Integer>(mouseX, mouseY), typeCmb,
                 (typeCmb == GUIEditorImpl.CMB.MOB) ? EDITOR.getCmbIndex(CMB.MOB)
                         : ((typeCmb == GUIEditorImpl.CMB.TILE) ? EDITOR.getCmbIndex(CMB.TILE)
                                 : EDITOR.getCmbIndex(CMB.OBJ)),
