@@ -7,6 +7,7 @@ import javax.swing.JOptionPane;
 
 import editor.EditorImpl;
 import editor.GUIEditorImpl;
+import editor.model.ModelEditorImpl;
 
 public class WindowsListenerFrame extends WindowAdapter {
 
@@ -16,12 +17,12 @@ public class WindowsListenerFrame extends WindowAdapter {
             int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
-                GUIEditorImpl.EDITOR.save(true);
+                GUIEditorImpl.GUI_EDITOR.save(true);
             } else if (input == JOptionPane.NO_OPTION) {
-                GUIEditorImpl.EDITOR.setExit(true);
+                ModelEditorImpl.model.setExit(true);
             }
         } else {
-            GUIEditorImpl.EDITOR.setExit(true);
+            ModelEditorImpl.model.setExit(true);
         }
     }
 }

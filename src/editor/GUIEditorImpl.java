@@ -1,13 +1,15 @@
 package editor;
-
-import static editor.listener.ActionListenerMenuItem.listener;
+import static editor.GUIEditorImpl.GUI_EDITOR;
 
 import java.awt.BorderLayout;
 import java.awt.Canvas;
+import java.awt.Checkbox;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -25,12 +27,18 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JSlider;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
+import editor.GUIEditorImpl.CMB;
+import editor.GUIEditorImpl.Tool;
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
+import editor.listener.ActionListenerMenuItem;
 import editor.listener.MouseListenerCanvas;
 import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
+import editor.model.ModelEditorImpl;
 import entity.items.Items;
 import entity.mob.Mob;
 import game.Game;
@@ -40,7 +48,8 @@ import level.tile.TileImpl;
 
 public class GUIEditorImpl implements GUIEditor {
 
-    public static GUIEditorImpl EDITOR = new GUIEditorImpl();
+    public static GUIEditorImpl GUI_EDITOR = new GUIEditorImpl();
+
     public static final String MENU_COMMAND_NEW = "New";
     public static final String MENU_COMMAND_LOAD = "Load";
     public static final String MENU_COMMAND_SAVE = "Save";
@@ -54,9 +63,8 @@ public class GUIEditorImpl implements GUIEditor {
     public static final String CMB_COMMAND_TILE = "cmbTile";
 
     private JPanel option;
-    private Canvas mappa;
-    private JPanel main;
-    private boolean allSelected = false;
+    private Canvas mappa = new Canvas();
+    private JPanel main = new JPanel();
 
     private JMenu file;
     private JMenu edit;
@@ -76,14 +84,11 @@ public class GUIEditorImpl implements GUIEditor {
     private JComboBox<String> cmbMob;
     private JComboBox<String> cmbObject;
     private JCheckBox chkBox;
-    private boolean exit = false;
-    private GUIFactoryEditor factory;
-    private Tool tool = null;
+    private GUIFactoryEditor factory = new GUIFactoryEditorImpl();;
     private CMB selectedCMB = null;
-    private boolean deselectCMB = true;
-    private JFrame frame;
-    private boolean modifiedAfterSave = false;
-    
+    private JFrame frame = new JFrame();
+    private ActionListener actionListener = new ActionListenerMenuItem();
+
     public enum Tool {
         DRAW, CLEAR;
     }
@@ -95,48 +100,50 @@ public class GUIEditorImpl implements GUIEditor {
     public GUIEditorImpl() {
 
     }
-
+    
     @Override
-    public void setModifiedAfterSave(final boolean modified) {
-        this.modifiedAfterSave = modified;
-    }
-    @Override
-    public void setAllSelected(final boolean selected) {
-        this.allSelected = selected;
+    public void open() {
+        
+        frame.setJMenuBar(createJMenuBar());
+        frame.setResizable(false);
+        frame.setVisible(true);
+        this.addComponentsToFrame();
+        MouseListenerCanvas list = new MouseListenerCanvas();
+        mappa.addMouseListener(list);
+        mappa.addMouseMotionListener(list);
+        ModelEditorImpl.model.setUsingTool(Tool.DRAW);
+        frame.add(main);
+        frame.pack();
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        ModelEditorImpl.model.setLumos(lum.getValue());
+        ModelEditorImpl.model.setVelocityScroll(scrollVelocity.getValue());
+        this.setMyListener();
     }
 
     @Override
     public void setSelectedCMB(final CMB cmb) {
         this.selectedCMB = cmb;
-        deselectCMB = false;
+        ModelEditorImpl.model.setDeselectCMB(false);
         switch (cmb) {
-        case MOB:
-            setCmbSelectedIndex(CMB.OBJ, -1);
-            setCmbSelectedIndex(CMB.TILE, -1);
-            break;
         case TILE:
-            setCmbSelectedIndex(CMB.OBJ, -1);
-            setCmbSelectedIndex(CMB.MOB, -1);
+            this.setCmbIndex(CMB.OBJ, -1);
+            this.setCmbIndex(CMB.MOB, -1);
+            break;
+        case MOB:
+            this.setCmbIndex(CMB.TILE, -1);
+            this.setCmbIndex(CMB.OBJ, -1);
             break;
         case OBJ:
-            setCmbSelectedIndex(CMB.MOB, -1);
-            setCmbSelectedIndex(CMB.TILE, -1);
+            this.setCmbIndex(CMB.TILE, -1);
+            this.setCmbIndex(CMB.MOB, -1);
             break;
-        default:
-            break;
-
         }
-        deselectCMB = true;
+        ModelEditorImpl.model.setDeselectCMB(true);
 
     }
-
+    
     @Override
-    public void setUsigTool(final Tool usingTool) {
-        this.tool = usingTool;
-    }
-
-    @Override
-    public void setCmbSelectedIndex(final CMB cmb, final int index) {
+    public void setCmbIndex(final CMB cmb, final int index) {
         switch (cmb) {
         case MOB:
             this.cmbMob.setSelectedIndex(index);
@@ -153,21 +160,11 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     @Override
-    public void setAllSelect(final boolean selected) {
-        this.allSelected = selected;
-    }
-
-    @Override
-    public void setExit(final boolean exit) {
-        this.exit = exit;
-    }
-
-    @Override
     public void deselect() {
         enableCmb(CMB.MOB, true);
         enableCmb(CMB.OBJ, true);
         enableCmb(CMB.TILE, true);
-        setAllSelect(false);
+        ModelEditorImpl.model.setAllSelected(false);
     }
 
     @Override
@@ -189,9 +186,11 @@ public class GUIEditorImpl implements GUIEditor {
         switch (tool) {
         case DRAW:
             this.draw.setSelected(enable);
+            ModelEditorImpl.model.setUsingTool(Tool.DRAW);
             break;
         case CLEAR:
             this.clear.setSelected(enable);
+            ModelEditorImpl.model.setUsingTool(Tool.CLEAR);
             break;
         default:
             break;
@@ -260,13 +259,13 @@ public class GUIEditorImpl implements GUIEditor {
         for (String s : options) {
             cmbMob.addItem(s);
         }
-        cmbMob.setSelectedIndex(-1);
+        setCmbIndex(CMB.MOB, -1);
     }
 
     @Override
     public void removePlayer() {
         cmbMob.removeItemAt(0);
-        cmbMob.setSelectedIndex(-1);
+        setCmbIndex(CMB.MOB, -1);
     }
 
     @Override
@@ -287,10 +286,6 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     @Override
-    public boolean getModifiedAfterSave(){
-        return this.modifiedAfterSave;
-    }
-    @Override
     public int getCmbIndex(final CMB cmb) {
         switch (cmb) {
         case MOB:
@@ -305,41 +300,6 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     @Override
-    public boolean getAllSelected() {
-        return this.allSelected;
-    }
-
-    @Override
-    public CMB getSelectedcmbType() {
-        return selectedCMB;
-    }
-
-    @Override
-    public int getLuminosity() {
-        return this.lum.getValue();
-    }
-
-    @Override
-    public int getScrollVelocity() {
-        return this.scrollVelocity.getValue();
-    }
-
-    @Override
-    public Tool getUsignTool() {
-        return this.tool;
-    }
-
-    @Override
-    public boolean getDeselectCMB() {
-        return this.deselectCMB;
-    }
-
-    @Override
-    public boolean getExit() {
-        return this.exit;
-    }
-
-    @Override
     public void DisposeFrame() {
         frame.dispose();
     }
@@ -349,53 +309,23 @@ public class GUIEditorImpl implements GUIEditor {
         return this.mappa;
     }
 
-    @Override
-    public boolean getChkGridSelected() {
-        return this.chkBox.isSelected();
-    }
-
-    @Override
-    public void open() {
-
-        frame = new JFrame();
-        factory = new GUIFactoryEditorImpl();
-        mappa = new Canvas();
-        main = new JPanel();
-        frame.addWindowListener(new WindowsListenerFrame());
-        frame.addMouseListener(new MouseListenerFrame());
-        frame.setJMenuBar(createJMenuBar());
-        frame.setResizable(false);
-        frame.setVisible(true);
-        main.setLayout(new BorderLayout());
-        option = createOpzioni();
-        main.add(option, BorderLayout.WEST);
-        main.add(mappa, BorderLayout.EAST);
-        mappa.setPreferredSize(new Dimension(Game.getGame().getWindowWidth(), Game.getGame().getWindowHeight()));
-        mappa.setVisible(true);
-        MouseListenerCanvas list = new MouseListenerCanvas();
-        mappa.addMouseListener(list);
-        mappa.addMouseMotionListener(list);
-        tool = Tool.DRAW;
-        frame.add(main);
-        frame.pack();
-        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-    }
+ 
 
     public void save(final boolean exit) {
         if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
             JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
-                    this.setExit(false);
+                    ModelEditorImpl.model.setExit(false);
         } else {
             JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
             int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {
                 EditorImpl.EDITOR.save(j.getSelectedFile());
                 if(exit){
-                    this.setExit(true);
+                    ModelEditorImpl.model.setExit(true);
                 }
             }
-            this.modifiedAfterSave = false;
+            ModelEditorImpl.model.setModifiedAfterSave(false);
         }
     }
 
@@ -418,9 +348,29 @@ public class GUIEditorImpl implements GUIEditor {
         option.add(factory.createPanel(new GridLayout(2, 1), new JLabel("Luminosità"), lum));
 
         option.add(factory.createPanel(new GridLayout(2, 1), new JLabel("Velocità scorrimento"), scrollVelocity));
-
+        lum.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+                JSlider lum = (JSlider) e.getSource();
+                ModelEditorImpl.model.setLumos(lum.getValue());
+            }
+        });
+        scrollVelocity.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+                JSlider vel = (JSlider) e.getSource();
+                ModelEditorImpl.model.setVelocityScroll(vel.getValue());
+            }
+        });
+        
         chkBox = new JCheckBox("Griglia", false);
-
+        chkBox.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) {
+                JCheckBox c = (JCheckBox) e.getSource();
+                ModelEditorImpl.model.setShoGrid(c.isSelected());
+            }
+        });
         option.add(chkBox);
         List<String> name = new ArrayList<>();
         TileImpl.getTiles().forEach(new Consumer<Tile>() {
@@ -432,7 +382,6 @@ public class GUIEditorImpl implements GUIEditor {
         cmbTile = factory.createComboBox(name);
         option.add(factory.createPanel(new FlowLayout(), new JLabel("Tiles:"), cmbTile));
         cmbTile.setActionCommand(CMB_COMMAND_TILE);
-        cmbTile.addActionListener(listener);
         cmbTile.setEnabled(false);
         name.clear();
         LevelImpl.MOBS.forEach(new Consumer<Mob>() {
@@ -444,7 +393,6 @@ public class GUIEditorImpl implements GUIEditor {
         cmbMob = factory.createComboBox(name);
         option.add(factory.createPanel(new FlowLayout(), new JLabel("Mobs:"), cmbMob));
         cmbMob.setActionCommand(CMB_COMMAND_MOB);
-        cmbMob.addActionListener(listener);
         cmbMob.setEnabled(false);
         name.clear();
         LevelImpl.ITEMS.forEach(new Consumer<Items>() {
@@ -456,7 +404,6 @@ public class GUIEditorImpl implements GUIEditor {
         cmbObject = factory.createComboBox(name);
         option.add(factory.createPanel(new FlowLayout(), new JLabel("Items:"), cmbObject));
         cmbObject.setActionCommand(CMB_COMMAND_ITEM);
-        cmbObject.addActionListener(listener);
         cmbObject.setEnabled(false);
         return option;
     }
@@ -468,9 +415,6 @@ public class GUIEditorImpl implements GUIEditor {
         menuItemNew.setActionCommand(MENU_COMMAND_NEW);
         menuItemLoad.setActionCommand(MENU_COMMAND_LOAD);
         menuItemSave.setActionCommand(MENU_COMMAND_SAVE);
-        menuItemNew.addActionListener(listener);
-        menuItemLoad.addActionListener(listener);
-        menuItemSave.addActionListener(listener);
         menuItemSave.setEnabled(false);
         return factory.createJMenu("File", menuItemNew, menuItemLoad, menuItemSave);
 
@@ -483,9 +427,7 @@ public class GUIEditorImpl implements GUIEditor {
         menuItemUndo.setActionCommand(MENU_COMMAND_UNDO);
         menuItemRedo.setActionCommand(MENU_COMMAND_REDO);
         menuItemSelectAll.setActionCommand(MENU_COMMAND_SELECT_ALL);
-        menuItemUndo.addActionListener(listener);
-        menuItemRedo.addActionListener(listener);
-        menuItemSelectAll.addActionListener(listener);
+
         menuItemUndo.setEnabled(false);
         menuItemRedo.setEnabled(false);
         menuItemSelectAll.setEnabled(false);
@@ -500,8 +442,6 @@ public class GUIEditorImpl implements GUIEditor {
         clear = new JRadioButtonMenuItem("Clear");
         draw.setActionCommand(RDB_COMMAND_DRAW);
         clear.setActionCommand(RDB_COMMAND_CLEAR);
-        draw.addActionListener(listener);
-        clear.addActionListener(listener);
         group.add(clear);
         clear.setEnabled(false);
         group.add(draw);
@@ -511,11 +451,73 @@ public class GUIEditorImpl implements GUIEditor {
 
     @Override
     public void reset() {
-        allSelected = false;
-        exit = false;
-        tool = Tool.DRAW;
-        deselectCMB = true;
-        this.setModifiedAfterSave(false);
+        ModelEditorImpl.model.setAllSelected(false);
+        ModelEditorImpl.model.setExit(false);
+        ModelEditorImpl.model.setUsingTool(Tool.DRAW);
+        ModelEditorImpl.model.setDeselectCMB(true);
+        ModelEditorImpl.model.setModifiedAfterSave(false);
     }
 
+    private void setMyListener() {
+        frame.addWindowListener(new WindowsListenerFrame());
+        frame.addMouseListener(new MouseListenerFrame());
+        menuItemUndo.addActionListener(actionListener);
+        menuItemRedo.addActionListener(actionListener);
+        menuItemSelectAll.addActionListener(actionListener);
+        draw.addActionListener(actionListener);
+        clear.addActionListener(actionListener);
+        menuItemNew.addActionListener(actionListener);
+        menuItemLoad.addActionListener(actionListener);
+        menuItemSave.addActionListener(actionListener);
+        cmbMob.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (ModelEditorImpl.model.getDeselectCMB()) {
+                    setSelectedCMB(CMB.MOB);
+                    GUI_EDITOR.setDraw();
+                    ModelEditorImpl.model.setSelectedCMB(CMB.MOB);
+                }
+            }
+        });
+        cmbObject.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (ModelEditorImpl.model.getDeselectCMB()) {
+                    setSelectedCMB(CMB.OBJ);
+                    GUI_EDITOR.setDraw();
+                    ModelEditorImpl.model.setSelectedCMB(CMB.OBJ);
+                }
+
+            }
+        });
+        cmbTile.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (ModelEditorImpl.model.getDeselectCMB()) {
+                    setSelectedCMB(CMB.TILE);
+                    GUI_EDITOR.setDraw();
+                    ModelEditorImpl.model.setSelectedCMB(CMB.TILE);
+                }
+            }
+        });
+    }
+
+    private void addComponentsToFrame() {
+        main.setLayout(new BorderLayout());
+        option = createOpzioni();
+        mappa.setPreferredSize(new Dimension(Game.getGame().getWindowWidth(), Game.getGame().getWindowHeight()));
+        mappa.setVisible(true);
+        main.add(option, BorderLayout.WEST);
+        main.add(mappa, BorderLayout.EAST);
+    }
+
+    public void setDraw() {
+    if (GUI_EDITOR.getCmbIndex(CMB.OBJ) == -1 && GUI_EDITOR.getCmbIndex(CMB.TILE) == -1 && GUI_EDITOR.getCmbIndex(CMB.MOB) == -1) {
+        ModelEditorImpl.model.setUsingTool(Tool.CLEAR);
+    } else {
+        ModelEditorImpl.model.setUsingTool(Tool.DRAW);
+        GUI_EDITOR.enableRdbTool(Tool.DRAW, true);
+        GUI_EDITOR.selectRDBTool(Tool.DRAW, true);
+    }
+    }
 }
