@@ -388,6 +388,7 @@ public final class ScreenImpl implements Screen {
             System.out.println(e);
         }
         level.setLuminosity(lumGameOver);
+        level.setBrightness(lumGameOver);
         g.drawString("GAME OVER", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * scale);
         g.setFont(font);
         g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
@@ -407,6 +408,7 @@ public final class ScreenImpl implements Screen {
         }
 
         level.setLuminosity(lumGameOver);
+        level.setBrightness(lumGameOver);
         g.drawString("YOU WIN!", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * scale);
         g.setFont(font);
         g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,

@@ -93,7 +93,7 @@ public final class Game extends Canvas implements Runnable {
             oldMobs.add(null);
             oldItems.add(null);
         }
-        setLevel(LevelImpl.Level.MAIN);
+        setLevel(LevelImpl.Level.MAIN,false);
 
         mouse = new MouseInputImpl();
         addMouseListener(mouse);
@@ -376,7 +376,7 @@ public final class Game extends Canvas implements Runnable {
      * @param level
      *            setta il lever iniziale
      */
-    public void setLevel(final LevelImpl.Level level) {
+    public void setLevel(final LevelImpl.Level level, final boolean reset) {
 
         if (this.level != null) {
             oldMobs.set(namelevel.ordinal(), this.level.getMobs());
@@ -391,11 +391,13 @@ public final class Game extends Canvas implements Runnable {
             lastTime = this.level.getTime();
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
-        if (oldMobs.get(namelevel.ordinal()) != null) {
-            this.level.setMobs(oldMobs.get(namelevel.ordinal()));
-        }
-        if (oldItems.get(namelevel.ordinal()) != null) {
-            this.level.setItems(oldItems.get(namelevel.ordinal()));
+        if (!reset) {
+            if (oldMobs.get(namelevel.ordinal()) != null) {
+                this.level.setMobs(oldMobs.get(namelevel.ordinal()));
+            }
+            if (oldItems.get(namelevel.ordinal()) != null) {
+                this.level.setItems(oldItems.get(namelevel.ordinal()));
+            }
         }
         if (level != LevelImpl.Level.MAIN) {
             player.setPosition(this.level.getPlayerPos());
@@ -501,22 +503,13 @@ public final class Game extends Canvas implements Runnable {
      *            setter se game è win
      */
     public void setGameWin(final boolean win) {
-        if (!SoundImpl.HEART.isStopped()) {
             SoundImpl.HEART.stop();
-        }
-        if (!SoundImpl.RAIN.isStopped()) {
             SoundImpl.RAIN.stop();
-        }
-        if (!SoundImpl.NIGHT.isStopped()) {
             SoundImpl.NIGHT.stop();
-        }
-        if (!SoundImpl.BACKGROUND.isStopped()) {
             SoundImpl.BACKGROUND.stop();
-        }
-        //Dopo aver controllato che tutti i suoni in loop sono stati stoppati, avvio il sound GAMEWIN.
-        if (SoundImpl.GAMEWIN.isStopped()) {
+        // Dopo aver controllato che tutti i suoni in loop sono stati stoppati,
+        // avvio il sound GAMEWIN.
             SoundImpl.GAMEWIN.play(false);
-        }
         gameWin = win;
     }
 
@@ -524,8 +517,10 @@ public final class Game extends Canvas implements Runnable {
      * resetta il game per iniziare una nuova partita.
      */
     public void gameReset() {
+        this.level=null;
         player = null;
-        setLevel(LevelImpl.Level.MAIN);
+        SoundImpl.BACKGROUND.stop();
+        setLevel(LevelImpl.Level.MAIN,true);
     }
 
 }
