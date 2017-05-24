@@ -34,8 +34,7 @@ public class EditorImpl implements Editor {
     private int[] tiles;
     private int[] mobsItems;
     private Level level;
-    private Vector2<Integer> player = new Vector2Impl<Integer>((int) DIMENSION.getWidth() / 2,
-            (int) DIMENSION.getHeight() / 2);
+    private Vector2<Integer> player = new Vector2Impl<Integer>(0, 0);
     private Dimension dimension = new Dimension();
     private ArrayList<int[]> tilesHistory = new ArrayList<>();
     private ArrayList<int[]> mobsItemsHistory = new ArrayList<>();
@@ -59,8 +58,10 @@ public class EditorImpl implements Editor {
         Arrays.fill(mobsItems, VOID_COLOR);
         createLevel();
         updateHistory();
-        playerRemoved = 0;
-        GUIEditorImpl.GUI_EDITOR.addPlayer();
+        if (playerRemoved == 1) {
+            playerRemoved = 0;
+            GUIEditorImpl.GUI_EDITOR.addPlayer();
+        }
     }
 
     @Override
@@ -87,8 +88,16 @@ public class EditorImpl implements Editor {
         createLevel();
         updateHistory();
         if (level.getPlayer() != null) {
-            GUIEditorImpl.GUI_EDITOR.removePlayer();
-            playerRemoved = 1;
+            player.set(level.getPlayerPos());
+            if (playerRemoved == 0) {
+                GUIEditorImpl.GUI_EDITOR.removePlayer();
+                playerRemoved = 1;
+            }
+        } else {
+            if (playerRemoved == 1) {
+                GUIEditorImpl.GUI_EDITOR.addPlayer();
+                playerRemoved = 0;
+            }
         }
     }
 
@@ -201,8 +210,9 @@ public class EditorImpl implements Editor {
         tilesHistory.add(Arrays.copyOf(tiles, tiles.length));
         mobsItemsHistory.add(Arrays.copyOf(mobsItems, mobsItems.length));
         historyIndex++;
-        if (historyIndex > 0)
+        if (historyIndex > 0) {
             GUIEditorImpl.GUI_EDITOR.enableMenuItemUndo(true);
+        }
         if (undo) {
             tilesHistory.removeAll(tilesHistory.subList(undoIndex, undoIndex + tilesHistory.size() - historyIndex - 1));
             mobsItemsHistory.removeAll(
@@ -366,13 +376,12 @@ public class EditorImpl implements Editor {
         tiles = null;
         mobsItems = null;
         level = null;
-        player = new Vector2Impl<Integer>((int) DIMENSION.getWidth() / 2, (int) DIMENSION.getHeight() / 2);
+        player = new Vector2Impl<Integer>(0, 0);
         dimension = new Dimension();
         tilesHistory = new ArrayList<>();
         mobsItemsHistory = new ArrayList<>();
         historyIndex = -1;
         undo = false;
-        playerRemoved = 0;
         GUIEditorImpl.GUI_EDITOR.reset();
     }
 }

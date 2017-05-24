@@ -127,7 +127,7 @@ public interface Level {
      */
 
     Vector2<Integer> getPlayerOffset();
-    
+
     /**
      * Setta il danno di tutti i nemici presenti nel livello.
      * 
@@ -262,20 +262,26 @@ public interface Level {
     void setTime(int time);
 
     /**
-     * Ritorna la lista di tutti i mob presenti nel livello.
-     * 
-     * @return Lista di mob nel livello.
-     */
-
-    List<Mob> getAllMobs();
-
-    /**
      * Ritorna la lista di tutti gli oggetti solidi presenti nel livello.
      * 
      * @return Lista di oggetti solidi nel livello.
      */
 
     List<Items> getSolidItems();
-    
+
+    /**
+     * Ritorna una lista contenete l'intensità luminosa delle tiles basata sulla
+     * distanza da una fonte luminosa.
+     * 
+     * @return Lista di intensità luminose.
+     */
     double[] getTilesIntensity();
+
+    List<Mob> getMobs();
+
+    void setMobs(List<Mob> mobs);
+
+    List<Items> getItems();
+
+    void setItems(List<Items> items);
 }

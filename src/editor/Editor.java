@@ -115,8 +115,8 @@ public interface Editor {
      * 
      */
     Vector2<Integer> getPlayer();
-    
-    
+
+    /** Effettua il reset dell'editor. */
     void reset();
 
 }

@@ -59,6 +59,8 @@ public interface Tile {
     /**
      * Setta lo stato di emissività della tile.
      * 
+     * @param lightRadius
+     *            Raggio emissivo della tile.
      * @return tile.
      */
     Tile emitter(int lightRadius);
@@ -96,6 +98,11 @@ public interface Tile {
 
     int getLevelColor();
 
+    /**
+     * Ritorna il raggio emissivo della tile.
+     * 
+     * @return Raggio emissivo.
+     */
     int getLightRadius();
 
 }

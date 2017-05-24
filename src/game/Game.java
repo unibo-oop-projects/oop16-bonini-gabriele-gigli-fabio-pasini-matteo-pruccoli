@@ -7,6 +7,9 @@ import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -15,6 +18,8 @@ import cursor.MyCursor;
 import editor.Editor;
 import editor.EditorImpl;
 import entity.Player;
+import entity.items.Items;
+import entity.mob.Mob;
 import graphics.ScreenImpl;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
@@ -70,6 +75,8 @@ public final class Game extends Canvas implements Runnable {
     private boolean lastDay;
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
     private int lastTime;
+    private List<List<Mob>> oldMobs = new ArrayList<>();
+    private List<List<Items>> oldItems= new ArrayList<>();
     private LevelImpl.Level namelevel;
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
@@ -84,6 +91,10 @@ public final class Game extends Canvas implements Runnable {
         setPreferredSize(size);
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
+        for(int i=0;i<LevelImpl.Level.values().length;i++){
+            oldMobs.add(null);
+            oldItems.add(null);     
+        }
         setLevel(LevelImpl.Level.MAIN);
 
         mouse = new MouseInputImpl();
@@ -99,6 +110,7 @@ public final class Game extends Canvas implements Runnable {
         frame.addKeyListener(keyboard);
         frame.add(panelMain);
         frame.pack();
+
         this.setCursor(cursor);
     }
 
@@ -364,6 +376,11 @@ public final class Game extends Canvas implements Runnable {
      *            setta il lever iniziale
      */
     public void setLevel(final LevelImpl.Level level) {
+
+        if (this.level != null) {
+            oldMobs.set(namelevel.ordinal(), this.level.getMobs());
+            oldItems.set(namelevel.ordinal(), this.level.getItems());
+        }
         setNamelevel(level);
         if (level != LevelImpl.Level.MAIN) {
             lastPosition = this.level.getPlayer().getPosition();
@@ -373,9 +390,14 @@ public final class Game extends Canvas implements Runnable {
             lastTime = this.level.getTime();
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
+        if (oldMobs.get(namelevel.ordinal()) != null) {
+            this.level.setMobs(oldMobs.get(namelevel.ordinal()));
+        }
+        if (oldItems.get(namelevel.ordinal()) != null) {
+            this.level.setItems(oldItems.get(namelevel.ordinal()));
+        }
         if (level != LevelImpl.Level.MAIN) {
             player.setPosition(this.level.getPlayerPos());
-            this.level.setBrightness(level.getLuminosity());
         } else {
             if (player == null) {
                 player = new Player(this.level.getPlayerPos(), keyboard);

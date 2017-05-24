@@ -57,6 +57,7 @@ public class LevelImpl implements Level {
     private static final int MAX_BRIGHTNESS = 210;
     private static final int MAX_LUMINOSITY = 255;
     private static final int STEP_VANISH_TIME = 80;
+    private static final double LUMINOSITY_MULTIPLICATOR = 0.9;
     private boolean day;
     private Player player;
     private List<Mob> mobs = new ArrayList<>();
@@ -158,6 +159,9 @@ public class LevelImpl implements Level {
             throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
         }
         this.luminosity = luminosity;
+        if (luminosity != -1) {
+            brightness = luminosity;
+        }
         BufferedImage image;
         BufferedImage image1;
         try {
@@ -206,6 +210,9 @@ public class LevelImpl implements Level {
             throw new IllegalArgumentException("Dimensione livello non corretta");
         }
         this.luminosity = luminosity;
+        if (luminosity != -1) {
+            brightness = luminosity;
+        }
         this.tiles = tiles.clone();
         this.mobsItems = mobsItems.clone();
         this.dimension = new Dimension(dimension);
@@ -261,6 +268,7 @@ public class LevelImpl implements Level {
     @Override
     public void findLightIntensity() {
         double maxDistance, distance;
+        int tileIndex;
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {
                 Tile t = getTile(new Vector2Impl<Integer>(x, y));
@@ -269,23 +277,20 @@ public class LevelImpl implements Level {
                     for (int i = -t.getLightRadius(); i <= t.getLightRadius(); i++) {
                         for (int i2 = -t.getLightRadius(); i2 <= t.getLightRadius(); i2++) {
                             distance = Math.abs(i) + Math.abs(i2);
+                            tileIndex = (x + i2) + (y + i) * (int) dimension.getWidth();
                             if (distance == 0) {
-                                tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()] = 0;
+                                tilesIntensity[tileIndex] = 0;
                             } else {
                                 if (distance <= maxDistance) {
-                                    if (tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()] == 1) {
-                                        tilesIntensity[(x + i2)
-                                                + (y + i) * (int) dimension.getWidth()] = (distance / maxDistance)
-                                                        * 0.9;
+                                    if (tilesIntensity[tileIndex] == 1) {
+                                        tilesIntensity[tileIndex] = (distance / maxDistance) * LUMINOSITY_MULTIPLICATOR;
                                     } else {
-                                        double intensity = (1
-                                                - tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()])
-                                                + (1 - ((distance / maxDistance) * 0.9));
-                                        tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()] = 1
-                                                - (intensity > 1 ? 1 : intensity);
+                                        double intensity = (1 - tilesIntensity[tileIndex])
+                                                + (1 - ((distance / maxDistance) * LUMINOSITY_MULTIPLICATOR));
+                                        tilesIntensity[tileIndex] = 1 - (intensity > 1 ? 1 : intensity);
                                     }
                                 } else {
-                                    tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()] = 1;
+                                    tilesIntensity[tileIndex] = 1;
                                 }
                             }
                         }
@@ -328,7 +333,7 @@ public class LevelImpl implements Level {
 
         for (int i = 0; i < torchCoordinates.size(); i++) {
             Vector2<Integer> l = torchCoordinates.get(i);
-            Tile t = getTile(new Vector2Impl<Integer>(l.getX(), l.getY()));
+            Tile t = getTile(l);
             distance = Vector2Impl.getDistance(
                     new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
                             l.getY() * TileImpl.TILE_SIZE),
@@ -476,11 +481,6 @@ public class LevelImpl implements Level {
             }
         }
         return result;
-    }
-
-    @Override
-    public List<Mob> getAllMobs() {
-        return new ArrayList<>(this.mobs);
     }
 
     @Override
@@ -732,7 +732,41 @@ public class LevelImpl implements Level {
         return list;
     }
 
+    @Override
     public double[] getTilesIntensity() {
         return tilesIntensity;
     }
+
+    @Override
+    public List<Mob> getMobs() {
+        List<Mob> result = new ArrayList<>();
+        for (Mob m : mobs) {
+            if (!(m instanceof Player)) {
+                result.add(m);
+            }
+        }
+        return result;
+    }
+
+    @Override
+    public void setMobs(final List<Mob> mobs) {
+        this.mobs.clear();
+        for (Mob m : mobs) {
+            add(m);
+        }
+    }
+
+    @Override
+    public List<Items> getItems() {
+        return new ArrayList<>(items);
+    }
+
+    @Override
+    public void setItems(final List<Items> items) {
+        this.items.clear();
+        for (Items i : items) {
+            add(i);
+        }
+    }
+
 }
