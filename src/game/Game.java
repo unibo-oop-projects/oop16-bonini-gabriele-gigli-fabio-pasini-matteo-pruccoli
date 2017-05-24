@@ -76,7 +76,7 @@ public final class Game extends Canvas implements Runnable {
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
     private int lastTime;
     private List<List<Mob>> oldMobs = new ArrayList<>();
-    private List<List<Items>> oldItems= new ArrayList<>();
+    private List<List<Items>> oldItems = new ArrayList<>();
     private LevelImpl.Level namelevel;
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
@@ -91,9 +91,9 @@ public final class Game extends Canvas implements Runnable {
         setPreferredSize(size);
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
-        for(int i=0;i<LevelImpl.Level.values().length;i++){
+        for (int i = 0; i < LevelImpl.Level.values().length; i++) {
             oldMobs.add(null);
-            oldItems.add(null);     
+            oldItems.add(null);
         }
         setLevel(LevelImpl.Level.MAIN);
 
@@ -235,6 +235,9 @@ public final class Game extends Canvas implements Runnable {
             if (Game.GAME.getPlayer().getHealth() <= 0) {
 
                 SoundImpl.HEART.stop();
+                if (SoundImpl.GAMEOVER.isStopped()) {
+                    SoundImpl.GAMEOVER.play(false);
+                }
                 gameOver = true;
 
             }
@@ -523,9 +526,25 @@ public final class Game extends Canvas implements Runnable {
 
     /**
      * @param win
-     *            setter se game � win
+     *            setter se game è win
      */
     public void setGameWin(final boolean win) {
+        if (!SoundImpl.HEART.isStopped()) {
+            SoundImpl.HEART.stop();
+        }
+        if (!SoundImpl.RAIN.isStopped()) {
+            SoundImpl.RAIN.stop();
+        }
+        if (!SoundImpl.NIGHT.isStopped()) {
+            SoundImpl.NIGHT.stop();
+        }
+        if (!SoundImpl.BACKGROUND.isStopped()) {
+            SoundImpl.BACKGROUND.stop();
+        }
+        //Dopo aver controllato che tutti i suoni in loop sono stati stoppati, avvio il sound GAMEWIN.
+        if (SoundImpl.GAMEWIN.isStopped()) {
+            SoundImpl.GAMEWIN.play(false);
+        }
         gameWin = win;
     }
 

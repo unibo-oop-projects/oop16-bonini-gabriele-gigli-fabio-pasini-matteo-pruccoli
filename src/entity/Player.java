@@ -126,15 +126,25 @@ public class Player extends MobImpl {
 
             if (getHealth() <= oneHeart) { // 1 CUORE
                 injured = true;
-                SoundImpl.RAIN.stop();
-                SoundImpl.BACKGROUND.stop();
+                if (!SoundImpl.RAIN.isStopped()) {
+                    SoundImpl.RAIN.stop();
+                }
+                if (!SoundImpl.NIGHT.isStopped()) {
+                    SoundImpl.NIGHT.stop();
+                }
+                if (!SoundImpl.BACKGROUND.isStopped()) {
+                    SoundImpl.BACKGROUND.stop();
+                }
+
                 if (SoundImpl.HEART.isStopped()) {
                     SoundImpl.HEART.play(true);
                 }
             } else {
                 if (!ScreenImpl.getScreen().isRain()) {
-                    if (SoundImpl.BACKGROUND.isStopped()) {
+                    if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
                         SoundImpl.BACKGROUND.play(true);
+                    } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()) {
+                        SoundImpl.NIGHT.play(true);
                     }
                 }
                 SoundImpl.HEART.stop();
