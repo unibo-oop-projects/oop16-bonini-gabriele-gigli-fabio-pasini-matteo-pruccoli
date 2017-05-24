@@ -71,7 +71,7 @@ public class InputListener extends KeyAdapter {
         case EDITOR:
             this.myStart();
             Game.getGame().setEditor(true);
-            GUIEditorImpl.GUI_EDITOR.open();
+            GUIEditorImpl.getGUIEditor().open();
             break;
         default:
             break;

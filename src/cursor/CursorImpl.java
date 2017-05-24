@@ -10,11 +10,11 @@ import javax.imageio.ImageIO;
 /**
  * Classe MyCurson.
  */
-public class MyCursor {
+public final class CursorImpl {
 
     private Cursor c;
     private Toolkit toolkit = Toolkit.getDefaultToolkit();
-    public static Cursor SNIPER = new MyCursor("/cursors/mirino.png").createCursor();
+    private static Cursor spinner = new CursorImpl(CURSOR.CURSORS_SNIPER).createCursor();
 
     /**
      * Costruttore.
@@ -22,20 +22,20 @@ public class MyCursor {
      * @param path
      *            percorso relativo dell'immagine da caricare
      */
-    private MyCursor(final String path) {
+    private CursorImpl(final CURSOR cursor) {
         try {
-            BufferedImage image = ImageIO.read(MyCursor.class.getResource(path));
+            BufferedImage image = ImageIO.read(CursorImpl.class.getResource(cursor.getPath()));
             c = toolkit.createCustomCursor(image, new Point(image.getWidth() / 2, image.getHeight() / 2), "cursor");
         } catch (Exception e) {
             c = Cursor.getPredefinedCursor(1);
         }
     }
-
     /**
-     * ritorna il cursore relativo al percorso specificato nel costruttore.
-     * 
-     * @return ritorna il cursore creato
+     * @return Un cursore a forma di mirino
      */
+    public static Cursor getCursorSpinner() {
+        return spinner;
+    }
     private Cursor createCursor() {
         return c;
     }

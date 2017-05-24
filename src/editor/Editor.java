@@ -2,9 +2,10 @@ package editor;
 
 import java.awt.Dimension;
 import java.io.File;
-
 import level.Level;
 import util.Vector2;
+import editor.model.ModelEditorImpl.CMB;
+import editor.model.ModelEditorImpl.Tool;
 
 /** Interfaccia editor. */
 public interface Editor {
@@ -81,7 +82,7 @@ public interface Editor {
      *            Indica se si sta spostando il mouse tenendo permuto un tasto.
      */
 
-    void toolsActions(GUIEditorImpl.Tool tool, Vector2<Integer> mousePosition, GUIEditorImpl.CMB type, int index,
+    void toolsActions(Tool tool, Vector2<Integer> mousePosition, CMB type, int index,
             boolean dragging);
 
     /**
@@ -118,5 +119,7 @@ public interface Editor {
 
     /** Effettua il reset dell'editor. */
     void reset();
+    /**Da verificare.*/
+    void confirmSave();
 
 }

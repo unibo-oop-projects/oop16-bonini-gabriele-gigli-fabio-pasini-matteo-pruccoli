@@ -1,9 +1,7 @@
 package editor.listener;
 
-import static editor.GUIEditorImpl.CMB_COMMAND_ITEM;
-import static editor.GUIEditorImpl.CMB_COMMAND_MOB;
-import static editor.GUIEditorImpl.CMB_COMMAND_TILE;
-import static editor.GUIEditorImpl.GUI_EDITOR;
+import static editor.model.ModelEditorImpl.getModelEditor;
+import static editor.GUIEditorImpl.getGUIEditor;
 import static editor.GUIEditorImpl.MENU_COMMAND_LOAD;
 import static editor.GUIEditorImpl.MENU_COMMAND_NEW;
 import static editor.GUIEditorImpl.MENU_COMMAND_REDO;
@@ -12,30 +10,30 @@ import static editor.GUIEditorImpl.MENU_COMMAND_SELECT_ALL;
 import static editor.GUIEditorImpl.MENU_COMMAND_UNDO;
 import static editor.GUIEditorImpl.RDB_COMMAND_CLEAR;
 import static editor.GUIEditorImpl.RDB_COMMAND_DRAW;
-
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
-
 import editor.EditorImpl;
 import editor.GUIEditorImpl;
-import editor.GUIEditorImpl.CMB;
-import editor.GUIEditorImpl.Tool;
-import editor.model.ModelEditorImpl;
+import editor.model.ModelEditorImpl.CMB;
+import editor.model.ModelEditorImpl.Tool;
 
+/**
+ * Listener per i menuItem.
+ *
+ */
 public class ActionListenerMenuItem implements ActionListener {
 
     private EditorImpl editor = EditorImpl.EDITOR;
 
     @Override
-    public void actionPerformed(ActionEvent e) {
+    public void actionPerformed(final ActionEvent e) {
 
         switch (e.getActionCommand()) {
 
@@ -43,7 +41,7 @@ public class ActionListenerMenuItem implements ActionListener {
             this.load();
             break;
         case MENU_COMMAND_SAVE:
-            GUIEditorImpl.GUI_EDITOR.save(false);
+            editor.confirmSave();
             break;
 
         case MENU_COMMAND_NEW:
@@ -51,62 +49,63 @@ public class ActionListenerMenuItem implements ActionListener {
             break;
         case MENU_COMMAND_UNDO:
             editor.undo();
-            GUIEditorImpl.GUI_EDITOR.enableMenuItemRedo(true);
+            GUIEditorImpl.getGUIEditor().enableMenuItemRedo(true);
             break;
         case MENU_COMMAND_REDO:
             editor.redo();
-            GUIEditorImpl.GUI_EDITOR.enableMenuItemUndo(true);
+            GUIEditorImpl.getGUIEditor().enableMenuItemUndo(true);
             break;
         case MENU_COMMAND_SELECT_ALL:
             this.selectAll();
             break;
         case RDB_COMMAND_CLEAR:
-            ModelEditorImpl.model.setUsingTool(GUIEditorImpl.Tool.CLEAR);
-            GUI_EDITOR.setCmbIndex(CMB.MOB, -1);
-            GUI_EDITOR.setCmbIndex(CMB.OBJ, -1);
-            GUI_EDITOR.setCmbIndex(CMB.TILE, -1);
+            getModelEditor().setUsingTool(Tool.CLEAR);
+            getGUIEditor().setCmbIndex(CMB.MOB, -1);
+            getGUIEditor().setCmbIndex(CMB.ITEM, -1);
+            getGUIEditor().setCmbIndex(CMB.TILE, -1);
             break;
         case RDB_COMMAND_DRAW:
-            ModelEditorImpl.model.setUsingTool(GUIEditorImpl.Tool.DRAW);
+            getModelEditor().setUsingTool(Tool.DRAW);
+            break;
+        default:
             break;
         }
 
     }
     private void enableComponents() {
-        GUI_EDITOR.enableCmb(CMB.MOB, true);
-        GUI_EDITOR.setCmbIndex(CMB.TILE, -1);
-        GUI_EDITOR.enableCmb(CMB.OBJ, true);
-        GUI_EDITOR.setCmbIndex(CMB.OBJ, -1);
-        GUI_EDITOR.enableCmb(CMB.TILE, true);
-        GUI_EDITOR.setCmbIndex(CMB.MOB, -1);
-        GUI_EDITOR.enableMenuItemLoad(true);
-        GUI_EDITOR.enableMenuItemNew(true);
-        GUI_EDITOR.enablemenuItemSave(true);
-        GUI_EDITOR.enableMenuItemSelectAll(true);
-        GUI_EDITOR.enableRdbTool(Tool.DRAW, true);
-        GUI_EDITOR.enableRdbTool(Tool.CLEAR, true);
+        getGUIEditor().enableCmb(CMB.MOB, true);
+        getGUIEditor().setCmbIndex(CMB.TILE, -1);
+        getGUIEditor().enableCmb(CMB.ITEM, true);
+        getGUIEditor().setCmbIndex(CMB.ITEM, -1);
+        getGUIEditor().enableCmb(CMB.TILE, true);
+        getGUIEditor().setCmbIndex(CMB.MOB, -1);
+        getGUIEditor().enableMenuItemLoad(true);
+        getGUIEditor().enableMenuItemNew(true);
+        getGUIEditor().enablemenuItemSave(true);
+        getGUIEditor().enableMenuItemSelectAll(true);
+        getGUIEditor().enableRdbTool(Tool.DRAW, true);
+        getGUIEditor().enableRdbTool(Tool.CLEAR, true);
     }
 
     private void load() {
-        /* directory dove ci sono gli eseguibili */
         JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
         int input = j.showOpenDialog(null);
         if (input == JFileChooser.APPROVE_OPTION) {
             editor.loadLevel(j.getSelectedFile().getName());
             enableComponents();
         }
-        ModelEditorImpl.model.setModifiedAfterSave(false);
-        GUI_EDITOR.setSelectedCMB(CMB.TILE);
-        GUI_EDITOR.setCmbIndex(CMB.TILE,0);
-        GUI_EDITOR.setDraw();
+        getModelEditor().setModifiedAfterSave(false);
+        getGUIEditor().setSelectedCMB(CMB.TILE);
+        getGUIEditor().setCmbIndex(CMB.TILE, 0);
+        getGUIEditor().setDraw();
     }
 
     private void newLevel() {
-        if (ModelEditorImpl.model.getModifiedAfterSave()){
+        if (getModelEditor().getModifiedAfterSave()) {
             int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
-                GUIEditorImpl.GUI_EDITOR.save(false);
+                editor.confirmSave();
                 this.createNewLevel();
             } else if (input == JOptionPane.NO_OPTION) {
                 this.createNewLevel();
@@ -114,16 +113,20 @@ public class ActionListenerMenuItem implements ActionListener {
         } else {
             this.createNewLevel();
         }
-        ModelEditorImpl.model.setModifiedAfterSave(false);
-        GUI_EDITOR.setSelectedCMB(CMB.TILE);
-        GUI_EDITOR.setCmbIndex(CMB.TILE,0);
-        GUI_EDITOR.setDraw();
+        getModelEditor().setModifiedAfterSave(false);
+        getGUIEditor().setSelectedCMB(CMB.TILE);
+        getGUIEditor().setCmbIndex(CMB.TILE, 0);
+        getGUIEditor().setDraw();
     }
 
     private void createNewLevel() {
+        final int value = 100;
+        final int minimum = 50;
+        final int maximum = 1000;
+        final int stepSize = 1;
         JPanel myPanel = new JPanel();
-        JSpinner width = new JSpinner(new SpinnerNumberModel(100, 50, 1000, 1));
-        JSpinner height = new JSpinner(new SpinnerNumberModel(100, 50, 1000, 1));
+        JSpinner width = new JSpinner(new SpinnerNumberModel(value, minimum, maximum, stepSize));
+        JSpinner height = new JSpinner(new SpinnerNumberModel(value, minimum, maximum, stepSize));
         myPanel.add(new JLabel("Width"));
         myPanel.add(width);
         myPanel.add(new JLabel("Height"));
@@ -137,13 +140,13 @@ public class ActionListenerMenuItem implements ActionListener {
     }
 
     private void selectAll() {
-        ModelEditorImpl.model.setAllSelected(true);
-        GUI_EDITOR.setCmbIndex(CMB.MOB, -1);
-        GUI_EDITOR.setCmbIndex(CMB.TILE, -1);
-        GUI_EDITOR.setCmbIndex(CMB.OBJ, -1);
-        GUI_EDITOR.enableCmb(CMB.MOB, false);
-        GUI_EDITOR.enableCmb(CMB.OBJ, false);
-        GUI_EDITOR.enableCmb(CMB.TILE, false);
+        getModelEditor().setAllSelected(true);
+        getGUIEditor().setCmbIndex(CMB.MOB, -1);
+        getGUIEditor().setCmbIndex(CMB.TILE, -1);
+        getGUIEditor().setCmbIndex(CMB.ITEM, -1);
+        getGUIEditor().enableCmb(CMB.MOB, false);
+        getGUIEditor().enableCmb(CMB.ITEM, false);
+        getGUIEditor().enableCmb(CMB.TILE, false);
     }
 
 }

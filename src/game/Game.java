@@ -12,7 +12,9 @@ import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import cursor.MyCursor;
+
+import cursor.CURSOR;
+import cursor.CursorImpl;
 import editor.Editor;
 import editor.EditorImpl;
 import entity.Player;
@@ -78,7 +80,7 @@ public final class Game extends Canvas implements Runnable {
     private LevelImpl.Level namelevel;
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
-    private Cursor cursor = MyCursor.SNIPER;
+    private Cursor cursor = CursorImpl.getCursorSpinner();
     private boolean gameOver = false;
     private boolean gameWin = false;
     private boolean gameEnabled = false;

@@ -1,21 +1,25 @@
 package editor.listener;
 
+import static editor.GUIEditorImpl.getGUIEditor;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
 import editor.EditorImpl;
-import editor.GUIEditorImpl;
-import editor.GUIEditorImpl.CMB;
+import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl;
 
-public class MouseListenerFrame extends MouseAdapter{
+/**
+ *  Listener per il frame.
+ */
+public class MouseListenerFrame extends MouseAdapter {
 
     @Override
-    public void mouseClicked(MouseEvent e) {
+    public void mouseClicked(final MouseEvent e) {
           if (EditorImpl.EDITOR.getLevel() != null) {
-              GUIEditorImpl.GUI_EDITOR.enableCmb(CMB.MOB, true);
-              GUIEditorImpl.GUI_EDITOR.enableCmb(CMB.OBJ, true);
-              ModelEditorImpl.model.setAllSelected(false);
+              getGUIEditor().enableCmb(CMB.MOB, true);
+              getGUIEditor().enableCmb(CMB.ITEM, true);
+              getGUIEditor().enableCmb(CMB.TILE, true);
+              getGUIEditor().setCmbIndex(CMB.TILE, 0);
+              ModelEditorImpl.getModelEditor().setAllSelected(false);
           }
     }
 }

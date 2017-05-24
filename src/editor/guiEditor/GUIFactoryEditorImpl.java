@@ -12,11 +12,13 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
-
+/**
+ * Factory per GUIEditor.
+ */
 public class GUIFactoryEditorImpl implements GUIFactoryEditor {
 
     @Override
-    public JSlider createJSlider(int minValue, int maxValue, int defaultValue) {
+    public JSlider createJSlider(final int minValue, final int maxValue, final int defaultValue) {
         JSlider slider = new JSlider();
         slider.setMaximum(maxValue);
         slider.setMinimum(minValue);
@@ -25,11 +27,11 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
     }
 
     @Override
-    public JComboBox<String> createComboBox(List<String> value) {
+    public JComboBox<String> createComboBox(final List<String> value) {
         JComboBox<String> combo = new JComboBox<>();
         value.forEach(new Consumer<String>() {
             @Override
-            public void accept(String t) {
+            public void accept(final String t) {
                 combo.addItem(t);
             }
         });
@@ -38,12 +40,12 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
     }
 
     @Override
-    public JPanel createPanel(LayoutManager layout, Component... components) {
+    public JPanel createPanel(final LayoutManager layout, final Component... components) {
         JPanel panel = new JPanel(layout);
         Arrays.asList(components).forEach(new Consumer<Component>() {
 
             @Override
-            public void accept(Component t) {
+            public void accept(final Component t) {
                 panel.add(t);
             }
         });
@@ -51,12 +53,12 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
     }
 
     @Override
-    public JMenuBar createJMenuBar(JMenu... components) {
+    public JMenuBar createJMenuBar(final JMenu... components) {
         JMenuBar menu = new JMenuBar();
         Arrays.asList(components).forEach(new Consumer<JMenu>() {
 
             @Override
-            public void accept(JMenu t) {
+            public void accept(final JMenu t) {
                 menu.add(t);
             }
         });
@@ -64,12 +66,12 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
     }
 
     @Override
-    public JMenu createJMenu(String name, JMenuItem... items) {
+    public JMenu createJMenu(final String name, final JMenuItem... items) {
         JMenu menu = new JMenu(name);
         Arrays.asList(items).forEach(new Consumer<JMenuItem>() {
 
             @Override
-            public void accept(JMenuItem t) {
+            public void accept(final JMenuItem t) {
                 menu.add(t);
             }
 

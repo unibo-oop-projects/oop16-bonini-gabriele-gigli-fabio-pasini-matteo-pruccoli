@@ -1,15 +1,23 @@
 package cursor;
 
-/** mettete i commenti */
+/** 
+ * Definisce i possibili cursori.
+ */
 public enum CURSOR {
-     CURSORS_SNIPER("/cursors/mirino.png");
+    /**
+     * Cursore di tipo mirino.
+     */
+    CURSORS_SNIPER("/cursors/mirino.png");
 
     private String path;
 
-    private CURSOR(final String path) {
+    CURSOR(final String path) {
         this.path = path;
     }
 
+    /**
+     * @return path dell'immagine del cursore
+     */
     public String getPath() {
         return this.path;
     }

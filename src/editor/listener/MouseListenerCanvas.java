@@ -1,25 +1,22 @@
 package editor.listener;
 
+import static editor.GUIEditorImpl.getGUIEditor;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
 import editor.EditorImpl;
-import editor.GUIEditorImpl;
-import editor.GUIEditorImpl.CMB;
+import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
+import editor.model.ModelEditorImpl.CMB;
+import editor.model.ModelEditorImpl.Tool;
 import util.Vector2Impl;
 
-import static editor.GUIEditorImpl.GUI_EDITOR;
-
+/**
+ * Mouse listener per canvas.
+ *
+ */
 public class MouseListenerCanvas extends MouseAdapter {
     private EditorImpl editor = EditorImpl.EDITOR;
-    private int mouseX = -1;
-    private int mouseY = -1;
-    private int startX = -1;
-    private int startY = -1;
-    private int button = -1;
-    private int playerx = 0;
-    private int playery = 0;
+    private ModelEditor model = ModelEditorImpl.getModelEditor();
     private boolean dragging = false;
 
     @Override
@@ -33,35 +30,30 @@ public class MouseListenerCanvas extends MouseAdapter {
     @Override
     public void mousePressed(final MouseEvent e) {
         // coordinate e quale btn premuto
-        startX = e.getX();
-        startY = e.getY();
-      playerx = editor.getPlayer().getX();
-      playery = editor.getPlayer().getY();
-      button = e.getButton();
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
+        model.setPlayerCoordinate(new Vector2Impl<Integer>(editor.getPlayer().getX(), editor.getPlayer().getY()));
+        model.setButton(e.getButton());
     }
 
     @Override
     public void mouseMoved(final MouseEvent e) {
-      //tenere aggiornate coordinate mouse
-      mouseX = e.getX();
-        mouseY = e.getY();
+        // tenere aggiornate coordinate mouse
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
     }
 
     @Override
     public void mouseDragged(final MouseEvent e) {
         /* quando clicco e muovo mouse */
-        mouseX = e.getX();
-        mouseY = e.getY();
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
 
-        if ((button == 3 || button == 2)
-                && ((ModelEditorImpl.model.getUsingTool() == GUIEditorImpl.Tool.DRAW && (GUI_EDITOR.getCmbIndex(CMB.MOB) != -1)
-                        || (GUI_EDITOR.getCmbIndex(CMB.OBJ) != -1) || (GUI_EDITOR.getCmbIndex(CMB.TILE) != -1))
-                        || ModelEditorImpl.model.getUsingTool() == GUIEditorImpl.Tool.CLEAR)) {
+        if ((model.getButton() == 3 || model.getButton() == 2) && ((model.getUsingTool() == Tool.DRAW
+            && (getGUIEditor().getCmbIndex(CMB.MOB) != -1) || (getGUIEditor().getCmbIndex(CMB.ITEM) != -1) 
+            || (getGUIEditor().getCmbIndex(CMB.TILE) != -1)) || model.getUsingTool() == Tool.CLEAR)) {
             dragging = true;
             this.toolsAction();
-        } else if (button == 1) {
-            editor.mapMovement(new Vector2Impl<>(mouseX, mouseY), new Vector2Impl<>(this.startX, this.startY),
-                    new Vector2Impl<>(playerx, playery), ModelEditorImpl.model.getVelocityScroll());
+        } else if (model.getButton() == 1) {
+            editor.mapMovement(model.getMouseCoordinate(), model.getMouseSartCoordinate(),
+            model.getPlayerCoordinate(), model.getVelocityScroll());
         }
     }
 
@@ -74,10 +66,10 @@ public class MouseListenerCanvas extends MouseAdapter {
     }
 
     private void toolsAction() {
-        GUIEditorImpl.CMB typeCmb = ModelEditorImpl.model.getSelectedCMB();
-        editor.toolsActions(ModelEditorImpl.model.getUsingTool(), new Vector2Impl<Integer>(mouseX, mouseY), typeCmb,
-                (typeCmb == GUIEditorImpl.CMB.MOB) ? GUI_EDITOR.getCmbIndex(CMB.MOB)
-                        : ((typeCmb == GUIEditorImpl.CMB.TILE) ? GUI_EDITOR.getCmbIndex(CMB.TILE)
-                                : GUI_EDITOR.getCmbIndex(CMB.OBJ)), dragging);
+        CMB typeCmb = model.getSelectedCMB();
+        editor.toolsActions(model.getUsingTool(), model.getMouseCoordinate(), typeCmb,
+                           (typeCmb == CMB.MOB) ? getGUIEditor().getCmbIndex(CMB.MOB)
+                           : ((typeCmb == CMB.TILE) ? getGUIEditor().getCmbIndex(CMB.TILE)
+                           : getGUIEditor().getCmbIndex(CMB.ITEM)), dragging);
     }
 }
