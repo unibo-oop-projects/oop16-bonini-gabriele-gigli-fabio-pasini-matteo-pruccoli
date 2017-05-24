@@ -105,6 +105,7 @@ public class Player extends MobImpl {
         if (!Game.getGame().isEditor()) {
             final int cost30 = 30;
             oneHeart = maxHealth / 10.0;
+            System.out.println(levelPlayer);
 
             if (ScreenImpl.getScreen().isRain()) {
                 SpriteImpl.RAIN.update();
@@ -367,15 +368,11 @@ public class Player extends MobImpl {
     private void levelup() {
         if (exp >= nextLevel) {
             levelPlayer = levelPlayer + 1;
-            nextLevel = nextLevel + levelPlayer * 100;
+            nextLevel = nextLevel + ((levelPlayer + 1) * 100);
             SoundImpl.LEVELUP.play(false);
-
-            if (levelPlayer > 1) {
-                getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + dannolevelup);
-            }
+            setLevelUpAnimation(true);
+            this.setDamage(this.getDamage() + dannolevelup);
         }
-
-        levelUpAnimation = true;
     }
 
     /**

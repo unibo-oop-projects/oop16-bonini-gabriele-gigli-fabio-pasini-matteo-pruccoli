@@ -289,6 +289,7 @@ public final class ScreenImpl implements Screen {
         if (player.isLevelUpAnimation()) {
             g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
                     level.getPlayerOffset().getY() - yoffsetPlayer);
+            
             if ((level.getTime() - oldTimeLevelUp) >= time60) {
                 player.setLevelUpAnimation(false);
             }
