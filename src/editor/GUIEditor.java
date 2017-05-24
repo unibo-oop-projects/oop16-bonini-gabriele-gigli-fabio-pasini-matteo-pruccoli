@@ -15,17 +15,10 @@ public interface GUIEditor {
 
     int getCmbIndex(CMB cmb);
 
-    CMB getSelectedcmbType();
-
-    int getLuminosity();
-
+    
     void setSelectedCMB(CMB cmb);
 
-    int getScrollVelocity();
-
-    boolean getDeselectCMB();
-
-    void setCmbSelectedIndex(CMB cmb, int index);
+    void setCmbIndex(CMB cmb, int index);
 
     void enableRdbTool(Tool tool, boolean enable);
 
@@ -44,8 +37,6 @@ public interface GUIEditor {
     void enableCmb(CMB cmb, boolean enable);
 
     Canvas getCanvas();
-
-    boolean getChkGridSelected();
 
     void deselect();
 

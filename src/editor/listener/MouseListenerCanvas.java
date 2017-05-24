@@ -9,7 +9,7 @@ import editor.GUIEditorImpl.CMB;
 import editor.model.ModelEditorImpl;
 import util.Vector2Impl;
 
-import static editor.GUIEditorImpl.EDITOR;
+import static editor.GUIEditorImpl.GUI_EDITOR;
 
 public class MouseListenerCanvas extends MouseAdapter {
     private EditorImpl editor = EditorImpl.EDITOR;
@@ -54,14 +54,14 @@ public class MouseListenerCanvas extends MouseAdapter {
         mouseY = e.getY();
 
         if ((button == 3 || button == 2)
-                && ((ModelEditorImpl.model.getUsingTool() == GUIEditorImpl.Tool.DRAW && (EDITOR.getCmbIndex(CMB.MOB) != -1)
-                        || (EDITOR.getCmbIndex(CMB.OBJ) != -1) || (EDITOR.getCmbIndex(CMB.TILE) != -1))
+                && ((ModelEditorImpl.model.getUsingTool() == GUIEditorImpl.Tool.DRAW && (GUI_EDITOR.getCmbIndex(CMB.MOB) != -1)
+                        || (GUI_EDITOR.getCmbIndex(CMB.OBJ) != -1) || (GUI_EDITOR.getCmbIndex(CMB.TILE) != -1))
                         || ModelEditorImpl.model.getUsingTool() == GUIEditorImpl.Tool.CLEAR)) {
             dragging = true;
             this.toolsAction();
         } else if (button == 1) {
             editor.mapMovement(new Vector2Impl<>(mouseX, mouseY), new Vector2Impl<>(this.startX, this.startY),
-                    new Vector2Impl<>(playerx, playery), EDITOR.getScrollVelocity());
+                    new Vector2Impl<>(playerx, playery), ModelEditorImpl.model.getVelocityScroll());
         }
     }
 
@@ -74,11 +74,10 @@ public class MouseListenerCanvas extends MouseAdapter {
     }
 
     private void toolsAction() {
-        GUIEditorImpl.CMB typeCmb = EDITOR.getSelectedcmbType();
+        GUIEditorImpl.CMB typeCmb = ModelEditorImpl.model.getSelectedCMB();
         editor.toolsActions(ModelEditorImpl.model.getUsingTool(), new Vector2Impl<Integer>(mouseX, mouseY), typeCmb,
-                (typeCmb == GUIEditorImpl.CMB.MOB) ? EDITOR.getCmbIndex(CMB.MOB)
-                        : ((typeCmb == GUIEditorImpl.CMB.TILE) ? EDITOR.getCmbIndex(CMB.TILE)
-                                : EDITOR.getCmbIndex(CMB.OBJ)),
-                dragging);
+                (typeCmb == GUIEditorImpl.CMB.MOB) ? GUI_EDITOR.getCmbIndex(CMB.MOB)
+                        : ((typeCmb == GUIEditorImpl.CMB.TILE) ? GUI_EDITOR.getCmbIndex(CMB.TILE)
+                                : GUI_EDITOR.getCmbIndex(CMB.OBJ)), dragging);
     }
 }
