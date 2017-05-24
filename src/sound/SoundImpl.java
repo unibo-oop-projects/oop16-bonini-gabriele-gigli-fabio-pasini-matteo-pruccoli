@@ -10,7 +10,7 @@ public final class SoundImpl implements Sound {
     /**
      * . suono di sottofondo
      */
-    public static final Sound BACKGROUND = new SoundImpl("/sound/sfondo1.wav");
+    public static final Sound BACKGROUND = new SoundImpl("/sound/sfondo.wav");
     /**
      * . suono di morte
      */
@@ -30,7 +30,7 @@ public final class SoundImpl implements Sound {
     /**
      * . suono dello sparo sinistro
      */
-    public static final Sound SHOT = new SoundImpl("/sound/shot1.wav");
+    public static final Sound SHOT = new SoundImpl("/sound/shot.wav");
     /**
      * . suono dello sparo destro
      */
