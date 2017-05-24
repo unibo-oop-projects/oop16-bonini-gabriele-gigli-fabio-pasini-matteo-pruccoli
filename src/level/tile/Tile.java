@@ -36,6 +36,13 @@ public interface Tile {
     boolean isSwimmable();
 
     /**
+     * Ritorna lo stato di emissività della tile.
+     * 
+     * @return True se la tile è emissiva, false altrimenti.
+     */
+    boolean isEmitter();
+
+    /**
      * Setta lo stato di nuotabilità della tile.
      * 
      * @return tile.
@@ -48,6 +55,13 @@ public interface Tile {
      * @return tile.
      */
     Tile solid();
+
+    /**
+     * Setta lo stato di emissività della tile.
+     * 
+     * @return tile.
+     */
+    Tile emitter(int lightRadius);
 
     /**
      * Ritorna la sprite associata alla tile.
@@ -81,5 +95,7 @@ public interface Tile {
      */
 
     int getLevelColor();
+
+    int getLightRadius();
 
 }

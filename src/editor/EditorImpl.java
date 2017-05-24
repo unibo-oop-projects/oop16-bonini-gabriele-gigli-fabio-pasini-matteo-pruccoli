@@ -252,11 +252,11 @@ public class EditorImpl implements Editor {
                 if (type == GUIEditorImpl.CMB.TILE) {
                     if (GUIEditorImpl.EDITOR.getAllSelected()) {
                         Arrays.fill(tiles, TileImpl.getTiles().get(index).getLevelColor());
-                        level.setTiles(tiles);
+                        createLevel();
                         GUIEditorImpl.EDITOR.deselect();
                     } else {
                         tiles[mouseTileIndex] = TileImpl.getTiles().get(index).getLevelColor();
-                        level.setTiles(tiles);
+                        createLevel();
                     }
                 } else if (type == GUIEditorImpl.CMB.MOB) {
                     mobsItems[mouseTileIndex] = LevelImpl.MOBS.get(index + playerRemoved).getLevelColor();
@@ -298,7 +298,7 @@ public class EditorImpl implements Editor {
                         createLevel();
                     } else {
                         tiles[mouseTileIndex] = VOID_COLOR;
-                        level.setTiles(tiles);
+                        createLevel();
                     }
                 }
             }

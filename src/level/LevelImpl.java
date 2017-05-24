@@ -35,7 +35,6 @@ import entity.particle.Particle;
 import entity.projectile.Projectile;
 import game.Game;
 import graphics.ScreenImpl;
-import level.tile.EmitterTile;
 import level.tile.Tile;
 import level.tile.TileImpl;
 import level.tile.TorchTile;
@@ -43,7 +42,6 @@ import level.tile.TreeTile;
 import level.tile.WallTile;
 import menu.menu.Difficulty;
 import sound.SoundImpl;
-import util.LightTile;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -65,6 +63,7 @@ public class LevelImpl implements Level {
     private List<Items> items = new ArrayList<>();
     private List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
     private List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
+    private double[] tilesIntensity;
     private List<Projectile> projectiles = new ArrayList<>();
     private List<Particle> particles = new ArrayList<>();
     private List<Vector2<Integer>> sandSteps = new ArrayList<>();
@@ -73,7 +72,6 @@ public class LevelImpl implements Level {
     private Vector2<Integer> playerScreenPosition = new Vector2Impl<Integer>(0, 0);
     private Vector2<Integer> playerPos;
     private boolean editor;
-    private int maxRadius;
     private int luminosity;
     private boolean waterfall = false;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
@@ -167,6 +165,8 @@ public class LevelImpl implements Level {
             image1 = ImageIO.read(LevelImpl.class.getResource(mobsItemsPath));
             dimension = new Dimension(image.getWidth(), image.getHeight());
             tiles = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+            tilesIntensity = new double[(int) (dimension.getWidth() * dimension.getHeight())];
+            Arrays.fill(tilesIntensity, 1);
             mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
                     (int) dimension.getWidth());
@@ -176,8 +176,8 @@ public class LevelImpl implements Level {
             e.printStackTrace();
         }
         addMobs();
+        findLightIntensity();
         editor = false;
-        findMaxRadius();
     }
 
     /**
@@ -207,16 +207,18 @@ public class LevelImpl implements Level {
         }
         this.luminosity = luminosity;
         this.tiles = tiles.clone();
+        tilesIntensity = new double[(int) (dimension.getWidth() * dimension.getHeight())];
+        Arrays.fill(tilesIntensity, 1);
         this.mobsItems = mobsItems.clone();
         this.dimension = new Dimension(dimension);
         addMobs();
+        findLightIntensity();
         if (playerPos != null) {
             this.add(new Player(playerPos, null));
         } else if (!Game.getGame().isEditor()) {
             throw new IllegalArgumentException("Il livello deve contenere un player");
         }
         editor = true;
-        findMaxRadius();
     }
 
     @Override
@@ -257,13 +259,37 @@ public class LevelImpl implements Level {
     }
 
     @Override
-    public void findMaxRadius() {
+    public void findLightIntensity() {
+        double maxDistance, distance;
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {
                 Tile t = getTile(new Vector2Impl<Integer>(x, y));
-                if (t instanceof EmitterTile) {
-                    maxRadius = ((EmitterTile) t).getLightRadius() > maxRadius ? ((EmitterTile) t).getLightRadius()
-                            : maxRadius;
+                if (t.isEmitter()) {
+                    maxDistance = t.getLightRadius() + (t.getLightRadius() / 2);
+                    for (int i = -t.getLightRadius(); i <= t.getLightRadius(); i++) {
+                        for (int i2 = -t.getLightRadius(); i2 <= t.getLightRadius(); i2++) {
+                            distance = Math.abs(i) + Math.abs(i2);
+                            if (distance == 0) {
+                                tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()] = 0;
+                            } else {
+                                if (distance <= maxDistance) {
+                                    if (tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()] == 1) {
+                                        tilesIntensity[(x + i2)
+                                                + (y + i) * (int) dimension.getWidth()] = (distance / maxDistance)
+                                                        * 0.9;
+                                    } else {
+                                        double intensity = (1
+                                                - tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()])
+                                                + (1 - ((distance / maxDistance) * 0.9));
+                                        tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()] = 1
+                                                - (intensity > 1 ? 1 : intensity);
+                                    }
+                                } else {
+                                    tilesIntensity[(x + i2) + (y + i) * (int) dimension.getWidth()] = 1;
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -301,25 +327,23 @@ public class LevelImpl implements Level {
         double radius, distance, light, lightIntensity = Double.MAX_VALUE;
 
         for (int i = 0; i < torchCoordinates.size(); i++) {
-            if (getTile(torchCoordinates.get(i)) instanceof TorchTile) {
-                Vector2<Integer> l = torchCoordinates.get(i);
-                EmitterTile t = (EmitterTile) getTile(new Vector2Impl<Integer>(l.getX(), l.getY()));
-                distance = Vector2Impl.getDistance(
-                        new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
-                                l.getY() * TileImpl.TILE_SIZE),
-                        new Vector2Impl<Integer>(
-                                m.getPosition().getX()
-                                        + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
-                                m.getPosition().getY()));
-                radius = t.getLightRadius();
-                if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
-                    light = distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2));
-                } else {
-                    light = Double.MAX_VALUE;
-                }
-                if (light < lightIntensity) {
-                    lightIntensity = light;
-                }
+            Vector2<Integer> l = torchCoordinates.get(i);
+            Tile t = getTile(new Vector2Impl<Integer>(l.getX(), l.getY()));
+            distance = Vector2Impl.getDistance(
+                    new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
+                            l.getY() * TileImpl.TILE_SIZE),
+                    new Vector2Impl<Integer>(
+                            m.getPosition().getX()
+                                    + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
+                            m.getPosition().getY()));
+            radius = t.getLightRadius();
+            if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
+                light = distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2));
+            } else {
+                light = Double.MAX_VALUE;
+            }
+            if (light < lightIntensity) {
+                lightIntensity = light;
             }
         }
 
@@ -519,9 +543,15 @@ public class LevelImpl implements Level {
         int x0 = scroll.getX() / TileImpl.TILE_SIZE;
         int x1 = (scroll.getX() + (int) ScreenImpl.getScreen().getDimension().getWidth() + TileImpl.TILE_SIZE)
                 / TileImpl.TILE_SIZE;
+        if (x1 > dimension.getWidth()) {
+            x1 = (int) dimension.getWidth();
+        }
         int y0 = scroll.getY() / TileImpl.TILE_SIZE;
         int y1 = (scroll.getY() + (int) ScreenImpl.getScreen().getDimension().getHeight() + (TileImpl.TILE_SIZE * 3))
                 / TileImpl.TILE_SIZE;
+        if (y1 > dimension.getHeight()) {
+            y1 = (int) dimension.getHeight();
+        }
 
         Tile t;
         for (int y = y0; y < y1; y++) {
@@ -530,21 +560,7 @@ public class LevelImpl implements Level {
                 if (t.getName() == "Waterfall") {
                     waterfall = true;
                 }
-                if (!(t instanceof EmitterTile)) {
-                    t.render(new Vector2Impl<Integer>(x, y), 1.0);
-                }
-            }
-        }
-
-        for (int y = y0 - maxRadius; y < y1 + maxRadius; y++) {
-            for (int x = x0 - maxRadius; x < x1 + maxRadius; x++) {
-                t = getTile(new Vector2Impl<Integer>(x, y));
-                if (t instanceof EmitterTile) {
-                    ScreenImpl.getScreen().render(
-                            new Vector2Impl<Integer>(x * TileImpl.TILE_SIZE, y * TileImpl.TILE_SIZE), t.getSprite(),
-                            0.0, false, false);
-                    t.render(new Vector2Impl<Integer>(x, y), 1.0);
-                }
+                t.render(new Vector2Impl<Integer>(x, y), tilesIntensity[x + y * (int) dimension.getWidth()]);
             }
         }
 
@@ -584,7 +600,6 @@ public class LevelImpl implements Level {
         if (!Game.getGame().isEditor()) {
             ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
         }
-        LightTile.getLightTiles().clear();
         treeCoordinates.clear();
         torchCoordinates.clear();
         wallCoordinates.clear();
@@ -614,11 +629,6 @@ public class LevelImpl implements Level {
     @Override
     public List<Vector2<Integer>> getSandSteps() {
         return new ArrayList<Vector2<Integer>>(sandSteps);
-    }
-
-    @Override
-    public void setTiles(final int[] tiles) {
-        this.tiles = tiles;
     }
 
     @Override

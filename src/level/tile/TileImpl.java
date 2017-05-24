@@ -18,6 +18,8 @@ public class TileImpl implements Tile {
     private String name;
     private boolean solid;
     private boolean swimmable;
+    private boolean emitter;
+    private int lightRadius;
     private static List<Tile> tiles = new ArrayList<>();
     /** Dimensione delle tiles. */
     public static final int TILE_SIZE = 8;
@@ -35,6 +37,7 @@ public class TileImpl implements Tile {
     /** Tile Sand. */
     public static final Tile SAND = new TerrainTile("Sand", 0xFFF4DD89, SpriteImpl.SAND_SPRITES,
             SpriteImpl.SAND_TRANSITION_SPRITES, new Tile[] { WATER });
+
     /** Tile Erba. */
     public static final Tile GRASS = new TerrainTile("Grass", 0xFF00FF00, SpriteImpl.GRASS_SPRITES,
             SpriteImpl.GRASS_TRANSITION_SPRITES, new Tile[] { WATER, SAND });
@@ -160,6 +163,11 @@ public class TileImpl implements Tile {
     }
 
     @Override
+    public boolean isEmitter() {
+        return emitter;
+    }
+
+    @Override
     public Tile swimmable() {
         this.swimmable = true;
         return this;
@@ -168,6 +176,13 @@ public class TileImpl implements Tile {
     @Override
     public Tile solid() {
         this.solid = true;
+        return this;
+    }
+
+    @Override
+    public Tile emitter(final int lightRadius) {
+        this.emitter = true;
+        this.lightRadius = lightRadius;
         return this;
     }
 
@@ -199,6 +214,11 @@ public class TileImpl implements Tile {
     @Override
     public int getLevelColor() {
         return levelColor;
+    }
+
+    @Override
+    public int getLightRadius() {
+        return lightRadius;
     }
 
 }

@@ -18,11 +18,8 @@ public interface Level {
     /** Aggiunge mob ed oggetti nel livello a partire da un file png. */
     void addMobs();
 
-    /**
-     * Trova il maggior raggio luminoso tra tutte le EmitterTile presenti nel
-     * livello.
-     */
-    void findMaxRadius();
+    /** Aggiunge tiles illuminate all'array lightTiles. */
+    void findLightIntensity();
 
     /**
      * Ritorna la tile presente nel livello alla data posizione.
@@ -130,17 +127,7 @@ public interface Level {
      */
 
     Vector2<Integer> getPlayerOffset();
-
-    /**
-     * Setta le tile del livello.
-     * 
-     * @param tiles
-     *            Array di integer contenente i colori rappresentanti le tile
-     *            nel livello.
-     */
-
-    void setTiles(int[] tiles);
-
+    
     /**
      * Setta il danno di tutti i nemici presenti nel livello.
      * 

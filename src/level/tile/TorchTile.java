@@ -8,7 +8,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe TorchTile. */
-public class TorchTile extends EmitterTile {
+public class TorchTile extends TileImpl {
 
     private AnimatedSprite topSprite;
 
@@ -29,9 +29,10 @@ public class TorchTile extends EmitterTile {
      */
     public TorchTile(final String name, final int levelColor, final Sprite sprite, final int lightRadius,
             final AnimatedSprite topSprite) {
-        super(name, levelColor, sprite, lightRadius);
+        super(name, levelColor, sprite);
         this.topSprite = topSprite;
         this.solid();
+        this.emitter(lightRadius);
     }
 
     @Override
