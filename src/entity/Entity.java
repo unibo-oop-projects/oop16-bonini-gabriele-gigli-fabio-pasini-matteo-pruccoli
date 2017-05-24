@@ -78,7 +78,7 @@ public interface Entity {
      *            se l'entità e un proiettile
      * @return il mob con quale collido
      */
-    Mob mobCollision(Vector2<Integer> position, final boolean projectile);
+    Mob mobCollision(Vector2<Integer> position, boolean projectile);
 
     /**
      * ritorna il mob con il quale collido.

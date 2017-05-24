@@ -58,7 +58,7 @@ public abstract class WallTile extends TileImpl {
      * @param position
      *            Coordinate della tile.
      */
-    public abstract void renderTopSprite(final Vector2<Integer> position);
+    public abstract void renderTopSprite(Vector2<Integer> position);
 
     /**
      * Ritorna una sprite dinamicamente in base alla posizione della tile.

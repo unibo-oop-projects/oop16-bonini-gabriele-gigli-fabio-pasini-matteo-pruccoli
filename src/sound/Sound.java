@@ -18,7 +18,9 @@ public interface Sound {
      * ferma la traccia audio
      */
     void stop();
-    
+    /**
+     * @return se il sound è stato fermato.
+     */
     boolean isStopped();
 
 }

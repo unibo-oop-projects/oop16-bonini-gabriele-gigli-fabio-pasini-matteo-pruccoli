@@ -2,7 +2,6 @@ package sound;
 
 import java.applet.Applet;
 import java.applet.AudioClip;
-
 /**
  * . Implementazione di Sound
  */
@@ -11,7 +10,7 @@ public final class SoundImpl implements Sound {
     /**
      * . suono di sottofondo
      */
-    public static final Sound BACKGROUND = new SoundImpl("/sound/sfondo.wav");
+    public static final Sound BACKGROUND = new SoundImpl("/sound/sfondo1.wav");
     /**
      * . suono di morte
      */
@@ -31,7 +30,7 @@ public final class SoundImpl implements Sound {
     /**
      * . suono dello sparo sinistro
      */
-    public static final Sound SHOT = new SoundImpl("/sound/shot.wav");
+    public static final Sound SHOT = new SoundImpl("/sound/shot1.wav");
     /**
      * . suono dello sparo destro
      */
@@ -79,23 +78,35 @@ public final class SoundImpl implements Sound {
     private boolean stopped = true;
 
     private SoundImpl(final String name) {
-        sound = Applet.newAudioClip(SoundImpl.class.getResource(name));
+        try {
+            sound = Applet.newAudioClip(SoundImpl.class.getResource(name));
+        } catch (Exception e) {
+            System.out.println("file audio mancante");
+        }
     }
 
     @Override
     public void play(final boolean loop) {
         stopped = false;
-        if (loop) {
-            sound.loop();
-        } else {
-            sound.play();
+        try {
+            if (loop) {
+                sound.loop();
+            } else {
+                sound.play();
+            }
+        } catch (Exception e) {
+            System.out.println("file audio mancante");
         }
     }
 
     @Override
     public void stop() {
+        try {
         stopped = true;
         sound.stop();
+        } catch (Exception e) {
+            System.out.println("file audio mancante");
+        }
     }
 
   @Override

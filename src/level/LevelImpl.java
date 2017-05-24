@@ -622,10 +622,11 @@ public class LevelImpl implements Level {
     @Override
     public void setDamage(final Difficulty diff) {
         int damage;
+        final int cost30 = 30;
         if (diff == Difficulty.EASY) {
             damage = 10;
         } else {
-            damage = 30; // Danno triplicato.
+            damage = cost30; // Danno triplicato.
         }
         for (Mob m : mobs) {
             if (!(m instanceof Player)) {

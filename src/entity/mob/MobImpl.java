@@ -42,8 +42,13 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     private Random random = new Random();
     private List<List<AnimatedSprite>> animations = new ArrayList<List<AnimatedSprite>>();
     private int skin;
-
+    /**
+     * enum per animation.
+     */
     protected enum Animation {
+        /**
+         *animation di movimento di attacco.
+         */
         DOWN, UP, LEFT, RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT;
     }
 
@@ -247,23 +252,24 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     public abstract Sprite getAnimationSprite();
 
     private boolean hit(final Mob m) {
+        final int cost3 = 3;
         if (getLastMovement().getY() < 0 && m.getPosition().getY() < getPosition().getY()
                 && getPosition().getX() < m.getPosition().getX() + 4
                 && getPosition().getX() > m.getPosition().getX() - 4) {
 
-            damage(new Vector2Impl<Integer>(0, -3), m);
+            damage(new Vector2Impl<Integer>(0, -cost3), m);
             return true;
         }
         if (getLastMovement().getY() > 0 && m.getPosition().getY() > getPosition().getY()
                 && getPosition().getX() < m.getPosition().getX() + 4
                 && getPosition().getX() > m.getPosition().getX() - 4) {
-            damage(new Vector2Impl<Integer>(0, 3), m);
+            damage(new Vector2Impl<Integer>(0, cost3), m);
             return true;
         }
         if (getLastMovement().getX() < 0 && m.getPosition().getX() < getPosition().getX()
                 && getPosition().getY() < m.getPosition().getY() + 4
                 && getPosition().getY() > m.getPosition().getY() - 4) {
-            damage(new Vector2Impl<Integer>(-3, 0), m);
+            damage(new Vector2Impl<Integer>(-cost3, 0), m);
             return true;
         }
         if (getLastMovement().getX() > 0 && m.getPosition().getX() > getPosition().getX()
@@ -562,12 +568,16 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     public void setLastMovement(final Vector2<Integer> movement) {
         this.lastMovement.set(movement);
     }
-
+    /**
+     * funzione per far muovere i mob random.
+     */
     protected void randomMove() {
         int movementX = 0;
         int movementY = 0;
-        if (getTime() % 30 == 0) {
-            n = random.nextInt(7);
+        final int cost30 = 30;
+        final int cost7 = 7;
+        if (getTime() % cost30 == 0) {
+            n = random.nextInt(cost7);
         }
         if (n <= 3) {
             if (n == 0 && isCrossable(new Vector2Impl<Integer>(0, 1))) {
@@ -591,8 +601,10 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         }
 
     }
-
-    protected void setMyAnimation(Animation anim) {
+    /**
+     * @param anim setter dell'animation per ogni mob.
+     */
+    protected void setMyAnimation(final Animation anim) {
         setAnimation(getAnimations().get(getSkin()).get(anim.ordinal()));
     }
 

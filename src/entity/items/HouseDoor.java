@@ -44,7 +44,7 @@ public class HouseDoor extends Door {
                 setAnimationStarted(true);
             }
             if (getAnimationStarted()) {
-                if(!isSoundStarted()){
+                if (!isSoundStarted()) {
                     setSoundStarted(true);
                     SoundImpl.DOOR_OPEN.play(false);
                 }

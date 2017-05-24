@@ -34,17 +34,17 @@ public final class Game extends Canvas implements Runnable {
 
     private static final long serialVersionUID = 1L;
     /**
-     * ghjkgh.
+     * campo statico per la larghezza del gioco.
      * 
      */
     public static final int WIDTH = 300;
     /**
-     * ghfjgf.
+     * Campo statico per l' altezza del gioco.
      * 
      */
     public static final int HEIGHT = WIDTH * 9 / 16;
     /**
-     * nhg.
+     * scale del gioco.
      * 
      */
     public static final int SCALE = 3;
@@ -388,24 +388,32 @@ public final class Game extends Canvas implements Runnable {
         }
         this.level.add(player);
     }
-
+    /**
+     * @param level setter del level
+     */
     public void setLevel(final Level level) {
         this.level = level;
     }
-
+    /**
+     * @return se l'editor è attivo
+     */
     public boolean isEditor() {
         return editor;
     }
-
-    public void setEditor(boolean editor) {
+    /**
+     * @param editor setta il timer attivo
+     */
+    public void setEditor(final boolean editor) {
         this.editor = editor;
         if (!editor) {
             gameEnabled = true;
             EditorImpl.EDITOR.reset();
         }
     }
-
-    public void setMyCursor(CURSOR cursor) {
+    /**
+     * @param cursor setta il cursore
+     */
+    public void setMyCursor(final CURSOR cursor) {
         switch (cursor) {
         case CURSORS_SWORD_T_DX:
             this.cursor = MyCursor.SWORD_T_DX;
@@ -425,12 +433,17 @@ public final class Game extends Canvas implements Runnable {
         }
         this.setCursor(this.cursor);
     }
-
+    /**
+     * @return getter il player
+     */
     public Player getPlayer() {
         return player;
     }
-
-    public static void main(String[] args) {
+    /**
+     *  main .
+     * @param args main
+     */
+    public static void main(final String[] args) {
         // non ridimensionabile dall'utente
         GAME.frame.setResizable(false);
         GAME.frame.setTitle("Jgame");
@@ -443,27 +456,39 @@ public final class Game extends Canvas implements Runnable {
 
         GAME.start();
     }
-
+    /**
+     * @return il nome del liverllo
+     */
     public LevelImpl.Level getNamelevel() {
         return namelevel;
     }
-
+    /**
+     * @param namelevel setta il nome del level
+     */
     public void setNamelevel(final LevelImpl.Level namelevel) {
         this.namelevel = namelevel;
     }
-
+    /**
+     * @return se è game over
+     */
     public boolean getGameOver() {
         return gameOver;
     }
-
+    /**
+     * @return se game win
+     */
     public boolean getGamewin() {
         return gameWin;
     }
-
+    /**
+     * @param win setter se game è win
+     */
     public void setGameWin(final boolean win) {
         gameWin = win;
     }
-
+    /**
+     * resetta il game per iniziare una nuova partita.
+     */
     public void gameReset() {
         player = null;
         setLevel(LevelImpl.Level.MAIN);

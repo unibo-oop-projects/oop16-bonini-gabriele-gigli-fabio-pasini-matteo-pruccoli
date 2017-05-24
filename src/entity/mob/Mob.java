@@ -103,7 +103,7 @@ public interface Mob extends Entity {
      * @return il nome player per level e editor
      */
     String getName();
-    
+
     /**
      * @return se si puo nuotare sopra
      */

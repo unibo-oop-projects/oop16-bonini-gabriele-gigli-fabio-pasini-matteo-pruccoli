@@ -53,15 +53,15 @@ public abstract class Chest extends ItemImpl {
                     animationStarted = true;
                 }
                 if (animationStarted) {
-                    if(!soundStarted){
-                        soundStarted=true;
+                    if (!soundStarted) {
+                        soundStarted = true;
                         SoundImpl.DOOR_OPEN.play(false);
                     }
                     sprite.update();
 
                     if (sprite.getCount() == 1) {
                         opened = true;
-                        sprite.setFrame(lastframe);                       
+                        sprite.setFrame(lastframe);
                     }
                 }
             }

@@ -6,7 +6,6 @@ import game.Game;
 import graphics.ScreenImpl;
 import graphics.SpriteImpl;
 import level.LevelImpl;
-import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 

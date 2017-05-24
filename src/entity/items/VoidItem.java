@@ -2,7 +2,6 @@ package entity.items;
 
 import java.awt.Rectangle;
 
-import graphics.Sprite;
 import graphics.SpriteImpl;
 import util.Vector2;
 
@@ -28,8 +27,6 @@ public class VoidItem extends ItemImpl {
      *            colore di spawn
      * @param name
      *            nome dell'oggetto
-     * @param sprite
-     *            sprite dell'oggetto
      */
     public VoidItem(final int levelColor, final String name) {
         super(levelColor, name);

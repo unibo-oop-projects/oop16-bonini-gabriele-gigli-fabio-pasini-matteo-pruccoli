@@ -5,7 +5,6 @@ import java.awt.Dimension;
 import game.Game;
 import graphics.AnimatedSprite;
 import graphics.SpriteSheetImpl;
-import sound.SoundImpl;
 import util.Vector2;
 
 /**
