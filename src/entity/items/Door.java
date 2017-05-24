@@ -49,15 +49,16 @@ public abstract class Door extends ItemImpl {
     public void update() {
 
     }
+
     @Override
     public void render() {
         ScreenImpl.getScreen()
                 .render(new Vector2Impl<Integer>(getPosition().getX(),
-                        getPosition().getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE), this.sprite,
-                        1.0, false, false);
+                        getPosition().getY() - (int) sprite.getDimension().getHeight() + TileImpl.TILE_SIZE),
+                        this.sprite, 1.0, false, false);
     }
 
-@Override
+    @Override
     public AnimatedSprite getSprite() {
         return sprite;
     }
@@ -70,17 +71,29 @@ public abstract class Door extends ItemImpl {
     }
 
     /**
-     * @param animationStarted setter di animationstarted
+     * @param animationStarted
+     *            setter di animationstarted
      */
     public void setAnimationStarted(final boolean animationStarted) {
         this.animationStarted = animationStarted;
     }
-    
-    public void setSoundStarted(final boolean soundStarted){
-        this.soundStarted=soundStarted;
+
+    /**
+     * Setta l'inizio del suono.
+     * 
+     * @param soundStarted
+     *            booleano sound started.
+     */
+    public void setSoundStarted(final boolean soundStarted) {
+        this.soundStarted = soundStarted;
     }
-    
-    public boolean isSoundStarted(){
+
+    /**
+     * Ritorna se il suono è iniziato.
+     * 
+     * @return booleano suono iniziato.
+     */
+    public boolean isSoundStarted() {
         return soundStarted;
     }
 }

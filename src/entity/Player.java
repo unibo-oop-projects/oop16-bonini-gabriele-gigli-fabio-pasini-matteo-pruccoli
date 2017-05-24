@@ -31,6 +31,7 @@ public class Player extends MobImpl {
     private int maxHealth;
     private boolean gotKey = false;
     private boolean injured = false; // HA 1 CUORE
+    private boolean hasnotkey = false;
 
     private int[] ammo = new int[2];
     private boolean gatherAmmo = false;
@@ -493,5 +494,24 @@ public class Player extends MobImpl {
     public void setDrinkPotion(final boolean drink) {
         this.drinkPotion = drink;
 
+    }
+
+    /**
+     * Ritorna se il player tocca la porta ma senza la chiave.
+     * 
+     * @return booleano true o false
+     */
+    public boolean isHasnotKey() {
+        return hasnotkey;
+    }
+
+    /**
+     * Setta il booleano a true o false, per l' animazione.
+     * 
+     * @param hasnotKey
+     *            player ha toccato la porta ma senza la chiave.
+     */
+    public void setHasnotKey(final boolean hasnotKey) {
+        this.hasnotkey = hasnotKey;
     }
 }
