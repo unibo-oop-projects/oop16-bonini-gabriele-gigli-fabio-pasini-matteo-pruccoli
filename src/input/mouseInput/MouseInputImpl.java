@@ -26,22 +26,6 @@ public class MouseInputImpl implements MouseListener, MouseMotionListener {
     public void mouseMoved(final MouseEvent e) {
         mouseX = e.getX();
         mouseY = e.getY();
-
-       /* int xToChange = Game.getGame().getWindowWidth() / 2;
-        int yToChange = Game.getGame().getWindowHeight() / 2;
-
-        if (mouseX > xToChange && mouseY < yToChange) {
-            Game.getGame().setMyCursor(CURSOR.CURSORS_SWORD_T_DX);
-        }
-        if (mouseX > xToChange && mouseY > yToChange) {
-            Game.getGame().setMyCursor(CURSOR.CURSORS_SWORD_B_DX);
-        }
-        if (mouseX < xToChange && mouseY > yToChange) {
-            Game.getGame().setMyCursor(CURSOR.CURSORS_SWORD_B_SX);
-        }
-        if (mouseX < xToChange && mouseY < yToChange) {
-            Game.getGame().setMyCursor(CURSOR.CURSORS_SWORD_T_SX);
-        } */
     }
 
     @Override
