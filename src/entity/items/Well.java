@@ -27,9 +27,9 @@ public class Well extends ItemImpl {
 
         super(position, false);
         setSprite(SpriteImpl.WELL);
-        setDimension(new Dimension(16,16));
-        setRenderOffset(new Vector2Impl<Integer>(0,(int) getSprite().getDimension().getHeight() / 2));
-        setHitbox(new Rectangle(position.getX(), position.getY() - 2, 14, 10));
+        setDimension(new Dimension(16, 16));
+        setRenderOffset(new Vector2Impl<Integer>(0, (int) getSprite().getDimension().getHeight() / 2));
+        setHitbox(new Rectangle(position.getX(), position.getY() - 2, cost14, cost10));
     }
 
     /**
@@ -55,9 +55,7 @@ public class Well extends ItemImpl {
 
     @Override
     public void render() {
-        ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX()-getRenderOffset().getX(),
-                        getPosition().getY() - getRenderOffset().getY()), this.getSprite(), 1.0,
-                        false, false);
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX() - getRenderOffset().getX(),
+                getPosition().getY() - getRenderOffset().getY()), this.getSprite(), 1.0, false, false);
     }
 }

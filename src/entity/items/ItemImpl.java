@@ -79,19 +79,23 @@ public abstract class ItemImpl extends EntityImpl implements Items {
         solid = sol;
     }
 
+    @Override
     public void setDimension(final Dimension dimension) {
         dimension.setSize(dimension);
     }
 
+    @Override
     public Dimension getDimension() {
         return new Dimension(dimension);
     }
-    
-  public Vector2<Integer> getRenderOffset(){
-      return renderOffset;
-  }
-    
-    public void setRenderOffset(final Vector2<Integer> offset){
+
+    @Override
+    public Vector2<Integer> getRenderOffset() {
+        return renderOffset;
+    }
+
+    @Override
+    public void setRenderOffset(final Vector2<Integer> offset) {
         renderOffset.set(offset);
     }
 

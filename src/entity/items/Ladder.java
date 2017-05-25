@@ -23,10 +23,11 @@ public class Ladder extends ItemImpl {
      */
     public Ladder(final Vector2<Integer> position) {
         super(position, false);
-        final int cost7 = 7;
+        final int cost24 = 24;
         setSprite(SpriteImpl.LADDER);
-        setDimension(new Dimension(16,8));
-        setRenderOffset(new Vector2Impl<Integer>(0,(int) getSprite().getDimension().getHeight() + TileImpl.TILE_SIZE - 2));
+        setDimension(new Dimension(16, cost24));
+        setRenderOffset(
+                new Vector2Impl<Integer>(0, (int) getSprite().getDimension().getHeight() - (TileImpl.TILE_SIZE - 2)));
         setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }
 
@@ -54,9 +55,7 @@ public class Ladder extends ItemImpl {
 
     @Override
     public void render() {
-        ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX()-getRenderOffset().getX(),
-                        getPosition().getY() - getRenderOffset().getY()),
-                        this.getSprite(), 1.0, false, false);
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX() - getRenderOffset().getX(),
+                getPosition().getY() - getRenderOffset().getY()), this.getSprite(), 1.0, false, false);
     }
 }

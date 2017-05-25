@@ -1,8 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
-import java.awt.Rectangle;
-
 import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import sound.SoundImpl;
@@ -16,9 +13,6 @@ public abstract class Chest extends ItemImpl {
     private boolean soundStarted;
     private final int lastframe = 3;
     private boolean opened = false;
-    private static final int YHITB = 5;
-    private final int cost16 = 16;
-    private final int cost15 = 15;
 
     /**
      * costruttore per gioco.
@@ -70,9 +64,9 @@ public abstract class Chest extends ItemImpl {
     @Override
     public void render() {
         ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX()-getRenderOffset().getX(),
-                        getPosition().getY() - getRenderOffset().getY()), this.sprite.getSprite(),
-                        1.0, false, false);
+                .render(new Vector2Impl<Integer>(getPosition().getX() - getRenderOffset().getX(),
+                        getPosition().getY() - getRenderOffset().getY() + 4), this.sprite.getSprite(), 1.0, false,
+                        false);
     }
 
     /**
@@ -84,8 +78,9 @@ public abstract class Chest extends ItemImpl {
     public void setSprite(final AnimatedSprite sprite) {
         this.sprite = sprite;
     }
-    
-    public AnimatedSprite getSprite(){
+
+    @Override
+    public AnimatedSprite getSprite() {
         return sprite;
     }
 

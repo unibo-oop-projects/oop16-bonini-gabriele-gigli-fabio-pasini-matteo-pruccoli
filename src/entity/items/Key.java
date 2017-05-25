@@ -22,7 +22,7 @@ public class Key extends ItemImpl {
     public Key(final Vector2<Integer> position) {
         super(position, false);
         setSprite(SpriteImpl.KEY);
-        setDimension(new Dimension(16,8));
+        setDimension(new Dimension(16, 8));
         setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }
 
@@ -42,8 +42,8 @@ public class Key extends ItemImpl {
     // Quindi ha intensity 0.0
     @Override
     public void render() {
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX()-getRenderOffset().getX(), getPosition().getY()-getRenderOffset().getY()),
-                this.getSprite(), 0.0, false, false);
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX() - getRenderOffset().getX(),
+                getPosition().getY() - getRenderOffset().getY()), this.getSprite(), 0.0, false, false);
     }
 
     @Override

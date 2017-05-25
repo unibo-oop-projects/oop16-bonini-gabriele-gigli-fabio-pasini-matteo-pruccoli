@@ -26,8 +26,8 @@ public class NormalChest extends Chest {
     public NormalChest(final Vector2<Integer> position) {
         super(position);
         setSprite(new AnimatedSprite(new Dimension(16, 16), 4, 8, SpriteSheetImpl.CHESTSET));
-        setDimension(new Dimension(16,16));
-        setRenderOffset(new Vector2Impl<Integer>(0,(int) getSprite().getDimension().getHeight() / 2));
+        setDimension(new Dimension(16, 16));
+        setRenderOffset(new Vector2Impl<Integer>(0, (int) getSprite().getDimension().getHeight() / 2));
         setHitbox(new Rectangle(position.getX(), position.getY(), 16, 16));
     }
 

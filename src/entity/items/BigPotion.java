@@ -7,6 +7,7 @@ import graphics.SpriteImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
+
 /**
  * Implementazione pozione grande.
  */
@@ -20,8 +21,8 @@ public class BigPotion extends ItemImpl {
     public BigPotion(final Vector2<Integer> position) {
         super(position, false);
         setSprite(SpriteImpl.BIGPOTION);
-        setDimension(new Dimension(8,8));
-        setHitbox(new Rectangle(position.getX(), position.getY(), 8,8));        
+        setDimension(new Dimension(8, 8));
+        setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
     }
 
     /**

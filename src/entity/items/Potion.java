@@ -23,7 +23,7 @@ public class Potion extends ItemImpl {
     public Potion(final Vector2<Integer> position) {
         super(position, false);
         setSprite(SpriteImpl.POTION);
-        setDimension(new Dimension(8,8));
+        setDimension(new Dimension(8, 8));
         setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
     }
 

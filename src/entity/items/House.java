@@ -29,11 +29,14 @@ public class House extends ItemImpl {
         final int cost62 = 62;
         final int cost58 = 58;
         final int cost19 = 19;
-        setDimension(new Dimension(70,65));
+        final int cost70 = 70;
+        final int cost65 = 65;
+        setDimension(new Dimension(cost70, cost65));
         setSprite(SpriteImpl.HOUSE);
-        setRenderOffset(new Vector2Impl<Integer>((int) getSprite().getDimension().getWidth() / 2,(int) getSprite().getDimension().getHeight() / 2));
-        setHitbox(new Rectangle(position.getX() - getRenderOffset().getX()+ 1,
-                position.getY() - getRenderOffset().getY() + cost9, 62, 58));
+        setRenderOffset(new Vector2Impl<Integer>((int) getSprite().getDimension().getWidth() / 2,
+                (int) getSprite().getDimension().getHeight() / 2));
+        setHitbox(new Rectangle(position.getX() - getRenderOffset().getX() + 1,
+                position.getY() - getRenderOffset().getY() + cost9, cost62, cost58));
         doorHitbox = new Rectangle(position.getX() - 1, position.getY() + cost19, 2, 16);
     }
 
@@ -63,10 +66,8 @@ public class House extends ItemImpl {
 
     @Override
     public void render() {
-        ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX() - getRenderOffset().getX(),
-                        getPosition().getY() - getRenderOffset().getY()), this.getSprite(), 1.0,
-                        false, false);
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX() - getRenderOffset().getX(),
+                getPosition().getY() - getRenderOffset().getY()), this.getSprite(), 1.0, false, false);
     }
 
 }
