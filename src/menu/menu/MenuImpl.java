@@ -7,8 +7,8 @@ import javax.swing.JPanel;
 import editor.guiEditor.GUIFactoryEditorImpl;
 import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;
-import menu.model.Model;
-import menu.model.ModelImpl;
+import menu.model.ModelMenu;
+import menu.model.ModeMenulImpl;
 import statistics.StatisticsImpl;
 
 /**
@@ -31,7 +31,7 @@ public class MenuImpl extends JPanel implements Menu {
     private final GUIFactoryMenuImpl menuFactory = new GUIFactoryMenuImpl();
     private Difficulty diff = Difficulty.EASY;
     private JLabel lblbDiff = menuFactory.createLabel(diff.toString());
-    private Model model = new ModelImpl();
+    private ModelMenu model = new ModeMenulImpl();
     /**
      * @param arg
      *            comandi da assegnare allo specifico menu

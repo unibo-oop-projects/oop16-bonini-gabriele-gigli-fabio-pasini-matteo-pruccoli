@@ -5,7 +5,7 @@ import menu.menu.Difficulty;
 /**
  * Implementazione interfaccia Model.
  */
-public class ModelImpl implements Model {
+public class ModeMenulImpl implements ModelMenu {
 
     private int index;
     private boolean showCommand;
@@ -14,7 +14,7 @@ public class ModelImpl implements Model {
     /**
      * Costrutore inizializza indice a 0 e setta a false le visualizzazioni.
      */
-    public ModelImpl() {
+    public ModeMenulImpl() {
         this.setIndex(0);
         this.setShowCommand(false);
         this.setShowStats(false);

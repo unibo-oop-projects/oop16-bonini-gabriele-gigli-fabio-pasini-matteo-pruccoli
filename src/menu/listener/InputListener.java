@@ -6,14 +6,14 @@ import editor.GUIEditorImpl;
 import game.Game;
 import menu.menu.Difficulty;
 import menu.menu.Menu;
-import menu.model.Model;
+import menu.model.ModelMenu;
 
 /**
  * listener per la classe menu.
  */
 public class InputListener extends KeyAdapter {
     private final Menu myMenu;
-    private Model model;
+    private ModelMenu model;
 
     /**
      * @param menu
@@ -21,7 +21,7 @@ public class InputListener extends KeyAdapter {
      * @param model
      *            model del menu
      */
-    public InputListener(final Menu menu, final Model model) {
+    public InputListener(final Menu menu, final ModelMenu model) {
         myMenu = menu;
         this.model = model;
     }

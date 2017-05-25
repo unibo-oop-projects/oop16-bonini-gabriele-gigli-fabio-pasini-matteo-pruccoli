@@ -5,7 +5,7 @@ import menu.menu.Difficulty;
 /**
  * Interfaccia del model per il menu.
  */
-public interface Model {
+public interface ModelMenu {
 
     /**
      * @return l'indice della voce del menù corrente
