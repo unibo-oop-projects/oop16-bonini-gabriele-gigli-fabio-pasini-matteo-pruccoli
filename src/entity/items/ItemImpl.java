@@ -14,8 +14,8 @@ public abstract class ItemImpl extends EntityImpl implements Items {
     private final String name;
     private final int levelColor;
     private boolean solid;
-    private Vector2<Integer> renderOffset = new Vector2Impl<Integer>(0, 0);
-    private Dimension dimension;
+    private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
+    private Dimension dimension = new Dimension();
 
     /**
      * costruttore per gioco.
@@ -50,8 +50,8 @@ public abstract class ItemImpl extends EntityImpl implements Items {
 
     @Override
     public void render() {
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX() - renderOffset.getX(),
-                getPosition().getY() - renderOffset.getY()), this.getSprite(), 1.0, false, false);
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(),
+                getPosition().getY()), this.getSprite(), 1.0, false, false);
     }
 
     @Override
@@ -79,20 +79,12 @@ public abstract class ItemImpl extends EntityImpl implements Items {
         solid = sol;
     }
 
-    public void setDimension(final Dimension dimension) {
-        dimension.setSize(dimension);
-    }
-
     public Dimension getDimension() {
-        return new Dimension(dimension);
+        return dimension;
     }
     
-  public Vector2<Integer> getRenderOffset(){
-      return renderOffset;
+  public Vector2<Integer> getOffset(){
+      return offset;
   }
-    
-    public void setRenderOffset(final Vector2<Integer> offset){
-        renderOffset.set(offset);
-    }
 
 }

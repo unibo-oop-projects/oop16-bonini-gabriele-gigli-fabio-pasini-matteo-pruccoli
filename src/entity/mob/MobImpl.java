@@ -184,7 +184,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     }
 
     @Override
-    public void renderBodies(final boolean editor) {
+    public void renderBodies() {
         Sprite animationSprite = getAnimationSprite();
         setSprite(SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),
@@ -215,7 +215,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     }
 
     @Override
-    public void renderHeads(final boolean editor) {
+    public void renderHeads() {
         Sprite animationSprite = getAnimationSprite();
         setSprite(SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),
