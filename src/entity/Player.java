@@ -50,6 +50,7 @@ public class Player extends MobImpl {
     private int dannolevelup = cost5;
     private boolean shooting;
     private int stepCount = TileImpl.TILE_SIZE;
+
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
     }
@@ -143,22 +144,32 @@ public class Player extends MobImpl {
                     SoundImpl.HEART.play(true);
                 }
             } else {
-                if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-                    if (!ScreenImpl.getScreen().isRain()) {
-                        if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
-                            SoundImpl.BACKGROUND.play(true);
-                        } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()) {
-                            SoundImpl.NIGHT.play(true);
+                if (!Game.getGame().getGameOver() && !Game.getGame().getGamewin()) {
+                    if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+                        if (!ScreenImpl.getScreen().isRain()) {
+                            if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
+                                SoundImpl.BACKGROUND.play(true);
+                            } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
+                                    && Game.getGame().getLevel().getTime() > 40) {
+                                // C'E' >40 PERCHE' SENNO SI SENTE UN
+                                // MINI-CINGUETTIO ALL INIZIO GAME.
+                                SoundImpl.NIGHT.play(true);
+                            }
                         }
                     }
-                }
 
-                if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT) {
-                    // SoundImpl.CAVE.play(true);
-                }
+                    if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT) {
+                        if (SoundImpl.CAVE.isStopped()) {
+                            SoundImpl.CAVE.play(true);
+                        }
+                    }
 
-                if (Game.getGame().getNamelevel() == LevelImpl.Level.HOUSE) {
-                    // SoundImpl.HOUSE.play(true);
+                    if (Game.getGame().getNamelevel() == LevelImpl.Level.HOUSE) {
+                        if (SoundImpl.HOUSE.isStopped()) {
+                            SoundImpl.HOUSE.play(true);
+                        }
+                    }
+
                 }
                 SoundImpl.HEART.stop();
                 SpriteImpl.HEART.setFrame(0);

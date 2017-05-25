@@ -93,6 +93,14 @@ public final class SoundImpl implements Sound {
      * . suono per game win
      */
     public static final Sound GAMEWIN = new SoundImpl("/sound/gamewin.wav");
+    /**
+     * . suono per house
+     */
+    public static final Sound HOUSE = new SoundImpl("/sound/house.wav");
+    /**
+     * . suono per cave
+     */
+    public static final Sound CAVE = new SoundImpl("/sound/cave.wav");
 
     private AudioClip sound;
 
