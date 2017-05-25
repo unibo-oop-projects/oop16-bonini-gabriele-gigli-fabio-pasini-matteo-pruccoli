@@ -2,6 +2,7 @@ package sound;
 
 import java.applet.Applet;
 import java.applet.AudioClip;
+
 /**
  * . Implementazione di Sound
  */
@@ -72,12 +73,26 @@ public final class SoundImpl implements Sound {
      * . suono per il raccoglimento della chiave
      */
     public static final Sound KEY = new SoundImpl("/sound/key.wav");
-    
 
     /**
      * . suono per il raccoglimento dell' elmo
      */
     public static final Sound HELM = new SoundImpl("/sound/helm.wav");
+
+    /**
+     * . suono per la notte
+     */
+    public static final Sound NIGHT = new SoundImpl("/sound/night.wav");
+
+    /**
+     * . suono per game over
+     */
+    public static final Sound GAMEOVER = new SoundImpl("/sound/gameover.wav");
+
+    /**
+     * . suono per game win
+     */
+    public static final Sound GAMEWIN = new SoundImpl("/sound/gamewin.wav");
 
     private AudioClip sound;
 
@@ -108,14 +123,14 @@ public final class SoundImpl implements Sound {
     @Override
     public void stop() {
         try {
-        stopped = true;
-        sound.stop();
+            stopped = true;
+            sound.stop();
         } catch (Exception e) {
             System.out.println("file audio mancante");
         }
     }
 
-  @Override
+    @Override
     public boolean isStopped() {
         return stopped;
     }
