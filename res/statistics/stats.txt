@@ -1,24 +1,12 @@
 Kills
-<<<<<<< HEAD
-1044
+1064
 Steps
-3860
+3815
 Projectile shoots
-154
+176
 Time played
 0
-17
-49
-=======
-1036
-Steps
-3288
-Projectile shoots
-91
-Time played
-0
-16
-8
->>>>>>> 65840c355043b63c18078d6d46eddf4773ffe90b
+18
+4
 Max score
 1900

@@ -28,15 +28,20 @@ public final class ScreenImpl implements Screen {
     private int[] originalPixels;
     private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
     private static final Screen SINGLETON = new ScreenImpl(Game.getGame().getDimension());
-    private final int scale = 3;
+    private static final int SCALE = 3;
     private final int xHud = 40;
     private final int yHud = 80;
     private final int yHud2 = 110;
     private final int xoffsetLevelUp = 70;
+    private final int yoffsetLevelUp = 55;
     private final int xoffsetGather = 30;
     private final int yoffsetPlayer = 40;
     private final int xoffsetNotKey = 150;
+    private final int xoffsetExp = 45;
+    private final int yoffsetExp = 30;
+
     private final int time60 = 60;
+    private final int time80 = 80;
     private final int time180 = 180;
     private static final int XHEART = 290;
     private static final int YHEART = 15;
@@ -53,6 +58,9 @@ public final class ScreenImpl implements Screen {
     private int oldTime2;
     private int oldTime3;
     private int oldTimeNotKey;
+    private int oldTimeExp;
+
+    private boolean expAnim = false;
 
     private static final int MAX_BRIGHTNESS = 210;
     private static final int RAIN_BRIGHTNESS = 40;
@@ -319,9 +327,9 @@ public final class ScreenImpl implements Screen {
         }
         if (player.isLevelUpAnimation()) {
             g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
-                    level.getPlayerOffset().getY() - yoffsetPlayer);
+                    level.getPlayerOffset().getY() - yoffsetLevelUp);
 
-            if ((level.getTime() - oldTimeLevelUp) >= time60) {
+            if ((level.getTime() - oldTimeLevelUp) >= time80) {
                 player.setLevelUpAnimation(false);
             }
         }
@@ -339,21 +347,34 @@ public final class ScreenImpl implements Screen {
             }
         }
 
+        try {
+            g.setFont(font3);
+        } catch (Exception e) {
+            g.setFont(DEFAULT_FONT);
+            System.out.println(e);
+        }
+
         // ------------Animazione gatherAmmo
         if (!player.isGatherAmmo()) {
             oldTimeGather = level.getTime();
         }
         if (player.isGatherAmmo()) {
-            try {
-                g.setFont(font3);
-            } catch (Exception e) {
-                g.setFont(DEFAULT_FONT);
-                System.out.println(e);
-            }
             g.drawString("+" + NormalChest.getNormalammo() + " +" + NormalChest.getSuperammo(),
                     level.getPlayerOffset().getX() - xoffsetGather, level.getPlayerOffset().getY() - yoffsetPlayer);
             if ((level.getTime() - oldTimeGather) >= time60) {
                 player.setGatherAmmo(false);
+            }
+        }
+        // ------------Animazione Exp
+        if (!expAnim) {
+            oldTimeExp = level.getTime();
+        }
+        if (expAnim) {
+            g.drawString("+100 exp", level.getPlayerOffset().getX() - xoffsetExp,
+                    level.getPlayerOffset().getY() - yoffsetExp);
+
+            if ((level.getTime() - oldTimeExp) >= time60) {
+                expAnim = false;
             }
         }
 
@@ -363,12 +384,6 @@ public final class ScreenImpl implements Screen {
         }
         if (player.isDrinkPotion()) {
             if (player.getHealth() == player.getMaxHealth()) {
-                try {
-                    g.setFont(font3);
-                } catch (Exception e) {
-                    g.setFont(DEFAULT_FONT);
-                    System.out.println(e);
-                }
                 g.drawString("max", XHEART, YHEART);
 
             }
@@ -414,10 +429,10 @@ public final class ScreenImpl implements Screen {
         }
         level.setLuminosity(lumGameOver);
         level.setBrightness(lumGameOver);
-        g.drawString("GAME OVER", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * scale);
+        g.drawString("GAME OVER", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * SCALE);
         g.setFont(font);
         g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
-                dimension.height / 2 * scale + yoffsetPlayer);
+                dimension.height / 2 * SCALE + yoffsetPlayer);
     }
 
     // Grafica per la vittoria gioco.
@@ -434,10 +449,10 @@ public final class ScreenImpl implements Screen {
 
         level.setLuminosity(lumGameOver);
         level.setBrightness(lumGameOver);
-        g.drawString("YOU WIN!", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * scale);
+        g.drawString("YOU WIN!", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * SCALE);
         g.setFont(font);
         g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
-                dimension.height / 2 * scale + yoffsetPlayer);
+                dimension.height / 2 * SCALE + yoffsetPlayer);
     }
 
     @Override
@@ -483,6 +498,11 @@ public final class ScreenImpl implements Screen {
     @Override
     public void setEndGame(final boolean end) {
         endGame = end;
+    }
+
+    @Override
+    public void setExpAnim(final boolean b) {
+        expAnim = b;
     }
 
 }

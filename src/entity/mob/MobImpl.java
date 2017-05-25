@@ -171,6 +171,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
             setRemove();
             if (getLevel().getPlayer().getHealth() > 0) {
                 getLevel().getPlayer().setExp(100);
+                ScreenImpl.getScreen().setExpAnim(true);
                 StatisticsImpl.STATISTIC.incrementKill(1);
             }
         }
