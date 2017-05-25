@@ -76,7 +76,7 @@ public final class Game extends Canvas implements Runnable {
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
     private int lastTime;
     private List<List<Mob>> oldMobs = new ArrayList<>();
-    private List<List<Items>> oldItems= new ArrayList<>();
+    private List<List<Items>> oldItems = new ArrayList<>();
     private LevelImpl.Level namelevel;
     private Editor ed = EditorImpl.EDITOR;
     private boolean editor;
@@ -91,11 +91,11 @@ public final class Game extends Canvas implements Runnable {
         setPreferredSize(size);
         keyboard = new KeyBoardInputImpl();
         addKeyListener(keyboard);
-        for(int i=0;i<LevelImpl.Level.values().length;i++){
+        for (int i = 0; i < LevelImpl.Level.values().length; i++) {
             oldMobs.add(null);
-            oldItems.add(null);     
+            oldItems.add(null);
         }
-        setLevel(LevelImpl.Level.MAIN);
+        setLevel(LevelImpl.Level.MAIN,false);
 
         mouse = new MouseInputImpl();
         addMouseListener(mouse);
@@ -235,6 +235,9 @@ public final class Game extends Canvas implements Runnable {
             if (Game.GAME.getPlayer().getHealth() <= 0) {
 
                 SoundImpl.HEART.stop();
+                if (SoundImpl.GAMEOVER.isStopped()) {
+                    SoundImpl.GAMEOVER.play(false);
+                }
                 gameOver = true;
 
             }
@@ -375,7 +378,7 @@ public final class Game extends Canvas implements Runnable {
      * @param level
      *            setta il lever iniziale
      */
-    public void setLevel(final LevelImpl.Level level) {
+    public void setLevel(final LevelImpl.Level level, final boolean reset) {
 
         if (this.level != null) {
             oldMobs.set(namelevel.ordinal(), this.level.getMobs());
@@ -390,11 +393,13 @@ public final class Game extends Canvas implements Runnable {
             lastTime = this.level.getTime();
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
-        if (oldMobs.get(namelevel.ordinal()) != null) {
-            this.level.setMobs(oldMobs.get(namelevel.ordinal()));
-        }
-        if (oldItems.get(namelevel.ordinal()) != null) {
-            this.level.setItems(oldItems.get(namelevel.ordinal()));
+        if (!reset) {
+            if (oldMobs.get(namelevel.ordinal()) != null) {
+                this.level.setMobs(oldMobs.get(namelevel.ordinal()));
+            }
+            if (oldItems.get(namelevel.ordinal()) != null) {
+                this.level.setItems(oldItems.get(namelevel.ordinal()));
+            }
         }
         if (level != LevelImpl.Level.MAIN) {
             player.setPosition(this.level.getPlayerPos());
@@ -497,9 +502,16 @@ public final class Game extends Canvas implements Runnable {
 
     /**
      * @param win
-     *            setter se game � win
+     *            setter se game è win
      */
     public void setGameWin(final boolean win) {
+            SoundImpl.HEART.stop();
+            SoundImpl.RAIN.stop();
+            SoundImpl.NIGHT.stop();
+            SoundImpl.BACKGROUND.stop();
+        // Dopo aver controllato che tutti i suoni in loop sono stati stoppati,
+        // avvio il sound GAMEWIN.
+            SoundImpl.GAMEWIN.play(false);
         gameWin = win;
     }
 
@@ -507,8 +519,10 @@ public final class Game extends Canvas implements Runnable {
      * resetta il game per iniziare una nuova partita.
      */
     public void gameReset() {
+        this.level=null;
         player = null;
-        setLevel(LevelImpl.Level.MAIN);
+        SoundImpl.BACKGROUND.stop();
+        setLevel(LevelImpl.Level.MAIN,true);
     }
 
 }

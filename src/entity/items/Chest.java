@@ -94,5 +94,9 @@ public abstract class Chest extends ItemImpl {
     public boolean isOpened() {
         return opened;
     }
+    
+    public void setOpened(final boolean opened) {
+        this.opened=opened;
+    }
 
 }

@@ -52,7 +52,7 @@ public class House extends ItemImpl {
             if (getLevel().getPlayer().getHitbox().intersects(doorHitbox)
                     && getLevel().getPlayer().getLastMovement().getY() < 0) {
                 SoundImpl.DOOR_OPEN.play(false);
-                Game.getGame().setLevel(LevelImpl.Level.HOUSE);
+                Game.getGame().setLevel(LevelImpl.Level.HOUSE,false);
             }
         }
 
