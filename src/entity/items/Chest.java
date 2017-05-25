@@ -1,5 +1,8 @@
 package entity.items;
 
+import java.awt.Dimension;
+import java.awt.Rectangle;
+
 import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import sound.SoundImpl;
@@ -21,7 +24,10 @@ public abstract class Chest extends ItemImpl {
      *            posizione di spawn
      */
     public Chest(final Vector2<Integer> position) {
-        super(position, false);
+        super(position, true);
+        getDimension().setSize(2, 2);
+        getOffset().set(new Vector2Impl<Integer>(0, 1));
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 10));
     }
 
     /**
@@ -64,9 +70,9 @@ public abstract class Chest extends ItemImpl {
     @Override
     public void render() {
         ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX() - getRenderOffset().getX(),
-                        getPosition().getY() - getRenderOffset().getY() + 4), this.sprite.getSprite(), 1.0, false,
-                        false);
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) sprite.getDimension().getHeight() / 2), this.sprite.getSprite(),
+                        1.0, false, false);
     }
 
     /**
@@ -79,7 +85,6 @@ public abstract class Chest extends ItemImpl {
         this.sprite = sprite;
     }
 
-    @Override
     public AnimatedSprite getSprite() {
         return sprite;
     }

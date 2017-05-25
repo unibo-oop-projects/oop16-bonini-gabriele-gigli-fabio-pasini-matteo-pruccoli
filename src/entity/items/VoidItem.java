@@ -1,10 +1,12 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
+import graphics.ScreenImpl;
 import graphics.SpriteImpl;
+import level.tile.TileImpl;
 import util.Vector2;
+import util.Vector2Impl;
 
 /** Classe Oggetto solo estetico. */
 public class VoidItem extends ItemImpl {
@@ -18,9 +20,9 @@ public class VoidItem extends ItemImpl {
     public VoidItem(final Vector2<Integer> position) {
         super(position, true);
         setSprite(SpriteImpl.BED);
-        setDimension(new Dimension(16, 16));
-        setHitbox(new Rectangle(position.getX(), position.getY(), 16,
-                16));
+        getDimension().setSize(2, 3);
+        getOffset().set(new Vector2Impl<Integer>(0, 2));
+        setHitbox(new Rectangle(position.getX(), position.getY() + 2, 16, 16));
     }
 
     /**
@@ -37,5 +39,11 @@ public class VoidItem extends ItemImpl {
 
     @Override
     public void update() {
+    }
+    
+    @Override
+    public void render() {
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(),
+                getPosition().getY()-(int)getSprite().getDimension().getHeight()/2-TileImpl.TILE_SIZE/2), this.getSprite(), 1.0, false, false);
     }
 }

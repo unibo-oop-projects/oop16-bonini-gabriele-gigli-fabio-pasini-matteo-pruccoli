@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import graphics.SpriteImpl;
@@ -21,7 +20,6 @@ public class BigPotion extends ItemImpl {
     public BigPotion(final Vector2<Integer> position) {
         super(position, false);
         setSprite(SpriteImpl.BIGPOTION);
-        setDimension(new Dimension(8, 8));
         setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
     }
 
