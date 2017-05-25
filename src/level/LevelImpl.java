@@ -52,6 +52,7 @@ public class LevelImpl implements Level {
     private Dimension dimension;
     private int[] tiles;
     private int[] mobsItems;
+    private boolean[] solidTiles;
     private int time;
     private int brightness;
     private static final int MAX_BRIGHTNESS = 210;
@@ -296,6 +297,14 @@ public class LevelImpl implements Level {
                         }
                     }
                 }
+            }
+        }
+    }
+    
+    private void findSolidTiles(){
+        for (int y = 0; y < dimension.getHeight(); y++) {
+            for (int x = 0; x < dimension.getWidth(); x++) {
+                
             }
         }
     }

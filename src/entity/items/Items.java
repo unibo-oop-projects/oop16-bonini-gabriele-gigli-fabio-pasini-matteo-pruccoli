@@ -1,6 +1,9 @@
 package entity.items;
 
+import java.awt.Dimension;
+
 import entity.Entity;
+import util.Vector2;
 
 /**
  * Interfaccia di items.
@@ -32,4 +35,14 @@ public interface Items extends Entity {
      * @return il nome associato
      */
     String getName();
+    
+    void setDimension(Dimension dimension);
+    
+    Dimension getDimension();
+    
+    Vector2<Integer> getRenderOffset();
+    
+    void setRenderOffset(Vector2<Integer> offset);
+        
+    
 }

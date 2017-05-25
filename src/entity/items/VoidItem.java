@@ -1,5 +1,6 @@
 package entity.items;
 
+import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import graphics.SpriteImpl;
@@ -17,7 +18,9 @@ public class VoidItem extends ItemImpl {
     public VoidItem(final Vector2<Integer> position) {
         super(position, true);
         setSprite(SpriteImpl.BED);
-        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 16));
+        setDimension(new Dimension(16, 16));
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16,
+                16));
     }
 
     /**

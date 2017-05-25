@@ -17,7 +17,9 @@ import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
+import level.tile.TileImpl;
 import sound.SoundImpl;
+import statistics.StatisticsImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -46,7 +48,7 @@ public class Player extends MobImpl {
     private final int cost5 = 5;
     private int dannolevelup = cost5;
     private boolean shooting;
-
+    private int stepCount = TileImpl.TILE_SIZE;
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
     }
@@ -265,6 +267,12 @@ public class Player extends MobImpl {
                 super.update();
 
                 if (getMovement().getX() != 0 || getMovement().getY() != 0) {
+                    if (stepCount == 0) {
+                        StatisticsImpl.STATISTIC.incrementSteps(1);
+                        stepCount = TileImpl.TILE_SIZE;
+                    } else {
+                        stepCount--;
+                    }
                     setLastMovement(getMovement());
                     move(getMovement(), false);
                     getMovement().set(0, 0);
@@ -309,6 +317,7 @@ public class Player extends MobImpl {
                             dir));
                     ammo[0]--;
                     fireRate = NormalProjectile.FIRE_RATE;
+                    StatisticsImpl.STATISTIC.incrementProjectile(1);
                 }
                 // SE PREMO MOUSE DX SUPERPROJECTILE
                 if (MouseInputImpl.getButton() == 3 && ammo[1] > 0) {
@@ -323,6 +332,7 @@ public class Player extends MobImpl {
                                 getPosition().getY()), dir));
                         fireRate = SuperProjectile.FIRE_RATE;
                     }
+                    StatisticsImpl.STATISTIC.incrementProjectile(1);
                 }
             }
 

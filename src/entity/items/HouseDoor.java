@@ -1,5 +1,6 @@
 package entity.items;
 
+import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import game.Game;
@@ -20,8 +21,6 @@ public class HouseDoor extends Door {
      */
     public HouseDoor(final Vector2<Integer> position) {
         super(position);
-        final int cost7 = 7;
-        setHitbox(new Rectangle(position.getX(), position.getY() + 2, 16, cost7));
     }
 
     /**

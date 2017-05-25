@@ -28,6 +28,7 @@ import level.LevelImpl;
 import menu.menu.MenuBuilderImpl;
 import menu.menu.MenuImpl;
 import sound.SoundImpl;
+import statistics.StatisticsImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -109,8 +110,8 @@ public final class Game extends Canvas implements Runnable {
         setVisible(false);
         frame.addKeyListener(keyboard);
         frame.add(panelMain);
-        frame.pack();
-
+        this.panelMain.setPreferredSize(this.getPreferredSize());
+       this.frame.pack();
         this.setCursor(cursor);
     }
 
@@ -150,12 +151,14 @@ public final class Game extends Canvas implements Runnable {
         double delta = 0;
         int updates = 0;
         int frames = 0;
+        int timeToSave = 0;
         if (!editor) {
             SoundImpl.BACKGROUND.play(true);
         }
 
         boolean limitFps;
         long now;
+        int updateStat = 0;
         while (running) {
             limitFps = true;
             now = System.nanoTime();
@@ -217,12 +220,17 @@ public final class Game extends Canvas implements Runnable {
                     ed.update();
                 } else {
                     update();
+                    updateStat++;
                 }
                 updates++;
                 delta--;
                 limitFps = false;
             }
 
+            if (updateStat >= 60) {
+                updateStat = 0;
+                StatisticsImpl.STATISTIC.incrementTime(1);
+            }
             if (!limitFps) {
                 if (editor) {
                     ed.render();
@@ -247,6 +255,11 @@ public final class Game extends Canvas implements Runnable {
                 frame.setTitle("Jgame ups " + updates + "| frame " + frames);
                 updates = 0;
                 frames = 0;
+                timeToSave++;
+                if (timeToSave>=10) {
+                    timeToSave = 0;
+                    StatisticsImpl.STATISTIC.save();
+                }
             }
         }
         stop();
@@ -512,6 +525,8 @@ public final class Game extends Canvas implements Runnable {
         // Dopo aver controllato che tutti i suoni in loop sono stati stoppati,
         // avvio il sound GAMEWIN.
             SoundImpl.GAMEWIN.play(false);
+            StatisticsImpl.STATISTIC.updateMaxScore(player.getExp());
+            StatisticsImpl.STATISTIC.save();
         gameWin = win;
     }
 

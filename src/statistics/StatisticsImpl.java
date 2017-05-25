@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+
 /**
  * Implementazioni statistiche.
  */
@@ -27,7 +28,7 @@ public final class StatisticsImpl implements Statistics {
     private int second = 0;
     private static final String STRMAXSCORE = "Max score";
     private int maxScore = 0;
-    private final int div = 60;
+    private final int sec60 = 60;
 
     private static final String PATH_STATS = "res/statistics/stats.txt";
 
@@ -37,7 +38,6 @@ public final class StatisticsImpl implements Statistics {
             try {
                 readStats(file);
             } catch (IOException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
         } else {
@@ -97,26 +97,46 @@ public final class StatisticsImpl implements Statistics {
 
     @Override
     public void incrementKill(final int nKill) {
-        this.kill += nKill;
+        if (nKill > 0) {
+            this.kill += nKill;
+        }
     }
 
     @Override
     public void incrementSteps(final int nSteps) {
-        this.steps += nSteps;
+        if (nSteps > 0) {
+            this.steps += nSteps;
+        }
     }
 
     @Override
     public void incrementTime(final int second) {
-        int min = second / div;
-        int hour = min / div;
-        this.second += second % div;
-        this.minute += min % div;
-        this.hour += hour;
+        if (second > 0) {
+            int hours = second / (sec60 * sec60);
+            int min = (second % (sec60 * sec60)) / sec60;
+            int sec = (second % (sec60 * sec60)) % sec60;
+            this.second += sec;
+            if (this.second >= sec60) {
+                this.second -= sec60;
+                this.minute++;
+            }
+            if (this.second > sec60) {
+                System.out.println("dd");
+            }
+            this.minute += min;
+            if (this.minute >= sec60) {
+                this.minute -= sec60;
+                this.hour++;
+            }
+            this.hour += hours;
+        }
     }
 
     @Override
     public void incrementProjectile(final int projectile) {
-        this.projectile += projectile;
+        if (projectile > 0) {
+            this.projectile += projectile;
+        }
     }
 
     @Override

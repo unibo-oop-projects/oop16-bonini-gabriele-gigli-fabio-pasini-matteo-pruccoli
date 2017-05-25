@@ -14,6 +14,7 @@ import graphics.Sprite;
 import graphics.SpriteImpl;
 import level.tile.TileImpl;
 import sound.SoundImpl;
+import statistics.StatisticsImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -170,6 +171,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
             setRemove();
             if (getLevel().getPlayer().getHealth() > 0) {
                 getLevel().getPlayer().setExp(100);
+                StatisticsImpl.STATISTIC.incrementKill(1);
             }
         }
         if (getLevel().getTile(tileCoordinate(getPosition(), new Vector2Impl<Integer>(0, 0))).getName()
