@@ -1,6 +1,7 @@
 package menu.model;
 
 import menu.menu.Difficulty;
+import menu.menu.Option;
 
 /**
  * Interfaccia del model per il menu.
@@ -57,4 +58,24 @@ public interface ModelMenu {
      *            difficoltà
      */
     void setDifficulty(Difficulty difficulty);
+
+    /**
+     * Ritorna il comando del menù alla posizione index.
+     * @param index poszione comando
+     * @return comando richiesto
+     */
+    Option getOption(int index);
+
+    /**
+     * Aggiunge un comando alla lista di comandi presenti nel menu.
+     * 
+     * @param newOption
+     *            comando da aggiungere
+     */
+    void addOption(Option newOption);
+
+    /**
+     * @return numero di comandi all'interno del menu
+     */
+    int getNumOption();
 }

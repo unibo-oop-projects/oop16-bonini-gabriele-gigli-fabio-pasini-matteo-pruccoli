@@ -1,6 +1,9 @@
 package menu.model;
 
+import java.util.ArrayList;
+
 import menu.menu.Difficulty;
+import menu.menu.Option;
 
 /**
  * Implementazione interfaccia Model.
@@ -11,6 +14,7 @@ public class ModeMenulImpl implements ModelMenu {
     private boolean showCommand;
     private boolean showStats;
     private Difficulty diff;
+    private ArrayList<Option> optionEnum = new ArrayList<>();
     /**
      * Costrutore inizializza indice a 0 e setta a false le visualizzazioni.
      */
@@ -59,5 +63,24 @@ public class ModeMenulImpl implements ModelMenu {
     @Override
     public void setDifficulty(final Difficulty difficulty) {
         this.diff = difficulty;
+    }
+
+    @Override
+    public Option getOption(final int index) {
+        if (index < optionEnum.size()) {
+            return optionEnum.get(index);
+        } else {
+            return null;
+        }
+    }
+
+    @Override
+    public void addOption(final Option newOption) {
+        this.optionEnum.add(newOption);
+    }
+
+    @Override
+    public int getNumOption() {
+        return this.optionEnum.size();
     }
 }

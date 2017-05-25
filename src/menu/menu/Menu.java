@@ -8,13 +8,6 @@ import javax.swing.JLabel;
 public interface Menu {
 
     /**
-     * Ritorna il numero di opzioni disponibili per quel menu.
-     * 
-     * @return numero di opzioni
-     */
-    int getOptionSize();
-
-    /**
      * Ritorna la JLabel del menu specificata dal parametro.
      * 
      * @param n
@@ -22,17 +15,6 @@ public interface Menu {
      * @return JLabel specificata
      */
     JLabel getLabel(int n);
-
-    /**
-     * Ritorna l'enumerativo corrispondete al comando specificato come
-     * parametro.
-     * 
-     * @param n
-     *            numero enumerativo specificato
-     * @return Enum specificato
-     */
-
-    Option getOption(int n);
 
     /**
      * Mostra il menù dei comandi di gioco.

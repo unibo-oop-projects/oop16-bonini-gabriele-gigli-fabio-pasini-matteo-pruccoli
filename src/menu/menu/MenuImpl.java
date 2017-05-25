@@ -22,7 +22,6 @@ public class MenuImpl extends JPanel implements Menu {
      */
     private static final long serialVersionUID = 1L;
     private ArrayList<JLabel> optionLabel = new ArrayList<>();
-    private ArrayList<Option> optionEnum = new ArrayList<>();
     private JPanel menuPanel = new JPanel();
     private JPanel commandPanel;
     private InputListener listener;
@@ -42,11 +41,10 @@ public class MenuImpl extends JPanel implements Menu {
                 this.canSetDiff = true;
             }
             optionLabel.add(menuFactory.createLabel(x.toString()));
-            optionEnum.add(x);
+            model.addOption(x);
         }
         int sizeLayout = optionLabel.size() + (canSetDiff ? 1 : 0);
         menuPanel.setLayout(new GridLayout(sizeLayout, 1));
-
         for (JLabel x : optionLabel) {
             menuPanel.add(x);
             if (x.getText().equals(Option.DIFF.toString())) {
@@ -67,18 +65,8 @@ public class MenuImpl extends JPanel implements Menu {
     }
 
     @Override
-    public int getOptionSize() {
-        return this.optionLabel.size();
-    }
-
-    @Override
     public JLabel getLabel(final int n) {
         return this.optionLabel.get(n);
-    }
-
-    @Override
-    public Option getOption(final int n) {
-        return this.optionEnum.get(n);
     }
 
     @Override
@@ -129,7 +117,7 @@ public class MenuImpl extends JPanel implements Menu {
         int go = up ? -1 : +1;
         String newString;
         String oldString = getLabel(currentIndex).getText().substring(Option.SELECTED.toString().length());
-        if (!(up && currentIndex <= 0) && !(!up && currentIndex >= this.getOptionSize() - 1)) {
+        if (!(up && currentIndex <= 0) && !(!up && currentIndex >= model.getNumOption() - 1)) {
             newString = Option.SELECTED.toString() + getLabel(currentIndex + go).getText();
             getLabel(currentIndex).setText(oldString);
             getLabel(currentIndex + go).setText(newString);
