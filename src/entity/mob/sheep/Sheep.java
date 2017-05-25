@@ -13,6 +13,7 @@ import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
+/** Classe Sheep. */
 public class Sheep extends MobImpl {
     private Random random = new Random();
     private final int beeeee = 600;

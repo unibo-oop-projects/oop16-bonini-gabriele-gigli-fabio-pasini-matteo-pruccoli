@@ -21,19 +21,23 @@ public class TileImpl implements Tile {
     private boolean emitter;
     private int lightRadius;
     private static List<Tile> tiles = new ArrayList<>();
+    private static final int COLORVOID = 0xFF000000;
+    private static final int COLORWATER = 0xFF0000FF;
+    private static final int COLORROCK = 0xFF7F7F7;
+    private static final int COLORPLATEAU = 0xFF567789;
+
+    private static final int COLORSHAFT = 0xFFD27D2C;
+    private static final int COLORSHAFT_SAND = 0xFFD27D2A;
+    private static final int COLORDARKWATER = 0xFF154AA8;
+    private static final int COLORWATERFALL = 0xFF1B87E0;
+
     /** Dimensione delle tiles. */
     public static final int TILE_SIZE = 8;
 
-    /** Tile Palo. */
-    public static final Tile SHAFT = new TileImpl("Shaft", 0xFFD27D2C, SpriteImpl.SHAFT).solid();
-
-    /** Tile Palo Sabbia. */
-    public static final Tile SAND_SHAFT = new TileImpl("Sand Shaft", 0xFFD27D2A, SpriteImpl.SHAFTSAND).solid();
-
     /** Tile Nulla. */
-    public static final Tile VOID = new TileImpl("Void", 0xFF000000, SpriteImpl.VOID).solid();
+    public static final Tile VOID = new TileImpl("Void", COLORVOID, SpriteImpl.VOID).solid();
     /** Tile Acqua. */
-    public static final Tile WATER = new AnimatedTile("Water", 0xFF0000FF, AnimatedSprite.WATER_ANIMATION).swimmable();
+    public static final Tile WATER = new AnimatedTile("Water", COLORWATER, AnimatedSprite.WATER_ANIMATION).swimmable();
     /** Tile Sand. */
     public static final Tile SAND = new TerrainTile("Sand", 0xFFF4DD89, SpriteImpl.SAND_SPRITES,
             SpriteImpl.SAND_TRANSITION_SPRITES, new Tile[] { WATER });
@@ -54,9 +58,9 @@ public class TileImpl implements Tile {
     /** Tile Albero. */
     public static final Tile TREE2 = new TreeTile("Tree2", 0xFF45A045, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP3);
     /** Tile Roccia. */
-    public static final Tile ROCK = new TileImpl("Rock", 0xFF7F7F7, SpriteImpl.ROCK).solid();
+    public static final Tile ROCK = new TileImpl("Rock", COLORROCK, SpriteImpl.ROCK).solid();
     /** Tile plateau. */
-    public static final Tile PLATEAU = new TerrainTile("Plateau", 0xFF567789, SpriteImpl.PLATEAU_SPRITES,
+    public static final Tile PLATEAU = new TerrainTile("Plateau", COLORPLATEAU, SpriteImpl.PLATEAU_SPRITES,
             SpriteImpl.PLATEAU_TRANSITION_SPRITES, new Tile[] { GRASS, SAND, WATER }).solid();
     /** Tile Muro. */
     public static final Tile WALL1 = new SimpleWallTile("Wall1", 0xFF6DC2CA, SpriteImpl.WALL_SPRITES,
@@ -88,6 +92,12 @@ public class TileImpl implements Tile {
     public static final Tile OLD_BRICK_FLOOR = new TerrainTile("Old Brick Floor", 0xFF757161,
             SpriteImpl.OLD_BRICK_SPRITES, new Sprite[][] {}, new Tile[] {});
 
+    /** Tile Palo. */
+    public static final Tile SHAFT = new TileImpl("Shaft", COLORSHAFT, SpriteImpl.SHAFT).solid();
+
+    /** Tile Palo Sabbia. */
+    public static final Tile SAND_SHAFT = new TileImpl("Sand Shaft", COLORSHAFT_SAND, SpriteImpl.SHAFTSAND).solid();
+
     /** Tile Fiore. */
     public static final Tile FLOWER = new TileImpl("Flower", 0xFFFFFF33, SpriteImpl.FLOWER);
     /** Tile Fiore. */
@@ -95,10 +105,10 @@ public class TileImpl implements Tile {
     /** Tile Fiore. */
     public static final Tile FLOWER3 = new TileImpl("Flower3", 0xFFFFFF88, SpriteImpl.FLOWER3);
     /** Tile acqua scura. */
-    public static final Tile DARK_WATER = new AnimatedTile("Dark Water", 0xFF154AA8,
+    public static final Tile DARK_WATER = new AnimatedTile("Dark Water", COLORDARKWATER,
             AnimatedSprite.DARK_WATER_ANIMATION).swimmable();
     /** Tile cascata. */
-    public static final Tile WATERFALL = new AnimatedTile("Waterfall", 0xFF1B87E0, SpriteImpl.WATERFALL_ANIMATION)
+    public static final Tile WATERFALL = new AnimatedTile("Waterfall", COLORWATERFALL, SpriteImpl.WATERFALL_ANIMATION)
             .solid();
     /** Tile caverna. */
     public static final Tile CAVE = new TerrainTile("Cave", 0xFF4C1E00, SpriteImpl.CAVE_SPRITES,

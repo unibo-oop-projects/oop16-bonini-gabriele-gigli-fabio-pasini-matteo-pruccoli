@@ -13,7 +13,6 @@ import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import cursor.CURSOR;
 import cursor.CursorImpl;
 import editor.Editor;
 import editor.EditorImpl;
@@ -95,7 +94,7 @@ public final class Game extends Canvas implements Runnable {
             oldMobs.add(null);
             oldItems.add(null);
         }
-        setLevel(LevelImpl.Level.MAIN,false);
+        setLevel(LevelImpl.Level.MAIN, false);
 
         mouse = new MouseInputImpl();
         addMouseListener(mouse);
@@ -374,9 +373,13 @@ public final class Game extends Canvas implements Runnable {
     }
 
     /**
-     *
+     * setta il lever iniziale.
+     * 
      * @param level
-     *            setta il lever iniziale
+     *            livello
+     * 
+     * @param reset
+     *            resetta il lever iniziale
      */
     public void setLevel(final LevelImpl.Level level, final boolean reset) {
 
@@ -415,6 +418,19 @@ public final class Game extends Canvas implements Runnable {
             }
         }
         this.level.add(player);
+
+        if (level == LevelImpl.Level.PIT) {
+            SoundImpl.RAIN.stop();
+            SoundImpl.NIGHT.stop();
+            SoundImpl.BACKGROUND.stop();
+            // SoundImpl.CAVE.play(true);
+        } else if (level == LevelImpl.Level.HOUSE) {
+            SoundImpl.RAIN.stop();
+            SoundImpl.NIGHT.stop();
+            SoundImpl.BACKGROUND.stop();
+            // SoundImpl.HOUSE.play(true);
+        }
+
     }
 
     /**
@@ -505,13 +521,13 @@ public final class Game extends Canvas implements Runnable {
      *            setter se game è win
      */
     public void setGameWin(final boolean win) {
-            SoundImpl.HEART.stop();
-            SoundImpl.RAIN.stop();
-            SoundImpl.NIGHT.stop();
-            SoundImpl.BACKGROUND.stop();
+        SoundImpl.HEART.stop();
+        SoundImpl.RAIN.stop();
+        SoundImpl.NIGHT.stop();
+        SoundImpl.BACKGROUND.stop();
         // Dopo aver controllato che tutti i suoni in loop sono stati stoppati,
         // avvio il sound GAMEWIN.
-            SoundImpl.GAMEWIN.play(false);
+        SoundImpl.GAMEWIN.play(false);
         gameWin = win;
     }
 
@@ -519,10 +535,10 @@ public final class Game extends Canvas implements Runnable {
      * resetta il game per iniziare una nuova partita.
      */
     public void gameReset() {
-        this.level=null;
+        this.level = null;
         player = null;
         SoundImpl.BACKGROUND.stop();
-        setLevel(LevelImpl.Level.MAIN,true);
+        setLevel(LevelImpl.Level.MAIN, true);
     }
 
 }

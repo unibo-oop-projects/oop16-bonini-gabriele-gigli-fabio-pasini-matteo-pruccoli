@@ -17,6 +17,7 @@ import graphics.SpriteSheetImpl;
 import input.keyBoardInput.KeyBoardInput;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
+import level.LevelImpl;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -140,12 +141,22 @@ public class Player extends MobImpl {
                     SoundImpl.HEART.play(true);
                 }
             } else {
-                if (!ScreenImpl.getScreen().isRain()) {
-                    if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
-                        SoundImpl.BACKGROUND.play(true);
-                    } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()) {
-                        SoundImpl.NIGHT.play(true);
+                if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+                    if (!ScreenImpl.getScreen().isRain()) {
+                        if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
+                            SoundImpl.BACKGROUND.play(true);
+                        } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()) {
+                            SoundImpl.NIGHT.play(true);
+                        }
                     }
+                }
+
+                if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT) {
+                    // SoundImpl.CAVE.play(true);
+                }
+
+                if (Game.getGame().getNamelevel() == LevelImpl.Level.HOUSE) {
+                    // SoundImpl.HOUSE.play(true);
                 }
                 SoundImpl.HEART.stop();
                 SpriteImpl.HEART.setFrame(0);

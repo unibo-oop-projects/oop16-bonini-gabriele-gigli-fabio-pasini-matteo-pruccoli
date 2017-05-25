@@ -154,8 +154,32 @@ public final class ScreenImpl implements Screen {
         Level level = Game.getGame().getLevel();
         Player player = level.getPlayer();
 
+        // Controllo se il player è danneggiato e renderizzo il sangue su
+        // schermo.
         if (player.isInjured()) {
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
+        }
+
+        // Controllo che il passaggio notte-giorno nel level.MAIN dia la musica
+        // corretta.
+        if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+            if (level.isDay()) {
+                if (!SoundImpl.NIGHT.isStopped()) {
+                    SoundImpl.NIGHT.stop();
+                }
+                if (SoundImpl.BACKGROUND.isStopped()) {
+                    SoundImpl.BACKGROUND.play(true);
+                }
+            } else {
+                if (level.isDay()) {
+                    if (!SoundImpl.NIGHT.isStopped()) {
+                        SoundImpl.NIGHT.stop();
+                    }
+                    if (SoundImpl.BACKGROUND.isStopped()) {
+                        SoundImpl.BACKGROUND.play(true);
+                    }
+                }
+            }
         }
 
         if (rain) {
