@@ -46,7 +46,7 @@ public interface Entity {
     Sprite getSprite();
 
     /**
-     * ritorna se devo rimuovere l'entità.
+     * ritorna se l'entità deve essere rimossa.
      * 
      * @return true se è da rimuovere
      */

@@ -36,7 +36,7 @@ public class EditorImpl implements Editor {
     private int[] tiles;
     private int[] mobsItems;
     private Level level;
-    private Vector2<Integer> player = new Vector2Impl<Integer>(0, 0);
+    private Vector2<Integer> player = new Vector2Impl<Integer>(DIMENSION.width / 2, DIMENSION.height / 2);
     private Dimension dimension = new Dimension();
     private ArrayList<int[]> tilesHistory = new ArrayList<>();
     private ArrayList<int[]> mobsItemsHistory = new ArrayList<>();

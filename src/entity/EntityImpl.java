@@ -200,8 +200,7 @@ public abstract class EntityImpl implements Entity {
      * @return se la tile è solida
      */
     protected boolean isSolidTile(final Vector2<Integer> position, final Vector2<Integer> movement) {
-        Tile newTile = level
-                .getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE),
+        Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE),
                         Math.floorDiv(position.getY() + movement.getY(), TileImpl.TILE_SIZE)));
 
         if (newTile.isSolid() || (this instanceof Mob && newTile.isSwimmable() && !((MobImpl) this).isCanSwim())) {

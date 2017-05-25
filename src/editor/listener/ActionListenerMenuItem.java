@@ -66,6 +66,7 @@ public class ActionListenerMenuItem implements ActionListener {
             break;
         case RDB_COMMAND_DRAW:
             getModelEditor().setUsingTool(Tool.DRAW);
+            getGUIEditor().setCmbIndex(CMB.TILE, 0);
             break;
         default:
             break;

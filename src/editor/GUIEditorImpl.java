@@ -273,7 +273,6 @@ public class GUIEditorImpl implements GUIEditor {
         for (String s : options) {
             cmbMob.addItem(s);
         }
-        setCmbIndex(CMB.MOB, -1);
     }
 
     @Override
