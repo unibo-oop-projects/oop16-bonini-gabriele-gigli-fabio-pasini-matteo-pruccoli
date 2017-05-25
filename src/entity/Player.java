@@ -14,8 +14,7 @@ import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
 import graphics.SpriteSheetImpl;
-import input.keyBoardInput.KeyBoardInput;
-import input.keyBoardInput.KeyBoardInputImpl;
+import input.ModelInput;
 import input.mouseInput.MouseInputImpl;
 import level.tile.TileImpl;
 import sound.SoundImpl;
@@ -29,7 +28,7 @@ import level.LevelImpl;
  */
 public class Player extends MobImpl {
 
-    private KeyBoardInputImpl input;
+    private ModelInput modelInput;
     private int fireRate = 0;
     private int maxHealth;
     private boolean gotKey = false;
@@ -63,10 +62,10 @@ public class Player extends MobImpl {
      * @param input
      *            input da tastiera associato a player
      */
-    public Player(final Vector2<Integer> position, final KeyBoardInputImpl input) {
+    public Player(final Vector2<Integer> position, final ModelInput input) {
         super(position, true);
 
-        this.input = input;
+        this.modelInput = input;
         nextLevel = cost300;
         final int cost6 = 6;
         final int cost15 = 15;
@@ -200,9 +199,9 @@ public class Player extends MobImpl {
                 setSwimming(false);
             }
 
-            if (input != null) {
+            if (modelInput != null) {
 
-                if (input.isPressedSpace() && getTimerAttack() <= 0 && !getSwimming() && !shooting) {
+                if (modelInput.isPressedSpace() && getTimerAttack() <= 0 && !getSwimming() && !shooting) {
                     setAttacking(true);
                     setTimer(cost30);
                     SoundImpl.PUNCH.play(false);
@@ -247,7 +246,7 @@ public class Player extends MobImpl {
                     fireRate--;
                 }
 
-                if (input.isPressedUp()) {
+                if (modelInput.isPressedUp()) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
                     if (getSwimming()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
@@ -256,7 +255,7 @@ public class Player extends MobImpl {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_UP.ordinal()));
                     }
                     getMovement().setY(getMovement().getY() - 1);
-                } else if (input.isPressedDown()) {
+                } else if (modelInput.isPressedDown()) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
                     if (getSwimming()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_DOWN.ordinal()));
@@ -266,7 +265,7 @@ public class Player extends MobImpl {
                     }
                     getMovement().setY(getMovement().getY() + 1);
                 }
-                if (input.isPressedLeft()) {
+                if (modelInput.isPressedLeft()) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
                     if (getSwimming()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_LEFT.ordinal()));
@@ -276,7 +275,7 @@ public class Player extends MobImpl {
                     }
                     getMovement().setX(getMovement().getX() - 1);
 
-                } else if (input.isPressedRight()) {
+                } else if (modelInput.isPressedRight()) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
                     if (getSwimming()) {
                         setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_RIGHT.ordinal()));
@@ -323,15 +322,15 @@ public class Player extends MobImpl {
      * funzione per sparare premendo i tasti del mouse
      */
     private void updateShooting() {
-        if ((MouseInputImpl.getButton() == 1 || MouseInputImpl.getButton() == 3)) {
+        if ((modelInput.getButton() == 1 || modelInput.getButton() == 3)) {
             shooting = true;
             if (fireRate <= 0 && !getSwimming()) {
-                double dx = MouseInputImpl.getX() - getLevel().getPlayerOffset().getX();
-                double dy = MouseInputImpl.getY() - getLevel().getPlayerOffset().getY();
+                double dx = modelInput.getMouseCoordinate().getX() - getLevel().getPlayerOffset().getX();
+                double dy = modelInput.getMouseCoordinate().getY() - getLevel().getPlayerOffset().getY();
                 double dir = Math.atan2(dy, dx);
                 shooting = true;
                 // SE PREMO MOUSE SX NORMALPROJECTILE
-                if (MouseInputImpl.getButton() == 1 && ammo[0] > 0) {
+                if (modelInput.getButton() == 1 && ammo[0] > 0) {
                     SoundImpl.SHOT.play(false);
 
                     shoot(new NormalProjectile(
@@ -342,7 +341,7 @@ public class Player extends MobImpl {
                     StatisticsImpl.STATISTIC.incrementProjectile(1);
                 }
                 // SE PREMO MOUSE DX SUPERPROJECTILE
-                if (MouseInputImpl.getButton() == 3 && ammo[1] > 0) {
+                if (modelInput.getButton() == 3 && ammo[1] > 0) {
                     SoundImpl.KAMEHAMEHA.play(false);
                     ammo[1]--;
                     if (getSkin() == 1) {
@@ -388,8 +387,8 @@ public class Player extends MobImpl {
      * 
      * @return la tastiera per l'input
      */
-    public KeyBoardInput getInput() {
-        return input;
+    public ModelInput getInput() {
+        return modelInput;
     }
 
     /**

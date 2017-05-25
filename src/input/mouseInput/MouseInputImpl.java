@@ -1,73 +1,41 @@
 package input.mouseInput;
 
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.awt.event.MouseMotionListener;
+import input.ModelInput;
+import util.Vector2Impl;
 
 /**
  * Implementazione interfaccia MouseInput.
  */
-public class MouseInputImpl implements MouseListener, MouseMotionListener {
+public class MouseInputImpl extends MouseAdapter {
 
-    private static int mouseX = -1;
-    private static int mouseY = -1;
-    private static int mouseB = -1;
+    private ModelInput model;
 
+    /**
+     * @param modelInput model input del game a quale fa riferimento.
+     */
+    public MouseInputImpl(final ModelInput modelInput) {
+        this.model = modelInput;
+    }
     @Override
     public void mouseDragged(final MouseEvent e) {
-        mouseX = e.getX();
-        mouseY = e.getY();
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
     }
 
     @Override
     public void mouseMoved(final MouseEvent e) {
-        mouseX = e.getX();
-        mouseY = e.getY();
-    }
-
-    @Override
-    public void mouseClicked(final MouseEvent e) {
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
     }
 
     @Override
     public void mousePressed(final MouseEvent e) {
-        mouseB = e.getButton();
+        model.setMouseButton(e.getButton());
     }
 
     @Override
     public void mouseReleased(final MouseEvent e) {
-        mouseB = -1;
-    }
-
-    @Override
-    public void mouseEntered(final MouseEvent e) {
-
-    }
-
-    @Override
-    public void mouseExited(final MouseEvent e) {
-
-    }
-
-    /**
-     * @return Coordinata x del mosue.
-     */
-    public static int getX() {
-        return mouseX;
-    }
-
-    /**
-     * @return Coordinata y del mouse.
-     */
-    public static int getY() {
-        return mouseY;
-    }
-
-    /**
-     * @return Tasto del mouse premuto.
-     */
-    public static int getButton() {
-        return mouseB;
+        model.setMouseButton(-1);
     }
 
 }

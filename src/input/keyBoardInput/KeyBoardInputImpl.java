@@ -3,32 +3,21 @@ package input.keyBoardInput;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
+import input.ModelInput;
+
 /**
  * Implementazione interfaccia KeyboardInput.
  */
-public class KeyBoardInputImpl implements KeyBoardInput, KeyListener {
+public class KeyBoardInputImpl implements KeyListener {
 
-    private boolean up;
-    private boolean down;
-    private boolean right;
-    private boolean left;
-    private boolean esc;
-    private boolean enter;
-    private boolean space;
+    private ModelInput modeInput;
 
     /**
-     * Costruttore.
+     * @param model model al quale fa riferimento l'input di gioco.
      */
-    public KeyBoardInputImpl() {
-        this.up = false;
-        this.down = false;
-        this.right = false;
-        this.left = false;
-        this.esc = false;
-        this.enter = false;
-        this.space = false;
+    public KeyBoardInputImpl(final ModelInput model) {
+        this.modeInput = model;
     }
-
     @Override
     public void keyPressed(final KeyEvent e) {
         update(e, true);
@@ -49,78 +38,32 @@ public class KeyBoardInputImpl implements KeyBoardInput, KeyListener {
         switch (e.getKeyCode()) {
         case KeyEvent.VK_W:
         case KeyEvent.VK_UP:
-            this.up = isPressed;
+            modeInput.setUp(isPressed);
             break;
         case KeyEvent.VK_A:
         case KeyEvent.VK_LEFT:
-            this.left = isPressed;
+            modeInput.setLeft(isPressed);
             break;
         case KeyEvent.VK_D:
         case KeyEvent.VK_RIGHT:
-            this.right = isPressed;
+            modeInput.setRight(isPressed);
             break;
         case KeyEvent.VK_S:
         case KeyEvent.VK_DOWN:
-            this.down = isPressed;
+            modeInput.setDown(isPressed);
             break;
         case KeyEvent.VK_SPACE:
-            this.space = isPressed;
+            modeInput.setSpace(isPressed);
             break;
         case KeyEvent.VK_ENTER:
-            this.enter = isPressed;
+            modeInput.setEnter(isPressed);
             break;
         case KeyEvent.VK_ESCAPE:
-            this.esc = isPressed;
+            modeInput.setEsc(isPressed);
             break;
         default:
             break;
         }
-    }
-
-    @Override
-    public boolean isPressedUp() {
-        return this.up;
-    }
-
-    @Override
-    public boolean isPressedDown() {
-        return this.down;
-    }
-
-    @Override
-    public boolean isPressedLeft() {
-        return this.left;
-    }
-
-    @Override
-    public boolean isPressedRight() {
-        return this.right;
-    }
-
-    @Override
-    public boolean isPressedEsc() {
-        return this.esc;
-    }
-
-    @Override
-    public boolean isPressedSpace() {
-        return this.space;
-    }
-
-    @Override
-    public boolean isPressedEnter() {
-        return this.enter;
-    }
-
-    @Override
-    public void reset() {
-        this.up = false;
-        this.down = false;
-        this.right = false;
-        this.left = false;
-        this.esc = false;
-        this.enter = false;
-        this.space = false;
     }
 
 }

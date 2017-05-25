@@ -20,6 +20,8 @@ import entity.Player;
 import entity.items.Items;
 import entity.mob.Mob;
 import graphics.ScreenImpl;
+import input.ModelInput;
+import input.ModelInputImpl;
 import input.keyBoardInput.KeyBoardInputImpl;
 import input.mouseInput.MouseInputImpl;
 import level.Level;
@@ -67,6 +69,7 @@ public final class Game extends Canvas implements Runnable {
     private Level level;
     private Player player;
     private KeyBoardInputImpl keyboard;
+    private ModelInput modelInput;
     private MenuImpl menuavvio = new MenuBuilderImpl().startMenu();
     private MenuImpl menugioco = new MenuBuilderImpl().settingsMenu();
     private MouseInputImpl mouse;
@@ -89,7 +92,8 @@ public final class Game extends Canvas implements Runnable {
 
         Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
         setPreferredSize(size);
-        keyboard = new KeyBoardInputImpl();
+        modelInput = new ModelInputImpl();
+        keyboard = new KeyBoardInputImpl(modelInput);
         addKeyListener(keyboard);
         for (int i = 0; i < LevelImpl.Level.values().length; i++) {
             oldMobs.add(null);
@@ -97,7 +101,7 @@ public final class Game extends Canvas implements Runnable {
         }
         setLevel(LevelImpl.Level.MAIN, false);
 
-        mouse = new MouseInputImpl();
+        mouse = new MouseInputImpl(modelInput);
         addMouseListener(mouse);
         addMouseMotionListener(mouse);
         menuavvio.enableCommand(true);
@@ -178,11 +182,11 @@ public final class Game extends Canvas implements Runnable {
                 menuavvio.setVisible(false);
                 setVisible(true);
                 menuavvio.enableCommand(false);
-                keyboard.reset();
+                modelInput.resetKeyBoard();
                 requestFocus();
             }
 
-            if (keyboard.isPressedEsc()) {
+            if (modelInput.isPressedEsc()) {
                 panelMain.setPreferredSize(menugioco.getPreferredSize());
                 menugioco.setVisible(true);
                 setVisible(false);
@@ -193,7 +197,7 @@ public final class Game extends Canvas implements Runnable {
                 menugioco.setVisible(false);
                 setVisible(true);
                 menugioco.enableCommand(false);
-                keyboard.reset();
+                modelInput.resetKeyBoard();
                 requestFocus();
             }
 
@@ -210,7 +214,7 @@ public final class Game extends Canvas implements Runnable {
                 menuavvio.setVisible(false);
                 setVisible(true);
                 menuavvio.enableCommand(false);
-                keyboard.reset();
+                modelInput.resetKeyBoard();
                 requestFocus();
             }
 
@@ -421,7 +425,7 @@ public final class Game extends Canvas implements Runnable {
             player.setPosition(this.level.getPlayerPos());
         } else {
             if (player == null) {
-                player = new Player(this.level.getPlayerPos(), keyboard);
+                player = new Player(this.level.getPlayerPos(), modelInput);
             } else {
                 player.setPosition(new Vector2Impl<Integer>(lastPosition.getX() - lastMovement.getX() * 10,
                         lastPosition.getY() - lastMovement.getY() * 10));
@@ -431,7 +435,6 @@ public final class Game extends Canvas implements Runnable {
             }
         }
         this.level.add(player);
-        
         //HO MESSO TIME > 10 PERCHE CREA IL LEVEL PRIMA CHE CI SIA SCREEN E DOPO NON PUO FARE IL CONTROLLO SOTTO.
         if (level == LevelImpl.Level.MAIN && getLevel().getTime() > 10) { 
             SoundImpl.HOUSE.stop();
