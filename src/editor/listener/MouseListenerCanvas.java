@@ -31,6 +31,7 @@ public class MouseListenerCanvas extends MouseAdapter {
     public void mousePressed(final MouseEvent e) {
         // coordinate e quale btn premuto
         model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
+        model.setMouseStartCoordinate(model.getMouseCoordinate());
         model.setPlayerCoordinate(new Vector2Impl<Integer>(editor.getPlayer().getX(), editor.getPlayer().getY()));
         model.setButton(e.getButton());
     }
