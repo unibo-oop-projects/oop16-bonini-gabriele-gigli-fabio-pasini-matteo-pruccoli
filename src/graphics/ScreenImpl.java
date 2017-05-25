@@ -162,7 +162,8 @@ public final class ScreenImpl implements Screen {
 
         // Controllo che il passaggio notte-giorno nel level.MAIN dia la musica
         // corretta.
-        if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && !Game.getGame().getGameOver() && !Game.getGame().getGamewin()) {
+        if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && player.getHealth() > 0
+                && !Game.getGame().getGamewin()) {
             if (!level.isDay()) {
                 if (!SoundImpl.BACKGROUND.isStopped()) {
                     SoundImpl.BACKGROUND.stop();
