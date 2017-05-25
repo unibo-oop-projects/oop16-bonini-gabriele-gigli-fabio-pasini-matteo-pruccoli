@@ -421,39 +421,14 @@ public class LevelImpl implements Level {
         if (fixedLuminosity != -1) {
             brightness = fixedLuminosity;
         } else {
-            
-            /* if LEVEL = PIT {
-        
-        if (!SoundImpl.NIGHT.isStopped()) {
-            SoundImpl.NIGHT.stop();
-        }
-        if (!SoundImpl.BACKGROUND.isStopped()) {
-            SoundImpl.BACKGROUND.stop();
-        }
-        
-        if (SoundImpl.CAVE.isStopped()) {
-            SoundImpl.CAVE.play(false);
-        }
-             */
-            
-            
+
             if (brightness == 0) {
                 day = true;
-                if (!SoundImpl.NIGHT.isStopped()) {
-                    SoundImpl.NIGHT.stop();
-                }
-                if (SoundImpl.BACKGROUND.isStopped()) {
-                    SoundImpl.BACKGROUND.play(true);
-                }
+
             }
             if (brightness == MAX_BRIGHTNESS) {
                 day = false;
-                if (!SoundImpl.BACKGROUND.isStopped()) {
-                    SoundImpl.BACKGROUND.stop();
-                }
-                if (SoundImpl.NIGHT.isStopped()) {
-                    SoundImpl.NIGHT.play(true);
-                }
+
             }
             if (day) {
                 brightness++;

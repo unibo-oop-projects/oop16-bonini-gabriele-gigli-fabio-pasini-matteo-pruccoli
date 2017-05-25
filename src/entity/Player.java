@@ -22,6 +22,7 @@ import sound.SoundImpl;
 import statistics.StatisticsImpl;
 import util.Vector2;
 import util.Vector2Impl;
+import level.LevelImpl;
 
 /**
  * Classe del Player.
@@ -142,12 +143,22 @@ public class Player extends MobImpl {
                     SoundImpl.HEART.play(true);
                 }
             } else {
-                if (!ScreenImpl.getScreen().isRain()) {
-                    if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
-                        SoundImpl.BACKGROUND.play(true);
-                    } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()) {
-                        SoundImpl.NIGHT.play(true);
+                if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+                    if (!ScreenImpl.getScreen().isRain()) {
+                        if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
+                            SoundImpl.BACKGROUND.play(true);
+                        } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()) {
+                            SoundImpl.NIGHT.play(true);
+                        }
                     }
+                }
+
+                if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT) {
+                    // SoundImpl.CAVE.play(true);
+                }
+
+                if (Game.getGame().getNamelevel() == LevelImpl.Level.HOUSE) {
+                    // SoundImpl.HOUSE.play(true);
                 }
                 SoundImpl.HEART.stop();
                 SpriteImpl.HEART.setFrame(0);

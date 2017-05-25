@@ -7,11 +7,13 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+
 import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
 import graphics.Sprite;
 import graphics.SpriteSheetImpl;
+import level.LevelImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
 import util.Node;
@@ -73,6 +75,11 @@ public class Enemy extends MobImpl {
 
     @Override
     public void update() {
+
+        if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT && getAnimation() != getAnimations().get(1)) {
+            setAnimation(getAnimations().get(1).get(Animation.DOWN.ordinal()));
+        }
+
         if (!Game.getGame().isEditor()) {
             playerPosition = getLevel().getPlayer().getPosition();
             if (getWalking() || getAttacking()) {

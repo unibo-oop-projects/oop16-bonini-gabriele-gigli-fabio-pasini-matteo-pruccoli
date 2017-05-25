@@ -64,6 +64,7 @@ public class KeyDoor extends Door {
                         opened = true;
                         setSolid(false);
                         getSprite().setFrame(lastframe);
+                        getLevel().getPlayer().setGotKey(false);
                     }
                 }
             }

@@ -46,11 +46,12 @@ public class Ladder extends ItemImpl {
     public void update() {
         if (getLevel().getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                Game.getGame().setLevel(LevelImpl.Level.MAIN,false);
+                Game.getGame().setLevel(LevelImpl.Level.MAIN, false);
             }
         }
 
     }
+
     @Override
     public void render() {
         ScreenImpl.getScreen()

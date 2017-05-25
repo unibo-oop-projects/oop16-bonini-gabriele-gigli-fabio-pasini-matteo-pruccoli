@@ -48,7 +48,7 @@ public class Well extends ItemImpl {
     public void update() {
         if (getLevel().getPlayer() != null) {
             if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                Game.getGame().setLevel(LevelImpl.Level.PIT,false);
+                Game.getGame().setLevel(LevelImpl.Level.PIT, false);
             }
         }
     }

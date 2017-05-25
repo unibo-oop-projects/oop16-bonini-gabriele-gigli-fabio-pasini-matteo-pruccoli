@@ -277,11 +277,33 @@ public interface Level {
      */
     double[] getTilesIntensity();
 
+    /**
+     * Ritorna la lista di mobs.
+     * 
+     * @return Lista di Mobs.
+     */
     List<Mob> getMobs();
 
+    /**
+     * Setta la lista di mobs.
+     * 
+     * @param mobs
+     *            Lista di mobs.
+     */
     void setMobs(List<Mob> mobs);
 
+    /**
+     * Ritorna lista di items.
+     * 
+     * @return lista di items.
+     */
     List<Items> getItems();
 
+    /**
+     * Setta lista di items.
+     * 
+     * @param items
+     *            lista di items
+     */
     void setItems(List<Items> items);
 }
