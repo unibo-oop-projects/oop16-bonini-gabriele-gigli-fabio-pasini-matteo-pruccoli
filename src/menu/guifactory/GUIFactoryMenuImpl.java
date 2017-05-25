@@ -13,6 +13,7 @@ import javax.swing.SwingConstants;
 public class GUIFactoryMenuImpl implements GUIFactoryMenu {
     private static final Color FONT_COLOR = new Color(0x000000);
     private static final int FONT_SIZE = 38;
+    //http://www.dafont.com/it/
     private static final String FONT_PATH = "res/font/myFont.ttf";
     private static final Font DEFAULT_FONT = new Font("Algerian", Font.BOLD, FONT_SIZE);
 
