@@ -110,7 +110,7 @@ public final class Game extends Canvas implements Runnable {
         frame.addKeyListener(keyboard);
         frame.add(panelMain);
         this.panelMain.setPreferredSize(this.getPreferredSize());
-       this.frame.pack();
+        this.frame.pack();
         this.setCursor(cursor);
     }
 
@@ -255,7 +255,7 @@ public final class Game extends Canvas implements Runnable {
                 updates = 0;
                 frames = 0;
                 timeToSave++;
-                if (timeToSave>=10) {
+                if (timeToSave >= 10) {
                     timeToSave = 0;
                     StatisticsImpl.STATISTIC.save();
                 }
@@ -431,17 +431,32 @@ public final class Game extends Canvas implements Runnable {
             }
         }
         this.level.add(player);
+        
+        //HO MESSO TIME > 10 PERCHE CREA IL LEVEL PRIMA CHE CI SIA SCREEN E DOPO NON PUO FARE IL CONTROLLO SOTTO.
+        if (level == LevelImpl.Level.MAIN && getLevel().getTime() > 10) { 
+            SoundImpl.HOUSE.stop();
+            SoundImpl.CAVE.stop();
+            if (!ScreenImpl.getScreen().isRain()) { //SE LO FA A CREAZIONE GAME DA' UN ERRORE
+                if (SoundImpl.BACKGROUND.isStopped() && getLevel().isDay()) {
+                    SoundImpl.BACKGROUND.play(true);
+                } else if (SoundImpl.NIGHT.isStopped() && !getLevel().isDay()) {
+                    SoundImpl.NIGHT.play(true);
+                }
+            } else {
+                SoundImpl.RAIN.play(true);
+            }
+        }
 
         if (level == LevelImpl.Level.PIT) {
             SoundImpl.RAIN.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.BACKGROUND.stop();
-            // SoundImpl.CAVE.play(true);
+            SoundImpl.CAVE.play(true);
         } else if (level == LevelImpl.Level.HOUSE) {
             SoundImpl.RAIN.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.BACKGROUND.stop();
-            // SoundImpl.HOUSE.play(true);
+            SoundImpl.HOUSE.play(true);
         }
 
     }

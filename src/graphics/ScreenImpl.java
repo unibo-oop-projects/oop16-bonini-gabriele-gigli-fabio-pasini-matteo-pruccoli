@@ -37,7 +37,7 @@ public final class ScreenImpl implements Screen {
     private final int yoffsetPlayer = 40;
     private final int xoffsetNotKey = 150;
     private final int time60 = 60;
-    private final int time150 = 150;
+    private final int time180 = 180;
     private static final int XHEART = 290;
     private static final int YHEART = 15;
 
@@ -162,13 +162,13 @@ public final class ScreenImpl implements Screen {
 
         // Controllo che il passaggio notte-giorno nel level.MAIN dia la musica
         // corretta.
-        if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-            if (level.isDay()) {
-                if (!SoundImpl.NIGHT.isStopped()) {
-                    SoundImpl.NIGHT.stop();
+        if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && !Game.getGame().getGameOver() && !Game.getGame().getGamewin()) {
+            if (!level.isDay()) {
+                if (!SoundImpl.BACKGROUND.isStopped()) {
+                    SoundImpl.BACKGROUND.stop();
                 }
-                if (SoundImpl.BACKGROUND.isStopped()) {
-                    SoundImpl.BACKGROUND.play(true);
+                if (SoundImpl.NIGHT.isStopped()) {
+                    SoundImpl.NIGHT.play(true);
                 }
             } else {
                 if (level.isDay()) {
@@ -387,14 +387,14 @@ public final class ScreenImpl implements Screen {
 
         if (Game.getGame().getGameOver()) {
             drawGameOver(g);
-            if ((level.getTime() - oldTime2) >= time150) {
+            if ((level.getTime() - oldTime2) >= time180) {
                 endGame = true;
             }
         }
 
         if (Game.getGame().getGamewin()) {
             drawGameWin(g);
-            if ((level.getTime() - oldTime3) >= time150) {
+            if ((level.getTime() - oldTime3) >= time180) {
                 endGame = true;
             }
         }
