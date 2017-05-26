@@ -145,7 +145,7 @@ public class AnimatedSprite extends SpriteImpl {
 
     @Override
     public int[] getPixels() {
-        return sprite.getPixels();
+        return sprite.getPixels().clone();
     }
 
 }

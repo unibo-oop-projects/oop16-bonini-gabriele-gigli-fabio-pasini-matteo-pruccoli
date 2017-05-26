@@ -253,7 +253,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     @Override
     public int[] getPixels() {
-      return pixels;
+      return pixels.clone();
     }
 
     private void load(final String path) {
@@ -268,7 +268,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     @Override
     public Sprite[] getSprites() {
-        return sprites;
+        return sprites.clone();
     }
 
     @Override
