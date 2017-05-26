@@ -1,6 +1,7 @@
 package menu.model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import menu.menu.Difficulty;
 import menu.menu.Option;
@@ -14,15 +15,12 @@ public class ModelMenuImpl implements ModelMenu {
     private boolean showCommand;
     private boolean showStats;
     private Difficulty diff;
-    private ArrayList<Option> optionEnum = new ArrayList<>();
+    private final List<Option> optionEnum = new ArrayList<>();
     /**
      * Costrutore inizializza indice a 0 e setta a false le visualizzazioni.
      */
     public ModelMenuImpl() {
-        this.setIndex(0);
-        this.setShowCommand(false);
-        this.setShowStats(false);
-        this.setDifficulty(Difficulty.EASY);
+        this.diff = Difficulty.EASY;
     }
 
     @Override

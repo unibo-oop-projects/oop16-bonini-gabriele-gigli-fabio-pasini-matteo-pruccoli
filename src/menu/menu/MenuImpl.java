@@ -2,6 +2,8 @@ package menu.menu;
 
 import java.awt.GridLayout;
 import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -23,38 +25,38 @@ public class MenuImpl extends JPanel implements Menu {
      * 
      */
     private static final long serialVersionUID = 1L;
-    private ArrayList<JLabel> optionLabel = new ArrayList<>();
-    private JPanel menuPanel = new JPanel();
-    private JPanel commandPanel;
-    private InputListener listener;
+    private final List<JLabel> optionLabel = new ArrayList<>();
+    private final JPanel menuPanel = new JPanel();
+    private final JPanel commandPanel;
+    private final InputListener listener;
     private JPanel statsPanel;
-    private boolean canSetDiff = false;
+    private boolean canSetDiff;
     private final GUIFactoryMenu menuFactory = new GUIFactoryMenuImpl();
-    private ModelMenu model = new ModelMenuImpl();
-    private JLabel lblbDiff = menuFactory.createLabel(model.getDifficulty().toString());
-    private final String selected = ">";
+    private final ModelMenu model = new ModelMenuImpl();
+    private final JLabel lblbDiff = menuFactory.createLabel(model.getDifficulty().toString());
+    private static final String SELECTED = ">";
     /**
      * @param arg
      *            comandi da assegnare allo specifico menu
      */
     public MenuImpl(final Option... arg) {
-        for (Option x : arg) {
+        for (final Option x : arg) {
             if (x.equals(Option.DIFF)) {
                 this.canSetDiff = true;
             }
             optionLabel.add(menuFactory.createLabel(x.toString()));
             model.addOption(x);
         }
-        int sizeLayout = optionLabel.size() + (canSetDiff ? 1 : 0);
+        final int sizeLayout = optionLabel.size() + (canSetDiff ? 1 : 0);
         menuPanel.setLayout(new GridLayout(sizeLayout, 1));
-        for (JLabel x : optionLabel) {
+        for (final JLabel x : optionLabel) {
             menuPanel.add(x);
             if (x.getText().equals(Option.DIFF.toString())) {
                 menuPanel.add(lblbDiff);
             }
         }
 
-        optionLabel.get(0).setText(selected + optionLabel.get(0).getText());
+        optionLabel.get(0).setText(SELECTED + optionLabel.get(0).getText());
 
         this.listener = new InputListener(this, model);
         this.add(menuPanel);
@@ -116,12 +118,12 @@ public class MenuImpl extends JPanel implements Menu {
 
     @Override
     public void changeSelected(final boolean up) {
-        int currentIndex = model.getIndex();
-        int go = up ? -1 : +1;
+        final int currentIndex = model.getIndex();
+        final int go = up ? -1 : +1;
         String newString;
-        String oldString = getLabel(currentIndex).getText().substring(selected.toString().length());
+        final String oldString = getLabel(currentIndex).getText().substring(SELECTED.length());
         if (!(up && currentIndex <= 0) && !(!up && currentIndex >= model.getNumOption() - 1)) {
-            newString = selected + getLabel(currentIndex + go).getText();
+            newString = SELECTED + getLabel(currentIndex + go).getText();
             getLabel(currentIndex).setText(oldString);
             getLabel(currentIndex + go).setText(newString);
         }
@@ -130,7 +132,7 @@ public class MenuImpl extends JPanel implements Menu {
     private JPanel setMenuCommands() {
         final int nRows = 3;
         final int nColumns = 1;
-        GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
+        final GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
         return factory.createPanel(new GridLayout(nRows, nColumns), menuFactory.createLabel("WASD or ARROWS to move"),
                 menuFactory.createLabel("SPACE to attack"), menuFactory.createLabel("MOUSE SX or MOUSE DX to shoot"));
     }
@@ -139,12 +141,12 @@ public class MenuImpl extends JPanel implements Menu {
         final int nRows = 5;
         final int nColumns = 1;
         StatisticsImpl.getStatistics().save();
-        GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
+        final GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
         return factory.createPanel(new GridLayout(nRows, nColumns),
-                menuFactory.createLabel("N. of kill: " + String.valueOf(StatisticsImpl.getStatistics().getKill())),
-                menuFactory.createLabel("Time played: " + String.valueOf(StatisticsImpl.getStatistics().getTime())),
-                menuFactory.createLabel("Max score: " + String.valueOf(StatisticsImpl.getStatistics().getMaxScore())),
-                menuFactory.createLabel("Projectile shoots: " + String.valueOf(StatisticsImpl.getStatistics().getProjectile())),
-                menuFactory.createLabel("Steps: " + String.valueOf(StatisticsImpl.getStatistics().getSteps())));
+                menuFactory.createLabel("N. of kill: " + StatisticsImpl.getStatistics().getKill()),
+                menuFactory.createLabel("Time played: " + StatisticsImpl.getStatistics().getTime()),
+                menuFactory.createLabel("Max score: " + StatisticsImpl.getStatistics().getMaxScore()),
+                menuFactory.createLabel("Projectile shoots: " + StatisticsImpl.getStatistics().getProjectile()),
+                menuFactory.createLabel("Steps: " + StatisticsImpl.getStatistics().getSteps()));
     }
 }

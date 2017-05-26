@@ -18,21 +18,22 @@ public final class StatisticsImpl implements Statistics {
     private static final  Statistics STATISTIC = new StatisticsImpl();
 
     private static final String STRKILL = "Kills";
-    private int kill = 0;
+    private int kill;
     private static final String STRSTEPS = "Steps";
-    private int steps = 0;
+    private int steps;
     private static final String STRPROJECTILE = "Projectile shoots";
-    private int projectile = 0;
+    private int projectile;
     private static final String STRTIME = "Time played";
-    private int hour = 0;
-    private int minute = 0;
-    private int second = 0;
+    private int hour;
+    private int minute;
+    private int second;
     private static final String STRMAXSCORE = "Max score";
-    private int maxScore = 0;
-    private final int sec60 = 60;
+    private int maxScore;
+    private static final int SEC60 = 60;
     private static final String NEW_DIR = "/jGame";
     private static final String FILE_STATS = "/stats.txt";
-
+    private static final String COMPLETE_DIR = System.getProperty("user.home") + NEW_DIR + FILE_STATS;
+    private static final String SEPARATOR = "line.separator";
     /**
      * @return singleton di StatisticImpl
      */
@@ -41,32 +42,31 @@ public final class StatisticsImpl implements Statistics {
     }
     private StatisticsImpl() {
         try {
-            final File file = new File(System.getProperty("user.home") + NEW_DIR + FILE_STATS);
-            System.out.println(System.getProperty("user.home")/* + newDir + FILE_STATS*/);
+            final File file = new File(COMPLETE_DIR);
             readStats(file);
         } catch (Exception e) {
-            boolean success = (new File(System.getProperty("user.home") + NEW_DIR)).mkdir();
+            final boolean success = (new File(System.getProperty("user.home") + NEW_DIR)).mkdir();
             if (success) {
-                writeFileStats(new File(System.getProperty("user.home") + NEW_DIR + FILE_STATS));
+                writeFileStats(new File(COMPLETE_DIR));
             } 
         }
     }
 
     private void writeFileStats(final File file) {
         try {
-            BufferedWriter write = new BufferedWriter(new FileWriter(file));
-            write.write(STRKILL + System.getProperty("line.separator") + String.valueOf(kill)
-                    + System.getProperty("line.separator"));
-            write.write(STRSTEPS + System.getProperty("line.separator") + String.valueOf(steps)
-                    + System.getProperty("line.separator"));
-            write.write(STRPROJECTILE + System.getProperty("line.separator") + String.valueOf(projectile)
-                    + System.getProperty("line.separator"));
-            write.write(STRTIME + System.getProperty("line.separator") + String.valueOf(hour)
-                    + System.getProperty("line.separator") + String.valueOf(minute)
-                    + System.getProperty("line.separator") + String.valueOf(second)
-                    + System.getProperty("line.separator"));
-            write.write(STRMAXSCORE + System.getProperty("line.separator") + String.valueOf(maxScore)
-                    + System.getProperty("line.separator"));
+            final BufferedWriter write = new BufferedWriter(new FileWriter(file));
+            write.write(STRKILL + System.getProperty(SEPARATOR) + kill
+                    + System.getProperty(SEPARATOR));
+            write.write(STRSTEPS + System.getProperty(SEPARATOR) + steps
+                    + System.getProperty(SEPARATOR));
+            write.write(STRPROJECTILE + System.getProperty(SEPARATOR) + projectile
+                    + System.getProperty(SEPARATOR));
+            write.write(STRTIME + System.getProperty(SEPARATOR) + hour
+                    + System.getProperty(SEPARATOR) + minute
+                    + System.getProperty(SEPARATOR) + second
+                    + System.getProperty(SEPARATOR));
+            write.write(STRMAXSCORE + System.getProperty(SEPARATOR) + maxScore
+                    + System.getProperty(SEPARATOR));
             write.close();
         } catch (IOException e) {
             e.printStackTrace();
@@ -74,30 +74,32 @@ public final class StatisticsImpl implements Statistics {
     }
 
     private void readStats(final File file) throws IOException {
-        BufferedReader read = new BufferedReader(new FileReader(file));
+        final BufferedReader read = new BufferedReader(new FileReader(file));
         String leggi;
         try {
-        while ((leggi = read.readLine()) != null) {
-            switch (leggi) {
-            case STRKILL:
-                this.kill = Integer.parseInt(read.readLine());
-                break;
-            case STRSTEPS:
-                this.steps = Integer.parseInt(read.readLine());
-                break;
-            case STRPROJECTILE:
-                this.projectile = Integer.parseInt(read.readLine());
-                break;
-            case STRTIME:
-                this.hour = Integer.parseInt(read.readLine());
-                this.minute = Integer.parseInt(read.readLine());
-                this.second = Integer.parseInt(read.readLine());
-                break;
-            case STRMAXSCORE:
-                this.maxScore = Integer.parseInt(read.readLine());
-            default:
+            leggi = read.readLine();
+            while (leggi != null) {
+                switch (leggi) {
+                case STRKILL:
+                    this.kill = Integer.parseInt(read.readLine());
+                    break;
+                case STRSTEPS:
+                    this.steps = Integer.parseInt(read.readLine());
+                    break;
+                case STRPROJECTILE:
+                    this.projectile = Integer.parseInt(read.readLine());
+                    break;
+                case STRTIME:
+                    this.hour = Integer.parseInt(read.readLine());
+                    this.minute = Integer.parseInt(read.readLine());
+                    this.second = Integer.parseInt(read.readLine());
+                    break;
+                case STRMAXSCORE:
+                    this.maxScore = Integer.parseInt(read.readLine());
+                default:
                     break;
                 }
+                leggi = read.readLine();
             }
         } catch (final Exception e) {
             writeFileStats(file);
@@ -122,20 +124,20 @@ public final class StatisticsImpl implements Statistics {
     @Override
     public void incrementTime(final int second) {
         if (second > 0) {
-            int hours = second / (sec60 * sec60);
-            int min = (second % (sec60 * sec60)) / sec60;
-            int sec = (second % (sec60 * sec60)) % sec60;
+            final int hours = second / (SEC60 * SEC60);
+            final int min = (second % (SEC60 * SEC60)) / SEC60;
+            final int sec = (second % (SEC60 * SEC60)) % SEC60;
             this.second += sec;
-            if (this.second >= sec60) {
-                this.second -= sec60;
+            if (this.second >= SEC60) {
+                this.second -= SEC60;
                 this.minute++;
             }
-            if (this.second > sec60) {
+            if (this.second > SEC60) {
                 System.out.println("dd");
             }
             this.minute += min;
-            if (this.minute >= sec60) {
-                this.minute -= sec60;
+            if (this.minute >= SEC60) {
+                this.minute -= SEC60;
                 this.hour++;
             }
             this.hour += hours;
@@ -168,7 +170,8 @@ public final class StatisticsImpl implements Statistics {
 
     @Override
     public String getTime() {
-        return String.valueOf(this.hour) + ":" + String.valueOf(this.minute) + ":" + String.valueOf(this.second);
+        return this.hour + ":" + (this.minute < 10 ? "0" + this.minute : this.minute) 
+                         + ":" + (this.second < 10 ? "0" + this.second : this.second);
     }
 
     @Override

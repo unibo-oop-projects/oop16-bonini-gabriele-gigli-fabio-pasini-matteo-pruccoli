@@ -16,7 +16,7 @@ import graphics.Sprite;
 import graphics.SpriteImpl;
 import graphics.SpriteSheetImpl;
 import input.ModelInput;
-import input.mouseInput.MouseInputImpl;
+import input.mouseinput.MouseInputImpl;
 import level.tile.TileImpl;
 import sound.SoundImpl;
 import statistics.StatisticsImpl;

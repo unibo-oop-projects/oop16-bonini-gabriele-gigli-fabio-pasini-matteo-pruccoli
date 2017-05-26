@@ -1,4 +1,4 @@
-package input.keyBoardInput;
+package input.keyboardinput;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -10,7 +10,7 @@ import input.ModelInput;
  */
 public class KeyBoardInputImpl implements KeyListener {
 
-    private ModelInput modeInput;
+    private final ModelInput modeInput;
 
     /**
      * @param model model al quale fa riferimento l'input di gioco.
@@ -38,7 +38,7 @@ public class KeyBoardInputImpl implements KeyListener {
         switch (e.getKeyCode()) {
         case KeyEvent.VK_W:
         case KeyEvent.VK_UP:
-            modeInput.setUp(isPressed);
+            modeInput.isUp(isPressed);
             break;
         case KeyEvent.VK_A:
         case KeyEvent.VK_LEFT:

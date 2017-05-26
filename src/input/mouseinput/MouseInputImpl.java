@@ -1,4 +1,4 @@
-package input.mouseInput;
+package input.mouseinput;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -10,7 +10,7 @@ import util.Vector2Impl;
  */
 public class MouseInputImpl extends MouseAdapter {
 
-    private ModelInput model;
+    private final ModelInput model;
 
     /**
      * @param modelInput model input del game a quale fa riferimento.

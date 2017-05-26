@@ -48,7 +48,7 @@ public interface ModelInput {
      * @param pressedUp
      *            true se è premuto
      */
-    void setUp(boolean pressedUp);
+    void isUp(boolean pressedUp);
 
     /**
      * Setta tasto premuto down.

@@ -13,7 +13,7 @@ import menu.model.ModelMenu;
  */
 public class InputListener extends KeyAdapter {
     private final Menu myMenu;
-    private ModelMenu model;
+    private final ModelMenu model;
 
     /**
      * @param menu

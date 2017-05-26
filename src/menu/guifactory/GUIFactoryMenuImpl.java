@@ -2,7 +2,6 @@ package menu.guifactory;
 
 import java.awt.Color;
 import java.awt.Font;
-import java.io.File;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
@@ -18,12 +17,10 @@ public class GUIFactoryMenuImpl implements GUIFactoryMenu {
 
     @Override
     public JLabel createLabel(final String text) {
-        JLabel label = new JLabel(text);
+        final JLabel label = new JLabel(text);
         Font font;
 
         try {
-            File file = new File(GUIFactoryMenuImpl.class.getResource(FONT_PATH).getPath());
-            System.out.println(file);
             font = Font.createFont(Font.TRUETYPE_FONT, GUIFactoryMenuImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
                     FONT_SIZE);
         } catch (Exception e) {

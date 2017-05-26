@@ -22,7 +22,6 @@ public class ModelInputImpl implements ModelInput {
      * Costruttore.
      */
     public ModelInputImpl() {
-        this.resetKeyBoard();
         mouseCoordinate = new Vector2Impl<>(0, 0);
         mouseButton = -1;
     }
@@ -62,7 +61,7 @@ public class ModelInputImpl implements ModelInput {
     }
 
     @Override
-    public void setUp(final boolean pressedUp) {
+    public void isUp(final boolean pressedUp) {
         this.up = pressedUp;
     }
 
@@ -103,7 +102,7 @@ public class ModelInputImpl implements ModelInput {
         this.setLeft(false);
         this.setRight(false);
         this.setSpace(false);
-        this.setUp(false);
+        this.isUp(false);
     }
 
     @Override
