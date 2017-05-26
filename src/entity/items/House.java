@@ -33,7 +33,7 @@ public class House extends ItemImpl {
         setSprite(SpriteImpl.HOUSE);
         getOffset().set(new Vector2Impl<Integer>(4, 4));
         setHitbox(new Rectangle(position.getX() - (int) getSprite().getDimension().getWidth() / 2 + 1,
-                position.getY() - (int) getSprite().getDimension().getHeight() / 2 + cost9, 62, 58));
+                position.getY() - (int) getSprite().getDimension().getHeight() / 2 + cost9, cost62, cost58));
         doorHitbox = new Rectangle(position.getX() - 1, position.getY() + cost19, 2, 16);
     }
 

@@ -14,8 +14,8 @@ public abstract class ItemImpl extends EntityImpl implements Items {
     private final String name;
     private final int levelColor;
     private boolean solid;
-    private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
-    private Dimension dimension = new Dimension();
+    private final Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
+    private final Dimension dimension = new Dimension();
 
     /**
      * costruttore per gioco.

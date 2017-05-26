@@ -37,13 +37,13 @@ public class BigPotion extends ItemImpl {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
-                setRemove();
-                SoundImpl.POTION.play(false);
-                getLevel().getPlayer().setDrinkPotion(true);
-            }
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+            setRemove();
+            SoundImpl.POTION.play(false);
+            getLevel().getPlayer().setDrinkPotion(true);
         }
     }
+
 }

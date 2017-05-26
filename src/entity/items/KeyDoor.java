@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 
 import sound.SoundImpl;
 import util.Vector2;
@@ -11,8 +10,8 @@ import util.Vector2Impl;
  */
 public class KeyDoor extends Door {
 
-    private final int lastframe = 3;
-    private boolean opened = false;
+    private static final int LASTFRAME = 3;
+    private boolean opened;
 
     /**
      * costruttore per gioco.
@@ -62,7 +61,7 @@ public class KeyDoor extends Door {
                     if (getSprite().getCount() == 1) {
                         opened = true;
                         setSolid(false);
-                        getSprite().setFrame(lastframe);
+                        getSprite().setFrame(LASTFRAME);
                         getLevel().getPlayer().setGotKey(false);
                     }
                 }

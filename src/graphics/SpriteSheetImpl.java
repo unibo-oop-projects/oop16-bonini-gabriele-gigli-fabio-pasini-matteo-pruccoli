@@ -3,6 +3,7 @@ package graphics;
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+
 import javax.imageio.ImageIO;
 import util.Vector2;
 import util.Vector2Impl;
@@ -10,8 +11,8 @@ import util.Vector2Impl;
 /** Classe SpriteSheet. */
 public class SpriteSheetImpl implements SpriteSheet {
 
-    private Dimension dimension;
-    private int[] pixels;
+    private final Dimension dimension;
+    private final int[] pixels;
     private SpriteImpl[] sprites;
     /** SpriteSheet principali, contenente tiles e oggetti di gioco. */
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png",
@@ -221,7 +222,7 @@ public class SpriteSheetImpl implements SpriteSheet {
         this.dimension = new Dimension((int) (dimension.getWidth() * spriteDimension.getWidth()),
                 (int) (dimension.getHeight() * spriteDimension.getHeight()));
         pixels = new int[(int) this.dimension.getWidth() * (int) this.dimension.getHeight()];
-        Vector2<Integer> v = new Vector2Impl<Integer>(0, 0);
+        final Vector2<Integer> v = new Vector2Impl<Integer>(0, 0);
         for (int y = 0; y < this.dimension.getHeight(); y++) {
             v.setY(position.getY() * (int) spriteDimension.getHeight() + y);
             for (int x = 0; x < this.dimension.getWidth(); x++) {
@@ -244,7 +245,7 @@ public class SpriteSheetImpl implements SpriteSheet {
                                                 * (int) this.dimension.getWidth()];
                     }
                 }
-                SpriteImpl sprite = SpriteImpl.spriteFromPixels(spriteDimension, spritePixels);
+                final SpriteImpl sprite = SpriteImpl.spriteFromPixels(spriteDimension, spritePixels);
                 sprites[frame++] = sprite;
             }
         }
@@ -252,7 +253,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     @Override
     public int[] getPixels() {
-        return pixels;
+      return pixels;
     }
 
     private void load(final String path) {

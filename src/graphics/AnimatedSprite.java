@@ -10,11 +10,11 @@ import util.Vector2Impl;
 
 public class AnimatedSprite extends SpriteImpl {
 
-    private int frame = 0;
+    private int frame;
     private Sprite sprite;
     private int rate;
-    private int time = 0;
-    private int length;
+    private int time;
+    private final int length;
     private int count;
 
     /**
@@ -69,7 +69,7 @@ public class AnimatedSprite extends SpriteImpl {
      */
     public static List<AnimatedSprite> createAnimation(final int animationTypeCount, final Dimension[] dimensions,
             final int[] rates, final SpriteSheet sheet) {
-        List<AnimatedSprite> animation = new ArrayList<>();
+        final List<AnimatedSprite> animation = new ArrayList<>();
         for (int i = 0; i < animationTypeCount; i++) {
             for (int i2 = 0; i2 < 4; i2++) {
                 animation.add(new AnimatedSprite(new Dimension(16, 16), (int) dimensions[i].getHeight(), rates[i],
