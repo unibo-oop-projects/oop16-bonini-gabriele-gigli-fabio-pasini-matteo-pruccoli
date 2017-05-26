@@ -3,7 +3,6 @@ package menu.guifactory;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.File;
-import java.io.FileInputStream;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
@@ -24,7 +23,8 @@ public class GUIFactoryMenuImpl implements GUIFactoryMenu {
 
         try {
             File file = new File(GUIFactoryMenuImpl.class.getResource(FONT_PATH).getPath());
-            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(file)).deriveFont(Font.BOLD,
+            System.out.println(file);
+            font = Font.createFont(Font.TRUETYPE_FONT, GUIFactoryMenuImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
                     FONT_SIZE);
         } catch (Exception e) {
             font = DEFAULT_FONT;

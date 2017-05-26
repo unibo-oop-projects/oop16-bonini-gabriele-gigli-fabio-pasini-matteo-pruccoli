@@ -7,6 +7,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+
 /**
  * Implementazioni statistiche.
  */
@@ -29,8 +30,8 @@ public final class StatisticsImpl implements Statistics {
     private static final String STRMAXSCORE = "Max score";
     private int maxScore = 0;
     private final int sec60 = 60;
-
-    private static final String PATH_STATS = "res/statistics/stats.txt";
+    private static final String NEW_DIR = "/jGame";
+    private static final String FILE_STATS = "/stats.txt";
 
     /**
      * @return singleton di StatisticImpl
@@ -40,10 +41,14 @@ public final class StatisticsImpl implements Statistics {
     }
     private StatisticsImpl() {
         try {
-            File file = new File(StatisticsImpl.class.getResource(PATH_STATS).getPath());
+            final File file = new File(System.getProperty("user.home") + NEW_DIR + FILE_STATS);
+            System.out.println(System.getProperty("user.home")/* + newDir + FILE_STATS*/);
             readStats(file);
         } catch (Exception e) {
-            writeFileStats(new File(PATH_STATS));
+            boolean success = (new File(System.getProperty("user.home") + NEW_DIR)).mkdir();
+            if (success) {
+                writeFileStats(new File(System.getProperty("user.home") + NEW_DIR + FILE_STATS));
+            } 
         }
     }
 
@@ -178,6 +183,6 @@ public final class StatisticsImpl implements Statistics {
 
     @Override
     public void save() {
-        writeFileStats(new File(PATH_STATS));
+        writeFileStats(new File(System.getProperty("user.home") + NEW_DIR + FILE_STATS));
     }
 }
