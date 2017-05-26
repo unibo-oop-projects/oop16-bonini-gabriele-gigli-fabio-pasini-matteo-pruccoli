@@ -289,7 +289,7 @@ public class Player extends MobImpl {
 
                 if (getMovement().getX() != 0 || getMovement().getY() != 0) {
                     if (stepCount == 0) {
-                        StatisticsImpl.STATISTIC.incrementSteps(1);
+                        StatisticsImpl.getStatistics().incrementSteps(1);
                         stepCount = TileImpl.TILE_SIZE;
                     } else {
                         stepCount--;
@@ -338,7 +338,7 @@ public class Player extends MobImpl {
                             dir));
                     ammo[0]--;
                     fireRate = NormalProjectile.FIRE_RATE;
-                    StatisticsImpl.STATISTIC.incrementProjectile(1);
+                    StatisticsImpl.getStatistics().incrementProjectile(1);
                 }
                 // SE PREMO MOUSE DX SUPERPROJECTILE
                 if (modelInput.getButton() == 3 && ammo[1] > 0) {
@@ -353,7 +353,7 @@ public class Player extends MobImpl {
                                 getPosition().getY()), dir));
                         fireRate = SuperProjectile.FIRE_RATE;
                     }
-                    StatisticsImpl.STATISTIC.incrementProjectile(1);
+                    StatisticsImpl.getStatistics().incrementProjectile(1);
                 }
             }
 

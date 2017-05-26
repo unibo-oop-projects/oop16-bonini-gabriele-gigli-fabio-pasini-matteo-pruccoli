@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import editor.guiEditor.GUIFactoryEditorImpl;
+import menu.guifactory.GUIFactoryMenu;
 import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;
 import menu.model.ModelMenu;
@@ -27,10 +28,9 @@ public class MenuImpl extends JPanel implements Menu {
     private InputListener listener;
     private JPanel statsPanel;
     private boolean canSetDiff = false;
-    private final GUIFactoryMenuImpl menuFactory = new GUIFactoryMenuImpl();
-    private Difficulty diff = Difficulty.EASY;
-    private JLabel lblbDiff = menuFactory.createLabel(diff.toString());
+    private final GUIFactoryMenu menuFactory = new GUIFactoryMenuImpl();
     private ModelMenu model = new ModeMenulImpl();
+    private JLabel lblbDiff = menuFactory.createLabel(model.getDifficulty().toString());
     /**
      * @param arg
      *            comandi da assegnare allo specifico menu
@@ -107,8 +107,9 @@ public class MenuImpl extends JPanel implements Menu {
 
     @Override
     public void setDiff() {
-        this.lblbDiff.setText(model.getDifficulty().toString());
-        this.diff = model.getDifficulty();
+        if (canSetDiff) {
+            this.lblbDiff.setText(model.getDifficulty().toString());
+        }
     }
 
     @Override
@@ -135,13 +136,13 @@ public class MenuImpl extends JPanel implements Menu {
     private JPanel setMenuStats() {
         final int nRows = 5;
         final int nColumns = 1;
-        StatisticsImpl.STATISTIC.save();
+        StatisticsImpl.getStatistics().save();
         GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
         return factory.createPanel(new GridLayout(nRows, nColumns),
-                menuFactory.createLabel("N. of kill: " + String.valueOf(StatisticsImpl.STATISTIC.getKill())),
-                menuFactory.createLabel("Time played: " + String.valueOf(StatisticsImpl.STATISTIC.getTime())),
-                menuFactory.createLabel("Max score: " + String.valueOf(StatisticsImpl.STATISTIC.getMaxScore())),
-                menuFactory.createLabel("Projectile shoots: " + String.valueOf(StatisticsImpl.STATISTIC.getProjectile())),
-                menuFactory.createLabel("Steps: " + String.valueOf(StatisticsImpl.STATISTIC.getSteps())));
+                menuFactory.createLabel("N. of kill: " + String.valueOf(StatisticsImpl.getStatistics().getKill())),
+                menuFactory.createLabel("Time played: " + String.valueOf(StatisticsImpl.getStatistics().getTime())),
+                menuFactory.createLabel("Max score: " + String.valueOf(StatisticsImpl.getStatistics().getMaxScore())),
+                menuFactory.createLabel("Projectile shoots: " + String.valueOf(StatisticsImpl.getStatistics().getProjectile())),
+                menuFactory.createLabel("Steps: " + String.valueOf(StatisticsImpl.getStatistics().getSteps())));
     }
 }

@@ -11,10 +11,10 @@ import java.io.IOException;
  * Implementazioni statistiche.
  */
 public final class StatisticsImpl implements Statistics {
-    /**
+    /*
      * oggetto singleton con statistiche.
      */
-    public static final  StatisticsImpl STATISTIC = new StatisticsImpl();
+    private static final  Statistics STATISTIC = new StatisticsImpl();
 
     private static final String STRKILL = "Kills";
     private int kill = 0;
@@ -32,6 +32,12 @@ public final class StatisticsImpl implements Statistics {
 
     private static final String PATH_STATS = "res/statistics/stats.txt";
 
+    /**
+     * @return singleton di StatisticImpl
+     */
+    public static Statistics getStatistics() {
+        return STATISTIC;
+    }
     private StatisticsImpl() {
         File file = new File(PATH_STATS);
         if (file.exists()) {

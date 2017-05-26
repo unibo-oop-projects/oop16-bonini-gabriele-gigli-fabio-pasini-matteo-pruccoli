@@ -232,7 +232,7 @@ public final class Game extends Canvas implements Runnable {
 
             if (updateStat >= 60) {
                 updateStat = 0;
-                StatisticsImpl.STATISTIC.incrementTime(1);
+                StatisticsImpl.getStatistics().incrementTime(1);
             }
             if (!limitFps) {
                 if (editor) {
@@ -261,7 +261,7 @@ public final class Game extends Canvas implements Runnable {
                 timeToSave++;
                 if (timeToSave >= 10) {
                     timeToSave = 0;
-                    StatisticsImpl.STATISTIC.save();
+                    StatisticsImpl.getStatistics().save();
                 }
             }
         }
@@ -559,8 +559,8 @@ public final class Game extends Canvas implements Runnable {
         // Dopo aver controllato che tutti i suoni in loop sono stati stoppati,
         // avvio il sound GAMEWIN.
         SoundImpl.GAMEWIN.play(false);
-        StatisticsImpl.STATISTIC.updateMaxScore(player.getExp());
-        StatisticsImpl.STATISTIC.save();
+        StatisticsImpl.getStatistics().updateMaxScore(player.getExp());
+        StatisticsImpl.getStatistics().save();
         gameWin = win;
     }
 
