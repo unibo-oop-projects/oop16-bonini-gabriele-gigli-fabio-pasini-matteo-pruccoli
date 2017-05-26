@@ -8,8 +8,8 @@ import util.Vector2;
 /** Classe WallTile. */
 public abstract class WallTile extends TileImpl {
 
-    private Sprite[] sprites;
-    private Sprite[] topSprites;
+    private final Sprite[] sprites;
+    private final Sprite[] topSprites;
     private static final int TOP_SPRITES_SIZE = 6;
     private static final int SPRITES_SIZE = 6;
     private static final int SPRITES_SIZE_COMPLEX = 9;
@@ -47,9 +47,9 @@ public abstract class WallTile extends TileImpl {
             throw new IllegalArgumentException(
                     "L'array sprites deve avere lunghezza 9 per una tile di tipo ComplexWall");
         }
-        this.sprites = sprites;
-        this.topSprites = topSprites;
-        this.solid();
+        this.sprites = sprites.clone();
+        this.topSprites = topSprites.clone();
+        this.makeSolid();
     }
 
     /**
@@ -68,15 +68,15 @@ public abstract class WallTile extends TileImpl {
      * @return Sprite in base a posizione della tile nel livello.
      */
     public SpriteType getSprite(final Vector2<Integer> position) {
-        Level level = Game.getGame().getLevel();
-        boolean up = level.getTile2(position,
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
-        boolean down = level.getTile2(position,
+        final boolean down = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
-        boolean left = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
-        boolean right = level.getTile2(position,
+        final boolean right = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
+        final boolean left = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
         if (up && down) {
             return SpriteType.VERTICAL;
         }
@@ -116,20 +116,20 @@ public abstract class WallTile extends TileImpl {
      * @return Sprite in base a posizione della tile nel livello.
      */
     public SpriteType getSpriteComplex(final Vector2<Integer> position) {
-        Level level = Game.getGame().getLevel();
-        boolean up = level.getTile2(position,
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
-        boolean down = level.getTile2(position,
+        final boolean down = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
-        boolean left = level.getTile2(position,
+        final boolean left = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
-        boolean right = level.getTile2(position,
+        final boolean right = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
-        boolean down1 = level.getTile2(position,
+        final boolean down1 = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == TileImpl.VOID.getLevelColor();
-        boolean left1 = level.getTile2(position,
+        final boolean left1 = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == TileImpl.VOID.getLevelColor();
-        boolean right1 = level.getTile2(position,
+        final boolean right1 = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == TileImpl.VOID.getLevelColor();
         if (up && down) {
             return SpriteType.VERTICAL;
@@ -180,14 +180,14 @@ public abstract class WallTile extends TileImpl {
      * @return Sprite in base a posizione della tile nel livello.
      */
     public SpriteType getTopSprite(final Vector2<Integer> position) {
-        Level level = Game.getGame().getLevel();
-        boolean up = level.getTile2(position,
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
-        boolean down = level.getTile2(position,
+        final boolean down = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
-        boolean left = level.getTile2(position,
+        final boolean left = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
-        boolean right = level.getTile2(position,
+        final boolean right = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
         if (up && down) {
             return SpriteType.VERTICAL;
@@ -225,7 +225,7 @@ public abstract class WallTile extends TileImpl {
      * @return Array di sprites renderizzabli dalla tile.
      */
     public Sprite[] getSprites() {
-        return sprites;
+        return sprites.clone();
     }
 
     /**
@@ -235,7 +235,7 @@ public abstract class WallTile extends TileImpl {
      */
 
     public Sprite[] getTopSprites() {
-        return topSprites;
+        return topSprites.clone();
     }
 
 }

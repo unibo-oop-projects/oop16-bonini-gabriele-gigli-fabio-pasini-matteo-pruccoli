@@ -3,9 +3,9 @@ package util;
 /** Classe Node. */
 public final class Node implements Comparable<Node> {
 
-    private Vector2<Integer> position;
-    private Node parent;
-    private double fCost, gCost, hCost;
+    private final Vector2<Integer> position;
+    private final Node parent;
+    private final double fCost, gCost, hCost;
 
     /**
      * Creazione di nodo a partire dalle Coordinate, dalle Coordinate della tile
@@ -81,6 +81,34 @@ public final class Node implements Comparable<Node> {
     @Override
     public int compareTo(final Node o) {
         return fCost < o.fCost ? -1 : o.fCost < fCost ? 1 : 0;
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(fCost);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(gCost);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(hCost);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        result = prime * result + ((parent == null) ? 0 : parent.hashCode());
+        result = prime * result + ((position == null) ? 0 : position.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (obj instanceof Node) {
+            return position.equals(((Node) obj).position);
+        } else {
+            return false;
+        }
     }
 
 }

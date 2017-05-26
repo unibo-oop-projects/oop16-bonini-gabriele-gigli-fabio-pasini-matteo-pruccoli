@@ -35,19 +35,19 @@ public final class Color {
             throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
         }
 
-        int rColor = (color & RED_MASK) >> 16;
-        int gColor = (color & GREEN_MASK) >> 8;
-        int bColor = (color & BLUE_MASK);
+        final int rColor = (color & RED_MASK) >> 16;
+        final int gColor = (color & GREEN_MASK) >> 8;
+        final int bColor = (color & BLUE_MASK);
 
-        int a = (int) (alpha * intensity);
+        final int a = (int) (alpha * intensity);
 
         if (a == 0) {
             return rColor << 16 | gColor << 8 | bColor;
         }
 
-        int r = ((rColor * (MAX_RGB - a))) >> 8;
-        int g = ((gColor * (MAX_RGB - a))) >> 8;
-        int b = ((bColor * (MAX_RGB - a))) >> 8;
+        final int r = ((rColor * (MAX_RGB - a))) >> 8;
+        final int g = ((gColor * (MAX_RGB - a))) >> 8;
+        final int b = ((bColor * (MAX_RGB - a))) >> 8;
 
         return r << 16 | g << 8 | b;
     }
@@ -71,17 +71,17 @@ public final class Color {
             throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
         }
 
-        int rColor = (color & RED_MASK) >> 16;
-        int gColor = (color & GREEN_MASK) >> 8;
-        int bColor = (color & BLUE_MASK);
+        final int rColor = (color & RED_MASK) >> 16;
+        final int gColor = (color & GREEN_MASK) >> 8;
+        final int bColor = (color & BLUE_MASK);
 
         if (alpha == 0) {
             return rColor << 16 | gColor << 8 | bColor;
         }
 
-        int r = ((lightColor * alpha) + (rColor * (MAX_RGB - alpha))) >> 8;
-        int g = ((lightColor * alpha) + (gColor * (MAX_RGB - alpha))) >> 8;
-        int b = ((lightColor * alpha) + (bColor * (MAX_RGB - alpha))) >> 8;
+        final int r = ((lightColor * alpha) + (rColor * (MAX_RGB - alpha))) >> 8;
+        final int g = ((lightColor * alpha) + (gColor * (MAX_RGB - alpha))) >> 8;
+        final int b = ((lightColor * alpha) + (bColor * (MAX_RGB - alpha))) >> 8;
 
         return r << 16 | g << 8 | b;
     }

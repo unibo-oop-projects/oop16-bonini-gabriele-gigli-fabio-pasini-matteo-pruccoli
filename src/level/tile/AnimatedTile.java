@@ -8,7 +8,7 @@ import util.Vector2Impl;
 /**Classe AnimatedTile.*/
 public class AnimatedTile extends TileImpl {
 
-    private AnimatedSprite animSprite;
+    private final AnimatedSprite animSprite;
 
     /**
      * Crea una tile animata a partire da un nome , una sprite ed un colore associato

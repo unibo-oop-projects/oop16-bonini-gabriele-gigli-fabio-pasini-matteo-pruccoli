@@ -47,14 +47,14 @@ public interface Tile {
      * 
      * @return tile.
      */
-    Tile swimmable();
+    Tile makeSwimmable();
 
     /**
      * Setta lo stato di solidità della tile.
      * 
      * @return tile.
      */
-    Tile solid();
+    Tile makeSolid();
 
     /**
      * Setta lo stato di emissività della tile.
@@ -63,7 +63,7 @@ public interface Tile {
      *            Raggio emissivo della tile.
      * @return tile.
      */
-    Tile emitter(int lightRadius);
+    Tile makeEmitter(int lightRadius);
 
     /**
      * Ritorna la sprite associata alla tile.

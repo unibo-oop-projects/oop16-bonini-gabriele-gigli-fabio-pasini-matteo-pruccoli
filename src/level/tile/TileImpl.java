@@ -15,7 +15,7 @@ public class TileImpl implements Tile {
 
     private Sprite sprite;
     private final int levelColor;
-    private String name;
+    private final  String name;
     private boolean solid;
     private boolean swimmable;
     private boolean emitter;
@@ -35,9 +35,9 @@ public class TileImpl implements Tile {
     public static final int TILE_SIZE = 8;
 
     /** Tile Nulla. */
-    public static final Tile VOID = new TileImpl("Void", COLORVOID, SpriteImpl.VOID).solid();
+    public static final Tile VOID = new TileImpl("Void", COLORVOID, SpriteImpl.VOID).makeSolid();
     /** Tile Acqua. */
-    public static final Tile WATER = new AnimatedTile("Water", COLORWATER, AnimatedSprite.WATER_ANIMATION).swimmable();
+    public static final Tile WATER = new AnimatedTile("Water", COLORWATER, AnimatedSprite.WATER_ANIMATION).makeSwimmable();
     /** Tile Sand. */
     public static final Tile SAND = new TerrainTile("Sand", 0xFFF4DD89, SpriteImpl.SAND_SPRITES,
             SpriteImpl.SAND_TRANSITION_SPRITES, new Tile[] { WATER });
@@ -58,10 +58,10 @@ public class TileImpl implements Tile {
     /** Tile Albero. */
     public static final Tile TREE2 = new TreeTile("Tree2", 0xFF45A045, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP3);
     /** Tile Roccia. */
-    public static final Tile ROCK = new TileImpl("Rock", COLORROCK, SpriteImpl.ROCK).solid();
+    public static final Tile ROCK = new TileImpl("Rock", COLORROCK, SpriteImpl.ROCK).makeSolid();
     /** Tile plateau. */
     public static final Tile PLATEAU = new TerrainTile("Plateau", COLORPLATEAU, SpriteImpl.PLATEAU_SPRITES,
-            SpriteImpl.PLATEAU_TRANSITION_SPRITES, new Tile[] { GRASS, SAND, WATER }).solid();
+            SpriteImpl.PLATEAU_TRANSITION_SPRITES, new Tile[] { GRASS, SAND, WATER }).makeSolid();
     /** Tile Muro. */
     public static final Tile WALL1 = new SimpleWallTile("Wall1", 0xFF6DC2CA, SpriteImpl.WALL_SPRITES,
             SpriteImpl.WALL_TOP_SPRITES);
@@ -93,10 +93,10 @@ public class TileImpl implements Tile {
             SpriteImpl.OLD_BRICK_SPRITES, new Sprite[][] {}, new Tile[] {});
 
     /** Tile Palo. */
-    public static final Tile SHAFT = new TileImpl("Shaft", COLORSHAFT, SpriteImpl.SHAFT).solid();
+    public static final Tile SHAFT = new TileImpl("Shaft", COLORSHAFT, SpriteImpl.SHAFT).makeSolid();
 
     /** Tile Palo Sabbia. */
-    public static final Tile SAND_SHAFT = new TileImpl("Sand Shaft", COLORSHAFT_SAND, SpriteImpl.SHAFTSAND).solid();
+    public static final Tile SAND_SHAFT = new TileImpl("Sand Shaft", COLORSHAFT_SAND, SpriteImpl.SHAFTSAND).makeSolid();
 
     /** Tile Fiore. */
     public static final Tile FLOWER = new TileImpl("Flower", 0xFFFFFF33, SpriteImpl.FLOWER);
@@ -106,10 +106,10 @@ public class TileImpl implements Tile {
     public static final Tile FLOWER3 = new TileImpl("Flower3", 0xFFFFFF88, SpriteImpl.FLOWER3);
     /** Tile acqua scura. */
     public static final Tile DARK_WATER = new AnimatedTile("Dark Water", COLORDARKWATER,
-            AnimatedSprite.DARK_WATER_ANIMATION).swimmable();
+            AnimatedSprite.DARK_WATER_ANIMATION).makeSwimmable();
     /** Tile cascata. */
     public static final Tile WATERFALL = new AnimatedTile("Waterfall", COLORWATERFALL, SpriteImpl.WATERFALL_ANIMATION)
-            .solid();
+            .makeSolid();
     /** Tile caverna. */
     public static final Tile CAVE = new TerrainTile("Cave", 0xFF4C1E00, SpriteImpl.CAVE_SPRITES,
             SpriteImpl.CAVE_TRANSITION_SPRITES, new Tile[] { DARK_WATER });
@@ -131,7 +131,7 @@ public class TileImpl implements Tile {
      *            Immagine da visualizzare quando la tile viene renderizzata.
      */
     public TileImpl(final String name, final int levelColor, final Sprite sprite) {
-        for (Tile t : tiles) {
+        for (final Tile t : tiles) {
             if (t.getName().equals(name)) {
                 throw new IllegalArgumentException("Tile con lo stesso nome gia aggiunta");
             }
@@ -178,19 +178,19 @@ public class TileImpl implements Tile {
     }
 
     @Override
-    public Tile swimmable() {
+    public Tile makeSwimmable() {
         this.swimmable = true;
         return this;
     }
 
     @Override
-    public Tile solid() {
+    public Tile makeSolid() {
         this.solid = true;
         return this;
     }
 
     @Override
-    public Tile emitter(final int lightRadius) {
+    public Tile makeEmitter(final int lightRadius) {
         this.emitter = true;
         this.lightRadius = lightRadius;
         return this;
