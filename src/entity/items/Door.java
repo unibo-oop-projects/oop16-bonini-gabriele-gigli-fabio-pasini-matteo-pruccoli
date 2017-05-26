@@ -27,7 +27,6 @@ public abstract class Door extends ItemImpl {
      */
     public Door(final Vector2<Integer> position) {
         super(position, true);
-        final int cost7 = 7;
         final int cost24 = 24;
         getDimension().setSize(2, 1);
         getOffset().set(new Vector2Impl<Integer>(0, 0));

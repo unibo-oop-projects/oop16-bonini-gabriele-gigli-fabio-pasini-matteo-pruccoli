@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import game.Game;
@@ -23,7 +22,6 @@ public class Ladder extends ItemImpl {
      */
     public Ladder(final Vector2<Integer> position) {
         super(position, false);
-        final int cost7 = 7;
         setSprite(SpriteImpl.LADDER);
         setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }
@@ -42,19 +40,20 @@ public class Ladder extends ItemImpl {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                Game.getGame().setLevel(LevelImpl.Level.MAIN, false);
-            }
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+            Game.getGame().setLevel(LevelImpl.Level.MAIN, false);
         }
 
     }
 
     @Override
     public void render() {
-        ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX(),
-                        getPosition().getY() - ((int) getSprite().getDimension().getHeight() - TileImpl.TILE_SIZE)-2),
+        ScreenImpl
+                .getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX(),
+                                getPosition().getY()
+                                        - ((int) getSprite().getDimension().getHeight() - TileImpl.TILE_SIZE) - 2),
                         this.getSprite(), 1.0, false, false);
     }
 }

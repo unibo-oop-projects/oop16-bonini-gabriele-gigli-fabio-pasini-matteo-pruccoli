@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import graphics.SpriteImpl;
@@ -12,7 +11,7 @@ import util.Vector2Impl;
  * Implementazione pozione normale.
  */
 public class Potion extends ItemImpl {
-    private final int cost10 = 10;
+    private static final int COST10 = 10;
 
     /**
      * costruttore per gioco.
@@ -40,18 +39,18 @@ public class Potion extends ItemImpl {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
 
-                if (getLevel().getPlayer().getHealth() + cost10 >= getLevel().getPlayer().getMaxHealth()) {
-                    getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
-                } else {
-                    getLevel().getPlayer().setHealth(getLevel().getPlayer().getHealth() + cost10);
-                }
-                setRemove();
-                SoundImpl.POTION.play(false);
-                getLevel().getPlayer().setDrinkPotion(true);
+            if (getLevel().getPlayer().getHealth() + COST10 >= getLevel().getPlayer().getMaxHealth()) {
+                getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+            } else {
+                getLevel().getPlayer().setHealth(getLevel().getPlayer().getHealth() + COST10);
             }
+            setRemove();
+            SoundImpl.POTION.play(false);
+            getLevel().getPlayer().setDrinkPotion(true);
         }
+
     }
 }

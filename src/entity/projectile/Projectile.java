@@ -13,26 +13,24 @@ import util.Vector2Impl;
  */
 public abstract class Projectile extends EntityImpl {
 
-    private Vector2<Integer> origin;
-    private Vector2<Double> position;
-    private Vector2<Double> movement = new Vector2Impl<Double>(0.0, 0.0);
-    private Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
+    private final Vector2<Integer> origin;
+    private final Vector2<Double> position;
+    private final Vector2<Double> movement = new Vector2Impl<Double>(0.0, 0.0);
+    private final Vector2<Integer> hitboxOffset = new Vector2Impl<Integer>(0, 0);
     private double range;
     private int damage;
     private Sprite particleSprite;
-    private final int particleLife = 30;
-    private final int particlesN = 50;
-    private final int cost3 = 3;
+    private static final int PARTICLELIFE = 30;
+    private static final int PARTICLEN = 50;
+    private static final int COST3 = 3;
 
     /**
      * Costruttore di proiettile.
      * 
      * @param position
      *            posizione.
-     * @param dir
-     *            direzione in double per precisione elevata.
      */
-    public Projectile(final Vector2<Integer> position, final double dir) {
+    public Projectile(final Vector2<Integer> position) {
         this.position = new Vector2Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue());
         origin = new Vector2Impl<Integer>(position.getX(), position.getY());
     }
@@ -55,20 +53,20 @@ public abstract class Projectile extends EntityImpl {
         if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))
                 || itemCollision(
                         new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue())) != null) {
-            for (int i = 0; i < particlesN; i++) {
+            for (int i = 0; i < PARTICLEN; i++) {
                 getLevel().add(
                         new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()),
-                                particleLife, particleSprite));
+                                PARTICLELIFE, particleSprite));
             }
             setRemove();
         }
-        Mob mob = mobCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()), true);
+        final Mob mob = mobCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()), true);
         if (mob != null) {
             mob.setHealth(mob.getHealth() - damage);
             mob.setDamaged(true);
             mob.setDamagedTimer(10);
-            mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? cost3 : -cost3,
-                    movement.getY() > 0 ? cost3 : -cost3), true);
+            mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? COST3 : -COST3,
+                    movement.getY() > 0 ? COST3 : -COST3), true);
             setRemove();
         }
         move();

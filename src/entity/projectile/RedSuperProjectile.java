@@ -10,12 +10,12 @@ import util.Vector2;
 public class RedSuperProjectile extends Projectile {
     /** Tempo di frequenza di sparo del Normal Projectile. */
     public static final int FIRE_RATE = 35;
-    private AnimatedSprite animProj = SpriteImpl.REDSUPERPROJECTILE;
-    private final int costRange = 400;
-    private final int speed = 3;
-    private final int costDamage = 70;
-    private final int costHitbox = 6;
-    private final int cost12 = 12;
+    private final AnimatedSprite animProj = SpriteImpl.REDSUPERPROJECTILE;
+    private static final int RANGE = 400;
+    private static final int SPEED = 3;
+    private static final int DAMAGE = 70;
+    private static final int HITBOX = 6;
+    private static final int COST12 = 12;
 
     /**
      * Costruttore del super proiettile rosso (per la skin 2).
@@ -26,15 +26,15 @@ public class RedSuperProjectile extends Projectile {
      *            direzione.
      */
     public RedSuperProjectile(final Vector2<Integer> position, final double dir) {
-        super(position, dir);
-        setRange(costRange);
-        setDamage(costDamage);
+        super(position);
+        setRange(RANGE);
+        setDamage(DAMAGE);
         setParticleSprite(SpriteImpl.REDSUPERPARTICLE);
         setSprite(animProj);
-        getMovement().set(speed * Math.cos(dir), speed * Math.sin(dir));
-        getHitboxOffset().set(-costHitbox, -costHitbox);
+        getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
+        getHitboxOffset().set(-HITBOX, -HITBOX);
         setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
-                cost12, cost12));
+                COST12, COST12));
     }
 
     @Override

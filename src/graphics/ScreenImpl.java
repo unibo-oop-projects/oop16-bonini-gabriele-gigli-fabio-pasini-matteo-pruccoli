@@ -26,27 +26,27 @@ public final class ScreenImpl implements Screen {
     private final Dimension dimension;
     private int[] pixels;
     private int[] originalPixels;
-    private Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
+    private final Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
     private static final Screen SINGLETON = new ScreenImpl(Game.getGame().getDimension());
     private static final int SCALE = 3;
-    private final int xHud = 40;
-    private final int yHud = 80;
-    private final int yHud2 = 110;
-    private final int xoffsetLevelUp = 70;
-    private final int yoffsetLevelUp = 55;
-    private final int xoffsetGather = 30;
-    private final int yoffsetPlayer = 40;
-    private final int xoffsetNotKey = 150;
-    private final int xoffsetExp = 45;
-    private final int yoffsetExp = 30;
+    private static final int XHUD = 40;
+    private static final int YHUD = 80;
+    private static final int YHUD2 = 110;
+    private static final int XOFFSETLEVELUP = 70;
+    private static final int YOFFSETLEVELUP = 55;
+    private static final int XOFFSETGATHER = 30;
+    private static final int YOFFSETPLAYER = 40;
+    private static final int XOFFSETNOTKEY = 150;
+    private static final int XOFFSETEXP = 45;
+    private static final int YOFFSETEXP = 30;
 
-    private final int time60 = 60;
-    private final int time80 = 80;
-    private final int time180 = 180;
+    private static final int TIME60 = 60;
+    private static final int TIME80 = 80;
+    private static final int TIME180 = 180;
     private static final int XHEART = 290;
     private static final int YHEART = 15;
 
-    private final int lumGameOver = 210;
+    private static final int LUMGAMEOVER = 210;
     private static final String FONT_PATH = "res/font/myFont.ttf";
     private static final int FONT_SIZE = 25;
     private static final int FONT_SIZE2 = 60;
@@ -60,38 +60,33 @@ public final class ScreenImpl implements Screen {
     private int oldTimeNotKey;
     private int oldTimeExp;
 
-    private boolean expAnim = false;
+    private boolean expAnim;
 
     private static final int MAX_BRIGHTNESS = 210;
     private static final int RAIN_BRIGHTNESS = 40;
-
-    private boolean thunder = false;
+    private int randomThunder;
+    private boolean thunder;
+    private int timeStartedRain;
     private int timeStartedThunder;
     private static final int FLASH_TIME = 25;
     private static final int CRASH_TIME = 120;
     private static final int SEC60 = 3600;
     private static final int SEC40 = 2400;
     private static final int SEC10 = 600;
+    private final Random random = new Random();
+    private int randomRain = random.nextInt(SEC60) + SEC60; // 60-120 secondi
+    private int timeRain;
 
     private Font font;
     private Font font2;
     private Font font3;
-    private boolean endGame = false;
-    private boolean rain = false;
+    private boolean endGame;
+    private boolean rain;
     private int lum;
     private int lastBrigh;
-
-    private Random random = new Random();
-    private int randomRain = random.nextInt(SEC60) + SEC60; // 60-120 secondi
-    private int timeRain;
-
-    private int randomThunder;
-
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
-    private final int cost5 = 5;
-    private int timeStartedRain;
-
+    private static final int COST5 = 5;
     private static final Vector2<Integer> POS_KEY = new Vector2Impl<Integer>(4, 40);
     private static final Vector2<Integer> POS_PROJ = new Vector2Impl<Integer>(5, 19);
     private static final Vector2<Integer> POS_SUPPROJ = new Vector2Impl<Integer>(5, 29);
@@ -159,8 +154,8 @@ public final class ScreenImpl implements Screen {
 
     @Override
     public void renderHud(final int health, final int maxHealth) {
-        Level level = Game.getGame().getLevel();
-        Player player = level.getPlayer();
+        final Level level = Game.getGame().getLevel();
+        final Player player = level.getPlayer();
 
         // Controllo se il player è danneggiato e renderizzo il sangue su
         // schermo.
@@ -193,19 +188,17 @@ public final class ScreenImpl implements Screen {
             }
 
         }
-        if (rain) {
+        if (rain && Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
 
-            if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-                render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN.getSprite(), 0.0, false, true);
+            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN.getSprite(), 0.0, false, true);
 
-                if (!thunder) {
-                    lum = level.getLuminosity();
-                    if (level.getTime() >= randomThunder) {
-                        thunderStart();
-                    }
+            if (!thunder) {
+                lum = level.getLuminosity();
+                if (level.getTime() >= randomThunder) {
+                    thunderStart();
                 }
-
             }
+
         }
 
         if (thunder) {
@@ -223,7 +216,7 @@ public final class ScreenImpl implements Screen {
         if (!Game.getGame().getGamewin() && !Game.getGame().getGameOver()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
                 render(new Vector2Impl<Integer>(
-                        i * (int) (SpriteImpl.HEART.getSprite().getDimension().getWidth() - cost5), cost5),
+                        i * (int) (SpriteImpl.HEART.getSprite().getDimension().getWidth() - COST5), COST5),
                         SpriteImpl.HEART.getSprite(), 0.0, false, true);
             }
 
@@ -247,7 +240,7 @@ public final class ScreenImpl implements Screen {
     }
 
     private void rainStart() {
-        Level level = Game.getGame().getLevel();
+        final Level level = Game.getGame().getLevel();
         setRain(true);
         // Tempo di inizio del primo tuono.
         randomThunder = random.nextInt(SEC10) + SEC10 + Game.getGame().getLevel().getTime();
@@ -296,8 +289,8 @@ public final class ScreenImpl implements Screen {
 
     @Override
     public void renderDraws(final Graphics g) {
-        Level level = Game.getGame().getLevel();
-        Player player = level.getPlayer();
+        final Level level = Game.getGame().getLevel();
+        final Player player = level.getPlayer();
 
         g.setColor(java.awt.Color.WHITE);
         try {
@@ -320,8 +313,8 @@ public final class ScreenImpl implements Screen {
         }
 
         if (!(Game.getGame().getGameOver()) && !(Game.getGame().getGamewin())) {
-            g.drawString("" + player.getAmmo()[0], xHud, yHud);
-            g.drawString("" + player.getAmmo()[1], xHud, yHud2);
+            g.drawString(": " + player.getAmmo()[0], XHUD, YHUD);
+            g.drawString(": " + player.getAmmo()[1], XHUD, YHUD2);
         }
 
         // ------------Animazione LevelUp
@@ -329,10 +322,10 @@ public final class ScreenImpl implements Screen {
             oldTimeLevelUp = level.getTime();
         }
         if (player.isLevelUpAnimation()) {
-            g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - xoffsetLevelUp,
-                    level.getPlayerOffset().getY() - yoffsetLevelUp);
+            g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - XOFFSETLEVELUP,
+                    level.getPlayerOffset().getY() - YOFFSETLEVELUP);
 
-            if ((level.getTime() - oldTimeLevelUp) >= time80) {
+            if ((level.getTime() - oldTimeLevelUp) >= TIME80) {
                 player.setLevelUpAnimation(false);
             }
         }
@@ -342,10 +335,10 @@ public final class ScreenImpl implements Screen {
             oldTimeNotKey = level.getTime();
         }
         if (player.isHasnotKey()) {
-            g.drawString("YOU NEED A KEY!", level.getPlayerOffset().getX() - xoffsetNotKey,
-                    level.getPlayerOffset().getY() - yoffsetPlayer);
+            g.drawString("YOU NEED A KEY!", level.getPlayerOffset().getX() - XOFFSETNOTKEY,
+                    level.getPlayerOffset().getY() - YOFFSETPLAYER);
 
-            if ((level.getTime() - oldTimeNotKey) >= time60) {
+            if ((level.getTime() - oldTimeNotKey) >= TIME60) {
                 player.setHasnotKey(false);
             }
         }
@@ -363,8 +356,8 @@ public final class ScreenImpl implements Screen {
         }
         if (player.isGatherAmmo()) {
             g.drawString("+" + NormalChest.getNormalammo() + " +" + NormalChest.getSuperammo(),
-                    level.getPlayerOffset().getX() - xoffsetGather, level.getPlayerOffset().getY() - yoffsetPlayer);
-            if ((level.getTime() - oldTimeGather) >= time60) {
+                    level.getPlayerOffset().getX() - XOFFSETGATHER, level.getPlayerOffset().getY() - YOFFSETPLAYER);
+            if ((level.getTime() - oldTimeGather) >= TIME60) {
                 player.setGatherAmmo(false);
             }
         }
@@ -373,10 +366,10 @@ public final class ScreenImpl implements Screen {
             oldTimeExp = level.getTime();
         }
         if (expAnim) {
-            g.drawString("+100 exp", level.getPlayerOffset().getX() - xoffsetExp,
-                    level.getPlayerOffset().getY() - yoffsetExp);
+            g.drawString("+100 exp", level.getPlayerOffset().getX() - XOFFSETEXP,
+                    level.getPlayerOffset().getY() - YOFFSETEXP);
 
-            if ((level.getTime() - oldTimeExp) >= time60) {
+            if ((level.getTime() - oldTimeExp) >= TIME60) {
                 expAnim = false;
             }
         }
@@ -390,7 +383,7 @@ public final class ScreenImpl implements Screen {
                 g.drawString("max", XHEART, YHEART);
 
             }
-            if ((level.getTime() - oldTimePotion) >= time60) {
+            if ((level.getTime() - oldTimePotion) >= TIME60) {
                 player.setDrinkPotion(false);
             }
         }
@@ -406,14 +399,14 @@ public final class ScreenImpl implements Screen {
 
         if (Game.getGame().getGameOver()) {
             drawGameOver(g);
-            if ((level.getTime() - oldTime2) >= time180) {
+            if ((level.getTime() - oldTime2) >= TIME180) {
                 endGame = true;
             }
         }
 
         if (Game.getGame().getGamewin()) {
             drawGameWin(g);
-            if ((level.getTime() - oldTime3) >= time180) {
+            if ((level.getTime() - oldTime3) >= TIME180) {
                 endGame = true;
             }
         }
@@ -421,8 +414,8 @@ public final class ScreenImpl implements Screen {
 
     // Grafica per la fine gioco.
     private void drawGameOver(final Graphics g) {
-        Level level = Game.getGame().getLevel();
-        Player player = level.getPlayer();
+        final Level level = Game.getGame().getLevel();
+        final Player player = level.getPlayer();
 
         try {
             g.setFont(font2);
@@ -430,18 +423,18 @@ public final class ScreenImpl implements Screen {
             g.setFont(DEFAULT_FONT);
             System.out.println(e);
         }
-        level.setLuminosity(lumGameOver);
-        level.setBrightness(lumGameOver);
-        g.drawString("GAME OVER", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * SCALE);
+        level.setLuminosity(LUMGAMEOVER);
+        level.setBrightness(LUMGAMEOVER);
+        g.drawString("GAME OVER", dimension.width / 2 + XOFFSETLEVELUP, dimension.height / 2 * SCALE);
         g.setFont(font);
-        g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
-                dimension.height / 2 * SCALE + yoffsetPlayer);
+        g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + XOFFSETLEVELUP,
+                dimension.height / 2 * SCALE + YOFFSETPLAYER);
     }
 
     // Grafica per la vittoria gioco.
     private void drawGameWin(final Graphics g) {
-        Level level = Game.getGame().getLevel();
-        Player player = level.getPlayer();
+        final Level level = Game.getGame().getLevel();
+        final Player player = level.getPlayer();
         g.setColor(java.awt.Color.YELLOW);
         try {
             g.setFont(font2);
@@ -450,12 +443,12 @@ public final class ScreenImpl implements Screen {
             System.out.println(e);
         }
 
-        level.setLuminosity(lumGameOver);
-        level.setBrightness(lumGameOver);
-        g.drawString("YOU WIN!", dimension.width / 2 + xoffsetLevelUp, dimension.height / 2 * SCALE);
+        level.setLuminosity(LUMGAMEOVER);
+        level.setBrightness(LUMGAMEOVER);
+        g.drawString("YOU WIN!", dimension.width / 2 + XOFFSETLEVELUP, dimension.height / 2 * SCALE);
         g.setFont(font);
-        g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + xoffsetLevelUp,
-                dimension.height / 2 * SCALE + yoffsetPlayer);
+        g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + XOFFSETLEVELUP,
+                dimension.height / 2 * SCALE + YOFFSETPLAYER);
     }
 
     @Override
