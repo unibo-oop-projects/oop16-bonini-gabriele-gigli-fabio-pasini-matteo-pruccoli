@@ -13,7 +13,7 @@ import javax.imageio.ImageIO;
 public final class CursorImpl {
 
     private Cursor c;
-    private Toolkit toolkit = Toolkit.getDefaultToolkit();
+    private final Toolkit toolkit = Toolkit.getDefaultToolkit();
     private static Cursor spinner = new CursorImpl(CURSOR.CURSORS_SNIPER).createCursor();
 
     /**
@@ -24,7 +24,7 @@ public final class CursorImpl {
      */
     private CursorImpl(final CURSOR cursor) {
         try {
-            BufferedImage image = ImageIO.read(CursorImpl.class.getResource(cursor.getPath()));
+            final BufferedImage image = ImageIO.read(CursorImpl.class.getResource(cursor.getPath()));
             c = toolkit.createCustomCursor(image, new Point(image.getWidth() / 2, image.getHeight() / 2), "cursor");
         } catch (Exception e) {
             c = Cursor.getPredefinedCursor(1);

@@ -1,6 +1,7 @@
 package editor;
 
 import static editor.model.ModelEditorImpl.getModelEditor;
+
 import java.awt.BorderLayout;
 import java.awt.Canvas;
 import java.awt.Dimension;
@@ -11,6 +12,7 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -24,20 +26,21 @@ import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+
 import editor.guiEditor.GUIFactoryEditor;
 import editor.guiEditor.GUIFactoryEditorImpl;
 import editor.listener.ActionListenerMenuItem;
 import editor.listener.MouseListenerCanvas;
 import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
+import editor.model.ModelEditorImpl.CMB;
+import editor.model.ModelEditorImpl.Tool;
 import entity.items.Items;
 import entity.mob.Mob;
 import game.Game;
 import level.LevelImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
-import editor.model.ModelEditorImpl.CMB;
-import editor.model.ModelEditorImpl.Tool;
 /**
  * Classe GUIEditor, crea editor di livelli.
  *
@@ -79,13 +82,9 @@ public class GUIEditorImpl implements GUIEditor {
      */
     public static final String RDB_COMMAND_DRAW = "Draw";
 
-    private JPanel option;
     private Canvas mappa;
     private JPanel main;
 
-    private JMenu file;
-    private JMenu edit;
-    private JMenu menuTool;
     private JMenuItem menuItemNew;
     private JMenuItem menuItemLoad;
     private JMenuItem menuItemSave;
@@ -104,7 +103,7 @@ public class GUIEditorImpl implements GUIEditor {
     private GUIFactoryEditor factory;
 
     private JFrame frame;
-    private ActionListener actionListener = new ActionListenerMenuItem();
+    private final ActionListener actionListener = new ActionListenerMenuItem();
 
     /**
      * @return Ritorna un oggetto statico di tipo GUIEditor.
@@ -122,7 +121,7 @@ public class GUIEditorImpl implements GUIEditor {
         frame.setResizable(false);
         frame.setVisible(true);
         this.addComponentsToFrame();
-        MouseListenerCanvas list = new MouseListenerCanvas();
+        final MouseListenerCanvas list = new MouseListenerCanvas();
         mappa.addMouseListener(list);
         mappa.addMouseMotionListener(list);
         getModelEditor().setUsingTool(Tool.DRAW);
@@ -264,13 +263,13 @@ public class GUIEditorImpl implements GUIEditor {
 
     @Override
     public void addPlayer() {
-        ArrayList<String> options = new ArrayList<>();
+        final ArrayList<String> options = new ArrayList<>();
         for (int i = 0; i < cmbMob.getItemCount(); i++) {
             options.add(cmbMob.getItemAt(i));
         }
         cmbMob.removeAllItems();
         cmbMob.addItem("Player");
-        for (String s : options) {
+        for (final String s : options) {
             cmbMob.addItem(s);
         }
     }
@@ -318,13 +317,10 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     private JMenuBar createJMenuBar() {
-        file = setFile();
-        edit = setEdit();
-        menuTool = setTool();
-        return factory.createJMenuBar(file, edit, menuTool);
+        return factory.createJMenuBar(setFile(), setEdit(), setTool());
     }
 
-    private JPanel createOpzioni() {
+    private JPanel createOption() {
         final int nRows = 6;
         final int nCol = 1;
         final int minSliderLum = 0;
@@ -332,7 +328,7 @@ public class GUIEditorImpl implements GUIEditor {
         final int minSliderScroll = 2;
         final int maxSliderScroll = 10;
         final int defaultScrollValue = 5;
-        JPanel option = new JPanel(new GridLayout(nRows, nCol));
+        final JPanel option = new JPanel(new GridLayout(nRows, nCol));
         lum = factory.createJSlider(minSliderLum, maxSliderLum, maxSliderLum);
         scrollVelocity = factory.createJSlider(minSliderScroll, maxSliderScroll, defaultScrollValue);
 
@@ -342,21 +338,21 @@ public class GUIEditorImpl implements GUIEditor {
         lum.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(final ChangeEvent e) {
-                JSlider lum = (JSlider) e.getSource();
+                final JSlider lum = (JSlider) e.getSource();
                 getModelEditor().setLumos(lum.getValue());
             }
         });
         scrollVelocity.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(final ChangeEvent e) {
-                JSlider vel = (JSlider) e.getSource();
+                final JSlider vel = (JSlider) e.getSource();
                 getModelEditor().setVelocityScroll(vel.getValue());
             }
         });
 
         chkBox = new JCheckBox("Grid", false);
         option.add(chkBox);
-        List<String> name = new ArrayList<>();
+        final List<String> name = new ArrayList<>();
         TileImpl.getTiles().forEach(new Consumer<Tile>() {
             @Override
             public void accept(final Tile t) {
@@ -415,7 +411,7 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     private JMenu setTool() {
-        ButtonGroup group = new ButtonGroup();
+        final ButtonGroup group = new ButtonGroup();
         draw = new JRadioButtonMenuItem("Draw");
         draw.setSelected(true);
         clear = new JRadioButtonMenuItem("Clear");
@@ -482,7 +478,7 @@ public class GUIEditorImpl implements GUIEditor {
         chkBox.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(final ChangeEvent e) {
-                JCheckBox c = (JCheckBox) e.getSource();
+                final JCheckBox c = (JCheckBox) e.getSource();
                 getModelEditor().setShoGrid(c.isSelected());
             }
         });
@@ -491,10 +487,9 @@ public class GUIEditorImpl implements GUIEditor {
     private void addComponentsToFrame() {
         frame.setJMenuBar(createJMenuBar());
         main.setLayout(new BorderLayout());
-        option = createOpzioni();
         mappa.setPreferredSize(new Dimension(Game.getGame().getWindowWidth(), Game.getGame().getWindowHeight()));
         mappa.setVisible(true);
-        main.add(option, BorderLayout.WEST);
+        main.add(createOption(), BorderLayout.WEST);
         main.add(mappa, BorderLayout.EAST);
     }
 }

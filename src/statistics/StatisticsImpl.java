@@ -39,17 +39,12 @@ public final class StatisticsImpl implements Statistics {
         return STATISTIC;
     }
     private StatisticsImpl() {
-        File file = new File(PATH_STATS);
-        if (file.exists()) {
-            try {
-                readStats(file);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        } else {
-            writeFileStats(file);
+        try {
+            File file = new File(StatisticsImpl.class.getResource(PATH_STATS).getPath());
+            readStats(file);
+        } catch (Exception e) {
+            writeFileStats(new File(PATH_STATS));
         }
-
     }
 
     private void writeFileStats(final File file) {
@@ -76,6 +71,7 @@ public final class StatisticsImpl implements Statistics {
     private void readStats(final File file) throws IOException {
         BufferedReader read = new BufferedReader(new FileReader(file));
         String leggi;
+        try {
         while ((leggi = read.readLine()) != null) {
             switch (leggi) {
             case STRKILL:
@@ -95,8 +91,11 @@ public final class StatisticsImpl implements Statistics {
             case STRMAXSCORE:
                 this.maxScore = Integer.parseInt(read.readLine());
             default:
-                break;
+                    break;
+                }
             }
+        } catch (final Exception e) {
+            writeFileStats(file);
         }
         read.close();
     }

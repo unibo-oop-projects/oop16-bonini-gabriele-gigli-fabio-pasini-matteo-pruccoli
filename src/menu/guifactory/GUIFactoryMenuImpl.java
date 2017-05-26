@@ -14,15 +14,17 @@ public class GUIFactoryMenuImpl implements GUIFactoryMenu {
     private static final Color FONT_COLOR = new Color(0x000000);
     private static final int FONT_SIZE = 38;
     //http://www.dafont.com/it/
-    private static final String FONT_PATH = "res/font/myFont.ttf";
+    private static final String FONT_PATH = "/font/myFont.ttf";
     private static final Font DEFAULT_FONT = new Font("Algerian", Font.BOLD, FONT_SIZE);
 
     @Override
     public JLabel createLabel(final String text) {
         JLabel label = new JLabel(text);
         Font font;
+
         try {
-            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+            File file = new File(GUIFactoryMenuImpl.class.getResource(FONT_PATH).getPath());
+            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(file)).deriveFont(Font.BOLD,
                     FONT_SIZE);
         } catch (Exception e) {
             font = DEFAULT_FONT;

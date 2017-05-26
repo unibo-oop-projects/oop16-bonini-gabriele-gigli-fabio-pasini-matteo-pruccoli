@@ -13,27 +13,48 @@ import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
-/** Classe Sheep. */
+/**
+ * Classe Sheep.
+ */
 public class Sheep extends MobImpl {
-    private Random random = new Random();
-    private final int beeeee = 600;
-    private int beUpdate = 0;
+    private int beUpdate;
     private double distance;
+    private final Random random  = new Random();
+    private static final int BE = 600;
+    private static final int DISTANCE_TO_BE = 100;
+    private static final int FREQUENCY_BE = 15;
+    private static final int MIN_TIME_TO_NEXT_BE = 520;
+    private static final int TYPE_OF_ANIM = 1;
+    private static final Dimension DIM_ANIM = new Dimension(1, 3);
+    private static final int TIME_TO_REFRESH_ANIM = 5;
 
+    /**
+     * Costruttore per inizializzare l'entità all'interno del game.
+     * @param position positione di spwan
+     */
     public Sheep(final Vector2<Integer> position) {
         super(position, false);
         // 1 tipo di animazione es(moving)
         // dimensione tipi di animazione
         // 5 ogni quanto modifico la sprita in movimento
-        getAnimations().add(AnimatedSprite.createAnimation(1, new Dimension[] { new Dimension(1, 3) }, new int[] { 5 },
+        getAnimations().add(AnimatedSprite.createAnimation(TYPE_OF_ANIM, new Dimension[] { DIM_ANIM }, new int[] { TIME_TO_REFRESH_ANIM },
                 SpriteSheetImpl.SHEEP));
         setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
         setSprite((getAnimation().getSprite()));
         setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
+        beUpdate = 0;
     }
 
-    public Sheep(int levelColor, String name) {
+    /**
+     * Costruttore per inizializzare l'entità all'interno del livello.
+     * 
+     * @param levelColor
+     *            colore corrispondente al punto di spwan
+     * @param name
+     *            nome entità
+     */
+    public Sheep(final int levelColor, final String name) {
         super(levelColor, name);
     }
 
@@ -55,9 +76,9 @@ public class Sheep extends MobImpl {
                 setWalking(false);
             }
             distance = Vector2Impl.getDistance(getPosition(), getLevel().getPlayer().getPosition());
-            if (random.nextInt(beeeee) < 15 && beUpdate <= 0 && distance < 100) {
+            if (this.random.nextInt(BE) < FREQUENCY_BE && beUpdate <= 0 && distance < DISTANCE_TO_BE) {
                 SoundImpl.SHEEP.play(false);
-                beUpdate = 520;
+                beUpdate = MIN_TIME_TO_NEXT_BE;
             }
             if (beUpdate > 0) {
                 beUpdate--;

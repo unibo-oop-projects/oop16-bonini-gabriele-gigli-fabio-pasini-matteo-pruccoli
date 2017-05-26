@@ -19,7 +19,6 @@ import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import editor.EditorImpl;
-import editor.GUIEditorImpl;
 import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
 import editor.model.ModelEditorImpl.CMB;
@@ -56,11 +55,11 @@ public class ActionListenerMenuItem implements ActionListener {
             break;
         case MENU_COMMAND_UNDO:
             editor.undo();
-            GUIEditorImpl.getGUIEditor().enableMenuItemRedo(true);
+            getGUIEditor().enableMenuItemRedo(true);
             break;
         case MENU_COMMAND_REDO:
             editor.redo();
-            GUIEditorImpl.getGUIEditor().enableMenuItemUndo(true);
+            getGUIEditor().enableMenuItemUndo(true);
             break;
         case MENU_COMMAND_SELECT_ALL:
             this.selectAll();
@@ -96,8 +95,8 @@ public class ActionListenerMenuItem implements ActionListener {
     }
 
     private void load() {
-        JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
-        int input = j.showOpenDialog(null);
+        final JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
+        final int input = j.showOpenDialog(null);
         if (input == JFileChooser.APPROVE_OPTION) {
             editor.loadLevel(j.getSelectedFile().getName());
             enableComponents();
@@ -110,7 +109,7 @@ public class ActionListenerMenuItem implements ActionListener {
 
     private void newLevel() {
         if (model.isModifiedAfterSave()) {
-            int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
+            final int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
                 editor.confirmSave();
@@ -132,14 +131,14 @@ public class ActionListenerMenuItem implements ActionListener {
         final int minimum = 50;
         final int maximum = 1000;
         final int stepSize = 1;
-        JPanel myPanel = new JPanel();
-        JSpinner width = new JSpinner(new SpinnerNumberModel(value, minimum, maximum, stepSize));
-        JSpinner height = new JSpinner(new SpinnerNumberModel(value, minimum, maximum, stepSize));
+        final JPanel myPanel = new JPanel();
+        final JSpinner width = new JSpinner(new SpinnerNumberModel(value, minimum, maximum, stepSize));
+        final JSpinner height = new JSpinner(new SpinnerNumberModel(value, minimum, maximum, stepSize));
         myPanel.add(new JLabel("Width"));
         myPanel.add(width);
         myPanel.add(new JLabel("Height"));
         myPanel.add(height);
-        int input = JOptionPane.showConfirmDialog(null, myPanel, "Creazione livello", JOptionPane.OK_CANCEL_OPTION,
+        final int input = JOptionPane.showConfirmDialog(null, myPanel, "Creazione livello", JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE);
         if (input == JOptionPane.OK_OPTION) {
             editor.newLevel(new Dimension((int) width.getValue(), (int) height.getValue()));
