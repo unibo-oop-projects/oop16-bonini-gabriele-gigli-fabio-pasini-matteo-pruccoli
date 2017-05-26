@@ -1,0 +1,2339 @@
+Found a 22 line (254 tokens) duplication in the following files: 
+Starting at line 125 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 167 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+
+            if (movement.getX() < 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                        e.getHitbox().getMaxY())) {
+                    return e;
+                }
+            } else if (movement.getX() > 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
+                        e.getHitbox().getMaxY())) {
+                    return e;
+                }
+            }
+            if (movement.getY() > 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                        e.getHitbox().getMinY())) {
+                    return e;
+                }
+            } else if (movement.getY() < 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
+                        e.getHitbox().getMaxY())) {
+                    return e;
+                }
+            }
+=====================================================================
+Found a 18 line (168 tokens) duplication in the following files: 
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+
+        final SpriteType s = getSpriteComplex(position);
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprites()[s.ordinal()], luminosity, false, false);
+        Game.getGame().getLevel().addWallCoordinate(position);
+    }
+
+    @Override
+    public void renderTopSprite(final Vector2<Integer> position) {
+        final SpriteType s = getTopSprite(position);
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE,
+                        position.getY() * TileImpl.TILE_SIZE
+                                - (int) getTopSprites()[s.ordinal()].getDimension().getHeight()),
+                getTopSprites()[s.ordinal()], 1.0, false, false);
+    }
+
+}
+=====================================================================
+Found a 10 line (146 tokens) duplication in the following files: 
+Starting at line 118 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 182 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+    public SpriteType getSpriteComplex(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
+        final boolean down = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+        final boolean left = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
+        final boolean right = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
+=====================================================================
+Found a 15 line (100 tokens) duplication in the following files: 
+Starting at line 32 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\RedSuperProjectile.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\SuperProjectile.java
+
+        setParticleSprite(SpriteImpl.REDSUPERPARTICLE);
+        setSprite(animProj);
+        getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
+        getHitboxOffset().set(-HITBOX, -HITBOX);
+        setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
+                COST12, COST12));
+    }
+
+    @Override
+    public void update() {
+        animProj.update();
+        super.update();
+    }
+
+}
+=====================================================================
+Found a 11 line (87 tokens) duplication in the following files: 
+Starting at line 247 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 261 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+                            this.add(MOBS.get(i2).getClass().getConstructor(Vector2.class)
+                                    .newInstance(new Vector2Impl<Integer>(
+                                            (i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
+                                            (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE)));
+                        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
+                                | InvocationTargetException | NoSuchMethodException | SecurityException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+            }
+=====================================================================
+Found a 7 line (86 tokens) duplication in the following files: 
+Starting at line 70 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 118 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 182 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+    public SpriteType getSprite(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
+        final boolean down = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+        final boolean right = level.getTile2(position,
+=====================================================================
+Found a 31 line (86 tokens) duplication in the following files: 
+Starting at line 88 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 151 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+        }
+        if (right && left) {
+            return SpriteType.HORIZONTAL;
+        }
+        if (down && right) {
+            return SpriteType.ANGLE_UP_LEFT;
+        }
+        if (down && left) {
+            return SpriteType.ANGLE_UP_RIGHT;
+        }
+        if ((!right || !left) && !up && !down) {
+            return SpriteType.HORIZONTAL;
+        }
+        if (!up) {
+            return SpriteType.VERTICAL;
+        }
+        if (!down) {
+            return SpriteType.HORIZONTAL;
+        }
+        return null;
+
+    }
+
+    /**
+     * Ritorna una sprite dinamicamente in base alla posizione della tile.
+     * 
+     * @param position
+     *            Posizione della tile.
+     * @return Sprite in base a posizione della tile nel livello.
+     */
+    public SpriteType getSpriteComplex(final Vector2<Integer> position) {
+=====================================================================
+Found a 13 line (85 tokens) duplication in the following files: 
+Starting at line 75 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 196 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(position), luminosity, false, false);
+    }
+
+}
+=====================================================================
+Found a 10 line (74 tokens) duplication in the following files: 
+Starting at line 75 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 196 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 153 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TileImpl.java
+
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(position), luminosity, false, false);
+=====================================================================
+Found a 10 line (73 tokens) duplication in the following files: 
+Starting at line 25 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 25 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+
+    public ComplexWallTile(final String name, final int levelColor, final Sprite[] sprites, final Sprite[] topSprites) {
+        super(name, levelColor, sprites, topSprites);
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+        final SpriteType s = getSpriteComplex(position);
+=====================================================================
+Found a 28 line (73 tokens) duplication in the following files: 
+Starting at line 91 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 154 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 203 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+        }
+        if (down && right) {
+            return SpriteType.ANGLE_UP_LEFT;
+        }
+        if (down && left) {
+            return SpriteType.ANGLE_UP_RIGHT;
+        }
+        if ((!right || !left) && !up && !down) {
+            return SpriteType.HORIZONTAL;
+        }
+        if (!up) {
+            return SpriteType.VERTICAL;
+        }
+        if (!down) {
+            return SpriteType.HORIZONTAL;
+        }
+        return null;
+
+    }
+
+    /**
+     * Ritorna una sprite dinamicamente in base alla posizione della tile.
+     * 
+     * @param position
+     *            Posizione della tile.
+     * @return Sprite in base a posizione della tile nel livello.
+     */
+    public SpriteType getSpriteComplex(final Vector2<Integer> position) {
+=====================================================================
+Found a 4 line (70 tokens) duplication in the following files: 
+Starting at line 33 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\NormalProjectile.java
+Starting at line 33 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\RedSuperProjectile.java
+Starting at line 35 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\SuperProjectile.java
+
+        setSprite(SpriteImpl.PROJECTILE);
+        getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
+        getHitboxOffset().set(-HITBOX, -HITBOX);
+        setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
+=====================================================================
+Found a 15 line (69 tokens) duplication in the following files: 
+Starting at line 172 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+Starting at line 204 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+
+                gameWin = false;
+                gameReset();
+                panelMain.setPreferredSize(menuavvio.getPreferredSize());
+                menuavvio.setVisible(true);
+                setVisible(false);
+                menuavvio.enableCommand(true);
+                openmenu();
+                now = System.nanoTime();
+                lastTime = now;
+                menuavvio.setVisible(false);
+                setVisible(true);
+                menuavvio.enableCommand(false);
+                modelInput.resetKeyBoard();
+                requestFocus();
+            }
+=====================================================================
+Found a 4 line (68 tokens) duplication in the following files: 
+Starting at line 77 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 80 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
+        getAnimations().add(AnimatedSprite.createAnimation(4,
+                new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER2));
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 75 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 78 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 81 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+        getAnimations().add(AnimatedSprite.createAnimation(4,
+                new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
+=====================================================================
+Found a 13 line (65 tokens) duplication in the following files: 
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 45 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+
+    public Bed(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+                        - (int) getSprite().getDimension().getHeight() / 2 - TileImpl.TILE_SIZE / 2), this.getSprite(),
+=====================================================================
+Found a 8 line (62 tokens) duplication in the following files: 
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Helm.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Potion.java
+
+    public BigPotion(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+=====================================================================
+Found a 5 line (62 tokens) duplication in the following files: 
+Starting at line 232 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 244 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                                light, true, false);
+            } else {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+=====================================================================
+Found a 3 line (61 tokens) duplication in the following files: 
+Starting at line 82 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 176 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+            image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
+                    (int) dimension.getWidth());
+=====================================================================
+Found a 6 line (60 tokens) duplication in the following files: 
+Starting at line 194 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 225 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                new Vector2Impl<Integer>(0, 1), animationSprite));
+        double light = getLevel().getLightIntensity(this);
+        if (light != -1) {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 5 line (60 tokens) duplication in the following files: 
+Starting at line 227 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 239 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+        if (light != -1) {
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+=====================================================================
+Found a 5 line (59 tokens) duplication in the following files: 
+Starting at line 259 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 266 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+        if (getLastMovement().getY() < 0 && m.getPosition().getY() < getPosition().getY()
+                && getPosition().getX() < m.getPosition().getX() + 4
+                && getPosition().getX() > m.getPosition().getX() - 4) {
+
+            damage(new Vector2Impl<Integer>(0, -cost3), m);
+=====================================================================
+Found a 5 line (57 tokens) duplication in the following files: 
+Starting at line 228 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 233 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                light, true, false);
+=====================================================================
+Found a 5 line (57 tokens) duplication in the following files: 
+Starting at line 240 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 245 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                1.0, true, false);
+=====================================================================
+Found a 4 line (57 tokens) duplication in the following files: 
+Starting at line 272 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 278 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+        if (getLastMovement().getX() < 0 && m.getPosition().getX() < getPosition().getX()
+                && getPosition().getY() < m.getPosition().getY() + 4
+                && getPosition().getY() > m.getPosition().getY() - 4) {
+            damage(new Vector2Impl<Integer>(-cost3, 0), m);
+=====================================================================
+Found a 10 line (57 tokens) duplication in the following files: 
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TorchTile.java
+Starting at line 30 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TreeTile.java
+
+        topSprite.update();
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+        super.render(position, luminosity);
+        Game.getGame().getLevel().addTorchCoordinate(position);
+=====================================================================
+Found a 8 line (55 tokens) duplication in the following files: 
+Starting at line 35 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Key.java
+
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+=====================================================================
+Found a 6 line (55 tokens) duplication in the following files: 
+Starting at line 189 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 220 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+    public void renderBodies() {
+        Sprite animationSprite = getAnimationSprite();
+        setSprite(SpriteImpl.spriteFromSprite(
+                new Dimension((int) animationSprite.getDimension().getWidth(),
+                        (int) animationSprite.getDimension().getHeight() / 2),
+                new Vector2Impl<Integer>(0, 1), animationSprite));
+=====================================================================
+Found a 4 line (55 tokens) duplication in the following files: 
+Starting at line 228 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 245 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+=====================================================================
+Found a 4 line (55 tokens) duplication in the following files: 
+Starting at line 233 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 240 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            } else {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+=====================================================================
+Found a 10 line (54 tokens) duplication in the following files: 
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\HouseDoor.java
+Starting at line 46 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\KeyDoor.java
+
+            if (getLevel().getPlayer().checkItemCollision(this)) {
+                setAnimationStarted(true);
+            }
+            if (isAnimationStarted()) {
+                if (!isSoundStarted()) {
+                    setSoundStarted(true);
+                    SoundImpl.DOOR_OPEN.play(false);
+                }
+                getSprite().update();
+                if (getSprite().getCount() == 1) {
+=====================================================================
+Found a 5 line (54 tokens) duplication in the following files: 
+Starting at line 429 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 449 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+
+        g.drawString("GAME OVER", dimension.width / 2 + XOFFSETLEVELUP, dimension.height / 2 * SCALE);
+        g.setFont(font);
+        g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + XOFFSETLEVELUP,
+                dimension.height / 2 * SCALE + YOFFSETPLAYER);
+    }
+=====================================================================
+Found a 7 line (53 tokens) duplication in the following files: 
+Starting at line 203 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 236 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, false, false);
+            }
+        } else {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 4 line (52 tokens) duplication in the following files: 
+Starting at line 646 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 655 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+
+    private void loadFromSheet(final Vector2<Integer> position) {
+        for (int y = 0; y < dimension.getHeight(); y++) {
+            for (int x = 0; x < dimension.getWidth(); x++) {
+                pixels[x + y * (int) dimension.getWidth()] = sheet.getPixels()[(x + position.getX())
+=====================================================================
+Found a 7 line (51 tokens) duplication in the following files: 
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\util\Color.java
+Starting at line 70 of C:\Users\User\Desktop\kkk\oop16-jgame\src\util\Color.java
+
+        if (alpha > MAX_RGB || alpha < 0) {
+            throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
+        }
+
+        final int rColor = (color & RED_MASK) >> 16;
+        final int gColor = (color & GREEN_MASK) >> 8;
+        final int bColor = (color & BLUE_MASK);
+=====================================================================
+Found a 4 line (50 tokens) duplication in the following files: 
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 70 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+    public Sprite getSprite(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) != getLevelColor();
+=====================================================================
+Found a 4 line (49 tokens) duplication in the following files: 
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 118 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 182 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+    public Sprite getSprite(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) != getLevelColor();
+=====================================================================
+Found a 3 line (49 tokens) duplication in the following files: 
+Starting at line 129 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 141 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+                    setSprite(sprites[Cardinal.NE.ordinal()]);
+=====================================================================
+Found a 3 line (49 tokens) duplication in the following files: 
+Starting at line 153 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 165 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
+                    setSprite(sprites[Cardinal.SW.ordinal()]);
+=====================================================================
+Found a 3 line (48 tokens) duplication in the following files: 
+Starting at line 46 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\enemy\Enemy.java
+Starting at line 48 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\enemy\Enemy.java
+
+        super.setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
+        getAnimations().add(AnimatedSprite.createAnimation(2, new Dimension[] { new Dimension(1, 4), new Dimension(1, 3) },
+                        new int[] { 5, 5 }, SpriteSheetImpl.ENEMY));
+=====================================================================
+Found a 6 line (48 tokens) duplication in the following files: 
+Starting at line 194 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\enemy\Enemy.java
+Starting at line 199 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\enemy\Enemy.java
+
+        if (lastY < 0 && playerPosition.getY() < getPosition().getY()
+                && getPosition().getX() < playerPosition.getX() + attackRange
+                && getPosition().getX() > playerPosition.getX() - attackRange) {
+            return attackPlayer();
+        }
+        if (lastY > 0 && playerPosition.getY() > getPosition().getY()
+=====================================================================
+Found a 3 line (47 tokens) duplication in the following files: 
+Starting at line 96 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 102 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+
+        if (movement.getY() > 0) {
+            for (int x = (int) hitbox.getMinX(); x < (int) hitbox.getMaxX(); x++) {
+                if (isSolidTile(new Vector2Impl<Integer>(x, (int) hitbox.getMaxY()), movement)) {
+=====================================================================
+Found a 7 line (47 tokens) duplication in the following files: 
+Starting at line 35 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Helm.java
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Key.java
+Starting at line 38 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Potion.java
+
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+=====================================================================
+Found a 5 line (47 tokens) duplication in the following files: 
+Starting at line 199 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 231 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, true, false);
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 5 line (47 tokens) duplication in the following files: 
+Starting at line 209 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 243 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), 1.0, true, false);
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 11 line (47 tokens) duplication in the following files: 
+Starting at line 419 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 439 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+
+        final Player player = level.getPlayer();
+
+        try {
+            g.setFont(font2);
+        } catch (Exception e) {
+            g.setFont(DEFAULT_FONT);
+            System.out.println(e);
+        }
+        level.setLuminosity(LUMGAMEOVER);
+        level.setBrightness(LUMGAMEOVER);
+        g.drawString("GAME OVER", dimension.width / 2 + XOFFSETLEVELUP, dimension.height / 2 * SCALE);
+=====================================================================
+Found a 5 line (46 tokens) duplication in the following files: 
+Starting at line 204 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\enemy\Enemy.java
+Starting at line 209 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\enemy\Enemy.java
+
+        if (lastX < 0 && playerPosition.getX() < getPosition().getX()
+                && getPosition().getY() < playerPosition.getY() + attackRange
+                && getPosition().getY() > playerPosition.getY() - attackRange) {
+            return attackPlayer();
+        }
+=====================================================================
+Found a 4 line (46 tokens) duplication in the following files: 
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 160 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TileImpl.java
+
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(), luminosity, false, false);
+    }
+=====================================================================
+Found a 5 line (46 tokens) duplication in the following files: 
+Starting at line 131 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 143 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                    setSprite(sprites[Cardinal.NE.ordinal()]);
+                    return getSprite();
+                }
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+                    setSprite(sprites[Cardinal.SE.ordinal()]);
+=====================================================================
+Found a 5 line (46 tokens) duplication in the following files: 
+Starting at line 142 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 166 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+                    setSprite(sprites[Cardinal.NW.ordinal()]);
+                    return getSprite();
+                }
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 5 line (46 tokens) duplication in the following files: 
+Starting at line 155 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 167 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                    setSprite(sprites[Cardinal.SW.ordinal()]);
+                    return getSprite();
+                }
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+                    setSprite(sprites[Cardinal.SE.ordinal()]);
+=====================================================================
+Found a 3 line (45 tokens) duplication in the following files: 
+Starting at line 61 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 80 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+
+        this.dimension.setSize(dimension);
+        tiles = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+        mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+=====================================================================
+Found a 3 line (45 tokens) duplication in the following files: 
+Starting at line 82 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 88 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+
+        if (movement.getX() < 0) {
+            for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
+                if (isSolidTile(new Vector2Impl<Integer>((int) hitbox.getMinX(), y), movement)) {
+=====================================================================
+Found a 7 line (45 tokens) duplication in the following files: 
+Starting at line 47 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+    public House(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null && getLevel().getPlayer().getHitbox().intersects(doorHitbox)
+=====================================================================
+Found a 4 line (45 tokens) duplication in the following files: 
+Starting at line 51 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\ItemImpl.java
+Starting at line 41 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Key.java
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()),
+                this.getSprite(), 1.0, false, false);
+=====================================================================
+Found a 5 line (45 tokens) duplication in the following files: 
+Starting at line 200 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 210 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                        getSprite(), light, true, false);
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, false, false);
+=====================================================================
+Found a 3 line (44 tokens) duplication in the following files: 
+Starting at line 173 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 177 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+
+                            i * TileImpl.TILE_SIZE * SCALE
+                                    - (Math.abs((int) DIMENSION.getWidth() * SCALE / 2 - player.getX() * SCALE)
+                                            % (TileImpl.TILE_SIZE * SCALE)),
+=====================================================================
+Found a 4 line (44 tokens) duplication in the following files: 
+Starting at line 183 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 187 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+
+                    g.drawLine(0,
+                            i * TileImpl.TILE_SIZE * SCALE
+                                    - (Math.abs((int) DIMENSION.getHeight() * SCALE / 2 - player.getY() * SCALE)
+                                            % (TileImpl.TILE_SIZE * SCALE)),
+=====================================================================
+Found a 4 line (44 tokens) duplication in the following files: 
+Starting at line 26 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 28 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+        super(position, true);
+        getDimension().setSize(2, 2);
+        getOffset().set(new Vector2Impl<Integer>(0, 1));
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 10));
+=====================================================================
+Found a 5 line (43 tokens) duplication in the following files: 
+Starting at line 224 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 81 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\enemy\Enemy.java
+
+                if (getWalking() || getSwimming() || getAttacking()) {
+                    getAnimation().update();
+                    if (getAttacking() && getAnimation().getCount() == 1) {
+                        getAnimation().resetCount();
+                        setAttacking(false);
+=====================================================================
+Found a 7 line (43 tokens) duplication in the following files: 
+Starting at line 52 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+Starting at line 48 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - ((int) sprite.getDimension().getHeight() - TileImpl.TILE_SIZE)),
+=====================================================================
+Found a 5 line (43 tokens) duplication in the following files: 
+Starting at line 196 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 206 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+        if (light != -1) {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, true, false);
+=====================================================================
+Found a 4 line (43 tokens) duplication in the following files: 
+Starting at line 75 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 125 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+        final boolean right = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
+        final boolean left = level.getTile2(position,
+=====================================================================
+Found a 4 line (42 tokens) duplication in the following files: 
+Starting at line 86 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 178 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+                image1 = ImageIO.read(EditorImpl.class.getResource("/levels/mobs-items/" + fileName));
+                image1.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), mobsItems, 0,
+                        (int) dimension.getWidth());
+            } else {
+=====================================================================
+Found a 7 line (42 tokens) duplication in the following files: 
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 65 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+                        - (int) getSprite().getDimension().getHeight() / 2 - TileImpl.TILE_SIZE / 2), this.getSprite(),
+=====================================================================
+Found a 6 line (42 tokens) duplication in the following files: 
+Starting at line 499 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 515 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            final Mob m = mobs.get(i);
+            if (m.equals(e)) {
+                continue;
+            }
+            final double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
+            if (distance <= radius) {
+=====================================================================
+Found a 9 line (41 tokens) duplication in the following files: 
+Starting at line 103 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\ActionListenerMenuItem.java
+Starting at line 122 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\ActionListenerMenuItem.java
+
+            enableComponents();
+        }
+        model.setModifiedAfterSave(false);
+        getGUIEditor().setSelectedCMB(CMB.TILE);
+        getGUIEditor().setCmbIndex(CMB.TILE, 0);
+        getGUIEditor().setDraw();
+    }
+
+    private void newLevel() {
+=====================================================================
+Found a 11 line (41 tokens) duplication in the following files: 
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\MouseListenerCanvas.java
+Starting at line 23 of C:\Users\User\Desktop\kkk\oop16-jgame\src\input\mouseInput\MouseInputImpl.java
+
+        model.setButton(e.getButton());
+    }
+
+    @Override
+    public void mouseMoved(final MouseEvent e) {
+        // tenere aggiornate coordinate mouse
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
+    }
+
+    @Override
+    public void mouseDragged(final MouseEvent e) {
+=====================================================================
+Found a 8 line (41 tokens) duplication in the following files: 
+Starting at line 64 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 46 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+
+        }
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) sprite.getDimension().getHeight() / 2), this.sprite.getSprite(),
+=====================================================================
+Found a 6 line (41 tokens) duplication in the following files: 
+Starting at line 64 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 57 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+                .render(new Vector2Impl<Integer>(getPosition().getX() - (int) getSprite().getDimension().getWidth() / 2,
+                        getPosition().getY() - (int) getSprite().getDimension().getHeight() / 2), this.getSprite(), 1.0,
+                        false, false);
+    }
+
+}
+=====================================================================
+Found a 8 line (41 tokens) duplication in the following files: 
+Starting at line 31 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TorchTile.java
+
+        animSprite.update();
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+=====================================================================
+Found a 2 line (41 tokens) duplication in the following files: 
+Starting at line 128 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 165 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 3 line (41 tokens) duplication in the following files: 
+Starting at line 75 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 189 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+        final boolean right = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
+=====================================================================
+Found a 3 line (41 tokens) duplication in the following files: 
+Starting at line 77 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 123 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 187 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
+        final boolean left = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
+=====================================================================
+Found a 7 line (40 tokens) duplication in the following files: 
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 48 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+                        - (int) getSprite().getDimension().getHeight() / 2 - TileImpl.TILE_SIZE / 2), this.getSprite(),
+=====================================================================
+Found a 7 line (40 tokens) duplication in the following files: 
+Starting at line 65 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 52 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) sprite.getDimension().getHeight() / 2), this.sprite.getSprite(),
+=====================================================================
+Found a 4 line (40 tokens) duplication in the following files: 
+Starting at line 197 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 201 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, true, false);
+=====================================================================
+Found a 4 line (40 tokens) duplication in the following files: 
+Starting at line 207 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 211 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), 1.0, true, false);
+=====================================================================
+Found a 2 line (40 tokens) duplication in the following files: 
+Starting at line 243 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 248 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 262 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+                        playerPos = new Vector2Impl<Integer>((i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
+                                (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE);
+=====================================================================
+Found a 4 line (40 tokens) duplication in the following files: 
+Starting at line 131 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 143 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 150 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                    setSprite(sprites[Cardinal.NE.ordinal()]);
+                    return getSprite();
+                }
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 3 line (39 tokens) duplication in the following files: 
+Starting at line 180 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 182 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                    new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
+                            getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),
+                    new Vector2Impl<Integer>(0, 0))).isSwimmable()) {
+=====================================================================
+Found a 7 line (39 tokens) duplication in the following files: 
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\KeyDoor.java
+
+    public Chest(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null && !opened) {
+=====================================================================
+Found a 4 line (39 tokens) duplication in the following files: 
+Starting at line 200 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 244 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                        getSprite(), light, true, false);
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 4 line (39 tokens) duplication in the following files: 
+Starting at line 210 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 232 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+                        getSprite(), 1.0, true, false);
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 8 line (39 tokens) duplication in the following files: 
+Starting at line 31 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 74 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TorchTile.java
+Starting at line 30 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TreeTile.java
+
+        animSprite.update();
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+=====================================================================
+Found a 14 line (39 tokens) duplication in the following files: 
+Starting at line 49 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TorchTile.java
+Starting at line 39 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TreeTile.java
+
+        Game.getGame().getLevel().addTorchCoordinate(position);
+    }
+
+    /**
+     * Renderizza la sprite superiore.
+     * 
+     * @param position
+     *            Coordinate della tile.
+     */
+
+    public void renderTopSprite(final Vector2<Integer> position) {
+        ScreenImpl
+                .getScreen().render(
+                        new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE,
+=====================================================================
+Found a 2 line (38 tokens) duplication in the following files: 
+Starting at line 130 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 136 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 172 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 178 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+
+            } else if (movement.getX() > 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
+=====================================================================
+Found a 6 line (38 tokens) duplication in the following files: 
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 65 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 52 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Key.java
+Starting at line 48 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+=====================================================================
+Found a 4 line (38 tokens) duplication in the following files: 
+Starting at line 197 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 211 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, true, false);
+=====================================================================
+Found a 4 line (38 tokens) duplication in the following files: 
+Starting at line 201 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 207 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, false, false);
+=====================================================================
+Found a 4 line (38 tokens) duplication in the following files: 
+Starting at line 292 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 436 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+
+    public void renderDraws(final Graphics g) {
+        final Level level = Game.getGame().getLevel();
+        final Player player = level.getPlayer();
+        g.setColor(java.awt.Color.WHITE);
+=====================================================================
+Found a 8 line (38 tokens) duplication in the following files: 
+Starting at line 31 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 74 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 26 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 26 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TorchTile.java
+Starting at line 30 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TreeTile.java
+
+        animSprite.update();
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+=====================================================================
+Found a 5 line (38 tokens) duplication in the following files: 
+Starting at line 134 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 158 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+                    setSprite(sprites[Cardinal.SE.ordinal()]);
+                    return getSprite();
+                }
+                setSprite(sprites[Cardinal.E.ordinal()]);
+=====================================================================
+Found a 4 line (37 tokens) duplication in the following files: 
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 67 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 54 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+Starting at line 51 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\ItemImpl.java
+Starting at line 50 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+=====================================================================
+Found a 8 line (37 tokens) duplication in the following files: 
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Helm.java
+Starting at line 47 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\KeyDoor.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Potion.java
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+    public BigPotion(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+=====================================================================
+Found a 4 line (37 tokens) duplication in the following files: 
+Starting at line 196 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 239 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+        if (light != -1) {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 4 line (37 tokens) duplication in the following files: 
+Starting at line 206 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 227 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+        } else {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 5 line (37 tokens) duplication in the following files: 
+Starting at line 576 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 636 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+
+                    "Il nuovo sprite ha dimensione maggiore dello spritesheet da cui viene creato.");
+        }
+       final SpriteImpl s = new SpriteImpl(dimension);
+        s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+        s.sheet = sheet;
+=====================================================================
+Found a 7 line (37 tokens) duplication in the following files: 
+Starting at line 32 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 27 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 27 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+Starting at line 196 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 153 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TileImpl.java
+Starting at line 41 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TorchTile.java
+Starting at line 31 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TreeTile.java
+
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+=====================================================================
+Found a 3 line (37 tokens) duplication in the following files: 
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 82 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 203 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(), luminosity, false, false);
+=====================================================================
+Found a 4 line (37 tokens) duplication in the following files: 
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+Starting at line 60 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TorchTile.java
+
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE,
+                        position.getY() * TileImpl.TILE_SIZE
+                                - (int) getTopSprites()[s.ordinal()].getDimension().getHeight()),
+=====================================================================
+Found a 7 line (36 tokens) duplication in the following files: 
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Helm.java
+Starting at line 47 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 30 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\HouseDoor.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\KeyDoor.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Potion.java
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+    public BigPotion(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null
+=====================================================================
+Found a 3 line (36 tokens) duplication in the following files: 
+Starting at line 39 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+
+        setSprite(animSprite.getSprite());
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+=====================================================================
+Found a 3 line (36 tokens) duplication in the following files: 
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 43 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+Starting at line 43 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+
+        final SpriteType s = getSpriteComplex(position);
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+=====================================================================
+Found a 2 line (35 tokens) duplication in the following files: 
+Starting at line 80 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 172 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            dimension.setSize(image.getWidth(), image.getHeight());
+            tiles = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+=====================================================================
+Found a 4 line (35 tokens) duplication in the following files: 
+Starting at line 188 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 230 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
+                }
+                if (getDirection() == Direction.DOWN) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_DOWN.ordinal()));
+=====================================================================
+Found a 4 line (35 tokens) duplication in the following files: 
+Starting at line 191 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 233 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_DOWN.ordinal()));
+                }
+                if (getDirection() == Direction.LEFT) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_LEFT.ordinal()));
+=====================================================================
+Found a 4 line (35 tokens) duplication in the following files: 
+Starting at line 194 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 236 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_LEFT.ordinal()));
+                }
+                if (getDirection() == Direction.RIGHT) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_RIGHT.ordinal()));
+=====================================================================
+Found a 9 line (35 tokens) duplication in the following files: 
+Starting at line 56 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 49 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+            Game.getGame().setLevel(LevelImpl.Level.HOUSE, false);
+        }
+
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX() - (int) getSprite().getDimension().getWidth() / 2,
+=====================================================================
+Found a 2 line (35 tokens) duplication in the following files: 
+Starting at line 533 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 553 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+                    || scroll.getY() < 0 || scroll.getY() > ((dimension.getHeight() * TileImpl.TILE_SIZE)
+                            - ScreenImpl.getScreen().getDimension().getHeight())) {
+=====================================================================
+Found a 2 line (35 tokens) duplication in the following files: 
+Starting at line 82 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 35 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 35 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+Starting at line 203 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 160 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TileImpl.java
+
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+=====================================================================
+Found a 5 line (34 tokens) duplication in the following files: 
+Starting at line 451 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\GUIEditorImpl.java
+Starting at line 461 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\GUIEditorImpl.java
+Starting at line 472 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\GUIEditorImpl.java
+
+        cmbMob.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent e) {
+                if (getModelEditor().isDeselectCMB()) {
+                    setSelectedCMB(CMB.MOB);
+=====================================================================
+Found a 6 line (34 tokens) duplication in the following files: 
+Starting at line 49 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\MouseListenerCanvas.java
+Starting at line 20 of C:\Users\User\Desktop\kkk\oop16-jgame\src\input\mouseInput\MouseInputImpl.java
+
+    }
+
+    @Override
+    public void mouseDragged(final MouseEvent e) {
+        /* quando clicco e muovo mouse */
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
+=====================================================================
+Found a 9 line (34 tokens) duplication in the following files: 
+Starting at line 56 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 45 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+Starting at line 49 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+            Game.getGame().setLevel(LevelImpl.Level.HOUSE, false);
+        }
+
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX() - (int) getSprite().getDimension().getWidth() / 2,
+=====================================================================
+Found a 3 line (34 tokens) duplication in the following files: 
+Starting at line 65 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 58 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+Starting at line 90 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+
+                        getPosition().getY() - (int) getSprite().getDimension().getHeight() / 2), this.getSprite(), 1.0,
+                        false, false);
+    }
+=====================================================================
+Found a 17 line (34 tokens) duplication in the following files: 
+Starting at line 51 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\enemy\Enemy.java
+Starting at line 31 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\sheep\Sheep.java
+
+        super.setMyAnimation(Animation.DOWN);
+
+        setSprite((getAnimation().getSprite()));
+        setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
+    }
+
+    /**
+     * crea un nuovo nemico con delle impostazioni definite per identificarlo
+     * all'interno di level.
+     * 
+     * @param levelColor
+     *            indica a quale colore associare la classe enemy durante il
+     *            caricamento delle entità.
+     * @param name
+     *            identifica l'enemy
+     */
+    public Enemy(final int levelColor, final String name) {
+=====================================================================
+Found a 2 line (34 tokens) duplication in the following files: 
+Starting at line 647 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 656 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 237 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteSheetImpl.java
+Starting at line 278 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 311 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+        for (int y = 0; y < dimension.getHeight(); y++) {
+            for (int x = 0; x < dimension.getWidth(); x++) {
+=====================================================================
+Found a 4 line (34 tokens) duplication in the following files: 
+Starting at line 186 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 232 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+        solidTiles = new boolean[(int) (dimension.getWidth() * dimension.getHeight())];
+        Arrays.fill(solidTiles, false);
+        findSolidTiles();
+    }
+=====================================================================
+Found a 2 line (34 tokens) duplication in the following files: 
+Starting at line 543 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 546 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+                            + (scroll.getX() - (((int) dimension.getWidth() * TileImpl.TILE_SIZE)
+                                    - (int) ScreenImpl.getScreen().getDimension().getWidth())) * Game.SCALE)
+=====================================================================
+Found a 2 line (34 tokens) duplication in the following files: 
+Starting at line 556 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 558 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+                            + (scroll.getY() - (((int) dimension.getHeight() * TileImpl.TILE_SIZE)
+                                    - (int) ScreenImpl.getScreen().getDimension().getHeight())) * Game.SCALE);
+=====================================================================
+Found a 4 line (34 tokens) duplication in the following files: 
+Starting at line 593 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 599 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            particles.get(i).render();
+        }
+        for (int i = 0; i < mobs.size(); i++) {
+            mobs.get(i).renderBodies();
+=====================================================================
+Found a 3 line (34 tokens) duplication in the following files: 
+Starting at line 39 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 43 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 43 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+
+        setSprite(animSprite.getSprite());
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+=====================================================================
+Found a 3 line (33 tokens) duplication in the following files: 
+Starting at line 163 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 311 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+
+                for (int i = 0; i < pixels.length; i++) {
+                    pixels[i] = ScreenImpl.getScreen().getPixels()[i];
+                }
+=====================================================================
+Found a 7 line (33 tokens) duplication in the following files: 
+Starting at line 46 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\MouseListenerCanvas.java
+Starting at line 22 of C:\Users\User\Desktop\kkk\oop16-jgame\src\input\mouseInput\MouseInputImpl.java
+Starting at line 27 of C:\Users\User\Desktop\kkk\oop16-jgame\src\input\mouseInput\MouseInputImpl.java
+
+    public void mouseMoved(final MouseEvent e) {
+        // tenere aggiornate coordinate mouse
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
+    }
+
+    @Override
+    public void mouseDragged(final MouseEvent e) {
+=====================================================================
+Found a 3 line (33 tokens) duplication in the following files: 
+Starting at line 349 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 353 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                        shoot(new RedSuperProjectile(new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
+                                getPosition().getY()), dir));
+                        fireRate = RedSuperProjectile.FIRE_RATE;
+=====================================================================
+Found a 2 line (33 tokens) duplication in the following files: 
+Starting at line 578 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 597 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 639 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+
+       final SpriteImpl s = new SpriteImpl(dimension);
+        s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+=====================================================================
+Found a 2 line (33 tokens) duplication in the following files: 
+Starting at line 531 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 540 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+                    || scroll.getX() > ((dimension.getWidth() * TileImpl.TILE_SIZE)
+                            - ScreenImpl.getScreen().getDimension().getWidth())
+=====================================================================
+Found a 2 line (33 tokens) duplication in the following files: 
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\AnimatedTile.java
+Starting at line 35 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 35 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+Starting at line 60 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TorchTile.java
+
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+=====================================================================
+Found a 2 line (33 tokens) duplication in the following files: 
+Starting at line 82 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 44 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+Starting at line 203 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 160 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TileImpl.java
+
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+=====================================================================
+Found a 4 line (32 tokens) duplication in the following files: 
+Starting at line 112 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\ActionListenerMenuItem.java
+Starting at line 24 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\WindowsListenerFrame.java
+
+        if (model.isModifiedAfterSave()) {
+            int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
+                    JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+            if (input == JOptionPane.OK_OPTION) {
+=====================================================================
+Found a 3 line (32 tokens) duplication in the following files: 
+Starting at line 20 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\GoldChest.java
+Starting at line 24 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\NormalChest.java
+
+    public GoldChest(final Vector2<Integer> position) {
+        super(position);
+        setSprite(new AnimatedSprite(new Dimension(16, 16), 4, 8, SpriteSheetImpl.GOLDCHESTSET));
+=====================================================================
+Found a 9 line (32 tokens) duplication in the following files: 
+Starting at line 33 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\GoldChest.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\NormalChest.java
+
+    public GoldChest(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+
+        super.update();
+        if (isOpened() && !Game.getGame().getGamewin()) {
+=====================================================================
+Found a 3 line (32 tokens) duplication in the following files: 
+Starting at line 197 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 207 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 233 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 245 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 3 line (32 tokens) duplication in the following files: 
+Starting at line 201 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 211 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 228 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+Starting at line 240 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\MobImpl.java
+
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 2 line (32 tokens) duplication in the following files: 
+Starting at line 43 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\particle\Particle.java
+Starting at line 33 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+
+    public Particle(final Vector2<Integer> position, final int life, final Sprite spriteparticle) {
+        this.position = new Vector2Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue());
+=====================================================================
+Found a 10 line (32 tokens) duplication in the following files: 
+Starting at line 79 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\particle\Particle.java
+Starting at line 80 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+
+        getHitbox().setLocation(position.getX().intValue(), (int) (position.getY() - zPosition));
+    }
+
+    /**
+     * Render del particellare.
+     * 
+     */
+    public void render() {
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX().intValue(), (int) (position.getY() - zPosition)), sprite, 1.0,
+=====================================================================
+Found a 4 line (32 tokens) duplication in the following files: 
+Starting at line 776 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 813 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+        final List<Mob> result = new ArrayList<>();
+        for (final Mob m : mobs) {
+            if (!(m instanceof Player)) {
+                result.add(m);
+=====================================================================
+Found a 2 line (32 tokens) duplication in the following files: 
+Starting at line 99 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 103 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                    setSprite(sprites[SpriteTypes.TYPE1.ordinal()]);
+                } else if ((position.getX() & 1) == 1 && (position.getY() & 1) == 0) {
+=====================================================================
+Found a 4 line (32 tokens) duplication in the following files: 
+Starting at line 130 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 170 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+                    setSprite(sprites[Cardinal.NE.ordinal()]);
+                    return getSprite();
+                }
+=====================================================================
+Found a 4 line (32 tokens) duplication in the following files: 
+Starting at line 146 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 154 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+                    setSprite(sprites[Cardinal.SW.ordinal()]);
+                    return getSprite();
+                }
+=====================================================================
+Found a 4 line (31 tokens) duplication in the following files: 
+Starting at line 115 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 127 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+
+        tiles = tilesHistory.get(historyIndex).clone();
+        mobsItems = mobsItemsHistory.get(historyIndex).clone();
+        createLevel();
+        if (historyIndex == 0) {
+=====================================================================
+Found a 4 line (31 tokens) duplication in the following files: 
+Starting at line 253 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 262 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 272 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 282 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
+                    }
+                    if (getAttacking()) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.ATTACK_MOVING_UP.ordinal()));
+=====================================================================
+Found a 3 line (31 tokens) duplication in the following files: 
+Starting at line 337 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 349 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 353 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                    shoot(new NormalProjectile(
+                            new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(), getPosition().getY()),
+                            dir));
+=====================================================================
+Found a 2 line (31 tokens) duplication in the following files: 
+Starting at line 47 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 57 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+                        - (int) getSprite().getDimension().getHeight() / 2 - TileImpl.TILE_SIZE / 2), this.getSprite(),
+=====================================================================
+Found a 7 line (31 tokens) duplication in the following files: 
+Starting at line 64 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 57 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 50 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+        }
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+=====================================================================
+Found a 3 line (31 tokens) duplication in the following files: 
+Starting at line 99 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 24 of C:\Users\User\Desktop\kkk\oop16-jgame\src\menu\guifactory\GUIFactoryMenuImpl.java
+
+        try {
+            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+                    FONT_SIZE);
+=====================================================================
+Found a 4 line (30 tokens) duplication in the following files: 
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 67 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+
+    private final BufferedImage image = new BufferedImage((int) DIMENSION.getWidth(), (int) DIMENSION.getHeight(),
+            BufferedImage.TYPE_INT_RGB);
+    private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
+    private int[] tiles;
+=====================================================================
+Found a 2 line (30 tokens) duplication in the following files: 
+Starting at line 155 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 307 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+
+                    player.getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
+            level.render(scroll);
+=====================================================================
+Found a 3 line (30 tokens) duplication in the following files: 
+Starting at line 150 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 417 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+
+                            if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
+                                SoundImpl.BACKGROUND.play(true);
+                            } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
+=====================================================================
+Found a 3 line (30 tokens) duplication in the following files: 
+Starting at line 251 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 260 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 270 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 280 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
+                    if (getSwimming()) {
+                        setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
+=====================================================================
+Found a 6 line (30 tokens) duplication in the following files: 
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 52 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+Starting at line 59 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Key.java
+Starting at line 52 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+=====================================================================
+Found a 2 line (30 tokens) duplication in the following files: 
+Starting at line 174 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 223 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            tilesIntensity = new double[(int) (dimension.getWidth() * dimension.getHeight())];
+            Arrays.fill(tilesIntensity, 1);
+=====================================================================
+Found a 3 line (30 tokens) duplication in the following files: 
+Starting at line 47 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 73 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 121 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 185 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) != getLevelColor();
+        final boolean down = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) != getLevelColor();
+=====================================================================
+Found a 3 line (30 tokens) duplication in the following files: 
+Starting at line 49 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 77 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 123 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 187 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) != getLevelColor();
+        final boolean left = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) != getLevelColor();
+=====================================================================
+Found a 3 line (30 tokens) duplication in the following files: 
+Starting at line 51 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\BlockTile.java
+Starting at line 75 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 125 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 189 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) != getLevelColor();
+        final boolean right = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) != getLevelColor();
+=====================================================================
+Found a 2 line (29 tokens) duplication in the following files: 
+Starting at line 126 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 137 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 168 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 179 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+
+                if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                        e.getHitbox().getMaxY())) {
+=====================================================================
+Found a 5 line (29 tokens) duplication in the following files: 
+Starting at line 126 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 142 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 168 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 184 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+
+                if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                        e.getHitbox().getMaxY())) {
+                    return e;
+                }
+            } else if (movement.getX() > 0) {
+=====================================================================
+Found a 3 line (29 tokens) duplication in the following files: 
+Starting at line 186 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 228 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                setSwimming(true);
+                if (getDirection() == Direction.UP) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
+=====================================================================
+Found a 4 line (29 tokens) duplication in the following files: 
+Starting at line 187 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 252 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                if (getDirection() == Direction.UP) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_UP.ordinal()));
+                }
+                if (getDirection() == Direction.DOWN) {
+=====================================================================
+Found a 4 line (29 tokens) duplication in the following files: 
+Starting at line 190 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 261 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                if (getDirection() == Direction.DOWN) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_DOWN.ordinal()));
+                }
+                if (getDirection() == Direction.LEFT) {
+=====================================================================
+Found a 4 line (29 tokens) duplication in the following files: 
+Starting at line 193 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 271 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                if (getDirection() == Direction.LEFT) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_LEFT.ordinal()));
+                }
+                if (getDirection() == Direction.RIGHT) {
+=====================================================================
+Found a 4 line (29 tokens) duplication in the following files: 
+Starting at line 61 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 51 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\ItemImpl.java
+Starting at line 54 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX() - (int) getSprite().getDimension().getWidth() / 2,
+=====================================================================
+Found a 5 line (29 tokens) duplication in the following files: 
+Starting at line 28 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\NormalProjectile.java
+Starting at line 28 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\RedSuperProjectile.java
+Starting at line 30 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\SuperProjectile.java
+
+    public NormalProjectile(final Vector2<Integer> position, final double dir) {
+        super(position);
+        setRange(RANGE);
+        setDamage(DAMAGE);
+        setParticleSprite(SpriteImpl.PARTICLE);
+=====================================================================
+Found a 1 line (29 tokens) duplication in the following files: 
+Starting at line 129 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 158 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 170 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 1 line (29 tokens) duplication in the following files: 
+Starting at line 130 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 142 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 165 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 1 line (29 tokens) duplication in the following files: 
+Starting at line 141 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 154 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 166 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 3 line (28 tokens) duplication in the following files: 
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\MouseListenerCanvas.java
+Starting at line 46 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\MouseListenerCanvas.java
+Starting at line 52 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\MouseListenerCanvas.java
+Starting at line 22 of C:\Users\User\Desktop\kkk\oop16-jgame\src\input\mouseInput\MouseInputImpl.java
+Starting at line 27 of C:\Users\User\Desktop\kkk\oop16-jgame\src\input\mouseInput\MouseInputImpl.java
+
+    public void mousePressed(final MouseEvent e) {
+        // coordinate e quale btn premuto
+        model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));
+=====================================================================
+Found a 3 line (28 tokens) duplication in the following files: 
+Starting at line 289 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 49 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\sheep\Sheep.java
+
+                super.update();
+
+                if (getMovement().getX() != 0 || getMovement().getY() != 0) {
+=====================================================================
+Found a 1 line (28 tokens) duplication in the following files: 
+Starting at line 53 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+Starting at line 54 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+
+        if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))
+=====================================================================
+Found a 3 line (28 tokens) duplication in the following files: 
+Starting at line 292 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 417 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 436 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+
+    public void renderDraws(final Graphics g) {
+        final Level level = Game.getGame().getLevel();
+        final Player player = level.getPlayer();
+=====================================================================
+Found a 2 line (28 tokens) duplication in the following files: 
+Starting at line 649 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 658 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+
+                pixels[x + y * (int) dimension.getWidth()] = sheet.getPixels()[(x + position.getX())
+                        + (y + position.getY()) * (int) sheet.getDimension().getWidth()];
+=====================================================================
+Found a 2 line (28 tokens) duplication in the following files: 
+Starting at line 25 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\ComplexWallTile.java
+Starting at line 25 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\SimpleWallTile.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+    public ComplexWallTile(final String name, final int levelColor, final Sprite[] sprites, final Sprite[] topSprites) {
+        super(name, levelColor, sprites, topSprites);
+=====================================================================
+Found a 2 line (28 tokens) duplication in the following files: 
+Starting at line 128 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 129 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 141 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 153 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 165 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 3 line (27 tokens) duplication in the following files: 
+Starting at line 157 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 162 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+
+            if (model.isSelected()) {
+                for (int i = 0; i < pixels.length; i++) {
+                    pixels[i] = ScreenImpl.getScreen().getOriginalPixels()[i];
+=====================================================================
+Found a 3 line (27 tokens) duplication in the following files: 
+Starting at line 196 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 281 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                if (getDirection() == Direction.RIGHT) {
+                    setAnimation(getAnimations().get(getSkin()).get(Animation.SWIMMING_RIGHT.ordinal()));
+                }
+=====================================================================
+Found a 3 line (27 tokens) duplication in the following files: 
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 45 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Helm.java
+
+            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+            setRemove();
+            SoundImpl.POTION.play(false);
+=====================================================================
+Found a 2 line (27 tokens) duplication in the following files: 
+Starting at line 31 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+Starting at line 24 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\KeyDoor.java
+
+        getDimension().setSize(2, 1);
+        getOffset().set(new Vector2Impl<Integer>(0, 0));
+=====================================================================
+Found a 1 line (27 tokens) duplication in the following files: 
+Starting at line 53 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+Starting at line 54 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+Starting at line 63 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+
+        if (tileCollision(new Vector2Impl<Integer>(movement.getX().intValue(), movement.getY().intValue()))
+=====================================================================
+Found a 4 line (27 tokens) duplication in the following files: 
+Starting at line 397 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 596 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            mobs.get(i).update();
+        }
+        for (int i = 0; i < items.size(); i++) {
+            items.get(i).update();
+=====================================================================
+Found a 4 line (27 tokens) duplication in the following files: 
+Starting at line 400 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 602 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            items.get(i).update();
+        }
+        for (int i = 0; i < projectiles.size(); i++) {
+            projectiles.get(i).update();
+=====================================================================
+Found a 1 line (27 tokens) duplication in the following files: 
+Starting at line 125 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 129 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 158 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 170 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+        if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()
+=====================================================================
+Found a 1 line (27 tokens) duplication in the following files: 
+Starting at line 128 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 130 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 142 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 8 line (27 tokens) duplication in the following files: 
+Starting at line 82 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 197 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+        }
+        if (up && right) {
+            return SpriteType.ANGLE_DOWN_LEFT;
+        }
+        if (up && left) {
+            return SpriteType.ANGLE_DOWN_RIGHT;
+        }
+        if (right && left) {
+=====================================================================
+Found a 3 line (27 tokens) duplication in the following files: 
+Starting at line 91 of C:\Users\User\Desktop\kkk\oop16-jgame\src\util\Node.java
+Starting at line 93 of C:\Users\User\Desktop\kkk\oop16-jgame\src\util\Node.java
+
+        temp = Double.doubleToLongBits(fCost);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        temp = Double.doubleToLongBits(gCost);
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 154 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 306 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+
+                    player.getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
+                    player.getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 158 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 311 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+
+                for (int i = 0; i < pixels.length; i++) {
+                    pixels[i] = ScreenImpl.getScreen().getOriginalPixels()[i];
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 233 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 235 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+
+        final BufferedImage image = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
+                BufferedImage.TYPE_INT_ARGB);
+=====================================================================
+Found a 7 line (26 tokens) duplication in the following files: 
+Starting at line 25 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\MouseListenerCanvas.java
+Starting at line 20 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\listener\MouseListenerFrame.java
+
+    public MouseListenerCanvas() {
+        this.model = ModelEditorImpl.getModelEditor();
+    }
+    @Override
+    public void mouseClicked(final MouseEvent e) {
+        // tasto dx o rotella
+        if (e.getButton() == 3 || e.getButton() == 2) {
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 83 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 30 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\mob\sheep\Sheep.java
+
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER3));
+        setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+=====================================================================
+Found a 3 line (26 tokens) duplication in the following files: 
+Starting at line 179 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 337 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 349 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 353 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+            if (getLevel().getTile(tileCoordinate(
+                    new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
+                            getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 229 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 250 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                        if (getDirection() == Direction.UP) {
+                            setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 232 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 259 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                        if (getDirection() == Direction.DOWN) {
+                            setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 235 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 269 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                        if (getDirection() == Direction.LEFT) {
+                            setAnimation(getAnimations().get(getSkin()).get(Animation.LEFT.ordinal()));
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 238 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+Starting at line 279 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\Player.java
+
+                        if (getDirection() == Direction.RIGHT) {
+                            setAnimation(getAnimations().get(getSkin()).get(Animation.RIGHT.ordinal()));
+=====================================================================
+Found a 2 line (26 tokens) duplication in the following files: 
+Starting at line 41 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 45 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Potion.java
+
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+=====================================================================
+Found a 7 line (26 tokens) duplication in the following files: 
+Starting at line 43 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 50 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Potion.java
+
+            setRemove();
+            SoundImpl.POTION.play(false);
+            getLevel().getPlayer().setDrinkPotion(true);
+        }
+    }
+
+}
+=====================================================================
+Found a 1 line (26 tokens) duplication in the following files: 
+Starting at line 58 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+Starting at line 80 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\projectile\Projectile.java
+
+                        new Particle(new Vector2Impl<Integer>(position.getX().intValue(), position.getY().intValue()),
+=====================================================================
+Found a 1 line (26 tokens) duplication in the following files: 
+Starting at line 100 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 102 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 104 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 25 of C:\Users\User\Desktop\kkk\oop16-jgame\src\menu\guifactory\GUIFactoryMenuImpl.java
+
+            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+=====================================================================
+Found a 4 line (26 tokens) duplication in the following files: 
+Starting at line 417 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 423 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+
+    public static final Sprite OLD_BRICK1 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(14, 4),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone2. */
+    public static final Sprite OLD_BRICK2 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(15, 4),
+=====================================================================
+Found a 4 line (26 tokens) duplication in the following files: 
+Starting at line 420 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+Starting at line 426 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\SpriteImpl.java
+
+    public static final Sprite OLD_BRICK2 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(15, 4),
+            SpriteSheetImpl.TILESET);
+    /** Sprite pavimento mattone3. */
+    public static final Sprite OLD_BRICK3 = SpriteImpl.spriteFromSpriteSheet(DIM8, new Vector2Impl<Integer>(14, 4),
+=====================================================================
+Found a 4 line (26 tokens) duplication in the following files: 
+Starting at line 394 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 593 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 599 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            updateTime(fixedLuminosity);
+        }
+        for (int i = 0; i < mobs.size(); i++) {
+            mobs.get(i).update();
+=====================================================================
+Found a 4 line (26 tokens) duplication in the following files: 
+Starting at line 93 of C:\Users\User\Desktop\kkk\oop16-jgame\src\menu\listener\InputListener.java
+Starting at line 101 of C:\Users\User\Desktop\kkk\oop16-jgame\src\menu\listener\InputListener.java
+
+        case EASY:
+            model.setDifficulty(Difficulty.HARD);
+            Game.getGame().getLevel().setDamage(Difficulty.HARD);
+            break;
+=====================================================================
+Found a 1 line (25 tokens) duplication in the following files: 
+Starting at line 83 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 87 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 177 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 179 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+            image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
+=====================================================================
+Found a 2 line (25 tokens) duplication in the following files: 
+Starting at line 346 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 349 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+
+                    + Math.abs(mouseStartPosition.getX() - mousePosition.getX()) * (scrollVelocity / 10.0)));
+        } else if (mousePosition.getX() > mouseStartPosition.getX()) {
+=====================================================================
+Found a 2 line (25 tokens) duplication in the following files: 
+Starting at line 353 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+Starting at line 356 of C:\Users\User\Desktop\kkk\oop16-jgame\src\editor\EditorImpl.java
+
+                    + Math.abs(mouseStartPosition.getY() - mousePosition.getY()) * (scrollVelocity / 10.0)));
+        } else if (mousePosition.getY() > mouseStartPosition.getY()) {
+=====================================================================
+Found a 2 line (25 tokens) duplication in the following files: 
+Starting at line 130 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 136 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 141 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 172 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 178 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+Starting at line 183 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\EntityImpl.java
+
+            } else if (movement.getX() > 0) {
+                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
+=====================================================================
+Found a 6 line (25 tokens) duplication in the following files: 
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 40 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Chest.java
+Starting at line 45 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+Starting at line 33 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\GoldChest.java
+Starting at line 34 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Helm.java
+Starting at line 47 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+Starting at line 30 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\HouseDoor.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\KeyDoor.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+Starting at line 37 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\NormalChest.java
+Starting at line 36 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Potion.java
+Starting at line 42 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Well.java
+
+    public Bed(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+=====================================================================
+Found a 2 line (25 tokens) duplication in the following files: 
+Starting at line 47 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Bed.java
+Starting at line 64 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\House.java
+
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+                        - (int) getSprite().getDimension().getHeight() / 2 - TileImpl.TILE_SIZE / 2), this.getSprite(),
+=====================================================================
+Found a 13 line (25 tokens) duplication in the following files: 
+Starting at line 22 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\BigPotion.java
+Starting at line 24 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Potion.java
+
+        setSprite(SpriteImpl.BIGPOTION);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
+    }
+
+    /**
+     * costruttore per editor e level.
+     * 
+     * @param levelColor
+     *            colore di spawn
+     * @param name
+     *            nome dell'oggetto
+     */
+    public BigPotion(final int levelColor, final String name) {
+=====================================================================
+Found a 13 line (25 tokens) duplication in the following files: 
+Starting at line 33 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Door.java
+Starting at line 22 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Helm.java
+Starting at line 23 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Key.java
+Starting at line 25 of C:\Users\User\Desktop\kkk\oop16-jgame\src\entity\items\Ladder.java
+
+        sprite = new AnimatedSprite(new Dimension(16, cost24), 4, 8, SpriteSheetImpl.DOORSET);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
+    }
+
+    /**
+     * costruttore per editor e level.
+     * 
+     * @param levelColor
+     *            colore di spawn
+     * @param name
+     *            nome dell'oggetto
+     */
+    public Door(final int levelColor, final String name) {
+=====================================================================
+Found a 5 line (25 tokens) duplication in the following files: 
+Starting at line 427 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+Starting at line 432 of C:\Users\User\Desktop\kkk\oop16-jgame\src\game\Game.java
+
+        if (level == LevelImpl.Level.PIT) {
+            SoundImpl.RAIN.stop();
+            SoundImpl.NIGHT.stop();
+            SoundImpl.BACKGROUND.stop();
+            SoundImpl.CAVE.play(true);
+=====================================================================
+Found a 9 line (25 tokens) duplication in the following files: 
+Starting at line 297 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+Starting at line 348 of C:\Users\User\Desktop\kkk\oop16-jgame\src\graphics\ScreenImpl.java
+
+            g.setFont(font);
+        } catch (Exception e) {
+            g.setFont(DEFAULT_FONT);
+            System.out.println(e);
+        }
+
+        // controllo se il tempo attuale è maggiore del tempo in cui deve
+        // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
+        if (LevelImpl.getTime() >= randomRain && !isRain()) {
+=====================================================================
+Found a 3 line (25 tokens) duplication in the following files: 
+Starting at line 404 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+Starting at line 590 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\LevelImpl.java
+
+        }
+        for (int i = 0; i < particles.size(); i++) {
+            particles.get(i).update();
+=====================================================================
+Found a 2 line (25 tokens) duplication in the following files: 
+Starting at line 125 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 126 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 127 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+        if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()
+                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()
+=====================================================================
+Found a 1 line (25 tokens) duplication in the following files: 
+Starting at line 126 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 141 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 154 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 166 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()
+=====================================================================
+Found a 1 line (25 tokens) duplication in the following files: 
+Starting at line 127 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 134 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 146 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 153 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()
+=====================================================================
+Found a 4 line (25 tokens) duplication in the following files: 
+Starting at line 131 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 138 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 143 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 150 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 155 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 162 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 167 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 179 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 183 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+Starting at line 187 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\TerrainTile.java
+
+                    setSprite(sprites[Cardinal.NE.ordinal()]);
+                    return getSprite();
+                }
+                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+=====================================================================
+Found a 2 line (25 tokens) duplication in the following files: 
+Starting at line 74 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 122 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 128 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 186 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+        final boolean down = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+=====================================================================
+Found a 2 line (25 tokens) duplication in the following files: 
+Starting at line 76 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 126 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 132 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 190 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+        final boolean right = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
+=====================================================================
+Found a 2 line (25 tokens) duplication in the following files: 
+Starting at line 78 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 124 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 130 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+Starting at line 188 of C:\Users\User\Desktop\kkk\oop16-jgame\src\level\tile\WallTile.java
+
+        final boolean left = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
