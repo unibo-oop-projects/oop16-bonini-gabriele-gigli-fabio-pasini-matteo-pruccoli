@@ -44,7 +44,7 @@ public final class StatisticsImpl implements Statistics {
             try {
                 readStats(file);
             } catch (IOException e) {
-                e.printStackTrace();
+                writeFileStats(file);
             }
         } else {
             writeFileStats(file);

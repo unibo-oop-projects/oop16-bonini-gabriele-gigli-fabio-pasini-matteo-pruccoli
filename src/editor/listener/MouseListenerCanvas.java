@@ -17,7 +17,7 @@ import util.Vector2Impl;
 public class MouseListenerCanvas extends MouseAdapter {
     private final EditorImpl editor = EditorImpl.EDITOR;
     private final ModelEditor model;
-    private boolean dragging = false;
+    private boolean dragging;
 
     /**
      * Cotruttore che inizializza model.
@@ -73,7 +73,7 @@ public class MouseListenerCanvas extends MouseAdapter {
     }
 
     private void toolsAction() {
-        CMB typeCmb = model.getSelectedCMB();
+        final CMB typeCmb = model.getSelectedCMB();
         editor.toolsActions(model.getUsingTool(), model.getMouseCoordinate(), typeCmb,
                            (typeCmb == CMB.MOB) ? getGUIEditor().getCmbIndex(CMB.MOB)
                            : ((typeCmb == CMB.TILE) ? getGUIEditor().getCmbIndex(CMB.TILE)

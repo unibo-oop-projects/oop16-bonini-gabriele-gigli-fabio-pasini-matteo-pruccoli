@@ -4,7 +4,8 @@ import java.awt.GridLayout;
 import java.util.ArrayList;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import editor.guiEditor.GUIFactoryEditorImpl;
+
+import editor.guieditor.GUIFactoryEditorImpl;
 import menu.guifactory.GUIFactoryMenu;
 import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;

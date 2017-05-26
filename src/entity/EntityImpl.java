@@ -28,6 +28,7 @@ public abstract class EntityImpl implements Entity {
      * Costruttore di Entity.
      */
     public EntityImpl() {
+        this.removed = false;
     }
 
     /**
@@ -113,41 +114,33 @@ public abstract class EntityImpl implements Entity {
     public Mob mobCollision(final Vector2<Integer> movement, final boolean projectile) {
 
         final int range = 20;
-        List<Mob> mobs = level.getMobs(this, range);
+        final List<Mob> mobs = level.getMobs(this, range);
 
-        Rectangle nextHitbox = new Rectangle((int) hitbox.getMinX() + movement.getX(),
+        final Rectangle nextHitbox = new Rectangle((int) hitbox.getMinX() + movement.getX(),
                 (int) hitbox.getMinY() + movement.getY(), hitbox.width, hitbox.height);
 
-        for (Mob e : mobs) {
+        for (final Mob e : mobs) {
             if (projectile && e instanceof Player) {
                 continue;
             }
-            if (movement.getX() < 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMaxY())) {
-                    return e;
-                }
-            } else if (movement.getX() > 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
-                        e.getHitbox().getMaxY())) {
-                    return e;
-                }
+            if (movement.getX() < 0 && nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(),
+                    e.getHitbox().getMaxX(), e.getHitbox().getMaxY())) {
+                return e;
             }
-            if (movement.getY() > 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMinY())) {
+            if (movement.getX() > 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
+                    e.getHitbox().getMaxY())) {
                     return e;
-                }
-            } else if (movement.getY() < 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMaxY())) {
-                    return e;
-                }
             }
-            if (movement.getX() == 0 && movement.getY() == 0) {
-                if (nextHitbox.intersects(e.getHitbox())) {
+            if (movement.getY() > 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                    e.getHitbox().getMinY())) {
                     return e;
-                }
+            }
+            if (movement.getY() < 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
+                    e.getHitbox().getMaxY())) {
+                    return e;
+            }
+            if (movement.getX() == 0 && movement.getY() == 0 && nextHitbox.intersects(e.getHitbox())) {
+                    return e;
             }
         }
 
@@ -158,33 +151,27 @@ public abstract class EntityImpl implements Entity {
     public Items itemCollision(final Vector2<Integer> movement) {
         final int cost60 = 60;
 
-        List<Items> items = getLevel().getItems(this, cost60);
+        final List<Items> items = getLevel().getItems(this, cost60);
 
-        Rectangle nextHitbox = new Rectangle((int) getHitbox().getMinX() + movement.getX(),
+        final Rectangle nextHitbox = new Rectangle((int) getHitbox().getMinX() + movement.getX(),
                 (int) getHitbox().getMinY() + movement.getY(), getHitbox().width, getHitbox().height);
 
-        for (Items e : items) {
-            if (movement.getX() < 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMaxY())) {
+        for (final Items e : items) {
+            if (movement.getX() < 0 && nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                    e.getHitbox().getMaxY())) {
                     return e;
-                }
-            } else if (movement.getX() > 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
-                        e.getHitbox().getMaxY())) {
-                    return e;
-                }
             }
-            if (movement.getY() > 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMinY())) {
+            if (movement.getX() > 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMinX(),
+                    e.getHitbox().getMaxY())) {
                     return e;
-                }
-            } else if (movement.getY() < 0) {
-                if (nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
-                        e.getHitbox().getMaxY())) {
+            }
+            if (movement.getY() > 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(), e.getHitbox().getMaxX(),
+                    e.getHitbox().getMinY())) {
                     return e;
-                }
+            }
+            if (movement.getY() < 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(), e.getHitbox().getMaxX(),
+                    e.getHitbox().getMaxY())) {
+                    return e;
             }
         }
 
@@ -200,14 +187,10 @@ public abstract class EntityImpl implements Entity {
      * @return se la tile è solida
      */
     protected boolean isSolidTile(final Vector2<Integer> position, final Vector2<Integer> movement) {
-        Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE),
+        final Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE),
                         Math.floorDiv(position.getY() + movement.getY(), TileImpl.TILE_SIZE)));
 
-        if (newTile.isSolid() || (this instanceof Mob && newTile.isSwimmable() && !((MobImpl) this).isCanSwim())) {
-            return true;
-        }
-
-        return false;
+        return newTile.isSolid() || (this instanceof Mob && newTile.isSwimmable() && !((MobImpl) this).isCanSwim());
     }
 
     @Override

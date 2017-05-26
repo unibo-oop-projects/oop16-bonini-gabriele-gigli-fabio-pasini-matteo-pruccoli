@@ -1,4 +1,4 @@
-package editor.guiEditor;
+package editor.guieditor;
 
 import java.awt.Component;
 import java.awt.LayoutManager;
@@ -19,7 +19,7 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
 
     @Override
     public JSlider createJSlider(final int minValue, final int maxValue, final int defaultValue) {
-        JSlider slider = new JSlider();
+        final JSlider slider = new JSlider();
         slider.setMaximum(maxValue);
         slider.setMinimum(minValue);
         slider.setValue(defaultValue);
@@ -28,7 +28,7 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
 
     @Override
     public JComboBox<String> createComboBox(final List<String> value) {
-        JComboBox<String> combo = new JComboBox<>();
+        final JComboBox<String> combo = new JComboBox<>();
         value.forEach(new Consumer<String>() {
             @Override
             public void accept(final String t) {
@@ -41,7 +41,7 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
 
     @Override
     public JPanel createPanel(final LayoutManager layout, final Component... components) {
-        JPanel panel = new JPanel(layout);
+        final JPanel panel = new JPanel(layout);
         Arrays.asList(components).forEach(new Consumer<Component>() {
 
             @Override
@@ -54,7 +54,7 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
 
     @Override
     public JMenuBar createJMenuBar(final JMenu... components) {
-        JMenuBar menu = new JMenuBar();
+        final JMenuBar menu = new JMenuBar();
         Arrays.asList(components).forEach(new Consumer<JMenu>() {
 
             @Override
@@ -67,7 +67,7 @@ public class GUIFactoryEditorImpl implements GUIFactoryEditor {
 
     @Override
     public JMenu createJMenu(final String name, final JMenuItem... items) {
-        JMenu menu = new JMenu(name);
+        final JMenu menu = new JMenu(name);
         Arrays.asList(items).forEach(new Consumer<JMenuItem>() {
 
             @Override

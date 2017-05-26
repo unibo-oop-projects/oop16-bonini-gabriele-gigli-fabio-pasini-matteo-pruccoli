@@ -1,4 +1,4 @@
-package editor.guiEditor;
+package editor.guieditor;
 
 import java.awt.Component;
 import java.awt.LayoutManager;
