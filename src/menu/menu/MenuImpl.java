@@ -9,7 +9,7 @@ import menu.guifactory.GUIFactoryMenu;
 import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;
 import menu.model.ModelMenu;
-import menu.model.ModeMenulImpl;
+import menu.model.ModelMenuImpl;
 import statistics.StatisticsImpl;
 
 /**
@@ -29,8 +29,9 @@ public class MenuImpl extends JPanel implements Menu {
     private JPanel statsPanel;
     private boolean canSetDiff = false;
     private final GUIFactoryMenu menuFactory = new GUIFactoryMenuImpl();
-    private ModelMenu model = new ModeMenulImpl();
+    private ModelMenu model = new ModelMenuImpl();
     private JLabel lblbDiff = menuFactory.createLabel(model.getDifficulty().toString());
+    private final String selected = ">";
     /**
      * @param arg
      *            comandi da assegnare allo specifico menu
@@ -52,7 +53,7 @@ public class MenuImpl extends JPanel implements Menu {
             }
         }
 
-        optionLabel.get(0).setText(Option.SELECTED.toString() + optionLabel.get(0).getText());
+        optionLabel.get(0).setText(selected + optionLabel.get(0).getText());
 
         this.listener = new InputListener(this, model);
         this.add(menuPanel);
@@ -117,9 +118,9 @@ public class MenuImpl extends JPanel implements Menu {
         int currentIndex = model.getIndex();
         int go = up ? -1 : +1;
         String newString;
-        String oldString = getLabel(currentIndex).getText().substring(Option.SELECTED.toString().length());
+        String oldString = getLabel(currentIndex).getText().substring(selected.toString().length());
         if (!(up && currentIndex <= 0) && !(!up && currentIndex >= model.getNumOption() - 1)) {
-            newString = Option.SELECTED.toString() + getLabel(currentIndex + go).getText();
+            newString = selected + getLabel(currentIndex + go).getText();
             getLabel(currentIndex).setText(oldString);
             getLabel(currentIndex + go).setText(newString);
         }

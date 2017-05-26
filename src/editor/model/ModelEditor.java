@@ -16,7 +16,7 @@ public interface ModelEditor {
     /**
      * @return true se tutti gli oggetti sono selezionati
      */
-    boolean getAllSelected();
+    boolean isSelected();
 
     /**
      * Imposta il valore di uscita.
@@ -27,7 +27,7 @@ public interface ModelEditor {
     /**
      * @return true se voglio uscire
      */
-    boolean getExit();
+    boolean isExit();
 
     /**
      * Setta il tool in utilizzo.
@@ -51,7 +51,7 @@ public interface ModelEditor {
     /**
      * @return se sono state fatte modifiche dopo l'ultimo salvataggio.
      */
-    boolean getModifiedAfterSave();
+    boolean isModifiedAfterSave();
 
     /**
      * Setta il valore della lminosità.
@@ -85,7 +85,7 @@ public interface ModelEditor {
     /**
      * @return se visualizza a meno la griglia
      */
-    boolean getShowGrid();
+    boolean isShowGrid();
 
     /**
      * disabilita la deselezione delle combo box.
@@ -96,7 +96,7 @@ public interface ModelEditor {
     /**
      * @return se la deselezione delle cmb è attivita.
      */
-    boolean getDeselectCMB();
+    boolean isDeselectCMB();
 
     /**
      * @return tipo di combo box selezionata.

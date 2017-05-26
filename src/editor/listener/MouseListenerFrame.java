@@ -5,6 +5,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import editor.EditorImpl;
 import editor.model.ModelEditorImpl.CMB;
+import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
 
 /**
@@ -12,6 +13,13 @@ import editor.model.ModelEditorImpl;
  */
 public class MouseListenerFrame extends MouseAdapter {
 
+    private final ModelEditor model;
+    /**
+     * Costruttore che inzializza model.
+     */
+    public MouseListenerFrame() {
+        this.model = ModelEditorImpl.getModelEditor();
+    }
     @Override
     public void mouseClicked(final MouseEvent e) {
           if (EditorImpl.EDITOR.getLevel() != null) {
@@ -19,7 +27,7 @@ public class MouseListenerFrame extends MouseAdapter {
               getGUIEditor().enableCmb(CMB.ITEM, true);
               getGUIEditor().enableCmb(CMB.TILE, true);
               getGUIEditor().setCmbIndex(CMB.TILE, 0);
-              ModelEditorImpl.getModelEditor().setAllSelected(false);
+              model.setAllSelected(false);
           }
     }
 }

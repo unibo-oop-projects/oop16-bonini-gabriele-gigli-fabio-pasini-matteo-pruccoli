@@ -6,23 +6,35 @@ import util.Vector2Impl;
 /**
  * Model per Editor.
  */
-public class ModelEditorImpl implements ModelEditor {
-    private boolean allSelected = false;
-    private boolean exit = false;
-    private Tool tool = null;
-    private boolean modifiedAfterSave = false;
-    private int scrollVelocity = 0;
-    private int lumos = 0;
-    private boolean showGrid = false;
-    private boolean deselectCMB = true;
-    private CMB selectedCMB = null;
+public final class ModelEditorImpl implements ModelEditor {
+    private boolean allSelected;
+    private boolean exit;
+    private Tool tool;
+    private boolean modifiedAfterSave;
+    private int scrollVelocity;
+    private int lumos;
+    private boolean showGrid;
+    private boolean deselectCMB;
+    private CMB selectedCMB;
     private Vector2<Integer> mouseCoordinate = new Vector2Impl<Integer>(-1, -1);
     private Vector2<Integer> mouseStartCoordinate = new Vector2Impl<Integer>(-1, -1);
     private Vector2<Integer> playerCoordinate = new Vector2Impl<Integer>(0, 0);
     private int button = -1;
 
-    private static ModelEditor getModelEditor = new ModelEditorImpl();
+    private static ModelEditor modelEditor = new ModelEditorImpl();
 
+    /**
+     * Costruttore per ModelEditor, inizializza i campi.
+     */
+    public ModelEditorImpl() {
+        this.allSelected = false;
+        this.exit = false;
+        this.tool = null;
+        modifiedAfterSave = false;
+        showGrid = false;
+        deselectCMB = false;
+        selectedCMB = null;
+    }
     /**
      * Definisce i possibili tool.
      */
@@ -58,7 +70,7 @@ public class ModelEditorImpl implements ModelEditor {
      * @return Model statica per GUIEditor.
      */
     public static ModelEditor getModelEditor() {
-        return getModelEditor;
+        return modelEditor;
     }
 
     @Override
@@ -67,7 +79,7 @@ public class ModelEditorImpl implements ModelEditor {
     }
 
     @Override
-    public boolean getAllSelected() {
+    public boolean isSelected() {
         return this.allSelected;
     }
 
@@ -77,7 +89,7 @@ public class ModelEditorImpl implements ModelEditor {
     }
 
     @Override
-    public boolean getExit() {
+    public boolean isExit() {
         return this.exit;
     }
 
@@ -97,7 +109,7 @@ public class ModelEditorImpl implements ModelEditor {
     }
 
     @Override
-    public boolean getModifiedAfterSave() {
+    public boolean isModifiedAfterSave() {
         return this.modifiedAfterSave;
     }
 
@@ -127,7 +139,7 @@ public class ModelEditorImpl implements ModelEditor {
     }
 
     @Override
-    public boolean getShowGrid() {
+    public boolean isShowGrid() {
         return this.showGrid;
     }
 
@@ -137,7 +149,7 @@ public class ModelEditorImpl implements ModelEditor {
     }
 
     @Override
-    public boolean getDeselectCMB() {
+    public boolean isDeselectCMB() {
         return this.deselectCMB;
     }
 

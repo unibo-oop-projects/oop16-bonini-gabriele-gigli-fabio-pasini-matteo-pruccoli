@@ -10,10 +10,6 @@ public enum Option {
      */
     START("Start"), 
     /**
-     * Opzione selezionata nel menu.
-     */
-    SELECTED(">"),
-    /**
      * Mostra i comandi di gioco.
      */
     COMMAND("Commands"),

@@ -8,7 +8,7 @@ import menu.menu.Option;
 /**
  * Implementazione interfaccia Model.
  */
-public class ModeMenulImpl implements ModelMenu {
+public class ModelMenuImpl implements ModelMenu {
 
     private int index;
     private boolean showCommand;
@@ -18,7 +18,7 @@ public class ModeMenulImpl implements ModelMenu {
     /**
      * Costrutore inizializza indice a 0 e setta a false le visualizzazioni.
      */
-    public ModeMenulImpl() {
+    public ModelMenuImpl() {
         this.setIndex(0);
         this.setShowCommand(false);
         this.setShowStats(false);
@@ -32,7 +32,9 @@ public class ModeMenulImpl implements ModelMenu {
 
     @Override
     public void setIndex(final int value) {
-        this.index = value;
+        if (value >= 0 && value <= this.getNumOption()) {
+            this.index = value;
+        }
     }
 
     @Override

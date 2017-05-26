@@ -15,10 +15,16 @@ import util.Vector2Impl;
  *
  */
 public class MouseListenerCanvas extends MouseAdapter {
-    private EditorImpl editor = EditorImpl.EDITOR;
-    private ModelEditor model = ModelEditorImpl.getModelEditor();
+    private final EditorImpl editor = EditorImpl.EDITOR;
+    private final ModelEditor model;
     private boolean dragging = false;
 
+    /**
+     * Cotruttore che inizializza model.
+     */
+    public MouseListenerCanvas() {
+        this.model = ModelEditorImpl.getModelEditor();
+    }
     @Override
     public void mouseClicked(final MouseEvent e) {
         // tasto dx o rotella

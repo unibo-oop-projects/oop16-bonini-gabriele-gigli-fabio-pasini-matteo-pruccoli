@@ -451,7 +451,7 @@ public class GUIEditorImpl implements GUIEditor {
         cmbMob.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                if (getModelEditor().getDeselectCMB()) {
+                if (getModelEditor().isDeselectCMB()) {
                     setSelectedCMB(CMB.MOB);
                     guiEditor.setDraw();
                     getModelEditor().setSelectedCMB(CMB.MOB);
@@ -461,7 +461,7 @@ public class GUIEditorImpl implements GUIEditor {
         cmbObject.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                if (getModelEditor().getDeselectCMB()) {
+                if (getModelEditor().isDeselectCMB()) {
                     setSelectedCMB(CMB.ITEM);
                     guiEditor.setDraw();
                     getModelEditor().setSelectedCMB(CMB.ITEM);
@@ -472,7 +472,7 @@ public class GUIEditorImpl implements GUIEditor {
         cmbTile.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                if (getModelEditor().getDeselectCMB()) {
+                if (getModelEditor().isDeselectCMB()) {
                     setSelectedCMB(CMB.TILE);
                     guiEditor.setDraw();
                     getModelEditor().setSelectedCMB(CMB.TILE);

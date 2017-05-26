@@ -1,7 +1,6 @@
 package editor;
 
 import static editor.GUIEditorImpl.getGUIEditor;
-import static editor.model.ModelEditorImpl.getModelEditor;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
@@ -23,6 +22,8 @@ import level.tile.TileImpl;
 import util.Color;
 import util.Vector2;
 import util.Vector2Impl;
+import editor.model.ModelEditor;
+import editor.model.ModelEditorImpl;
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
 /** Classe Editor. */
@@ -50,7 +51,7 @@ public class EditorImpl implements Editor {
     private static final int BLUE_COLOR = 0x0000FF;
     private static final int ALPHA = 150;
     private static final int MAX_LUMINOSITY_VALUE = 21;
-
+    private final ModelEditor model = ModelEditorImpl.getModelEditor();
     @Override
     public void newLevel(final Dimension dimension) {
         this.dimension.setSize(dimension);
@@ -131,7 +132,7 @@ public class EditorImpl implements Editor {
     @Override
     public void update() {
         if (level != null) {
-            level.update((MAX_LUMINOSITY_VALUE - getModelEditor().getLumos()) * 10);
+            level.update((MAX_LUMINOSITY_VALUE - model.getLumos()) * 10);
         }
     }
 
@@ -149,7 +150,7 @@ public class EditorImpl implements Editor {
                     player.getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
                     player.getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
             level.render(scroll);
-            if (getModelEditor().getAllSelected()) {
+            if (model.isSelected()) {
                 for (int i = 0; i < pixels.length; i++) {
                     pixels[i] = ScreenImpl.getScreen().getOriginalPixels()[i];
                     pixels[i] = Color.alphaBlendingSelect(pixels[i], ALPHA, BLUE_COLOR);
@@ -162,7 +163,7 @@ public class EditorImpl implements Editor {
             g = bs.getDrawGraphics();
             g.drawImage(image, 0, 0, getGUIEditor().getCanvas().getWidth(),
                     getGUIEditor().getCanvas().getHeight(), null);
-            if (getModelEditor().getShowGrid()) {
+            if (model.isShowGrid()) {
                 for (int i = 0; i < (int) DIMENSION.getWidth() / TileImpl.TILE_SIZE + 1; i++) {
                     g.drawLine(
                             i * TileImpl.TILE_SIZE * SCALE
@@ -188,7 +189,7 @@ public class EditorImpl implements Editor {
             g.dispose();
             bs.show();
         }
-        if (getModelEditor().getExit()) {
+        if (model.isExit()) {
             if (bs != null) {
                 bs.dispose();
             }
@@ -203,7 +204,7 @@ public class EditorImpl implements Editor {
     @Override
     public void createLevel() {
         level = new LevelImpl(tiles, mobsItems, dimension, -1);
-        level.setBrightness((MAX_LUMINOSITY_VALUE - getModelEditor().getLumos()) * 10);
+        level.setBrightness((MAX_LUMINOSITY_VALUE - model.getLumos()) * 10);
         Game.getGame().setLevel(level);
     }
 
@@ -220,7 +221,7 @@ public class EditorImpl implements Editor {
             mobsItemsHistory.removeAll(
                     mobsItemsHistory.subList(undoIndex, undoIndex + mobsItemsHistory.size() - historyIndex - 1));
         }
-        getModelEditor().setModifiedAfterSave(true);
+        model.setModifiedAfterSave(true);
     }
 
     @Override
@@ -266,7 +267,7 @@ public class EditorImpl implements Editor {
                             / TileImpl.TILE_SIZE) * (int) dimension.getWidth();
             if (tool == Tool.DRAW) {
                 if (type == CMB.TILE) {
-                    if (getModelEditor().getAllSelected()) {
+                    if (model.isSelected()) {
                         Arrays.fill(tiles, TileImpl.getTiles().get(index).getLevelColor());
                         createLevel();
                         getGUIEditor().deselect();
@@ -286,7 +287,7 @@ public class EditorImpl implements Editor {
                     createLevel();
                 }
             } else {
-                if (getModelEditor().getAllSelected()) {
+                if (model.isSelected()) {
                     Arrays.fill(tiles, VOID_COLOR);
                     Arrays.fill(mobsItems, VOID_COLOR);
                     createLevel();
@@ -392,14 +393,14 @@ public class EditorImpl implements Editor {
             if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
                 JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
                         "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
-                getModelEditor().setExit(false);
+                model.setExit(false);
             } else {
                 JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
                 int input = j.showSaveDialog(null);
                 if (input == JFileChooser.APPROVE_OPTION) {
                     EditorImpl.EDITOR.save(j.getSelectedFile());
                 }
-                getModelEditor().setModifiedAfterSave(false);
+                model.setModifiedAfterSave(false);
             }
     }
 }

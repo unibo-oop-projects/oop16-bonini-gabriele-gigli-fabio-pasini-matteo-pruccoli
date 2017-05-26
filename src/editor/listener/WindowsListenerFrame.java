@@ -4,11 +4,20 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JOptionPane;
 import editor.EditorImpl;
+import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
 /**
  * Listener per chiusura frame.
  */
 public class WindowsListenerFrame extends WindowAdapter {
+
+    private final ModelEditor model;
+    /**
+     * Costruttore che inizializza il model.
+     */
+    public WindowsListenerFrame() {
+        this.model = ModelEditorImpl.getModelEditor();
+    }
 
     @Override
     public void windowClosing(final WindowEvent e) {
@@ -18,10 +27,10 @@ public class WindowsListenerFrame extends WindowAdapter {
             if (input == JOptionPane.OK_OPTION) {
                 EditorImpl.EDITOR.confirmSave();
             } else if (input == JOptionPane.NO_OPTION) {
-                ModelEditorImpl.getModelEditor().setExit(true);
+                model.setExit(true);
             }
         } else {
-            ModelEditorImpl.getModelEditor().setExit(true);
+            model.setExit(true);
         }
     }
 }

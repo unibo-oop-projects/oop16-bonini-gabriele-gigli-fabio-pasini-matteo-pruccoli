@@ -1,5 +1,4 @@
 package entity.mob;
-
 import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.List;

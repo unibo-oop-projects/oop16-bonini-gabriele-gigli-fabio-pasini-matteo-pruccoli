@@ -1,6 +1,7 @@
 package editor;
 
 import java.awt.Canvas;
+
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
 /**
