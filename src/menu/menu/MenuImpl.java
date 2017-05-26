@@ -2,10 +2,11 @@ package menu.menu;
 
 import java.awt.GridLayout;
 import java.util.ArrayList;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import editor.guieditor.GUIFactoryEditorImpl;
+import editor.guiEditor.GUIFactoryEditorImpl;
 import menu.guifactory.GUIFactoryMenu;
 import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;

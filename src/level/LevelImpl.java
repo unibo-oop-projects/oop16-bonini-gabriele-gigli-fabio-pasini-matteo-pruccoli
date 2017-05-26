@@ -54,7 +54,7 @@ public final class LevelImpl implements Level {
     private int[] tiles;
     private int[] mobsItems;
     private boolean[] solidTiles;
-    private int time;
+    private static int time;
     private int brightness;
     private static final int MAX_BRIGHTNESS = 210;
     private static final int MAX_LUMINOSITY = 255;
@@ -80,13 +80,12 @@ public final class LevelImpl implements Level {
     public static final List<Mob> MOBS = Collections.unmodifiableList(Arrays.asList(new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy"), new Sheep(0xFFC86BFF, "Sheep")));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
-    public static final List<Items> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
-            new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"),
-            new NormalChest(0xFFDAD45E, "NormalChest"), new GoldChest(0xFFFFFF23, "GoldChest"),
-            new KeyDoor(0xFF854C30, "Key Door"), new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"),
-            new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"),
-            new Bed(0xFFFF00DC, "Bed"));
-
+    public static final List<Items> ITEMS = Collections
+            .unmodifiableList(Arrays.asList(new Potion(0xFF7FEEFF, "Potion"), new BigPotion(0xFF60ECFF, "BigPotion"),
+                    new Helm(0xFFC0C0C0, "Helm"), new NormalChest(0xFFDAD45E, "NormalChest"),
+                    new GoldChest(0xFFFFFF23, "GoldChest"), new KeyDoor(0xFF854C30, "Key Door"),
+                    new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new HouseDoor(0xFF555555, "House Door"),
+                    new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"), new Bed(0xFFFF00DC, "Bed")));
 
     private static final int DAY_DURATION = 20;
     private static final String ERROR_MESSAGE = "La luminosità fissata deve essere compresa tra -1 e 255";
@@ -734,14 +733,23 @@ public final class LevelImpl implements Level {
         this.day = day;
     }
 
-    @Override
-    public int getTime() {
+    /**
+     * Ritorna il valore della variabile che tiene conto del tempo.
+     * 
+     * @return Varibile timer.
+     */
+    public static int getTime() {
         return time;
     }
 
-    @Override
-    public void setTime(final int time) {
-        this.time = time;
+    /**
+     * Setta il contatore temporale.
+     * 
+     * @param time
+     *            Valore del contatore.
+     */
+    public static void setTime(final int time) {
+        LevelImpl.time = time;
     }
 
     @Override

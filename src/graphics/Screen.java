@@ -124,6 +124,4 @@ public interface Screen {
      */
     void setExpAnim(final boolean b);
 
- 
-
 }

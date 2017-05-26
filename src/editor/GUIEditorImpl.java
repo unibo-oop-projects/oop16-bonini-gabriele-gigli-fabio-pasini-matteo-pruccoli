@@ -1,6 +1,7 @@
 package editor;
 
 import static editor.model.ModelEditorImpl.getModelEditor;
+
 import java.awt.BorderLayout;
 import java.awt.Canvas;
 import java.awt.Dimension;
@@ -11,6 +12,7 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -25,20 +27,20 @@ import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import editor.guieditor.GUIFactoryEditor;
-import editor.guieditor.GUIFactoryEditorImpl;
+import editor.guiEditor.GUIFactoryEditor;
+import editor.guiEditor.GUIFactoryEditorImpl;
 import editor.listener.ActionListenerMenuItem;
 import editor.listener.MouseListenerCanvas;
 import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
+import editor.model.ModelEditorImpl.CMB;
+import editor.model.ModelEditorImpl.Tool;
 import entity.items.Items;
 import entity.mob.Mob;
 import game.Game;
 import level.LevelImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
-import editor.model.ModelEditorImpl.CMB;
-import editor.model.ModelEditorImpl.Tool;
 /**
  * Classe GUIEditor, crea editor di livelli.
  *

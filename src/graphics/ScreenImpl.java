@@ -191,8 +191,7 @@ public final class ScreenImpl implements Screen {
 
         if (rain && Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN.getSprite(), 0.0, false, true);
-
-            if (!thunder && !player.isInjured() && level.getTime() >= randomThunder) {
+            if (!thunder && !player.isInjured() && LevelImpl.getTime() >= randomThunder) {
                 lum = level.getBrightness();
                 thunderStart();
             }
@@ -200,10 +199,11 @@ public final class ScreenImpl implements Screen {
         }
 
         if (thunder) {
-            if (level.getTime() > FLASH_TIME + timeStartedThunder) {
+            if (LevelImpl.getTime() > FLASH_TIME + timeStartedThunder) {
+
                 level.setLuminosity(lum);
             }
-            if (level.getTime() > CRASH_TIME + timeStartedThunder) {
+            if (LevelImpl.getTime() > CRASH_TIME + timeStartedThunder) {
                 thunderStop();
             }
         }
@@ -239,10 +239,10 @@ public final class ScreenImpl implements Screen {
         final Level level = Game.getGame().getLevel();
         setRain(true);
         // Tempo di inizio del primo tuono.
-        randomThunder = random.nextInt(SEC10) + SEC10 + Game.getGame().getLevel().getTime();
+        randomThunder = random.nextInt(SEC10) + SEC10 + LevelImpl.getTime();
 
         // Time di quando è iniziato a piovere.
-        timeStartedRain = level.getTime();
+        timeStartedRain = LevelImpl.getTime();
 
         timeRain = random.nextInt(SEC40) + SEC40; // 40-80 sec Tempo durata
         lastBrigh = level.getBrightness();
@@ -258,7 +258,7 @@ public final class ScreenImpl implements Screen {
         setRain(false);
         Game.getGame().getLevel().setLuminosity(-1); // gfg
         SoundImpl.RAIN.stop();
-        randomRain = random.nextInt(SEC60) + SEC60 + Game.getGame().getLevel().getTime();
+        randomRain = random.nextInt(SEC60) + SEC60 + LevelImpl.getTime();
 
         Game.getGame().getLevel().setBrightness(lastBrigh);
     }
@@ -266,7 +266,9 @@ public final class ScreenImpl implements Screen {
     private void thunderStart() {
         thunder = true;
         Game.getGame().getLevel().setLuminosity(0);
-        timeStartedThunder = Game.getGame().getLevel().getTime();
+
+        timeStartedThunder = LevelImpl.getTime();
+
         if (SoundImpl.THUNDER.isStopped()) {
             SoundImpl.THUNDER.play(false);
         }
@@ -279,7 +281,9 @@ public final class ScreenImpl implements Screen {
         if (SoundImpl.RAIN.isStopped() && rain) {
             SoundImpl.RAIN.play(true);
         }
-        randomThunder = random.nextInt(SEC10) + SEC10 + Game.getGame().getLevel().getTime();
+
+        randomThunder = random.nextInt(SEC10) + SEC10 + LevelImpl.getTime();
+
 
     }
 
@@ -297,14 +301,14 @@ public final class ScreenImpl implements Screen {
 
         // controllo se il tempo attuale è maggiore del tempo in cui deve
         // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
-        if (level.getTime() >= randomRain && !isRain()) {
+        if (LevelImpl.getTime() >= randomRain && !isRain()) {
             rainStart();
         }
 
         // controllo se il tempo attuale è maggiore del tempo in cui finirà
         // una
         // pioggia.
-        if (level.getTime() >= timeStartedRain + timeRain && isRain()) {
+        if (LevelImpl.getTime() >= timeStartedRain + timeRain && isRain()) {
             rainStop();
         }
 
@@ -315,26 +319,26 @@ public final class ScreenImpl implements Screen {
 
         // ------------Animazione LevelUp
         if (!player.isLevelUpAnimation()) {
-            oldTimeLevelUp = level.getTime();
+            oldTimeLevelUp = LevelImpl.getTime();
         }
         if (player.isLevelUpAnimation()) {
             g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - XOFFSETLEVELUP,
                     level.getPlayerOffset().getY() - YOFFSETLEVELUP);
 
-            if ((level.getTime() - oldTimeLevelUp) >= TIME80) {
+            if ((LevelImpl.getTime() - oldTimeLevelUp) >= TIME80) {
                 player.setLevelUpAnimation(false);
             }
         }
 
         // ------------Animazione richiesta Key
         if (!player.isHasnotKey()) {
-            oldTimeNotKey = level.getTime();
+            oldTimeNotKey = LevelImpl.getTime();
         }
         if (player.isHasnotKey()) {
             g.drawString("YOU NEED A KEY!", level.getPlayerOffset().getX() - XOFFSETNOTKEY,
                     level.getPlayerOffset().getY() - YOFFSETPLAYER);
 
-            if ((level.getTime() - oldTimeNotKey) >= TIME60) {
+            if ((LevelImpl.getTime() - oldTimeNotKey) >= TIME60) {
                 player.setHasnotKey(false);
             }
         }
@@ -348,61 +352,61 @@ public final class ScreenImpl implements Screen {
 
         // ------------Animazione gatherAmmo
         if (!player.isGatherAmmo()) {
-            oldTimeGather = level.getTime();
+            oldTimeGather = LevelImpl.getTime();
         }
         if (player.isGatherAmmo()) {
             g.drawString("+" + NormalChest.getNormalammo() + " +" + NormalChest.getSuperammo(),
                     level.getPlayerOffset().getX() - XOFFSETGATHER, level.getPlayerOffset().getY() - YOFFSETPLAYER);
-            if ((level.getTime() - oldTimeGather) >= TIME60) {
+            if ((LevelImpl.getTime() - oldTimeGather) >= TIME60) {
                 player.setGatherAmmo(false);
             }
         }
         // ------------Animazione Exp
         if (!expAnim) {
-            oldTimeExp = level.getTime();
+            oldTimeExp = LevelImpl.getTime();
         }
         if (expAnim) {
             g.drawString("+100 exp", level.getPlayerOffset().getX() - XOFFSETEXP,
                     level.getPlayerOffset().getY() - YOFFSETEXP);
 
-            if ((level.getTime() - oldTimeExp) >= TIME60) {
+            if ((LevelImpl.getTime() - oldTimeExp) >= TIME60) {
                 expAnim = false;
             }
         }
 
         // ------------Animazione MaxPotion
         if (!player.isDrinkPotion()) {
-            oldTimePotion = level.getTime();
+            oldTimePotion = LevelImpl.getTime();
         }
         if (player.isDrinkPotion()) {
             if (player.getHealth() == player.getMaxHealth()) {
                 g.drawString("max", XHEART, YHEART);
 
             }
-            if ((level.getTime() - oldTimePotion) >= TIME60) {
+            if ((LevelImpl.getTime() - oldTimePotion) >= TIME60) {
                 player.setDrinkPotion(false);
             }
         }
 
         // Animazioni GameOver e WinGame
         if (!(Game.getGame().getGameOver())) {
-            oldTime2 = level.getTime();
+            oldTime2 = LevelImpl.getTime();
         }
 
         if (!(Game.getGame().getGamewin())) {
-            oldTime3 = level.getTime();
+            oldTime3 = LevelImpl.getTime();
         }
 
         if (Game.getGame().getGameOver()) {
             drawGameOver(g);
-            if ((level.getTime() - oldTime2) >= TIME180) {
+            if ((LevelImpl.getTime() - oldTime2) >= TIME180) {
                 endGame = true;
             }
         }
 
         if (Game.getGame().getGamewin()) {
             drawGameWin(g);
-            if ((level.getTime() - oldTime3) >= TIME180) {
+            if ((LevelImpl.getTime() - oldTime3) >= TIME180) {
                 endGame = true;
             }
         }

@@ -1,7 +1,7 @@
 Kills
-2
+0
 Steps
-607
+62
 Projectile shoots
 40
 Time played

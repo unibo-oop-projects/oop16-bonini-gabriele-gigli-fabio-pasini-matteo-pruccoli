@@ -245,23 +245,6 @@ public interface Level {
     void setDay(boolean day);
 
     /**
-     * Ritorna il valore della variabile che tiene conto del tempo.
-     * 
-     * @return Varibile timer.
-     */
-
-    int getTime();
-
-    /**
-     * Setta il contatore temporale.
-     * 
-     * @param time
-     *            Valore del contatore.
-     */
-
-    void setTime(int time);
-
-    /**
      * Ritorna la lista di tutti gli oggetti solidi presenti nel livello.
      * 
      * @return Lista di oggetti solidi nel livello.

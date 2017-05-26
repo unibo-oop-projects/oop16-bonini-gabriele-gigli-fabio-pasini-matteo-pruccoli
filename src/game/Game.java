@@ -77,7 +77,6 @@ public final class Game extends Canvas implements Runnable {
     private int lastBrightness;
     private boolean lastDay;
     private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
-    private int lastTime;
     private List<List<Mob>> oldMobs = new ArrayList<>();
     private List<List<Items>> oldItems = new ArrayList<>();
     private LevelImpl.Level namelevel;
@@ -410,10 +409,34 @@ public final class Game extends Canvas implements Runnable {
             lastBrightness = this.level.getBrightness();
             lastDay = this.level.isDay();
             lastMovement.set(player.getLastMovement());
-            lastTime = this.level.getTime();
+        }
+
+        if (level == LevelImpl.Level.MAIN && this.level != null) {
+            SoundImpl.HOUSE.stop();
+            SoundImpl.CAVE.stop();
+            if (!ScreenImpl.getScreen().isRain()) {
+                if (SoundImpl.BACKGROUND.isStopped() && getLevel().isDay()) {
+                    SoundImpl.BACKGROUND.play(true);
+                } else if (SoundImpl.NIGHT.isStopped() && !getLevel().isDay()) {
+                    SoundImpl.NIGHT.play(true);
+                }
+            } else {
+                SoundImpl.RAIN.play(true);
+            }
+        }
+
+        if (level == LevelImpl.Level.PIT) {
+            SoundImpl.RAIN.stop();
+            SoundImpl.NIGHT.stop();
+            SoundImpl.BACKGROUND.stop();
+            SoundImpl.CAVE.play(true);
+        } else if (level == LevelImpl.Level.HOUSE) {
+            SoundImpl.RAIN.stop();
+            SoundImpl.NIGHT.stop();
+            SoundImpl.BACKGROUND.stop();
+            SoundImpl.HOUSE.play(true);
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
-        this.level.setTime(lastTime);
         if (!reset) {
             if (oldMobs.get(namelevel.ordinal()) != null) {
                 this.level.setMobs(oldMobs.get(namelevel.ordinal()));
@@ -435,34 +458,6 @@ public final class Game extends Canvas implements Runnable {
             }
         }
         this.level.add(player);
-        // HO MESSO TIME > 10 PERCHE CREA IL LEVEL PRIMA CHE CI SIA SCREEN E
-        // DOPO NON PUO FARE IL CONTROLLO SOTTO.
-        if (level == LevelImpl.Level.MAIN && getLevel().getTime() > 10) {
-            SoundImpl.HOUSE.stop();
-            SoundImpl.CAVE.stop();
-
-            if (SoundImpl.BACKGROUND.isStopped() && getLevel().isDay()) {
-                SoundImpl.BACKGROUND.play(true);
-            } else if (SoundImpl.NIGHT.isStopped() && !getLevel().isDay()) {
-                SoundImpl.NIGHT.play(true);
-            }
-            if (ScreenImpl.getScreen().isRain()) {
-                SoundImpl.RAIN.play(true);
-            }
-        }
-
-        if (level == LevelImpl.Level.PIT) {
-            SoundImpl.RAIN.stop();
-            SoundImpl.NIGHT.stop();
-            SoundImpl.BACKGROUND.stop();
-            SoundImpl.CAVE.play(true);
-        } else if (level == LevelImpl.Level.HOUSE) {
-            SoundImpl.RAIN.stop();
-            SoundImpl.NIGHT.stop();
-            SoundImpl.BACKGROUND.stop();
-            SoundImpl.HOUSE.play(true);
-        }
-
     }
 
     /**

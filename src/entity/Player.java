@@ -45,7 +45,7 @@ public class Player extends MobImpl {
     private final int cost300 = 300;
     private int levelPlayer = 0;
     private boolean levelUpAnimation = false;
-    private double oneHeart = maxHealth / 10.0;
+    private double oneHeart;
     private final int cost5 = 5;
     private int dannolevelup = cost5;
     private boolean shooting;
@@ -148,11 +148,12 @@ public class Player extends MobImpl {
                     if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
                         if (ScreenImpl.getScreen().isRain() && SoundImpl.RAIN.isStopped()) {
                             SoundImpl.RAIN.play(true);
+
                         }
                         if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
                             SoundImpl.BACKGROUND.play(true);
                         } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
-                                && Game.getGame().getLevel().getTime() > 40) {
+                                && LevelImpl.getTime() > 40) {
 
                             SoundImpl.NIGHT.play(true);
                         }
