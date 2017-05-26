@@ -10,7 +10,7 @@ import util.Vector2Impl;
 /** Classe TorchTile. */
 public class TorchTile extends TileImpl {
 
-    private AnimatedSprite topSprite;
+    private final AnimatedSprite topSprite;
 
     /**
      * Costruttore per creare una tile dato un nome, le proprietà della tile ,
@@ -31,8 +31,8 @@ public class TorchTile extends TileImpl {
             final AnimatedSprite topSprite) {
         super(name, levelColor, sprite);
         this.topSprite = topSprite;
-        this.solid();
-        this.emitter(lightRadius);
+        this.makeSolid();
+        this.makeEmitter(lightRadius);
     }
 
     @Override

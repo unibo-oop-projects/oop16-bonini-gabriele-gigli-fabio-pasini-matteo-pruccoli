@@ -77,8 +77,8 @@ public final class Vector2Impl<X extends Number> implements Vector2<X> {
      */
 
     public static double getDistance(final Vector2<?> v, final Vector2<?> v1) {
-        double x = v.getX().doubleValue() - v1.getX().doubleValue();
-        double y = v.getY().doubleValue() - v1.getY().doubleValue();
+        final double x = v.getX().doubleValue() - v1.getX().doubleValue();
+        final double y = v.getY().doubleValue() - v1.getY().doubleValue();
         return Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2));
     }
 
@@ -93,11 +93,7 @@ public final class Vector2Impl<X extends Number> implements Vector2<X> {
 
     @Override
     public boolean equals(final Object object) {
-        if (object instanceof Vector2<?>) {
-            if (((Vector2<?>) object).getX().equals(this.getX()) && ((Vector2<?>) object).getY().equals(this.getY())) {
-                return true;
-            }
-        }
-        return false;
+        return object instanceof Vector2<?> && ((Vector2<?>) object).getX().equals(this.getX())
+                && ((Vector2<?>) object).getY().equals(this.getY());
     }
 }

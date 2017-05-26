@@ -2,11 +2,11 @@ package level;
 
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -62,23 +62,23 @@ public final class LevelImpl implements Level {
     private static final double LUMINOSITY_MULTIPLICATOR = 0.9;
     private boolean day;
     private Player player;
-    private List<Mob> mobs = new ArrayList<>();
-    private List<Items> items = new ArrayList<>();
-    private List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
-    private List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
+    private final List<Mob> mobs = new ArrayList<>();
+    private final List<Items> items = new ArrayList<>();
+    private final List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
+    private final List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
     private double[] tilesIntensity;
-    private List<Projectile> projectiles = new ArrayList<>();
-    private List<Particle> particles = new ArrayList<>();
-    private List<Vector2<Integer>> sandSteps = new ArrayList<>();
-    private List<Vector2<Integer>> wallCoordinates = new ArrayList<>();
-    private List<Integer> sandStepsTimers = new ArrayList<>();
-    private Vector2<Integer> playerScreenPosition = new Vector2Impl<Integer>(0, 0);
+    private final List<Projectile> projectiles = new ArrayList<>();
+    private final List<Particle> particles = new ArrayList<>();
+    private final List<Vector2<Integer>> sandSteps = new ArrayList<>();
+    private final List<Vector2<Integer>> wallCoordinates = new ArrayList<>();
+    private final List<Integer> sandStepsTimers = new ArrayList<>();
+    private final Vector2<Integer> playerScreenPosition = new Vector2Impl<Integer>(0, 0);
     private Vector2<Integer> playerPos;
     private int luminosity;
-    private boolean waterfall = false;
+    private boolean waterfall;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
-    public static final List<Mob> MOBS = Arrays.asList(new Player(0xFF00FF7B, "Player"), new Enemy(0xFFFF0000, "Enemy"),
-            new Sheep(0xFFC86BFF, "Sheep"));
+    public static final List<Mob> MOBS = Collections.unmodifiableList(Arrays.asList(new Player(0xFF00FF7B, "Player"),
+            new Enemy(0xFFFF0000, "Enemy"), new Sheep(0xFFC86BFF, "Sheep")));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
     public static final List<Items> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
             new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"),
@@ -87,7 +87,9 @@ public final class LevelImpl implements Level {
             new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"),
             new Bed(0xFFFF00DC, "Bed"));
 
+
     private static final int DAY_DURATION = 20;
+    private static final String ERROR_MESSAGE = "La luminosità fissata deve essere compresa tra -1 e 255";
 
     /**
      * Enum in cui sono definiti tutti i livelli selezionabili.
@@ -157,7 +159,7 @@ public final class LevelImpl implements Level {
      */
     public LevelImpl(final String levelPath, final String mobsItemsPath, final int luminosity) {
         if (luminosity > MAX_LUMINOSITY || luminosity < -1) {
-            throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
+            throw new IllegalArgumentException();
         }
         this.luminosity = luminosity;
         if (luminosity != -1) {
@@ -185,24 +187,6 @@ public final class LevelImpl implements Level {
         solidTiles = new boolean[(int) (dimension.getWidth() * dimension.getHeight())];
         Arrays.fill(solidTiles, false);
         findSolidTiles();
-        BufferedImage image2 = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
-                BufferedImage.TYPE_INT_ARGB);
-        for (int y = 0; y < (int) dimension.getHeight(); y++) {
-            for (int x = 0; x < (int) dimension.getWidth(); x++) {
-                int argb;
-                if (solidTiles[x + y * (int) dimension.getWidth()]) {
-                    argb = 0xFF000000;
-                } else {
-                    argb = 0xFFFFFFFF;
-                }
-                image2.setRGB(x, y, argb);
-            }
-        }
-        try {
-            ImageIO.write(image2, "png", new File(System.getProperty("user.dir") + "/res/levels/mobs-items/ciao.png"));
-        } catch (IOException e1) {
-            e1.printStackTrace();
-        }
     }
 
     /**
@@ -225,9 +209,9 @@ public final class LevelImpl implements Level {
 
     public LevelImpl(final int[] tiles, final int[] mobsItems, final Dimension dimension, final int luminosity) {
         if (luminosity > MAX_LUMINOSITY || luminosity < -1) {
-            throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
+            throw new IllegalArgumentException(ERROR_MESSAGE);
         }
-        if (tiles.length != dimension.getHeight() * dimension.getWidth()) {
+        if (tiles.length != (int) (dimension.getHeight() * dimension.getWidth())) {
             throw new IllegalArgumentException("Dimensione livello non corretta");
         }
         this.luminosity = luminosity;
@@ -294,7 +278,7 @@ public final class LevelImpl implements Level {
         int tileIndex;
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {
-                Tile t = getTile(new Vector2Impl<Integer>(x, y));
+                final Tile t = getTile(new Vector2Impl<Integer>(x, y));
                 if (t.isEmitter()) {
                     maxDistance = t.getLightRadius() + (t.getLightRadius() / 2);
                     for (int i = -t.getLightRadius(); i <= t.getLightRadius(); i++) {
@@ -308,7 +292,7 @@ public final class LevelImpl implements Level {
                                     if (tilesIntensity[tileIndex] == 1) {
                                         tilesIntensity[tileIndex] = (distance / maxDistance) * LUMINOSITY_MULTIPLICATOR;
                                     } else {
-                                        double intensity = (1 - tilesIntensity[tileIndex])
+                                        final double intensity = (1 - tilesIntensity[tileIndex])
                                                 + (1 - ((distance / maxDistance) * LUMINOSITY_MULTIPLICATOR));
                                         tilesIntensity[tileIndex] = 1 - (intensity > 1 ? 1 : intensity);
                                     }
@@ -324,15 +308,17 @@ public final class LevelImpl implements Level {
     }
 
     private void findSolidTiles() {
-        List<Items> items = getSolidItems();
+        final List<Items> items = getSolidItems();
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {
-                for (Items it : items) {
-                    Vector2<Integer> position = new Vector2Impl<Integer>(it.getPosition().getX() / TileImpl.TILE_SIZE,
-                            it.getPosition().getY() / TileImpl.TILE_SIZE);
+                for (final Items it : items) {
+                    final Vector2<Integer> position = new Vector2Impl<Integer>(
+                            it.getPosition().getX() / TileImpl.TILE_SIZE, it.getPosition().getY() / TileImpl.TILE_SIZE);
                     if (position.equals(new Vector2Impl<Integer>(x, y))) {
-                        for (int y1 = y - it.getOffset().getY(); y1 < y - it.getOffset().getY()+it.getDimension().getHeight() ; y1++) {
-                            for (int x1 = x- it.getOffset().getX(); x1 < x- it.getOffset().getX() + it.getDimension().getWidth() ; x1++) {
+                        for (int y1 = y - it.getOffset().getY(); y1 < y - it.getOffset().getY()
+                                + it.getDimension().getHeight(); y1++) {
+                            for (int x1 = x - it.getOffset().getX(); x1 < x - it.getOffset().getX()
+                                    + it.getDimension().getWidth(); x1++) {
                                 solidTiles[x1 + y1 * (int) dimension.getWidth()] = true;
                             }
                         }
@@ -350,7 +336,7 @@ public final class LevelImpl implements Level {
             return TileImpl.VOID;
         }
         for (int i = 0; i < TileImpl.getTiles().size(); i++) {
-            Tile tile = TileImpl.getTiles().get(i);
+            final Tile tile = TileImpl.getTiles().get(i);
             if (tiles[position.getX() + position.getY() * (int) dimension.getWidth()] == tile.getLevelColor()) {
                 return tile;
             }
@@ -362,8 +348,8 @@ public final class LevelImpl implements Level {
 
     @Override
     public int getTile2(final Vector2<Integer> position, final Vector2<Integer> offset) {
-        int x = position.getX() + offset.getX();
-        int y = position.getY() + offset.getY();
+        final int x = position.getX() + offset.getX();
+        final int y = position.getY() + offset.getY();
         if (x < 0 || y < 0 || x >= dimension.getWidth() || y >= dimension.getHeight()) {
             return -1;
         }
@@ -373,14 +359,15 @@ public final class LevelImpl implements Level {
     @Override
     public void update(final int fixedLuminosity) {
         if (fixedLuminosity < -1 || fixedLuminosity > MAX_LUMINOSITY) {
-            throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
+            throw new IllegalArgumentException(ERROR_MESSAGE);
         }
-        if (time++ >= Integer.MAX_VALUE - 1) {
+        time++;
+        if (time == Integer.MAX_VALUE) {
             time = 0;
         }
 
         if (time % DAY_DURATION == 0) {
-            time(fixedLuminosity);
+            updateTime(fixedLuminosity);
         }
         for (int i = 0; i < mobs.size(); i++) {
             mobs.get(i).update();
@@ -395,7 +382,7 @@ public final class LevelImpl implements Level {
             particles.get(i).update();
         }
 
-        for (Tile t : TileImpl.getTiles()) {
+        for (final Tile t : TileImpl.getTiles()) {
             t.update();
         }
         remove();
@@ -419,7 +406,7 @@ public final class LevelImpl implements Level {
         }
     }
 
-    private void time(final int fixedLuminosity) {
+    private void updateTime(final int fixedLuminosity) {
 
         if (fixedLuminosity != -1) {
             brightness = fixedLuminosity;
@@ -483,13 +470,13 @@ public final class LevelImpl implements Level {
 
     @Override
     public List<Mob> getMobs(final Entity e, final int radius) {
-        List<Mob> result = new ArrayList<>();
+        final List<Mob> result = new ArrayList<>();
         for (int i = 0; i < mobs.size(); i++) {
-            Mob m = mobs.get(i);
+            final Mob m = mobs.get(i);
             if (m.equals(e)) {
                 continue;
             }
-            double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
+            final double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
             if (distance <= radius) {
                 result.add(m);
             }
@@ -499,13 +486,13 @@ public final class LevelImpl implements Level {
 
     @Override
     public List<Items> getItems(final Entity e, final int radius) {
-        List<Items> result = new ArrayList<>();
+        final List<Items> result = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
-            Items m = items.get(i);
+            final Items m = items.get(i);
             if (m.equals(e)) {
                 continue;
             }
-            double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
+            final double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
             if (distance <= radius && m.isSolid()) {
                 result.add(m);
             }
@@ -554,13 +541,13 @@ public final class LevelImpl implements Level {
         }
         ScreenImpl.getScreen().setOffset(scroll);
 
-        int x0 = scroll.getX() / TileImpl.TILE_SIZE;
+        final int x0 = scroll.getX() / TileImpl.TILE_SIZE;
         int x1 = (scroll.getX() + (int) ScreenImpl.getScreen().getDimension().getWidth() + TileImpl.TILE_SIZE)
                 / TileImpl.TILE_SIZE;
         if (x1 > dimension.getWidth()) {
             x1 = (int) dimension.getWidth();
         }
-        int y0 = scroll.getY() / TileImpl.TILE_SIZE;
+        final int y0 = scroll.getY() / TileImpl.TILE_SIZE;
         int y1 = (scroll.getY() + (int) ScreenImpl.getScreen().getDimension().getHeight() + (TileImpl.TILE_SIZE * 3))
                 / TileImpl.TILE_SIZE;
         if (y1 > dimension.getHeight()) {
@@ -571,7 +558,7 @@ public final class LevelImpl implements Level {
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
                 t = getTile(new Vector2Impl<Integer>(x, y));
-                if (t.getName() == "Waterfall") {
+                if (t.getName().equals("Waterfall")) {
                     waterfall = true;
                 }
                 t.render(new Vector2Impl<Integer>(x, y), tilesIntensity[x + y * (int) dimension.getWidth()]);
@@ -594,19 +581,19 @@ public final class LevelImpl implements Level {
             projectiles.get(i).render();
         }
 
-        for (Vector2<Integer> c : wallCoordinates) {
+        for (final Vector2<Integer> c : wallCoordinates) {
             if (getTile(c) instanceof WallTile) {
                 ((WallTile) getTile(c)).renderTopSprite(c);
             }
         }
 
-        for (Vector2<Integer> c : treeCoordinates) {
+        for (final Vector2<Integer> c : treeCoordinates) {
             if (getTile(c) instanceof TreeTile) {
                 ((TreeTile) getTile(c)).renderTopSprite(c);
             }
         }
 
-        for (Vector2<Integer> c : torchCoordinates) {
+        for (final Vector2<Integer> c : torchCoordinates) {
             if (getTile(c) instanceof TorchTile) {
                 ((TorchTile) getTile(c)).renderTopSprite(c);
             }
@@ -654,7 +641,7 @@ public final class LevelImpl implements Level {
         } else {
             damage = cost30; // Danno triplicato.
         }
-        for (Mob m : mobs) {
+        for (final Mob m : mobs) {
             if (!(m instanceof Player)) {
                 m.setDamage(damage);
             }
@@ -699,7 +686,7 @@ public final class LevelImpl implements Level {
     @Override
     public void setLuminosity(final int luminosity) {
         if (luminosity < -1 || luminosity > MAX_LUMINOSITY) {
-            throw new IllegalArgumentException("La luminosità fissata deve essere compresa tra -1 e 255");
+            throw new IllegalArgumentException(ERROR_MESSAGE);
         }
         this.luminosity = luminosity;
     }
@@ -734,7 +721,7 @@ public final class LevelImpl implements Level {
 
     @Override
     public List<Items> getSolidItems() {
-        List<Items> list = new ArrayList<>();
+        final List<Items> list = new ArrayList<>();
         this.items.forEach(new Consumer<Items>() {
             @Override
             public void accept(final Items t) {
@@ -748,13 +735,13 @@ public final class LevelImpl implements Level {
 
     @Override
     public double[] getTilesIntensity() {
-        return tilesIntensity;
+        return tilesIntensity.clone();
     }
 
     @Override
     public List<Mob> getMobs() {
-        List<Mob> result = new ArrayList<>();
-        for (Mob m : mobs) {
+        final List<Mob> result = new ArrayList<>();
+        for (final Mob m : mobs) {
             if (!(m instanceof Player)) {
                 result.add(m);
             }
@@ -765,7 +752,7 @@ public final class LevelImpl implements Level {
     @Override
     public void setMobs(final List<Mob> mobs) {
         this.mobs.clear();
-        for (Mob m : mobs) {
+        for (final Mob m : mobs) {
             add(m);
         }
     }
@@ -778,19 +765,20 @@ public final class LevelImpl implements Level {
     @Override
     public void setItems(final List<Items> items) {
         this.items.clear();
-        for (Items i : items) {
+        for (final Items i : items) {
             add(i);
         }
     }
 
+    @Override
     public boolean[] getSolidTiles() {
-        return solidTiles;
+        return solidTiles.clone();
     }
-    
+
     @Override
     public List<Vector2<Integer>> getCoordinateMobs() {
-        List<Vector2<Integer>> result = new ArrayList<>();
-        for (Mob m : mobs) {
+        final List<Vector2<Integer>> result = new ArrayList<>();
+        for (final Mob m : mobs) {
             if (!(m instanceof Player)) {
                 result.add(new Vector2Impl<>(m.getPosition().getX() / TileImpl.TILE_SIZE,
                         m.getPosition().getY() / TileImpl.TILE_SIZE));

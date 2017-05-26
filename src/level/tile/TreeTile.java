@@ -8,7 +8,7 @@ import util.Vector2Impl;
 
 /** Clase TreeeTile. */
 public class TreeTile extends TileImpl {
-    private Sprite topSprite;
+    private final Sprite topSprite;
 
     /**
      * Costruttore per creare una tile dato un nome, le proprietà della tile ,
@@ -27,7 +27,7 @@ public class TreeTile extends TileImpl {
     public TreeTile(final String name, final int levelColor, final Sprite sprite, final Sprite topSprite) {
         super(name, levelColor, sprite);
         this.topSprite = topSprite;
-        this.solid();
+        this.makeSolid();
     }
 
     @Override

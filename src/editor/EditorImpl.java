@@ -10,6 +10,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+
 import javax.imageio.ImageIO;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -26,12 +28,13 @@ import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
+
 /** Classe Editor. */
 public class EditorImpl implements Editor {
 
     private static final Dimension DIMENSION = new Dimension(Game.WIDTH, Game.HEIGHT);
     private static final int SCALE = Game.SCALE;
-    private BufferedImage image = new BufferedImage((int) DIMENSION.getWidth(), (int) DIMENSION.getHeight(),
+    private final BufferedImage image = new BufferedImage((int) DIMENSION.getWidth(), (int) DIMENSION.getHeight(),
             BufferedImage.TYPE_INT_RGB);
     private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
     private int[] tiles;
@@ -39,11 +42,11 @@ public class EditorImpl implements Editor {
     private Level level;
     private Vector2<Integer> player = new Vector2Impl<Integer>(DIMENSION.width / 2, DIMENSION.height / 2);
     private Dimension dimension = new Dimension();
-    private ArrayList<int[]> tilesHistory = new ArrayList<>();
-    private ArrayList<int[]> mobsItemsHistory = new ArrayList<>();
+    private List<int[]> tilesHistory = new ArrayList<>();
+    private List<int[]> mobsItemsHistory = new ArrayList<>();
     private int historyIndex = -1;
     private int undoIndex;
-    private boolean undo;
+    private boolean undoed;
     private int playerRemoved;
     /** Editor statico. */
     public static final EditorImpl EDITOR = new EditorImpl();
@@ -52,6 +55,7 @@ public class EditorImpl implements Editor {
     private static final int ALPHA = 150;
     private static final int MAX_LUMINOSITY_VALUE = 21;
     private final ModelEditor model = ModelEditorImpl.getModelEditor();
+
     @Override
     public void newLevel(final Dimension dimension) {
         this.dimension.setSize(dimension);
@@ -114,7 +118,7 @@ public class EditorImpl implements Editor {
         if (historyIndex == 0) {
             getGUIEditor().enableMenuItemUndo(false);
         }
-        undo = true;
+        undoed = true;
     }
 
     @Override
@@ -126,7 +130,7 @@ public class EditorImpl implements Editor {
         if (historyIndex == tilesHistory.size() - 1) {
             getGUIEditor().enableMenuItemRedo(false);
         }
-        undo = false;
+        undoed = false;
     }
 
     @Override
@@ -146,7 +150,7 @@ public class EditorImpl implements Editor {
                 getGUIEditor().getCanvas().createBufferStrategy(3);
                 return;
             }
-            Vector2<Integer> scroll = new Vector2Impl<>(
+            final Vector2<Integer> scroll = new Vector2Impl<>(
                     player.getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
                     player.getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
             level.render(scroll);
@@ -161,8 +165,8 @@ public class EditorImpl implements Editor {
                 }
             }
             g = bs.getDrawGraphics();
-            g.drawImage(image, 0, 0, getGUIEditor().getCanvas().getWidth(),
-                    getGUIEditor().getCanvas().getHeight(), null);
+            g.drawImage(image, 0, 0, getGUIEditor().getCanvas().getWidth(), getGUIEditor().getCanvas().getHeight(),
+                    null);
             if (model.isShowGrid()) {
                 for (int i = 0; i < (int) DIMENSION.getWidth() / TileImpl.TILE_SIZE + 1; i++) {
                     g.drawLine(
@@ -216,7 +220,7 @@ public class EditorImpl implements Editor {
         if (historyIndex > 0) {
             getGUIEditor().enableMenuItemUndo(true);
         }
-        if (undo) {
+        if (undoed) {
             tilesHistory.removeAll(tilesHistory.subList(undoIndex, undoIndex + tilesHistory.size() - historyIndex - 1));
             mobsItemsHistory.removeAll(
                     mobsItemsHistory.subList(undoIndex, undoIndex + mobsItemsHistory.size() - historyIndex - 1));
@@ -226,9 +230,9 @@ public class EditorImpl implements Editor {
 
     @Override
     public void save(final File file) {
-        BufferedImage image = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
+        final BufferedImage image = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
                 BufferedImage.TYPE_INT_ARGB);
-        BufferedImage image1 = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
+        final BufferedImage image1 = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
                 BufferedImage.TYPE_INT_ARGB);
         int[] array = tiles.clone();
         for (int i = 0; i < mobsItems.length; i++) {
@@ -238,8 +242,8 @@ public class EditorImpl implements Editor {
         }
         for (int y = 0; y < (int) dimension.getHeight(); y++) {
             for (int x = 0; x < (int) dimension.getWidth(); x++) {
-                int argb = tiles[x + y * (int) dimension.getWidth()];
-                int argb1 = array[x + y * (int) dimension.getWidth()];
+                final int argb = tiles[x + y * (int) dimension.getWidth()];
+                final int argb1 = array[x + y * (int) dimension.getWidth()];
                 image.setRGB(x, y, argb);
                 image1.setRGB(x, y, argb1);
             }
@@ -254,14 +258,13 @@ public class EditorImpl implements Editor {
     }
 
     @Override
-    public void toolsActions(final Tool tool, final Vector2<Integer> mousePosition,
-            final CMB type, final int index, final boolean dragging) {
-        if (!(mousePosition.getX() < 0) && !(mousePosition.getX() >= getGUIEditor().getCanvas().getWidth())
-                && !(mousePosition.getY() < 0)
-                && !(mousePosition.getY() >= getGUIEditor().getCanvas().getHeight())) {
-            int[] tilesCopy = tiles.clone();
-            int[] mobsItemsCopy = mobsItems.clone();
-            int mouseTileIndex = (player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
+    public void toolsActions(final Tool tool, final Vector2<Integer> mousePosition, final CMB type, final int index,
+            final boolean dragging) {
+        if (mousePosition.getX() >= 0 && mousePosition.getX() < getGUIEditor().getCanvas().getWidth()
+                && mousePosition.getY() >= 0 && mousePosition.getY() < getGUIEditor().getCanvas().getHeight()) {
+            final int[] tilesCopy = tiles.clone();
+            final int[] mobsItemsCopy = mobsItems.clone();
+            final int mouseTileIndex = (player.getX() + (mousePosition.getX() / SCALE - (int) DIMENSION.getWidth() / 2))
                     / TileImpl.TILE_SIZE
                     + ((player.getY() + (mousePosition.getY() / SCALE - (int) DIMENSION.getHeight() / 2))
                             / TileImpl.TILE_SIZE) * (int) dimension.getWidth();
@@ -384,23 +387,23 @@ public class EditorImpl implements Editor {
         tilesHistory = new ArrayList<>();
         mobsItemsHistory = new ArrayList<>();
         historyIndex = -1;
-        undo = false;
+        undoed = false;
         getGUIEditor().reset();
     }
 
     @Override
     public void confirmSave() {
-            if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
-                JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
-                        "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
-                model.setExit(false);
-            } else {
-                JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
-                int input = j.showSaveDialog(null);
-                if (input == JFileChooser.APPROVE_OPTION) {
-                    EditorImpl.EDITOR.save(j.getSelectedFile());
-                }
-                model.setModifiedAfterSave(false);
+        if (EditorImpl.EDITOR.getLevel().getPlayer() == null) {
+            JOptionPane.showMessageDialog(null, "Nel livello non è presente un player, inseriscilo prima di continuare",
+                    "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
+            model.setExit(false);
+        } else {
+            final JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
+            final int input = j.showSaveDialog(null);
+            if (input == JFileChooser.APPROVE_OPTION) {
+                EditorImpl.EDITOR.save(j.getSelectedFile());
             }
+            model.setModifiedAfterSave(false);
+        }
     }
 }

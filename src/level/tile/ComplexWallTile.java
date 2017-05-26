@@ -31,7 +31,7 @@ public class ComplexWallTile extends WallTile {
         if (luminosity > 1.0 || luminosity < 0.0) {
             throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
         }
-        SpriteType s = getSpriteComplex(position);
+        final SpriteType s = getSpriteComplex(position);
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
                 getSprites()[s.ordinal()], luminosity, false, false);
@@ -40,7 +40,7 @@ public class ComplexWallTile extends WallTile {
 
     @Override
     public void renderTopSprite(final Vector2<Integer> position) {
-        SpriteType s = getTopSprite(position);
+        final SpriteType s = getTopSprite(position);
         ScreenImpl.getScreen().render(
                 new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE,
                         position.getY() * TileImpl.TILE_SIZE

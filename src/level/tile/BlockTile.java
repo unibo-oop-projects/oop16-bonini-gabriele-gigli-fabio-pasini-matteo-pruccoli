@@ -9,8 +9,8 @@ import util.Vector2Impl;
 
 /** Classe BlockTile. */
 public class BlockTile extends TileImpl {
-    private Sprite sprite;
-    private Sprite[] sprites;
+    private final Sprite sprite;
+    private final Sprite[] sprites;
 
     /**
      * Crea una BlockTile a partire da un nome , una sprite,un array di sprites
@@ -31,7 +31,7 @@ public class BlockTile extends TileImpl {
             throw new IllegalArgumentException("L'array di sprites deve avere lunghezza 8");
         }
         this.sprite = sprite;
-        this.sprites = sprites;
+        this.sprites = sprites.clone();
     }
 
     /**
@@ -42,14 +42,14 @@ public class BlockTile extends TileImpl {
      * @return Sprite in base a posizione della tile nel livello.
      */
     public Sprite getSprite(final Vector2<Integer> position) {
-        Level level = Game.getGame().getLevel();
-        boolean up = level.getTile2(position,
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) != getLevelColor();
-        boolean down = level.getTile2(position,
+        final boolean down = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) != getLevelColor();
-        boolean left = level.getTile2(position,
+        final boolean left = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) != getLevelColor();
-        boolean right = level.getTile2(position,
+        final boolean right = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) != getLevelColor();
 
         if (up && left) {
