@@ -1,7 +1,7 @@
 package util;
 
 /** Classe Node. */
-public class Node implements Comparable<Node> {
+public final class Node implements Comparable<Node> {
 
     private Vector2<Integer> position;
     private Node parent;

@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import game.Game;
@@ -48,8 +47,7 @@ public abstract class Chest extends ItemImpl {
         if (getLevel().getPlayer() != null) {
             if (!opened) {
 
-                if (itemCollision(Game.getGame().getLevel().getPlayer().getPosition()) == (this)) {
-                    setSolid(true);
+                if (getLevel().getPlayer().checkItemCollision(this)) {
                     animationStarted = true;
                 }
                 if (animationStarted) {

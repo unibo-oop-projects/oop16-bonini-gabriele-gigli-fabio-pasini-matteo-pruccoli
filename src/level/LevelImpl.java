@@ -48,7 +48,7 @@ import util.Vector2Impl;
 
 /** Classe Level. */
 
-public class LevelImpl implements Level {
+public final class LevelImpl implements Level {
 
     private Dimension dimension;
     private int[] tiles;
@@ -368,37 +368,6 @@ public class LevelImpl implements Level {
             return -1;
         }
         return tiles[x + y * (int) dimension.getWidth()];
-    }
-
-    @Override
-    public double getLightIntensity(final Mob m) {
-        double radius, distance, light, lightIntensity = Double.MAX_VALUE;
-
-        for (int i = 0; i < torchCoordinates.size(); i++) {
-            Vector2<Integer> l = torchCoordinates.get(i);
-            Tile t = getTile(l);
-            distance = Vector2Impl.getDistance(
-                    new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
-                            l.getY() * TileImpl.TILE_SIZE),
-                    new Vector2Impl<Integer>(
-                            m.getPosition().getX()
-                                    + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
-                            m.getPosition().getY()));
-            radius = t.getLightRadius();
-            if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
-                light = distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2));
-            } else {
-                light = Double.MAX_VALUE;
-            }
-            if (light < lightIntensity) {
-                lightIntensity = light;
-            }
-        }
-
-        if (lightIntensity == Double.MAX_VALUE) {
-            return -1;
-        }
-        return lightIntensity;
     }
 
     @Override

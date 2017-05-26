@@ -45,19 +45,14 @@ public class KeyDoor extends Door {
             if (!opened) {
                 // Se collide con un y +4 ,ed è senza chiave, compare il font su
                 // schermo.
-                if (mobCollision(new Vector2Impl<Integer>(0, 4), false) == getLevel().getPlayer()) {
+                if (getLevel().getPlayer().checkItemCollision(this)) {
                     if (!getLevel().getPlayer().getGotKey()) {
                         getLevel().getPlayer().setHasnotKey(true);
+                    } else {
+                        setAnimationStarted(true);
                     }
                 }
 
-                if (getLevel().getPlayer().getGotKey()) {
-                    setSolid(false);
-                }
-                if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                    setSolid(true);
-                    setAnimationStarted(true);
-                }
                 if (getAnimationStarted()) {
                     if (!isSoundStarted()) {
                         setSoundStarted(true);

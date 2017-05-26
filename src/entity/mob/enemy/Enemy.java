@@ -274,7 +274,7 @@ public class Enemy extends MobImpl {
             openList.remove(current);
             closedList.add(current);
             // 1000 tile limit
-            if (closedList.size() > 1000) {
+            if (closedList.size() > 500) {
                 break;
             }
 

@@ -47,7 +47,7 @@ public class Well extends ItemImpl {
     @Override
     public void update() {
         if (getLevel().getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+            if (getLevel().getPlayer().checkItemCollision(this)) {
                 Game.getGame().setLevel(LevelImpl.Level.PIT, false);
             }
         }
