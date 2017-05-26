@@ -14,6 +14,7 @@ import javax.imageio.ImageIO;
 
 import entity.Entity;
 import entity.Player;
+import entity.items.Bed;
 import entity.items.BigPotion;
 import entity.items.GoldChest;
 import entity.items.Helm;
@@ -26,7 +27,6 @@ import entity.items.KeyDoor;
 import entity.items.Ladder;
 import entity.items.NormalChest;
 import entity.items.Potion;
-import entity.items.VoidItem;
 import entity.items.Well;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
@@ -85,7 +85,7 @@ public final class LevelImpl implements Level {
             new NormalChest(0xFFDAD45E, "NormalChest"), new GoldChest(0xFFFFFF23, "GoldChest"),
             new KeyDoor(0xFF854C30, "Key Door"), new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"),
             new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"),
-            new VoidItem(0xFFFF00DC, "Bed"));
+            new Bed(0xFFFF00DC, "Bed"));
 
     private static final int DAY_DURATION = 20;
 

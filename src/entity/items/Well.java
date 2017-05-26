@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import game.Game;
@@ -14,8 +13,8 @@ import util.Vector2Impl;
  * Implementazione Pozzo.
  */
 public class Well extends ItemImpl {
-    private final int cost14 = 14;
-    private final int cost10 = 10;
+    private static final int COST14 = 14;
+    private static final int COST10 = 10;
 
     /**
      * costruttore per gioco.
@@ -29,7 +28,7 @@ public class Well extends ItemImpl {
         setSprite(SpriteImpl.WELL);
         getDimension().setSize(2, 2);
         getOffset().set(new Vector2Impl<Integer>(0, 1));
-        setHitbox(new Rectangle(position.getX(), position.getY() - 2, 14, 10));
+        setHitbox(new Rectangle(position.getX(), position.getY() - 2, COST14, COST10));
     }
 
     /**
@@ -46,11 +45,10 @@ public class Well extends ItemImpl {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (getLevel().getPlayer().checkItemCollision(this)) {
-                Game.getGame().setLevel(LevelImpl.Level.PIT, false);
-            }
+        if (getLevel().getPlayer() != null && getLevel().getPlayer().checkItemCollision(this)) {
+            Game.getGame().setLevel(LevelImpl.Level.PIT, false);
         }
+
     }
 
     @Override

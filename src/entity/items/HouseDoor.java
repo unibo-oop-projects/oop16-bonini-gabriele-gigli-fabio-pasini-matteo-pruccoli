@@ -4,7 +4,6 @@ import game.Game;
 import level.LevelImpl;
 import sound.SoundImpl;
 import util.Vector2;
-import util.Vector2Impl;
 
 /**
  * Implementazione porta.
@@ -38,7 +37,7 @@ public class HouseDoor extends Door {
             if (getLevel().getPlayer().checkItemCollision(this)) {
                 setAnimationStarted(true);
             }
-            if (getAnimationStarted()) {
+            if (isAnimationStarted()) {
                 if (!isSoundStarted()) {
                     setSoundStarted(true);
                     SoundImpl.DOOR_OPEN.play(false);

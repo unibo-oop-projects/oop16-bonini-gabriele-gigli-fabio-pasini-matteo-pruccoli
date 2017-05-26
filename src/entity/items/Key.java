@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import graphics.ScreenImpl;
@@ -47,13 +46,13 @@ public class Key extends ItemImpl {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
 
-                getLevel().getPlayer().setGotKey(true);
-                setRemove();
-                SoundImpl.KEY.play(false);
-            }
+            getLevel().getPlayer().setGotKey(true);
+            setRemove();
+            SoundImpl.KEY.play(false);
         }
+
     }
 }
