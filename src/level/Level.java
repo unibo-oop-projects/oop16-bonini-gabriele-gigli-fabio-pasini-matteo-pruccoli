@@ -43,6 +43,15 @@ public interface Level {
     int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
 
     /**
+     * Ritorna l'illuminazione di un mob in base a distanza da fonte luminosa.
+     * 
+     * @param m
+     *            Mob del quale deve essere calcolata l'illuminazione.
+     * @return Intensità dell'illuminazione.
+     */
+    double getLightIntensity(Mob m);
+
+    /**
      * Funziona chiamata 60 volte al secondo, gestisce la logica di level.
      * 
      * @param fixedLuminosity

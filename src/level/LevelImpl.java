@@ -357,6 +357,31 @@ public final class LevelImpl implements Level {
     }
 
     @Override
+    public double getLightIntensity(final Mob m) {
+        double radius, distance;
+        final List<Double> lights = new ArrayList<>();
+
+        for (int i = 0; i < torchCoordinates.size(); i++) {
+            final Vector2<Integer> l = torchCoordinates.get(i);
+            distance = Vector2Impl.getDistance(
+                    new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
+                            l.getY() * TileImpl.TILE_SIZE),
+                    new Vector2Impl<Integer>(
+                            m.getPosition().getX()
+                                    + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
+                            m.getPosition().getY()));
+            radius = getTile(l).getLightRadius();
+            if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
+                lights.add(distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)));
+            }
+        }
+        if (lights.isEmpty()) {
+            return -1;
+        }
+        return Collections.min(lights);
+    }
+
+    @Override
     public void update(final int fixedLuminosity) {
         if (fixedLuminosity < -1 || fixedLuminosity > MAX_LUMINOSITY) {
             throw new IllegalArgumentException(ERROR_MESSAGE);

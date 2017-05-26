@@ -33,6 +33,7 @@ public class Enemy extends MobImpl {
     private boolean stuck;
     private Vector2<Integer> lastPosition;
     private Vector2<Integer> playerPosition;
+    private boolean pathNotFound;
 
     /**
      * Crea un nuovo enemy nel punto position.
@@ -92,11 +93,12 @@ public class Enemy extends MobImpl {
             double distance = Vector2Impl.getDistance(getPosition(), playerPosition);
 
             if (distance <= distanceToFindPath && distance >= distanceToAttack && !getLevel().getPlayer().isSwimming()) {
-                if (getTime() % 4 == 0) {
+                if (getTime() % 4 == 0 && !pathNotFound) {
                     path = findPath(start, destination);
                 }
             } else {
                 path = null;
+                pathNotFound=false;
             }
 
             if (path != null && path.size() > 0) {
@@ -104,7 +106,7 @@ public class Enemy extends MobImpl {
                 Vector2<Integer> nextStep = new Vector2Impl<>(step.getPosition().getX() * TileImpl.TILE_SIZE,
                         step.getPosition().getY() * TileImpl.TILE_SIZE);
                 nextStep(nextStep, stuck);
-            } else if (getLevel().getPlayer().isSwimming() || distance > 100) {
+            } else if (getLevel().getPlayer().isSwimming() || distance > 100 || pathNotFound) {
                 super.randomMove();
             } else if (!stuck) {
                 if (getTimerAttack() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
@@ -275,6 +277,8 @@ public class Enemy extends MobImpl {
             closedList.add(current);
             // 1000 tile limit
             if (closedList.size() > 500) {
+                pathNotFound=true;
+                System.out.println("s");
                 break;
             }
 
