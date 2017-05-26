@@ -12,12 +12,12 @@ public class SuperProjectile extends Projectile {
 
     /** Tempo di frequenza di sparo del Super Projectile. */
     public static final int FIRE_RATE = 40;
-    private AnimatedSprite animProj = SpriteImpl.SUPERPROJECTILE;
-    private final int costRange = 300;
-    private final int speed = 3;
-    private final int costDamage = 55;
-    private final int costHitbox = 6;
-    private final int cost12 = 12;
+    private final AnimatedSprite animProj = SpriteImpl.SUPERPROJECTILE;
+    private static final int RANGE = 300;
+    private static final int SPEED = 3;
+    private static final int DAMAGE = 55;
+    private static final int HITBOX = 6;
+    private static final int COST12 = 12;
 
     /**
      * Costruttore di super projectile.
@@ -28,15 +28,15 @@ public class SuperProjectile extends Projectile {
      *            direzione.
      */
     public SuperProjectile(final Vector2<Integer> position, final double dir) {
-        super(position, dir);
-        setRange(costRange);
-        setDamage(costDamage);
+        super(position);
+        setRange(RANGE);
+        setDamage(DAMAGE);
         setParticleSprite(SpriteImpl.SUPERPARTICLE);
         setSprite(animProj);
-        getMovement().set(speed * Math.cos(dir), speed * Math.sin(dir));
-        getHitboxOffset().set(-costHitbox, -costHitbox);
+        getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
+        getHitboxOffset().set(-HITBOX, -HITBOX);
         setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
-                cost12, cost12));
+                COST12, COST12));
     }
 
     @Override

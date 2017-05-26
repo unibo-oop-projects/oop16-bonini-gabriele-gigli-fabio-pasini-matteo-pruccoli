@@ -12,22 +12,22 @@ import util.Vector2Impl;
 /** Classe Particle. */
 public class Particle extends EntityImpl {
 
-    private Sprite sprite;
-    private int life;
-    private int time = 0;
-    private Vector2<Double> position;
+    private final Sprite sprite;
+    private final int life;
+    private int timeParticle;
+    private final Vector2<Double> position;
     private double zPosition;
-    private Vector2<Double> movement;
+    private final Vector2<Double> movement;
     private double zMovement;
-    private Random random = new Random();
-    private  final int cost20 = 20;
-    private  final int cost10 = 10;
-    private  final int partsize = 2;
-    private  final double cost3 = 3.0;
-    private  final double cost08 = 0.8;
-    private  final double cost05 = 0.5;
-    private  final double cost02 = 0.2;
-    private  final double cost01 = 0.1;
+    private final Random random = new Random();
+    private static final int COST20 = 20;
+    private static final int COST10 = 10;
+    private static final int PARTSIZE = 2;
+    private static final double COST3 = 3.0;
+    private static final double COST08 = 0.8;
+    private static final double COST05 = 0.5;
+    private static final double COST02 = 0.2;
+    private static final double COST01 = 0.1;
 
 
     /**
@@ -42,35 +42,36 @@ public class Particle extends EntityImpl {
      */
     public Particle(final Vector2<Integer> position, final int life, final Sprite spriteparticle) {
         this.position = new Vector2Impl<Double>(position.getX().doubleValue(), position.getY().doubleValue());
-        zPosition = random.nextFloat() + cost3;
-        this.life = life + (random.nextInt(cost20) - cost10);
+        zPosition = random.nextFloat() + COST3;
+        this.life = life + (random.nextInt(COST20) - COST10);
         sprite = spriteparticle;
-        setHitbox(new Rectangle(position.getX().intValue(), position.getY().intValue(), partsize, partsize));
-        movement = new Vector2Impl<Double>(random.nextGaussian() * cost08, random.nextGaussian() * cost08);
+        setHitbox(new Rectangle(position.getX().intValue(), position.getY().intValue(), PARTSIZE, PARTSIZE));
+        movement = new Vector2Impl<Double>(random.nextGaussian() * COST08, random.nextGaussian() * COST08);
         zMovement = 0;
     }
 
     @Override
     public void update() {
-        if (time++ == Integer.MAX_VALUE - 1) {
-            time = 0;
+        timeParticle++;
+        if (timeParticle == Integer.MAX_VALUE - 1) {
+            timeParticle = 0;
         }
-        if (time > life) {
+        if (timeParticle > life) {
             setRemove();
         }
 
-        zMovement -= cost01;
+        zMovement -= COST01;
 
         if (zPosition < 0) {
             zPosition = 0;
-            movement.set(movement.getX() * -cost02, movement.getY() * -cost02);
-            zMovement *= -cost01;
+            movement.set(movement.getX() * -COST02, movement.getY() * -COST02);
+            zMovement *= -COST01;
         }
 
         if (tileCollision(new Vector2Impl<Integer>((int) Math.floor(movement.getX()),
                 (int) Math.floor(movement.getY() - zMovement)))) {
-            movement.set(movement.getX() * -cost05, movement.getY() * -cost05);
-            zMovement *= -cost05;
+            movement.set(movement.getX() * -COST05, movement.getY() * -COST05);
+            zMovement *= -COST05;
         }
 
         position.set(position.getX() + movement.getX(), position.getY() + movement.getY());

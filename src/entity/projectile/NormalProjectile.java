@@ -11,11 +11,11 @@ public class NormalProjectile extends Projectile {
 
     /** Tempo di frequenza di sparo del Normal Projectile. */
     public static final int FIRE_RATE = 10;
-    private final int costRange = 200;
-    private final int speed = 4;
-    private final int costDamage = 30;
-    private final int costHitbox = 2;
-    private final int cost5 = 5;
+    private static final int RANGE = 200;
+    private static final int SPEED = 4;
+    private static final int DAMAGE = 30;
+    private static final int HITBOX = 2;
+    private static final int COST5 = 5;
 
     /**
      * Costruttore di normal projectile.
@@ -26,21 +26,16 @@ public class NormalProjectile extends Projectile {
      *            direzione del proiettile.
      */
     public NormalProjectile(final Vector2<Integer> position, final double dir) {
-        super(position, dir);
-
-        setRange(costRange);
-        setDamage(costDamage);
+        super(position);
+        setRange(RANGE);
+        setDamage(DAMAGE);
         setParticleSprite(SpriteImpl.PARTICLE);
         setSprite(SpriteImpl.PROJECTILE);
-        getMovement().set(speed * Math.cos(dir), speed * Math.sin(dir));
-        getHitboxOffset().set(-costHitbox, -costHitbox);
+        getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
+        getHitboxOffset().set(-HITBOX, -HITBOX);
         setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
-                cost5, cost5));
+                COST5, COST5));
     }
 
-    @Override
-    public void update() {
-        super.update();
-    }
 
 }
