@@ -25,19 +25,27 @@ public interface Items extends Entity {
      * @return se è solido
      */
     boolean isSolid();
+
     /**
      * 
      * @return il colore per lo spawn
      */
     int getLevelColor();
+
     /**
      * 
      * @return il nome associato
      */
     String getName();
-    
+
+    /**
+     * @return la dimensione
+     */
     Dimension getDimension();
-    
+
+    /**
+     * @return l'offset
+     */
     Vector2<Integer> getOffset();
-    
+
 }

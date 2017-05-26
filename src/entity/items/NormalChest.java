@@ -1,12 +1,10 @@
 package entity.items;
 
 import java.awt.Dimension;
-import java.awt.Rectangle;
 
 import graphics.AnimatedSprite;
 import graphics.SpriteSheetImpl;
 import util.Vector2;
-import util.Vector2Impl;
 
 /**
  * implementazione scrigno item munizioni.
@@ -15,7 +13,7 @@ public class NormalChest extends Chest {
     private static final int NORMALAMMO = 15;
     private static final int SUPERAMMO = 5;
 
-    private boolean gathered = false;
+    private boolean gathered;
 
     /**
      * costruttore per gioco.

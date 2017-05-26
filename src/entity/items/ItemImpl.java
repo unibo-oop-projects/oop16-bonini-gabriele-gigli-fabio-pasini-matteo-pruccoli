@@ -50,8 +50,8 @@ public abstract class ItemImpl extends EntityImpl implements Items {
 
     @Override
     public void render() {
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(),
-                getPosition().getY()), this.getSprite(), 1.0, false, false);
+        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()),
+                this.getSprite(), 1.0, false, false);
     }
 
     @Override
@@ -79,12 +79,14 @@ public abstract class ItemImpl extends EntityImpl implements Items {
         solid = sol;
     }
 
+    @Override
     public Dimension getDimension() {
         return dimension;
     }
-    
-  public Vector2<Integer> getOffset(){
-      return offset;
-  }
+
+    @Override
+    public Vector2<Integer> getOffset() {
+        return offset;
+    }
 
 }

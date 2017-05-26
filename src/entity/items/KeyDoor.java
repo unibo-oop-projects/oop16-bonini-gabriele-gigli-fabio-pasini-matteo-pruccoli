@@ -1,6 +1,5 @@
 package entity.items;
 
-
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -40,30 +39,25 @@ public class KeyDoor extends Door {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (!opened) {
-                // Se collide con un y +4 ,ed è senza chiave, compare il font su
-                // schermo.
-                if (getLevel().getPlayer().checkItemCollision(this)) {
-                    if (!getLevel().getPlayer().getGotKey()) {
-                        getLevel().getPlayer().setHasnotKey(true);
-                    } else {
-                        setAnimationStarted(true);
-                    }
-                }
 
-                if (getAnimationStarted()) {
-                    if (!isSoundStarted()) {
-                        setSoundStarted(true);
-                        SoundImpl.DOOR_OPEN.play(false);
-                    }
-                    getSprite().update();
-                    if (getSprite().getCount() == 1) {
-                        opened = true;
-                        setSolid(false);
-                        getSprite().setFrame(LASTFRAME);
-                        getLevel().getPlayer().setGotKey(false);
-                    }
+        if (getLevel().getPlayer() != null && !opened && getLevel().getPlayer().checkItemCollision(this)) {
+            if (!getLevel().getPlayer().getGotKey()) {
+                getLevel().getPlayer().setHasnotKey(true);
+            } else {
+                setAnimationStarted(true);
+            }
+
+            if (isAnimationStarted()) {
+                if (!isSoundStarted()) {
+                    setSoundStarted(true);
+                    SoundImpl.DOOR_OPEN.play(false);
+                }
+                getSprite().update();
+                if (getSprite().getCount() == 1) {
+                    opened = true;
+                    setSolid(false);
+                    getSprite().setFrame(LASTFRAME);
+                    getLevel().getPlayer().setGotKey(false);
                 }
             }
         }

@@ -1,13 +1,11 @@
 package entity.items;
 
 import java.awt.Dimension;
-import java.awt.Rectangle;
 
 import game.Game;
 import graphics.AnimatedSprite;
 import graphics.SpriteSheetImpl;
 import util.Vector2;
-import util.Vector2Impl;
 
 /**
  * Implementazione Gold chest.
@@ -40,10 +38,8 @@ public class GoldChest extends Chest {
     public void update() {
 
         super.update();
-        if (isOpened()) {
-            if (!Game.getGame().getGamewin()) {
-                Game.getGame().setGameWin(true);
-            }
+        if (isOpened() && !Game.getGame().getGamewin()) {
+            Game.getGame().setGameWin(true);
         }
 
     }
