@@ -413,6 +413,7 @@ public final class Game extends Canvas implements Runnable {
             lastTime = this.level.getTime();
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
+        this.level.setTime(lastTime);
         if (!reset) {
             if (oldMobs.get(namelevel.ordinal()) != null) {
                 this.level.setMobs(oldMobs.get(namelevel.ordinal()));
@@ -431,7 +432,6 @@ public final class Game extends Canvas implements Runnable {
                         lastPosition.getY() - lastMovement.getY() * 10));
                 this.level.setBrightness(lastBrightness);
                 this.level.setDay(lastDay);
-                this.level.setTime(lastTime);
             }
         }
         this.level.add(player);

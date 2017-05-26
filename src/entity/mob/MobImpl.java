@@ -192,11 +192,28 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 1), animationSprite));
-        ScreenImpl.getScreen().render(
-                new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()), getSprite(),
-                getLevel().getTilesIntensity()[getPosition().getX() / TileImpl.TILE_SIZE
-                        + (getPosition().getY() / TileImpl.TILE_SIZE) * (int) getLevel().getDimension().getWidth()],
-                damaged, false);
+        double light = getLevel().getLightIntensity(this);
+        if (light != -1) {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, true, false);
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, false, false);
+            }
+        } else {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), 1.0, true, false);
+            } else {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), 1.0, false, false);
+            }
+        }
     }
 
     @Override
@@ -206,17 +223,35 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 0), animationSprite));
-        ScreenImpl.getScreen().render(
-                new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
-                        getPosition().getY() - ((int) getSprite().getDimension().getHeight())),
-                getSprite(),
-                getLevel().getTilesIntensity()[getPosition().getX() / TileImpl.TILE_SIZE
-                        + (getPosition().getY() / TileImpl.TILE_SIZE) * (int) getLevel().getDimension().getWidth()],
-                damaged, false);
+        double light = getLevel().getLightIntensity(this);
+        if (light != -1) {
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                light, true, false);
+            } else {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                light, false, false);
+            }
+        } else {
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                1.0, true, false);
+            } else {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                1.0, false, false);
+            }
+        }
     }
-
+    
     @Override
-
     public abstract Sprite getAnimationSprite();
 
     private boolean hit(final Mob m) {
