@@ -1,5 +1,7 @@
 package entity.items;
 
+import java.awt.Dimension;
+
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -21,6 +23,8 @@ public class KeyDoor extends Door {
     public KeyDoor(final Vector2<Integer> position) {
         super(position);
         setSolid(true);
+        getDimension().setSize(2, 1);
+        getOffset().set(new Vector2Impl<Integer>(0, 0));
     }
 
     /**

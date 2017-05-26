@@ -36,13 +36,8 @@ public interface Items extends Entity {
      */
     String getName();
     
-    void setDimension(Dimension dimension);
-    
     Dimension getDimension();
     
-    Vector2<Integer> getRenderOffset();
-    
-    void setRenderOffset(Vector2<Integer> offset);
-        
+    Vector2<Integer> getOffset();
     
 }

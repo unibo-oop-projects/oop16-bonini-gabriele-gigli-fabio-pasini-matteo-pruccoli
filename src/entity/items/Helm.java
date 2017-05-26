@@ -21,7 +21,6 @@ public class Helm extends ItemImpl {
     public Helm(final Vector2<Integer> position) {
         super(position, false);
         setSprite(SpriteImpl.HELM);
-        setDimension(new Dimension(16,8));
         setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }
 

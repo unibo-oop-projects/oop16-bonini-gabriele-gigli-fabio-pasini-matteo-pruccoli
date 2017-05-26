@@ -1,12 +1,12 @@
 Kills
-1036
+1044
 Steps
-3288
+3494
 Projectile shoots
 91
 Time played
 0
 16
-8
+40
 Max score
 1900

@@ -116,4 +116,12 @@ public interface Screen {
      */
     void setEndGame(boolean b);
 
+    /**
+     * Setta booleano per animazione di +Exp.
+     * 
+     * @param b
+     *            true o false per sapere se deve avviare l'animazione
+     */
+    void setExpAnim(final boolean b);
+
 }

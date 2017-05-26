@@ -91,34 +91,17 @@ public class TerrainTile extends TileImpl {
         if (sprites.length == 1) {
             setSprite(sprites[0]);
         } else {
-            if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
-                if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
-                        && !Game.getGame().isEditor()) {
-                    setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
-                } else {
+            if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
+                    && !Game.getGame().isEditor()) {
+                setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
+            } else {
+                if (position.getX() % 2 == 0 && position.getY() % 2 == 0) {
                     setSprite(sprites[SpriteTypes.TYPE1.ordinal()]);
-                }
-            } else if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
-                if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
-                        && !Game.getGame().isEditor()) {
-                    setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
-                } else {
+                } else if (position.getX() % 2 == 1 && position.getY() % 2 == 0) {
                     setSprite(sprites[SpriteTypes.TYPE2.ordinal()]);
-                }
-
-            } else if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
-                if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
-                        && !Game.getGame().isEditor()) {
-                    setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
-                } else {
+                } else if (position.getX() % 2 == 0 && position.getY() % 2 == 1) {
                     setSprite(sprites[SpriteTypes.TYPE3.ordinal()]);
-                }
-
-            } else if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
-                if (this.getName().equals("Sand") && level.getSandSteps().contains(position)
-                        && !Game.getGame().isEditor()) {
-                    setSprite(sprites[SpriteTypes.STEP_TYPE.ordinal()]);
-                } else {
+                } else if (position.getX() % 2 == 1 && position.getY() % 2 == 1) {
                     setSprite(sprites[SpriteTypes.TYPE4.ordinal()]);
                 }
             }
