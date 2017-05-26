@@ -9,7 +9,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe Oggetto solo estetico. */
-public class VoidItem extends ItemImpl {
+public class Bed extends ItemImpl {
 
     /**
      * costruttore per gioco.
@@ -17,7 +17,7 @@ public class VoidItem extends ItemImpl {
      * @param position
      *            posizione di spawn
      */
-    public VoidItem(final Vector2<Integer> position) {
+    public Bed(final Vector2<Integer> position) {
         super(position, true);
         setSprite(SpriteImpl.BED);
         getDimension().setSize(2, 3);
@@ -33,17 +33,19 @@ public class VoidItem extends ItemImpl {
      * @param name
      *            nome dell'oggetto
      */
-    public VoidItem(final int levelColor, final String name) {
+    public Bed(final int levelColor, final String name) {
         super(levelColor, name);
     }
 
     @Override
     public void update() {
     }
-    
+
     @Override
     public void render() {
-        ScreenImpl.getScreen().render(new Vector2Impl<Integer>(getPosition().getX(),
-                getPosition().getY()-(int)getSprite().getDimension().getHeight()/2-TileImpl.TILE_SIZE/2), this.getSprite(), 1.0, false, false);
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+                        - (int) getSprite().getDimension().getHeight() / 2 - TileImpl.TILE_SIZE / 2), this.getSprite(),
+                        1.0, false, false);
     }
 }

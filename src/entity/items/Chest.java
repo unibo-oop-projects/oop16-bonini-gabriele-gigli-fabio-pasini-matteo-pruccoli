@@ -2,7 +2,6 @@ package entity.items;
 
 import java.awt.Rectangle;
 
-import game.Game;
 import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import sound.SoundImpl;
@@ -14,8 +13,8 @@ public abstract class Chest extends ItemImpl {
     private AnimatedSprite sprite;
     private boolean animationStarted;
     private boolean soundStarted;
-    private final int lastframe = 3;
-    private boolean opened = false;
+    private static final int LASTFRAME = 3;
+    private boolean opened;
 
     /**
      * costruttore per gioco.
@@ -44,25 +43,24 @@ public abstract class Chest extends ItemImpl {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (!opened) {
+        if (getLevel().getPlayer() != null && !opened) {
 
-                if (getLevel().getPlayer().checkItemCollision(this)) {
-                    animationStarted = true;
+            if (getLevel().getPlayer().checkItemCollision(this)) {
+                animationStarted = true;
+            }
+            if (animationStarted) {
+                if (!soundStarted) {
+                    soundStarted = true;
+                    SoundImpl.DOOR_OPEN.play(false);
                 }
-                if (animationStarted) {
-                    if (!soundStarted) {
-                        soundStarted = true;
-                        SoundImpl.DOOR_OPEN.play(false);
-                    }
-                    sprite.update();
+                sprite.update();
 
-                    if (sprite.getCount() == 1) {
-                        opened = true;
-                        sprite.setFrame(lastframe);
-                    }
+                if (sprite.getCount() == 1) {
+                    opened = true;
+                    sprite.setFrame(LASTFRAME);
                 }
             }
+
         }
     }
 
@@ -84,6 +82,7 @@ public abstract class Chest extends ItemImpl {
         this.sprite = sprite;
     }
 
+    @Override
     public AnimatedSprite getSprite() {
         return sprite;
     }

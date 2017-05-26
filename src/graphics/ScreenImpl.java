@@ -84,6 +84,8 @@ public final class ScreenImpl implements Screen {
     private boolean rain;
     private int lum;
     private int lastBrigh;
+    private boolean changeLevel;
+
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
     private static final int COST5 = 5;
@@ -291,7 +293,14 @@ public final class ScreenImpl implements Screen {
     public void renderDraws(final Graphics g) {
         final Level level = Game.getGame().getLevel();
         final Player player = level.getPlayer();
-
+        if (changeLevel) {
+            oldTimePotion = 0;
+            oldTimeExp = 0;
+            oldTimeGather = 0;
+            oldTimeLevelUp = 0;
+            oldTimeNotKey = 0;
+            changeLevel = false;
+        }
         g.setColor(java.awt.Color.WHITE);
         try {
             g.setFont(font);
@@ -306,7 +315,8 @@ public final class ScreenImpl implements Screen {
             rainStart();
         }
 
-        // controllo se il tempo attuale è maggiore del tempo in cui finirà una
+        // controllo se il tempo attuale è maggiore del tempo in cui finirà
+        // una
         // pioggia.
         if (level.getTime() >= timeStartedRain + timeRain && isRain()) {
             rainStop();
@@ -499,6 +509,11 @@ public final class ScreenImpl implements Screen {
     @Override
     public void setExpAnim(final boolean b) {
         expAnim = b;
+    }
+
+    @Override
+    public void setChangeLevel(final boolean changeLevel) {
+        this.changeLevel = changeLevel;
     }
 
 }

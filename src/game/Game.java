@@ -438,6 +438,9 @@ public final class Game extends Canvas implements Runnable {
         // HO MESSO TIME > 10 PERCHE CREA IL LEVEL PRIMA CHE CI SIA SCREEN E
         // DOPO NON PUO FARE IL CONTROLLO SOTTO.
         if (level == LevelImpl.Level.MAIN && getLevel().getTime() > 10) {
+            if (getLevel().getTime() > 1) {
+                ScreenImpl.getScreen().setChangeLevel(true);
+            }
             SoundImpl.HOUSE.stop();
             SoundImpl.CAVE.stop();
             if (!ScreenImpl.getScreen().isRain()) { // SE LO FA A CREAZIONE GAME
@@ -453,11 +456,13 @@ public final class Game extends Canvas implements Runnable {
         }
 
         if (level == LevelImpl.Level.PIT) {
+            ScreenImpl.getScreen().setChangeLevel(true);
             SoundImpl.RAIN.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.BACKGROUND.stop();
             SoundImpl.CAVE.play(true);
         } else if (level == LevelImpl.Level.HOUSE) {
+            ScreenImpl.getScreen().setChangeLevel(true);
             SoundImpl.RAIN.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.BACKGROUND.stop();

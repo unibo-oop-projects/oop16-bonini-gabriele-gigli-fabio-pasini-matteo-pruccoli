@@ -67,7 +67,7 @@ public abstract class Door extends ItemImpl {
     /**
      * @return se l'animazione è iniziata
      */
-    public boolean getAnimationStarted() {
+    public boolean isAnimationStarted() {
         return animationStarted;
     }
 

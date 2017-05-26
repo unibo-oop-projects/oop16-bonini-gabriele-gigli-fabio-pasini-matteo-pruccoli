@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import game.Game;
@@ -51,12 +50,10 @@ public class House extends ItemImpl {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (getLevel().getPlayer().getHitbox().intersects(doorHitbox)
-                    && getLevel().getPlayer().getLastMovement().getY() < 0) {
-                SoundImpl.DOOR_OPEN.play(false);
-                Game.getGame().setLevel(LevelImpl.Level.HOUSE, false);
-            }
+        if (getLevel().getPlayer() != null && getLevel().getPlayer().getHitbox().intersects(doorHitbox)
+                && getLevel().getPlayer().getLastMovement().getY() < 0) {
+            SoundImpl.DOOR_OPEN.play(false);
+            Game.getGame().setLevel(LevelImpl.Level.HOUSE, false);
         }
 
     }

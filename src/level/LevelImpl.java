@@ -14,6 +14,7 @@ import javax.imageio.ImageIO;
 
 import entity.Entity;
 import entity.Player;
+import entity.items.Bed;
 import entity.items.BigPotion;
 import entity.items.GoldChest;
 import entity.items.Helm;
@@ -26,7 +27,6 @@ import entity.items.KeyDoor;
 import entity.items.Ladder;
 import entity.items.NormalChest;
 import entity.items.Potion;
-import entity.items.VoidItem;
 import entity.items.Well;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
@@ -80,12 +80,13 @@ public final class LevelImpl implements Level {
     public static final List<Mob> MOBS = Collections.unmodifiableList(Arrays.asList(new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy"), new Sheep(0xFFC86BFF, "Sheep")));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
-    public static final List<Items> ITEMS = Collections
-            .unmodifiableList(Arrays.asList(new Potion(0xFF7FEEFF, "Potion"), new BigPotion(0xFF60ECFF, "BigPotion"),
-                    new Helm(0xFFC0C0C0, "Helm"), new NormalChest(0xFFDAD45E, "NormalChest"),
-                    new GoldChest(0xFFFFFF23, "GoldChest"), new KeyDoor(0xFF854C30, "Key Door"),
-                    new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"), new HouseDoor(0xFF555555, "House Door"),
-                    new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"), new VoidItem(0xFFFF00DC, "Bed")));
+    public static final List<Items> ITEMS = Arrays.asList(new Potion(0xFF7FEEFF, "Potion"),
+            new BigPotion(0xFF60ECFF, "BigPotion"), new Helm(0xFFC0C0C0, "Helm"),
+            new NormalChest(0xFFDAD45E, "NormalChest"), new GoldChest(0xFFFFFF23, "GoldChest"),
+            new KeyDoor(0xFF854C30, "Key Door"), new Key(0xFFFFE45E, "Key"), new Well(0xFFEEAAEE, "Well"),
+            new HouseDoor(0xFF555555, "House Door"), new Ladder(0xFF444444, "Ladder"), new House(0xFF666666, "House"),
+            new Bed(0xFFFF00DC, "Bed"));
+
 
     private static final int DAY_DURATION = 20;
     private static final String ERROR_MESSAGE = "La luminosità fissata deve essere compresa tra -1 e 255";

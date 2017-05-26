@@ -1,6 +1,5 @@
 package entity.items;
 
-import java.awt.Dimension;
 import java.awt.Rectangle;
 
 import graphics.SpriteImpl;
@@ -38,16 +37,16 @@ public class Helm extends ItemImpl {
 
     @Override
     public void update() {
-        if (getLevel().getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                final int cost20 = 20;
-                getLevel().getPlayer().setSkin(1);
-                getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + cost20);
-                getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
-                setRemove();
-                SoundImpl.HELM.play(false);
-                getLevel().getPlayer().setDrinkPotion(true);
-            }
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+            final int cost20 = 20;
+            getLevel().getPlayer().setSkin(1);
+            getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + cost20);
+            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+            setRemove();
+            SoundImpl.HELM.play(false);
+            getLevel().getPlayer().setDrinkPotion(true);
         }
+
     }
 }
