@@ -306,4 +306,6 @@ public interface Level {
      *            lista di items
      */
     void setItems(List<Items> items);
+    
+    boolean[] getSolidTiles();
 }

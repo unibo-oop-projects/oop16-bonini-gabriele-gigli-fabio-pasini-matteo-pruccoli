@@ -170,6 +170,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
             setRemove();
             if (getLevel().getPlayer().getHealth() > 0) {
                 getLevel().getPlayer().setExp(100);
+                ScreenImpl.getScreen().setExpAnim(true);
                 StatisticsImpl.getStatistics().incrementKill(1);
             }
         }
@@ -183,7 +184,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     }
 
     @Override
-    public void renderBodies(final boolean editor) {
+    public void renderBodies() {
         Sprite animationSprite = getAnimationSprite();
         setSprite(SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),
@@ -214,7 +215,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     }
 
     @Override
-    public void renderHeads(final boolean editor) {
+    public void renderHeads() {
         Sprite animationSprite = getAnimationSprite();
         setSprite(SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),

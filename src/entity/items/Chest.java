@@ -16,9 +16,6 @@ public abstract class Chest extends ItemImpl {
     private boolean soundStarted;
     private final int lastframe = 3;
     private boolean opened = false;
-    private static final int YHITB = 5;
-    private final int cost16 = 16;
-    private final int cost15 = 15;
 
     /**
      * costruttore per gioco.
@@ -27,7 +24,10 @@ public abstract class Chest extends ItemImpl {
      *            posizione di spawn
      */
     public Chest(final Vector2<Integer> position) {
-        super(position, false);
+        super(position, true);
+        getDimension().setSize(2, 2);
+        getOffset().set(new Vector2Impl<Integer>(0, 1));
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 10));
     }
 
     /**
@@ -70,8 +70,8 @@ public abstract class Chest extends ItemImpl {
     @Override
     public void render() {
         ScreenImpl.getScreen()
-                .render(new Vector2Impl<Integer>(getPosition().getX()-getRenderOffset().getX(),
-                        getPosition().getY() - getRenderOffset().getY()), this.sprite.getSprite(),
+                .render(new Vector2Impl<Integer>(getPosition().getX(),
+                        getPosition().getY() - (int) sprite.getDimension().getHeight() / 2), this.sprite.getSprite(),
                         1.0, false, false);
     }
 
@@ -84,8 +84,8 @@ public abstract class Chest extends ItemImpl {
     public void setSprite(final AnimatedSprite sprite) {
         this.sprite = sprite;
     }
-    
-    public AnimatedSprite getSprite(){
+
+    public AnimatedSprite getSprite() {
         return sprite;
     }
 

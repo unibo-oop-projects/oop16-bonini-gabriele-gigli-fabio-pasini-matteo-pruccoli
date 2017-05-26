@@ -2,6 +2,7 @@ package level;
 
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -73,7 +74,6 @@ public class LevelImpl implements Level {
     private List<Integer> sandStepsTimers = new ArrayList<>();
     private Vector2<Integer> playerScreenPosition = new Vector2Impl<Integer>(0, 0);
     private Vector2<Integer> playerPos;
-    private boolean editor;
     private int luminosity;
     private boolean waterfall = false;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
@@ -182,7 +182,27 @@ public class LevelImpl implements Level {
         }
         addMobs();
         findLightIntensity();
-        editor = false;
+        solidTiles = new boolean[(int) (dimension.getWidth() * dimension.getHeight())];
+        Arrays.fill(solidTiles, false);
+        findSolidTiles();
+        BufferedImage image2 = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
+                BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < (int) dimension.getHeight(); y++) {
+            for (int x = 0; x < (int) dimension.getWidth(); x++) {
+                int argb;
+                if (solidTiles[x + y * (int) dimension.getWidth()]) {
+                    argb = 0xFF000000;
+                } else {
+                    argb = 0xFFFFFFFF;
+                }
+                image2.setRGB(x, y, argb);
+            }
+        }
+        try {
+            ImageIO.write(image2, "png", new File(System.getProperty("user.dir") + "/res/levels/mobs-items/ciao.png"));
+        } catch (IOException e1) {
+            e1.printStackTrace();
+        }
     }
 
     /**
@@ -226,7 +246,9 @@ public class LevelImpl implements Level {
         } else if (!Game.getGame().isEditor()) {
             throw new IllegalArgumentException("Il livello deve contenere un player");
         }
-        editor = true;
+        solidTiles = new boolean[(int) (dimension.getWidth() * dimension.getHeight())];
+        Arrays.fill(solidTiles, false);
+        findSolidTiles();
     }
 
     @Override
@@ -300,11 +322,23 @@ public class LevelImpl implements Level {
             }
         }
     }
-    
-    private void findSolidTiles(){
+
+    private void findSolidTiles() {
+        List<Items> items = getSolidItems();
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {
-                
+                for (Items it : items) {
+                    Vector2<Integer> position = new Vector2Impl<Integer>(it.getPosition().getX() / TileImpl.TILE_SIZE,
+                            it.getPosition().getY() / TileImpl.TILE_SIZE);
+                    if (position.equals(new Vector2Impl<Integer>(x, y))) {
+                        for (int y1 = y - it.getOffset().getY(); y1 < y - it.getOffset().getY()+it.getDimension().getHeight() ; y1++) {
+                            for (int x1 = x- it.getOffset().getX(); x1 < x- it.getOffset().getX() + it.getDimension().getWidth() ; x1++) {
+                                solidTiles[x1 + y1 * (int) dimension.getWidth()] = true;
+                            }
+                        }
+                        break;
+                    }
+                }
             }
         }
     }
@@ -579,13 +613,13 @@ public class LevelImpl implements Level {
             particles.get(i).render();
         }
         for (int i = 0; i < mobs.size(); i++) {
-            mobs.get(i).renderBodies(editor);
+            mobs.get(i).renderBodies();
         }
         for (int i = 0; i < items.size(); i++) {
             items.get(i).render();
         }
         for (int i = 0; i < mobs.size(); i++) {
-            mobs.get(i).renderHeads(editor);
+            mobs.get(i).renderHeads();
         }
         for (int i = 0; i < projectiles.size(); i++) {
             projectiles.get(i).render();
@@ -778,6 +812,10 @@ public class LevelImpl implements Level {
         for (Items i : items) {
             add(i);
         }
+    }
+
+    public boolean[] getSolidTiles() {
+        return solidTiles;
     }
 
 }

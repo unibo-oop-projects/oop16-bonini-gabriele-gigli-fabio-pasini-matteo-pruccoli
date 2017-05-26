@@ -94,7 +94,7 @@ public class Vector2Impl<X extends Number> implements Vector2<X> {
     @Override
     public boolean equals(final Object object) {
         if (object instanceof Vector2<?>) {
-            if (((Vector2<?>) object).getX() == this.getX() && ((Vector2<?>) object).getY() == this.getY()) {
+            if (((Vector2<?>) object).getX().equals(this.getX()) && ((Vector2<?>) object).getY().equals(this.getY())) {
                 return true;
             }
         }
