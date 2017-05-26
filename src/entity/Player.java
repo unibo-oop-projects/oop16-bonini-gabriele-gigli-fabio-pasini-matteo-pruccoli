@@ -45,7 +45,7 @@ public class Player extends MobImpl {
     private final int cost300 = 300;
     private int levelPlayer = 0;
     private boolean levelUpAnimation = false;
-    private double oneHeart = maxHealth / 10.0;
+    private double oneHeart;
     private final int cost5 = 5;
     private int dannolevelup = cost5;
     private boolean shooting;
@@ -150,7 +150,7 @@ public class Player extends MobImpl {
                             if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
                                 SoundImpl.BACKGROUND.play(true);
                             } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
-                                    && Game.getGame().getLevel().getTime() > 40) {
+                                    && LevelImpl.getTime() > 40) {
                                 // C'E' >40 PERCHE' SENNO SI SENTE UN
                                 // MINI-CINGUETTIO ALL INIZIO GAME.
                                 SoundImpl.NIGHT.play(true);

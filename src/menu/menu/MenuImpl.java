@@ -3,10 +3,10 @@ package menu.menu;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import editor.guieditor.GUIFactoryEditor;
 import editor.guieditor.GUIFactoryEditorImpl;
 import menu.guifactory.GUIFactoryMenu;
 import menu.guifactory.GUIFactoryMenuImpl;
@@ -132,7 +132,7 @@ public class MenuImpl extends JPanel implements Menu {
     private JPanel setMenuCommands() {
         final int nRows = 3;
         final int nColumns = 1;
-        final GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
+        final GUIFactoryEditor factory = new GUIFactoryEditorImpl();
         return factory.createPanel(new GridLayout(nRows, nColumns), menuFactory.createLabel("WASD or ARROWS to move"),
                 menuFactory.createLabel("SPACE to attack"), menuFactory.createLabel("MOUSE SX or MOUSE DX to shoot"));
     }
@@ -141,7 +141,7 @@ public class MenuImpl extends JPanel implements Menu {
         final int nRows = 5;
         final int nColumns = 1;
         StatisticsImpl.getStatistics().save();
-        final GUIFactoryEditorImpl factory = new GUIFactoryEditorImpl();
+        final GUIFactoryEditor factory = new GUIFactoryEditorImpl();
         return factory.createPanel(new GridLayout(nRows, nColumns),
                 menuFactory.createLabel("N. of kill: " + StatisticsImpl.getStatistics().getKill()),
                 menuFactory.createLabel("Time played: " + StatisticsImpl.getStatistics().getTime()),

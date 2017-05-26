@@ -124,12 +124,4 @@ public interface Screen {
      */
     void setExpAnim(final boolean b);
 
-    /**
-     * Setta cambiamento livello per azzerare le scritte su schermo.
-     * 
-     * @param b
-     *            booleano cambiato livello
-     */
-    void setChangeLevel(final boolean b);
-
 }
