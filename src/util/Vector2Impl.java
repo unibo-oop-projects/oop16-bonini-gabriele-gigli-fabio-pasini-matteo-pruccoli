@@ -6,7 +6,7 @@ package util;
  * @param <X>
  *            Tipo del vettore.
  */
-public class Vector2Impl<X extends Number> implements Vector2<X> {
+public final class Vector2Impl<X extends Number> implements Vector2<X> {
 
     private X x, y;
 

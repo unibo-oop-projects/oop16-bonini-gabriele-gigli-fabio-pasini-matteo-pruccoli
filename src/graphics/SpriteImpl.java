@@ -528,6 +528,7 @@ public class SpriteImpl implements Sprite {
      * Sprite animato della cornice "di sangue" dopo che il player ha subito
      * gravi ferite.
      */
+
     public static final AnimatedSprite BLOOD = new AnimatedSprite(DIM300X168, 2, 15, SpriteSheetImpl.BLOOD);
 
     /**

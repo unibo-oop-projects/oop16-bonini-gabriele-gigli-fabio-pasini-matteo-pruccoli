@@ -1,4 +1,5 @@
 package entity.mob;
+
 import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,12 +43,13 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     private Random random = new Random();
     private List<List<AnimatedSprite>> animations = new ArrayList<List<AnimatedSprite>>();
     private int skin;
+
     /**
      * enum per animation.
      */
     protected enum Animation {
         /**
-         *animation di movimento di attacco.
+         * animation di movimento di attacco.
          */
         DOWN, UP, LEFT, RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT;
     }
@@ -190,28 +192,11 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 1), animationSprite));
-        double light = getLevel().getLightIntensity(this);
-        if (light != -1) {
-            if (damaged) {
-                ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
-                        getSprite(), light, true, false);
-            } else {
-                ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
-                        getSprite(), light, false, false);
-            }
-        } else {
-            if (damaged) {
-                ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
-                        getSprite(), 1.0, true, false);
-            } else {
-                ScreenImpl.getScreen().render(
-                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
-                        getSprite(), 1.0, false, false);
-            }
-        }
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()), getSprite(),
+                getLevel().getTilesIntensity()[getPosition().getX() / TileImpl.TILE_SIZE
+                        + (getPosition().getY() / TileImpl.TILE_SIZE) * (int) getLevel().getDimension().getWidth()],
+                damaged, false);
     }
 
     @Override
@@ -221,32 +206,13 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 0), animationSprite));
-        double light = getLevel().getLightIntensity(this);
-        if (light != -1) {
-            if (damaged) {
-                ScreenImpl.getScreen()
-                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
-                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
-                                light, true, false);
-            } else {
-                ScreenImpl.getScreen()
-                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
-                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
-                                light, false, false);
-            }
-        } else {
-            if (damaged) {
-                ScreenImpl.getScreen()
-                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
-                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
-                                1.0, true, false);
-            } else {
-                ScreenImpl.getScreen()
-                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
-                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
-                                1.0, false, false);
-            }
-        }
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                        getPosition().getY() - ((int) getSprite().getDimension().getHeight())),
+                getSprite(),
+                getLevel().getTilesIntensity()[getPosition().getX() / TileImpl.TILE_SIZE
+                        + (getPosition().getY() / TileImpl.TILE_SIZE) * (int) getLevel().getDimension().getWidth()],
+                damaged, false);
     }
 
     @Override
@@ -516,7 +482,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         timer = settertimer;
     }
 
-   @Override
+    @Override
     public boolean isCanSwim() {
         return canSwim;
     }
@@ -570,6 +536,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     public void setLastMovement(final Vector2<Integer> movement) {
         this.lastMovement.set(movement);
     }
+
     /**
      * funzione per far muovere i mob random.
      */
@@ -603,8 +570,10 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         }
 
     }
+
     /**
-     * @param anim setter dell'animation per ogni mob.
+     * @param anim
+     *            setter dell'animation per ogni mob.
      */
     protected void setMyAnimation(final Animation anim) {
         setAnimation(getAnimations().get(getSkin()).get(anim.ordinal()));

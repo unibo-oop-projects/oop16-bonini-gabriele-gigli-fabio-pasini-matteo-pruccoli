@@ -165,36 +165,38 @@ public final class ScreenImpl implements Screen {
         // Controllo se il player è danneggiato e renderizzo il sangue su
         // schermo.
         if (player.isInjured()) {
-            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD, 1.0, false, true);
-        }
+            render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD.getSprite(), 1.0, false, true);
+        } else {
 
-        // Controllo che il passaggio notte-giorno nel level.MAIN dia la musica
-        // corretta.
-        if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && player.getHealth() > 0
-                && !Game.getGame().getGamewin()) {
-            if (!level.isDay()) {
-                if (!SoundImpl.BACKGROUND.isStopped()) {
-                    SoundImpl.BACKGROUND.stop();
-                }
-                if (SoundImpl.NIGHT.isStopped()) {
-                    SoundImpl.NIGHT.play(true);
-                }
-            } else {
-                if (level.isDay()) {
+            // Controllo che il passaggio notte-giorno nel level.MAIN dia la
+            // musica
+            // corretta.
+            if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && player.getHealth() > 0
+                    && !Game.getGame().getGamewin()) {
+                if (!level.isDay()) {
+                    if (!SoundImpl.BACKGROUND.isStopped()) {
+                        SoundImpl.BACKGROUND.stop();
+                    }
+                    if (SoundImpl.NIGHT.isStopped()) {
+                        SoundImpl.NIGHT.play(true);
+                    }
+                } else {
+
                     if (!SoundImpl.NIGHT.isStopped()) {
                         SoundImpl.NIGHT.stop();
                     }
                     if (SoundImpl.BACKGROUND.isStopped()) {
                         SoundImpl.BACKGROUND.play(true);
                     }
+
                 }
             }
-        }
 
+        }
         if (rain) {
 
             if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-                render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN, 0.0, false, true);
+                render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN.getSprite(), 0.0, false, true);
 
                 if (!thunder) {
                     lum = level.getLuminosity();
@@ -220,8 +222,9 @@ public final class ScreenImpl implements Screen {
         // Se il gioco è terminato non renderizzo l'Hud
         if (!Game.getGame().getGamewin() && !Game.getGame().getGameOver()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
-                render(new Vector2Impl<Integer>(i * (int) (SpriteImpl.HEART.getDimension().getWidth() - cost5), cost5),
-                        SpriteImpl.HEART, 0.0, false, true);
+                render(new Vector2Impl<Integer>(
+                        i * (int) (SpriteImpl.HEART.getSprite().getDimension().getWidth() - cost5), cost5),
+                        SpriteImpl.HEART.getSprite(), 0.0, false, true);
             }
 
             // Render Hud della chiave se raccolta

@@ -26,9 +26,11 @@ public abstract class Door extends ItemImpl {
      *            posizione di spawn
      */
     public Door(final Vector2<Integer> position) {
-        super(position, false);
+        super(position, true);
         final int cost7 = 7;
         final int cost24 = 24;
+        getDimension().setSize(2, 1);
+        getOffset().set(new Vector2Impl<Integer>(0, 0));
         sprite = new AnimatedSprite(new Dimension(16, cost24), 4, 8, SpriteSheetImpl.DOORSET);
         setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }

@@ -35,8 +35,7 @@ public class HouseDoor extends Door {
     @Override
     public void update() {
         if (getLevel().getPlayer() != null) {
-            if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-                setSolid(true);
+            if (getLevel().getPlayer().checkItemCollision(this)) {
                 setAnimationStarted(true);
             }
             if (getAnimationStarted()) {

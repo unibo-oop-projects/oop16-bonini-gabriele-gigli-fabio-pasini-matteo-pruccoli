@@ -3,6 +3,7 @@ package entity;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 
+import entity.items.Items;
 import entity.mob.MobImpl;
 import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
@@ -360,6 +361,13 @@ public class Player extends MobImpl {
         } else {
             shooting = false;
         }
+    }
+
+    public boolean checkItemCollision(Items item) {
+        if (itemCollision(getLastMovement()) == item) {
+            return true;
+        }
+        return false;
     }
 
     @Override

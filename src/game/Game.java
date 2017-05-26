@@ -435,11 +435,13 @@ public final class Game extends Canvas implements Runnable {
             }
         }
         this.level.add(player);
-        //HO MESSO TIME > 10 PERCHE CREA IL LEVEL PRIMA CHE CI SIA SCREEN E DOPO NON PUO FARE IL CONTROLLO SOTTO.
-        if (level == LevelImpl.Level.MAIN && getLevel().getTime() > 10) { 
+        // HO MESSO TIME > 10 PERCHE CREA IL LEVEL PRIMA CHE CI SIA SCREEN E
+        // DOPO NON PUO FARE IL CONTROLLO SOTTO.
+        if (level == LevelImpl.Level.MAIN && getLevel().getTime() > 10) {
             SoundImpl.HOUSE.stop();
             SoundImpl.CAVE.stop();
-            if (!ScreenImpl.getScreen().isRain()) { //SE LO FA A CREAZIONE GAME DA' UN ERRORE
+            if (!ScreenImpl.getScreen().isRain()) { // SE LO FA A CREAZIONE GAME
+                                                    // DA' UN ERRORE
                 if (SoundImpl.BACKGROUND.isStopped() && getLevel().isDay()) {
                     SoundImpl.BACKGROUND.play(true);
                 } else if (SoundImpl.NIGHT.isStopped() && !getLevel().isDay()) {
