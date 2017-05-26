@@ -3,6 +3,7 @@ package entity.items;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 
+import game.Game;
 import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import sound.SoundImpl;
@@ -47,7 +48,7 @@ public abstract class Chest extends ItemImpl {
         if (getLevel().getPlayer() != null) {
             if (!opened) {
 
-                if (mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+                if (itemCollision(Game.getGame().getLevel().getPlayer().getPosition()) == (this)) {
                     setSolid(true);
                     animationStarted = true;
                 }

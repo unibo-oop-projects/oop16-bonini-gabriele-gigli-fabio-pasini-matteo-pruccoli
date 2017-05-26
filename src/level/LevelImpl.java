@@ -817,5 +817,17 @@ public class LevelImpl implements Level {
     public boolean[] getSolidTiles() {
         return solidTiles;
     }
+    
+    @Override
+    public List<Vector2<Integer>> getCoordinateMobs() {
+        List<Vector2<Integer>> result = new ArrayList<>();
+        for (Mob m : mobs) {
+            if (!(m instanceof Player)) {
+                result.add(new Vector2Impl<>(m.getPosition().getX() / TileImpl.TILE_SIZE,
+                        m.getPosition().getY() / TileImpl.TILE_SIZE));
+            }
+        }
+        return result;
+    }
 
 }

@@ -297,7 +297,7 @@ public class Enemy extends MobImpl {
                 if (at == null) {
                     continue;
                 }
-                if (at.isSolid() || at.isSwimmable()) {
+                if (at.isSolid() || at.isSwimmable() || controllImpact(vect)) {
                     if (i == 1) {
                         solid[0] = true;
                     }
@@ -370,5 +370,11 @@ public class Enemy extends MobImpl {
             }
         }
         return null;
+    }
+
+    private boolean controllImpact(final Vector2<Integer> vect) {
+        return Game.getGame().getLevel().getCoordinateMobs().contains(vect)
+                || Game.getGame().getLevel().getSolidTiles()[vect.getX() + vect.getY() * 
+                   (int) Game.getGame().getLevel().getDimension().getWidth()];
     }
 }

@@ -151,10 +151,8 @@ public class ActionListenerMenuItem implements ActionListener {
         model.setAllSelected(true);
         getGUIEditor().setCmbIndex(CMB.MOB, -1);
         getGUIEditor().setCmbIndex(CMB.TILE, -1);
-        getGUIEditor().setCmbIndex(CMB.ITEM, -1);
         getGUIEditor().enableCmb(CMB.MOB, false);
         getGUIEditor().enableCmb(CMB.ITEM, false);
-        getGUIEditor().enableCmb(CMB.TILE, false);
     }
 
 }

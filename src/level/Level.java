@@ -308,4 +308,5 @@ public interface Level {
     void setItems(List<Items> items);
     
     boolean[] getSolidTiles();
+    List<Vector2<Integer>> getCoordinateMobs();
 }
