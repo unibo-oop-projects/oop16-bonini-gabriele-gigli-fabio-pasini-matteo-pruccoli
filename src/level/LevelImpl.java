@@ -42,7 +42,6 @@ import level.tile.TorchTile;
 import level.tile.TreeTile;
 import level.tile.WallTile;
 import menu.menu.Difficulty;
-import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -75,7 +74,7 @@ public final class LevelImpl implements Level {
     private final Vector2<Integer> playerScreenPosition = new Vector2Impl<Integer>(0, 0);
     private Vector2<Integer> playerPos;
     private int luminosity;
-    private boolean waterfall;
+    // private boolean waterfall;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
     public static final List<Mob> MOBS = Collections.unmodifiableList(Arrays.asList(new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy"), new Sheep(0xFFC86BFF, "Sheep")));
@@ -420,14 +419,11 @@ public final class LevelImpl implements Level {
             }
         }
 
-        /*if (waterfall && !Game.getGame().isEditor()) {
-            waterfall = false;
-            if (SoundImpl.WATERFALL.isStopped()) {
-                SoundImpl.WATERFALL.play(true);
-            }
-        } else {
-            SoundImpl.WATERFALL.stop();
-        }*/
+        /*
+         * if (waterfall && !Game.getGame().isEditor()) { waterfall = false; if
+         * (SoundImpl.WATERFALL.isStopped()) { SoundImpl.WATERFALL.play(true); }
+         * } else { SoundImpl.WATERFALL.stop(); }
+         */
     }
 
     private void updateTime(final int fixedLuminosity) {
@@ -582,9 +578,9 @@ public final class LevelImpl implements Level {
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
                 t = getTile(new Vector2Impl<Integer>(x, y));
-                if (t.getName().equals("Waterfall")) {
-                    waterfall = true;
-                }
+                /*
+                 * if (t.getName().equals("Waterfall")) { waterfall = true; }
+                 */
                 t.render(new Vector2Impl<Integer>(x, y), tilesIntensity[x + y * (int) dimension.getWidth()]);
             }
         }
@@ -809,10 +805,16 @@ public final class LevelImpl implements Level {
     }
 
     @Override
-    public List<Vector2<Integer>> getCoordinateMobs() {
+    public boolean isSolidTileItem(final Vector2<Integer> position, final Vector2<Integer> movement) {
+        return solidTiles[(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE))
+                + (Math.floorDiv(position.getY() + movement.getY(), TileImpl.TILE_SIZE)) * (int) dimension.getWidth()];
+    }
+
+    @Override
+    public List<Vector2<Integer>> getCoordinateMobs(final Mob mob) {
         final List<Vector2<Integer>> result = new ArrayList<>();
         for (final Mob m : mobs) {
-            if (!(m instanceof Player)) {
+            if (!(m instanceof Player) && !m.equals(mob)) {
                 result.add(new Vector2Impl<>(m.getPosition().getX() / TileImpl.TILE_SIZE,
                         m.getPosition().getY() / TileImpl.TILE_SIZE));
             }

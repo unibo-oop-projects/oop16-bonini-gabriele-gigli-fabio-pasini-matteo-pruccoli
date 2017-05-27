@@ -204,7 +204,7 @@ public final class ScreenImpl implements Screen {
                     thunderStop();
                 }
             }
-        }        
+        }
 
         // Se il gioco è terminato non renderizzo l'Hud
         if (!Game.getGame().isGamewin() && !Game.getGame().isGameOver()) {
@@ -281,7 +281,6 @@ public final class ScreenImpl implements Screen {
         }
 
         randomThunder = random.nextInt(SEC10) + SEC10 + LevelImpl.getTime();
-
 
     }
 

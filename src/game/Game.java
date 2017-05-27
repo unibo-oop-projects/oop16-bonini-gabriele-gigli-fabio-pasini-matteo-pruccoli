@@ -60,11 +60,11 @@ public final class Game extends Canvas implements Runnable {
     private Thread thread;
     private boolean running;
 
-   private final JFrame frame;
-    private final  JPanel panelMain;
+    private final JFrame frame;
+    private final JPanel panelMain;
 
     // immagine finale da mostrare
-     private final  BufferedImage image;
+    private final BufferedImage image;
     private int[] pixels;
     private Level level;
     private Player player;
@@ -139,7 +139,7 @@ public final class Game extends Canvas implements Runnable {
     public synchronized void start() {
         running = true;
         thread = new Thread(this, "Display");
-        thread.run();
+        thread.start();
     }
 
     /**
@@ -154,7 +154,6 @@ public final class Game extends Canvas implements Runnable {
         }
     }
 
- 
     @Override
     public void run() {
         openmenu();
@@ -163,7 +162,7 @@ public final class Game extends Canvas implements Runnable {
         setVisible(true);
         menuavvio.enableCommand(false);
         menugioco.enableCommand(false);
-        
+
         long lastTime = System.nanoTime();
         long timer = System.currentTimeMillis();
         final double ns = 1000000000.0 / 60.0;
@@ -581,6 +580,12 @@ public final class Game extends Canvas implements Runnable {
         SoundImpl.RAIN.stop();
         SoundImpl.NIGHT.stop();
         SoundImpl.BACKGROUND.stop();
+        oldMobs.clear();
+        oldItems.clear();
+        for (int i = 0; i < LevelImpl.Level.values().length; i++) {
+            oldMobs.add(null);
+            oldItems.add(null);
+        }
         setLevel(LevelImpl.Level.MAIN, true);
     }
 
