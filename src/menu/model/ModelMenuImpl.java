@@ -32,6 +32,8 @@ public class ModelMenuImpl implements ModelMenu {
     public void setIndex(final int value) {
         if (value >= 0 && value <= this.getNumOption()) {
             this.index = value;
+        } else {
+            throw new IllegalArgumentException();
         }
     }
 
@@ -67,10 +69,10 @@ public class ModelMenuImpl implements ModelMenu {
 
     @Override
     public Option getOption(final int index) {
-        if (index < optionEnum.size()) {
+        if (index < optionEnum.size() && index >= 0) {
             return optionEnum.get(index);
         } else {
-            return null;
+            throw new IllegalArgumentException();
         }
     }
 

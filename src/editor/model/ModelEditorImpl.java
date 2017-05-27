@@ -115,7 +115,11 @@ public final class ModelEditorImpl implements ModelEditor {
 
     @Override
     public void setLumos(final int lumos) {
-        this.lumos = lumos;
+        if (lumos > 1) {
+            this.lumos = lumos;
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
 
     @Override
@@ -125,7 +129,11 @@ public final class ModelEditorImpl implements ModelEditor {
 
     @Override
     public void setVelocityScroll(final int velocity) {
-        this.scrollVelocity = velocity;
+        if (velocity >= 1) {
+            this.scrollVelocity = velocity;
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
 
     @Override

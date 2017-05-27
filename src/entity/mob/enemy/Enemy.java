@@ -109,7 +109,7 @@ public class Enemy extends MobImpl {
                 pathNotFound = false;
             }
 
-            if (!path.isEmpty() && path.size() > 0) {
+            if (!path.isEmpty()) {
                 final Node step = path.get(path.size() - 1);
                 final Vector2<Integer> nextStep = new Vector2Impl<>(step.getPosition().getX() * TileImpl.TILE_SIZE,
                         step.getPosition().getY() * TileImpl.TILE_SIZE);
