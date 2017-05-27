@@ -111,7 +111,7 @@ public class Player extends MobImpl {
         super(levelColor, name);
     }
 
-    private void lowHealth(){
+    private void lowHealth() {
         injured = true;
         if (!SoundImpl.RAIN.isStopped()) {
             SoundImpl.RAIN.stop();
@@ -185,7 +185,7 @@ public class Player extends MobImpl {
                 }
             }
             if (getHealth() <= oneHeart) { // 1 CUORE
-               lowHealth();
+                lowHealth();
             } else {
                 changeSound();
             }
@@ -370,9 +370,12 @@ public class Player extends MobImpl {
             shooting = false;
         }
     }
+
     /**
      * controlla se player collide con un item.
-     * @param item oggetto con cui può collidere
+     * 
+     * @param item
+     *            oggetto con cui puï¿½ collidere
      * @return se collide
      */
     public boolean checkItemCollision(final Items item) {

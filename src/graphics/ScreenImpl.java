@@ -74,7 +74,7 @@ public final class ScreenImpl implements Screen {
     private static final int SEC40 = 2400;
     private static final int SEC10 = 600;
     private final Random random = new Random();
-    private int randomRain = random.nextInt(6) + 60; // 60-120 secondi
+    private int randomRain = random.nextInt(SEC60) + SEC60; // 60-120 secondi
     private int timeRain;
 
     private Font font;
@@ -195,18 +195,16 @@ public final class ScreenImpl implements Screen {
                 lum = level.getBrightness();
                 thunderStart();
             }
+            if (thunder) {
+                if (LevelImpl.getTime() > FLASH_TIME + timeStartedThunder) {
 
-        }
-
-        if (thunder) {
-            if (LevelImpl.getTime() > FLASH_TIME + timeStartedThunder) {
-
-                level.setLuminosity(lum);
+                    level.setLuminosity(lum);
+                }
+                if (LevelImpl.getTime() > CRASH_TIME + timeStartedThunder) {
+                    thunderStop();
+                }
             }
-            if (LevelImpl.getTime() > CRASH_TIME + timeStartedThunder) {
-                thunderStop();
-            }
-        }
+        }        
 
         // Se il gioco è terminato non renderizzo l'Hud
         if (!Game.getGame().isGamewin() && !Game.getGame().isGameOver()) {
@@ -458,12 +456,12 @@ public final class ScreenImpl implements Screen {
 
     @Override
     public int[] getPixels() {
-        return pixels.clone();
+        return pixels;
     }
 
     @Override
     public int[] getOriginalPixels() {
-        return originalPixels.clone();
+        return originalPixels;
     }
 
     @Override

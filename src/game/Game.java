@@ -179,7 +179,7 @@ public final class Game extends Canvas implements Runnable {
         long now;
         int updateStat = 0;
         while (running) {
-            limitFps = true;
+            limitFps = false;
             now = System.nanoTime();
             delta += (now - lastTime) / ns;
             lastTime = now;

@@ -33,7 +33,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     private boolean canSwim;
     private int renderXOffset;
     private int time;
-    private int health;
+    private int health = 100;
     private int damagemelee;
     private Vector2<Integer> movement;
     private int timer;
@@ -629,6 +629,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
                 && !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSwimmable()
                 && !controllImpact(tileCoordinate(getPosition(), movement));
     }
+
     /**
      * 
      * @param vect

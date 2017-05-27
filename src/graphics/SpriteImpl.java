@@ -613,7 +613,7 @@ public class SpriteImpl implements Sprite {
      */
     public static SpriteImpl spriteFromPixels(final Dimension dimension, final int[] pixels) {
         final SpriteImpl s = new SpriteImpl(dimension);
-        s.pixels = pixels.clone();
+        s.pixels = pixels;
         return s;
     }
 
@@ -663,7 +663,7 @@ public class SpriteImpl implements Sprite {
 
     @Override
     public int[] getPixels() {
-        return pixels.clone();
+        return pixels;
     }
 
     @Override

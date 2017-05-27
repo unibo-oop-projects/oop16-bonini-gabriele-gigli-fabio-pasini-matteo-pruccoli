@@ -13,7 +13,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     private final Dimension dimension;
     private final int[] pixels;
-    private SpriteImpl[] sprites;
+    private Sprite[] sprites;
     /** SpriteSheet principali, contenente tiles e oggetti di gioco. */
     public static final SpriteSheetImpl TILESET = new SpriteSheetImpl("/spritesheets/tileset.png",
             new Dimension(128, 272));
@@ -253,7 +253,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     @Override
     public int[] getPixels() {
-      return pixels.clone();
+      return pixels;
     }
 
     private void load(final String path) {
@@ -268,7 +268,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     @Override
     public Sprite[] getSprites() {
-        return sprites.clone();
+        return sprites;
     }
 
     @Override

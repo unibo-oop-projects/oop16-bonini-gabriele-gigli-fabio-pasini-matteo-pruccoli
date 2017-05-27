@@ -117,11 +117,13 @@ public abstract class EntityImpl implements Entity {
         final List<Mob> mobs = level.getMobs(this, range);
 
         for (final Mob e : mobs) {
+            if (projectile && e instanceof Player) {
+                continue;
+            }
             if (intersectLine(e, movement)) {
                 return e;
             }
         }
-
 
         return null;
     }
@@ -147,6 +149,7 @@ public abstract class EntityImpl implements Entity {
 
     /**
      * Controlla se la tile verso la quale mi muovo è solida.
+     * 
      * @param position
      *            posizione dove si trova
      * @param movement
@@ -154,7 +157,8 @@ public abstract class EntityImpl implements Entity {
      * @return true se la tile è solida
      */
     protected boolean isSolidTile(final Vector2<Integer> position, final Vector2<Integer> movement) {
-        final Tile newTile = level.getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE),
+        final Tile newTile = level
+                .getTile(new Vector2Impl<Integer>(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE),
                         Math.floorDiv(position.getY() + movement.getY(), TileImpl.TILE_SIZE)));
 
         return newTile.isSolid() || (this instanceof Mob && newTile.isSwimmable() && !((MobImpl) this).isCanSwim());
@@ -162,6 +166,7 @@ public abstract class EntityImpl implements Entity {
 
     /**
      * Setter livello.
+     * 
      * @param lev
      *            livello al quale farà riferimento l'entità
      */
@@ -171,6 +176,7 @@ public abstract class EntityImpl implements Entity {
 
     /**
      * Livello al quale l'entità fa rifermento.
+     * 
      * @return getter di level
      */
     protected Level getLevel() {
@@ -179,6 +185,7 @@ public abstract class EntityImpl implements Entity {
 
     /**
      * Setta l'hitbox dell'entità.
+     * 
      * @param hit
      *            setter di hitbox
      */
@@ -188,6 +195,7 @@ public abstract class EntityImpl implements Entity {
 
     /**
      * Setta una specifica sprite per l'entità.
+     * 
      * @param newsprite
      *            nuova sprite
      */
@@ -201,19 +209,19 @@ public abstract class EntityImpl implements Entity {
                 (int) getHitbox().getMinY() + movement.getY(), getHitbox().width, getHitbox().height);
 
         if (movement.getX() < 0 && nextHitbox.intersectsLine(e.getHitbox().getMaxX(), e.getHitbox().getMinY(),
-                                                             e.getHitbox().getMaxX(), e.getHitbox().getMaxY())) {
+                e.getHitbox().getMaxX(), e.getHitbox().getMaxY())) {
             return true;
         }
         if (movement.getX() > 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(),
-                                                             e.getHitbox().getMinX(), e.getHitbox().getMaxY())) {
+                e.getHitbox().getMinX(), e.getHitbox().getMaxY())) {
             return true;
         }
         if (movement.getY() > 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMinY(),
-                                                             e.getHitbox().getMaxX(), e.getHitbox().getMinY())) {
+                e.getHitbox().getMaxX(), e.getHitbox().getMinY())) {
             return true;
         }
         if (movement.getY() < 0 && nextHitbox.intersectsLine(e.getHitbox().getMinX(), e.getHitbox().getMaxY(),
-                                                             e.getHitbox().getMaxX(), e.getHitbox().getMaxY())) {
+                e.getHitbox().getMaxX(), e.getHitbox().getMaxY())) {
             return true;
         }
         return (movement.getX() == 0 && movement.getY() == 0 && nextHitbox.intersects(e.getHitbox()));

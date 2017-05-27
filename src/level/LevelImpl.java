@@ -420,14 +420,14 @@ public final class LevelImpl implements Level {
             }
         }
 
-        if (waterfall && !Game.getGame().isEditor()) {
+        /*if (waterfall && !Game.getGame().isEditor()) {
             waterfall = false;
             if (SoundImpl.WATERFALL.isStopped()) {
                 SoundImpl.WATERFALL.play(true);
             }
         } else {
             SoundImpl.WATERFALL.stop();
-        }
+        }*/
     }
 
     private void updateTime(final int fixedLuminosity) {

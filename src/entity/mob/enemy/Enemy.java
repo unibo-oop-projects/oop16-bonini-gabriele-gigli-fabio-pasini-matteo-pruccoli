@@ -313,7 +313,7 @@ public class Enemy extends MobImpl {
                 if (at == null) {
                     continue;
                 }
-                if (at.isSolid() || at.isSwimmable() /*|| controllImpact(vect)*/) {
+                if (at.isSolid() || at.isSwimmable() || controllImpact(vect)) {
                     switch (i) {
                     case INDEX1:
                         solid[0] = true;
@@ -343,7 +343,7 @@ public class Enemy extends MobImpl {
                 // costo passo che devo fare
                 double gCost;
                 final double linearCost = 1.0;
-                final double obliqueCost = 1.1;
+                final double obliqueCost = 1.01;
                 if (xi != 0 && yi != 0) {
                     gCost = current.getGCost() + linearCost;
                 } else {
