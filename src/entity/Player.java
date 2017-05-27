@@ -146,16 +146,18 @@ public class Player extends MobImpl {
             } else {
                 if (!Game.getGame().getGameOver() && !Game.getGame().getGamewin()) {
                     if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-                        if (!ScreenImpl.getScreen().isRain()) {
-                            if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
-                                SoundImpl.BACKGROUND.play(true);
-                            } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
-                                    && LevelImpl.getTime() > 40) {
-                                // C'E' >40 PERCHE' SENNO SI SENTE UN
-                                // MINI-CINGUETTIO ALL INIZIO GAME.
-                                SoundImpl.NIGHT.play(true);
-                            }
+                        if (ScreenImpl.getScreen().isRain() && SoundImpl.RAIN.isStopped()) {
+                            SoundImpl.RAIN.play(true);
+
                         }
+                        if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
+                            SoundImpl.BACKGROUND.play(true);
+                        } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
+                                && LevelImpl.getTime() > 40) {
+
+                            SoundImpl.NIGHT.play(true);
+                        }
+
                     }
 
                     if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT) {

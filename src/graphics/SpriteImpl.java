@@ -663,7 +663,7 @@ public class SpriteImpl implements Sprite {
 
     @Override
     public int[] getPixels() {
-        return pixels;
+        return pixels.clone();
     }
 
     @Override

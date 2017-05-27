@@ -74,7 +74,7 @@ public final class ScreenImpl implements Screen {
     private static final int SEC40 = 2400;
     private static final int SEC10 = 600;
     private final Random random = new Random();
-    private int randomRain = random.nextInt(SEC60) + SEC60; // 60-120 secondi
+    private int randomRain = random.nextInt(6) + 60; // 60-120 secondi
     private int timeRain;
 
     private Font font;
@@ -120,11 +120,11 @@ public final class ScreenImpl implements Screen {
     @Override
     public void render(final Vector2<Integer> position, final Sprite sprite, final double intensity,
             final boolean damaged, final boolean fixed) {
-        Vector2<Integer> pos = new Vector2Impl<>(position);
+        final Vector2<Integer> pos = new Vector2Impl<>(position);
         if (!fixed) {
             pos.set(position.getX() - offset.getX(), position.getY() - offset.getY());
         }
-        Vector2<Integer> p = new Vector2Impl<>(0, 0);
+        final Vector2<Integer> p = new Vector2Impl<>(0, 0);
         for (int y = 0; y < sprite.getDimension().getHeight(); y++) {
             p.setY(y + pos.getY());
             for (int x = 0; x < sprite.getDimension().getWidth(); x++) {
@@ -168,7 +168,7 @@ public final class ScreenImpl implements Screen {
             // musica
             // corretta.
             if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && player.getHealth() > 0
-                    && !Game.getGame().getGamewin()) {
+                    && !Game.getGame().getGamewin() && !thunder) {
                 if (!level.isDay()) {
                     if (!SoundImpl.BACKGROUND.isStopped()) {
                         SoundImpl.BACKGROUND.stop();
@@ -184,32 +184,27 @@ public final class ScreenImpl implements Screen {
                     if (SoundImpl.BACKGROUND.isStopped()) {
                         SoundImpl.BACKGROUND.play(true);
                     }
-
                 }
             }
 
         }
+
         if (rain && Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN.getSprite(), 0.0, false, true);
-
-            if (!thunder) {
-                lum = level.getLuminosity();
-                if (LevelImpl.getTime() >= randomThunder) {
-                    thunderStart();
-                }
+            if (!thunder && !player.isInjured() && LevelImpl.getTime() >= randomThunder) {
+                lum = level.getBrightness();
+                thunderStart();
             }
 
         }
 
         if (thunder) {
-
             if (LevelImpl.getTime() > FLASH_TIME + timeStartedThunder) {
+
                 level.setLuminosity(lum);
             }
             if (LevelImpl.getTime() > CRASH_TIME + timeStartedThunder) {
                 thunderStop();
-
             }
         }
 
@@ -273,18 +268,22 @@ public final class ScreenImpl implements Screen {
         Game.getGame().getLevel().setLuminosity(0);
 
         timeStartedThunder = LevelImpl.getTime();
+
         if (SoundImpl.THUNDER.isStopped()) {
             SoundImpl.THUNDER.play(false);
         }
     }
 
     private void thunderStop() {
+
+        thunder = false;
         SoundImpl.THUNDER.stop();
         if (SoundImpl.RAIN.isStopped() && rain) {
             SoundImpl.RAIN.play(true);
         }
-        thunder = false;
+
         randomThunder = random.nextInt(SEC10) + SEC10 + LevelImpl.getTime();
+
 
     }
 
@@ -459,12 +458,12 @@ public final class ScreenImpl implements Screen {
 
     @Override
     public int[] getPixels() {
-        return pixels;
+        return pixels.clone();
     }
 
     @Override
     public int[] getOriginalPixels() {
-        return originalPixels;
+        return originalPixels.clone();
     }
 
     @Override

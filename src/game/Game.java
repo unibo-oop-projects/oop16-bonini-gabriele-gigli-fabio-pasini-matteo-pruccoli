@@ -410,6 +410,7 @@ public final class Game extends Canvas implements Runnable {
             lastDay = this.level.isDay();
             lastMovement.set(player.getLastMovement());
         }
+
         if (level == LevelImpl.Level.MAIN && this.level != null) {
             SoundImpl.HOUSE.stop();
             SoundImpl.CAVE.stop();
@@ -547,6 +548,7 @@ public final class Game extends Canvas implements Runnable {
      *            setter se game è win
      */
     public void setGameWin(final boolean win) {
+        player.setInjured(false);
         SoundImpl.HEART.stop();
         SoundImpl.RAIN.stop();
         SoundImpl.NIGHT.stop();
@@ -565,6 +567,8 @@ public final class Game extends Canvas implements Runnable {
     public void gameReset() {
         this.level = null;
         player = null;
+        SoundImpl.RAIN.stop();
+        SoundImpl.NIGHT.stop();
         SoundImpl.BACKGROUND.stop();
         setLevel(LevelImpl.Level.MAIN, true);
     }
