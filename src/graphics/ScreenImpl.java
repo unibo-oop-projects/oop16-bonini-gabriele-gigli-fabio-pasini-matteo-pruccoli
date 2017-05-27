@@ -299,7 +299,7 @@ public final class ScreenImpl implements Screen {
 
         // controllo se il tempo attuale è maggiore del tempo in cui deve
         // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
-        if (LevelImpl.getTime() >= randomRain && !isRain()) {
+        if (LevelImpl.getTime() >= randomRain && !isRain() && Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
             rainStart();
         }
 
