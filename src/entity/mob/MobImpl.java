@@ -648,7 +648,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     }
 
     private boolean isCrossable(final Vector2<Integer> movement) {
-        return !tileCollision(movement) && !controllImpact(movement);
+        return !tileCollision(movement) && !controllImpactRandom(movement);
     }
 
     /**
@@ -660,11 +660,13 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      * @return True se sulla tile specificata è presente un oggetto solid o un
      *         mob.
      */
-    protected boolean controllImpact(final Vector2<Integer> movement) {
-        return Game.getGame().getLevel().getCoordinateMobs(this)
-                .contains(new Vector2Impl<Integer>((getPosition().getX() + movement.getX()) / TileImpl.TILE_SIZE,
-                        (getPosition().getY() + movement.getY()) / TileImpl.TILE_SIZE))
-                || solidTileCollision(movement);
+    protected boolean controllImpactRandom(final Vector2<Integer> movement) {
+        return mobCollision(movement, false) != null || solidTileCollision(movement);
+    }
+
+    protected boolean controllImpact(final Vector2<Integer> position) {
+        return Game.getGame().getLevel().getCoordinateMobs(this).contains(position) || getLevel()
+                .getSolidTiles()[position.getX() + position.getY() * (int) getLevel().getDimension().getWidth()];
     }
 
     @Override

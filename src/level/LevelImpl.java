@@ -817,6 +817,10 @@ public final class LevelImpl implements Level {
             add(i);
         }
     }
+    
+    public boolean [] getSolidTiles(){
+        return solidTiles.clone();
+    }
 
     @Override
     public boolean isSolidTileItem(Vector2<Integer> position, Vector2<Integer> movement) {

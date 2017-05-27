@@ -300,4 +300,6 @@ public interface Level {
     List<Vector2<Integer>> getCoordinateMobs(Mob mob);
     
     boolean isSolidTileItem(Vector2<Integer> position,Vector2<Integer> movement);
+    
+    boolean [] getSolidTiles();
 }
