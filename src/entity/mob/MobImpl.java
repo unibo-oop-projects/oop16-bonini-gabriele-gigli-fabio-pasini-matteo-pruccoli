@@ -170,7 +170,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      */
 
     public void update() {
-        super.update();
+        getHitbox().setLocation(getPosition().getX(), getPosition().getY());
         time++;
         timer--;
         damagedTimer--;

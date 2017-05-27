@@ -42,9 +42,7 @@ public abstract class EntityImpl implements Entity {
     }
 
     @Override
-    public void update() {
-        hitbox.setLocation(position.getX(), position.getY());
-    }
+    public abstract void update();
 
     @Override
     public void setRemove() {
