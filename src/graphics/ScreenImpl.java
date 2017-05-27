@@ -168,7 +168,7 @@ public final class ScreenImpl implements Screen {
             // musica
             // corretta.
             if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && player.getHealth() > 0
-                    && !Game.getGame().getGamewin() && !thunder) {
+                    && !Game.getGame().isGamewin() && !thunder) {
                 if (!level.isDay()) {
                     if (!SoundImpl.BACKGROUND.isStopped()) {
                         SoundImpl.BACKGROUND.stop();
@@ -209,7 +209,7 @@ public final class ScreenImpl implements Screen {
         }
 
         // Se il gioco è terminato non renderizzo l'Hud
-        if (!Game.getGame().getGamewin() && !Game.getGame().getGameOver()) {
+        if (!Game.getGame().isGamewin() && !Game.getGame().isGameOver()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
                 render(new Vector2Impl<Integer>(
                         i * (int) (SpriteImpl.HEART.getSprite().getDimension().getWidth() - COST5), COST5),
@@ -217,7 +217,7 @@ public final class ScreenImpl implements Screen {
             }
 
             // Render Hud della chiave se raccolta
-            if (player.getGotKey()) {
+            if (player.isGotKey()) {
                 render(POS_KEY, SpriteImpl.KEY, 0.0, false, true);
             }
 
@@ -312,7 +312,7 @@ public final class ScreenImpl implements Screen {
             rainStop();
         }
 
-        if (!(Game.getGame().getGameOver()) && !(Game.getGame().getGamewin())) {
+        if (!(Game.getGame().isGameOver()) && !(Game.getGame().isGamewin())) {
             g.drawString(": " + player.getAmmo()[0], XHUD, YHUD);
             g.drawString(": " + player.getAmmo()[1], XHUD, YHUD2);
         }
@@ -389,22 +389,22 @@ public final class ScreenImpl implements Screen {
         }
 
         // Animazioni GameOver e WinGame
-        if (!(Game.getGame().getGameOver())) {
+        if (!(Game.getGame().isGameOver())) {
             oldTime2 = LevelImpl.getTime();
         }
 
-        if (!(Game.getGame().getGamewin())) {
+        if (!(Game.getGame().isGamewin())) {
             oldTime3 = LevelImpl.getTime();
         }
 
-        if (Game.getGame().getGameOver()) {
+        if (Game.getGame().isGameOver()) {
             drawGameOver(g);
             if ((LevelImpl.getTime() - oldTime2) >= TIME180) {
                 endGame = true;
             }
         }
 
-        if (Game.getGame().getGamewin()) {
+        if (Game.getGame().isGamewin()) {
             drawGameWin(g);
             if ((LevelImpl.getTime() - oldTime3) >= TIME180) {
                 endGame = true;

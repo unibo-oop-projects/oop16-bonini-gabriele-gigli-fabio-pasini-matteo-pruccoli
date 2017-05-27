@@ -16,7 +16,6 @@ import graphics.Sprite;
 import graphics.SpriteImpl;
 import graphics.SpriteSheetImpl;
 import input.ModelInput;
-import input.mouseinput.MouseInputImpl;
 import level.tile.TileImpl;
 import sound.SoundImpl;
 import statistics.StatisticsImpl;
@@ -30,24 +29,22 @@ import level.LevelImpl;
 public class Player extends MobImpl {
 
     private ModelInput modelInput;
-    private int fireRate = 0;
+    private int fireRate;
     private int maxHealth;
-    private boolean gotKey = false;
-    private boolean injured = false; // HA 1 CUORE
-    private boolean hasnotkey = false;
+    private boolean gotKey;
+    private boolean injured; // HA 1 CUORE
+    private boolean hasnotkey;
 
     private int[] ammo = new int[2];
-    private boolean gatherAmmo = false;
-    private boolean drinkPotion = false;
+    private boolean gatherAmmo;
+    private boolean drinkPotion;
 
-    private int exp = 0;
+    private int exp;
     private int nextLevel;
-    private final int cost300 = 300;
-    private int levelPlayer = 0;
-    private boolean levelUpAnimation = false;
+    private int levelPlayer;
+    private boolean levelUpAnimation;
     private double oneHeart;
-    private final int cost5 = 5;
-    private int dannolevelup = cost5;
+    private int dannolevelup;
     private boolean shooting;
     private int stepCount = TileImpl.TILE_SIZE;
 
@@ -66,12 +63,24 @@ public class Player extends MobImpl {
     public Player(final Vector2<Integer> position, final ModelInput input) {
         super(position, true);
 
+        final int cost5 = 5;
+        final int cost300 = 300;
+        this.fireRate = 0;
+        this.gotKey = false;
+        this.injured = false;
+        this.hasnotkey = false;
         this.modelInput = input;
+        this.gatherAmmo = false;
+        this.drinkPotion = false;
+        this.exp = 0;
+        this.levelPlayer = 0;
+        this.levelUpAnimation = false;
+        this.dannolevelup = cost5;
         nextLevel = cost300;
         final int cost6 = 6;
         final int cost15 = 15;
         final int cost20 = 20;
-        final int cost5 = 5;
+
         getAnimations().add(AnimatedSprite.createAnimation(4,
                 new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
                 new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
@@ -102,10 +111,59 @@ public class Player extends MobImpl {
         super(levelColor, name);
     }
 
+    private void lowHealth(){
+        injured = true;
+        if (!SoundImpl.RAIN.isStopped()) {
+            SoundImpl.RAIN.stop();
+        }
+        if (!SoundImpl.NIGHT.isStopped()) {
+            SoundImpl.NIGHT.stop();
+        }
+        if (!SoundImpl.BACKGROUND.isStopped()) {
+            SoundImpl.BACKGROUND.stop();
+        }
+
+        if (SoundImpl.HEART.isStopped()) {
+            SoundImpl.HEART.play(true);
+        }
+    }
+
+    private void changeSound() {
+        final int cost40 = 40;
+        if (!Game.getGame().isGameOver() && !Game.getGame().isGamewin()) {
+            if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+                if (ScreenImpl.getScreen().isRain() && SoundImpl.RAIN.isStopped()) {
+                    SoundImpl.RAIN.play(true);
+
+                }
+                if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
+                    SoundImpl.BACKGROUND.play(true);
+                } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
+                        && LevelImpl.getTime() > cost40) {
+
+                    SoundImpl.NIGHT.play(true);
+                }
+
+            }
+            if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT && SoundImpl.CAVE.isStopped()) {
+
+                SoundImpl.CAVE.play(true);
+            }
+            if (Game.getGame().getNamelevel() == LevelImpl.Level.HOUSE && SoundImpl.HOUSE.isStopped()) {
+
+                SoundImpl.HOUSE.play(true);
+            }
+        }
+        SoundImpl.HEART.stop();
+        SpriteImpl.HEART.setFrame(0);
+        injured = false;
+    }
+
     /**
      * controlla cosa deve fare il player in base all'input dato e alla tile in
      * cui si trova.
      */
+    @Override
     public void update() {
         if (!Game.getGame().isEditor()) {
             final int cost30 = 30;
@@ -119,7 +177,6 @@ public class Player extends MobImpl {
                 SpriteImpl.HEART.update();
                 SpriteImpl.BLOOD.update();
             }
-
             if (getSkin() == 0 || getSkin() == 2) {
                 if (this.getHealth() <= oneHeart * 2) { // 2 CUORI
                     this.setSkin(2);
@@ -127,57 +184,11 @@ public class Player extends MobImpl {
                     this.setSkin(0);
                 }
             }
-
             if (getHealth() <= oneHeart) { // 1 CUORE
-                injured = true;
-                if (!SoundImpl.RAIN.isStopped()) {
-                    SoundImpl.RAIN.stop();
-                }
-                if (!SoundImpl.NIGHT.isStopped()) {
-                    SoundImpl.NIGHT.stop();
-                }
-                if (!SoundImpl.BACKGROUND.isStopped()) {
-                    SoundImpl.BACKGROUND.stop();
-                }
-
-                if (SoundImpl.HEART.isStopped()) {
-                    SoundImpl.HEART.play(true);
-                }
+               lowHealth();
             } else {
-                if (!Game.getGame().getGameOver() && !Game.getGame().getGamewin()) {
-                    if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-                        if (ScreenImpl.getScreen().isRain() && SoundImpl.RAIN.isStopped()) {
-                            SoundImpl.RAIN.play(true);
-
-                        }
-                        if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
-                            SoundImpl.BACKGROUND.play(true);
-                        } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
-                                && LevelImpl.getTime() > 40) {
-
-                            SoundImpl.NIGHT.play(true);
-                        }
-
-                    }
-
-                    if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT) {
-                        if (SoundImpl.CAVE.isStopped()) {
-                            SoundImpl.CAVE.play(true);
-                        }
-                    }
-
-                    if (Game.getGame().getNamelevel() == LevelImpl.Level.HOUSE) {
-                        if (SoundImpl.HOUSE.isStopped()) {
-                            SoundImpl.HOUSE.play(true);
-                        }
-                    }
-
-                }
-                SoundImpl.HEART.stop();
-                SpriteImpl.HEART.setFrame(0);
-                injured = false;
+                changeSound();
             }
-
             if (getLevel().getTile(tileCoordinate(
                     new Vector2Impl<Integer>(getPosition().getX() + getRenderXOffset(),
                             getPosition().getY() + (int) getSprite().getDimension().getHeight() / 2),
@@ -201,7 +212,6 @@ public class Player extends MobImpl {
             } else {
                 setSwimming(false);
             }
-
             if (modelInput != null) {
 
                 if (modelInput.isPressedSpace() && getTimerAttack() <= 0 && !getSwimming() && !shooting) {
@@ -222,7 +232,6 @@ public class Player extends MobImpl {
                     }
                     attack();
                 }
-
                 if (getWalking() || getSwimming() || getAttacking()) {
                     getAnimation().update();
                     if (getAttacking() && getAnimation().getCount() == 1) {
@@ -248,7 +257,6 @@ public class Player extends MobImpl {
                 if (fireRate > 0) {
                     fireRate--;
                 }
-
                 if (modelInput.isPressedUp()) {
                     setAnimation(getAnimations().get(getSkin()).get(Animation.UP.ordinal()));
                     if (getSwimming()) {
@@ -289,7 +297,6 @@ public class Player extends MobImpl {
                     getMovement().setX(getMovement().getX() + 1);
                 }
                 super.update();
-
                 if (getMovement().getX() != 0 || getMovement().getY() != 0) {
                     if (stepCount == 0) {
                         StatisticsImpl.getStatistics().incrementSteps(1);
@@ -305,7 +312,6 @@ public class Player extends MobImpl {
                     setWalking(false);
 
                 }
-
                 clear();
                 updateShooting();
             }
@@ -314,7 +320,7 @@ public class Player extends MobImpl {
 
     private void clear() {
         for (int i = 0; i < getLevel().getProjectiles().size(); i++) {
-            Projectile p = getLevel().getProjectiles().get(i);
+            final Projectile p = getLevel().getProjectiles().get(i);
             if (p.isRemoved()) {
                 getLevel().getProjectiles().remove(i);
             }
@@ -328,9 +334,9 @@ public class Player extends MobImpl {
         if ((modelInput.getButton() == 1 || modelInput.getButton() == 3)) {
             shooting = true;
             if (fireRate <= 0 && !getSwimming()) {
-                double dx = modelInput.getMouseCoordinate().getX() - getLevel().getPlayerOffset().getX();
-                double dy = modelInput.getMouseCoordinate().getY() - getLevel().getPlayerOffset().getY();
-                double dir = Math.atan2(dy, dx);
+                final double dx = modelInput.getMouseCoordinate().getX() - getLevel().getPlayerOffset().getX();
+                final double dy = modelInput.getMouseCoordinate().getY() - getLevel().getPlayerOffset().getY();
+                final double dir = Math.atan2(dy, dx);
                 shooting = true;
                 // SE PREMO MOUSE SX NORMALPROJECTILE
                 if (modelInput.getButton() == 1 && ammo[0] > 0) {
@@ -364,12 +370,14 @@ public class Player extends MobImpl {
             shooting = false;
         }
     }
+    /**
+     * controlla se player collide con un item.
+     * @param item oggetto con cui può collidere
+     * @return se collide
+     */
+    public boolean checkItemCollision(final Items item) {
 
-    public boolean checkItemCollision(Items item) {
-        if (itemCollision(getLastMovement()) == item) {
-            return true;
-        }
-        return false;
+        return itemCollision(getLastMovement()) == item;
     }
 
     @Override
@@ -447,7 +455,7 @@ public class Player extends MobImpl {
      * 
      * @return se ha la chiave.
      */
-    public boolean getGotKey() {
+    public boolean isGotKey() {
         return gotKey;
     }
 
@@ -474,7 +482,8 @@ public class Player extends MobImpl {
      * @return le munizione che ha
      */
     public int[] getAmmo() {
-        return ammo;
+
+        return ammo.clone();
     }
 
     /**

@@ -41,7 +41,7 @@ public class KeyDoor extends Door {
     public void update() {
 
         if (getLevel().getPlayer() != null && !opened && getLevel().getPlayer().checkItemCollision(this)) {
-            if (!getLevel().getPlayer().getGotKey()) {
+            if (!getLevel().getPlayer().isGotKey()) {
                 getLevel().getPlayer().setHasnotKey(true);
             } else {
                 setAnimationStarted(true);

@@ -21,7 +21,6 @@ public interface Mob extends Entity {
     /**
      * . chiama la sprite del corpo del mob in base alla luce e se è colpito
      * 
-     * @param editor
      *            variabile per l'editor
      */
     void renderBodies();
@@ -29,7 +28,6 @@ public interface Mob extends Entity {
     /**
      * . chiama la sprite della testa del mob in base alla luce e se è colpito
      * 
-     * @param editor
      *            variabile per l'editor
      */
     void renderHeads();

@@ -38,7 +38,7 @@ public class GoldChest extends Chest {
     public void update() {
 
         super.update();
-        if (isOpened() && !Game.getGame().getGamewin()) {
+        if (isOpened() && !Game.getGame().isGamewin()) {
             Game.getGame().setGameWin(true);
         }
 

@@ -24,22 +24,22 @@ import util.Vector2Impl;
  */
 public abstract class MobImpl extends EntityImpl implements Mob {
 
-    private boolean walking = false;
-    private boolean swimming = false;
-    private boolean attacking = false;
-    private boolean damaged = false;
+    private boolean walking;
+    private boolean swimming;
+    private boolean attacking;
+    private boolean damaged;
     private final String name;
     private final int levelColor;
     private boolean canSwim;
     private int renderXOffset;
-    private int time = 0;
-    private int health = 100;
-    private int damage = 10;
-    private Vector2<Integer> movement = new Vector2Impl<>(0, 0);
+    private int time;
+    private int health;
+    private int damagemelee;
+    private Vector2<Integer> movement;
     private int timer;
     private int damagedTimer;
     private AnimatedSprite animation;
-    private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
+    private Vector2<Integer> lastMovement;
     private int n;
     private Random random = new Random();
     private List<List<AnimatedSprite>> animations = new ArrayList<List<AnimatedSprite>>();
@@ -89,7 +89,16 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      */
     public MobImpl(final Vector2<Integer> position, final boolean canSwim) {
         super(position);
+        this.walking = false;
         this.canSwim = canSwim;
+        this.swimming = false;
+        this.attacking = false;
+        this.damaged = false;
+        this.time = 0;
+        this.damagemelee = 10;
+        this.movement = new Vector2Impl<>(0, 0);
+        this.lastMovement = new Vector2Impl<Integer>(0, 0);
+        this.random = new Random();
         levelColor = 0;
         name = null;
     }
@@ -118,7 +127,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     private void damage(final Vector2<Integer> pos, final Mob mob) {
         mob.move(pos, true);
         movement.set(0, 0);
-        mob.setHealth(mob.getHealth() - damage);
+        mob.setHealth(mob.getHealth() - damagemelee);
         mob.setDamaged(true);
         mob.setDamagedTimer(10);
         SoundImpl.DAMAGEZOMBI.play(false);
@@ -188,12 +197,12 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     @Override
     public void renderBodies() {
-        Sprite animationSprite = getAnimationSprite();
+        final Sprite animationSprite = getAnimationSprite();
         setSprite(SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 1), animationSprite));
-        double light = getLevel().getLightIntensity(this);
+        final double light = getLevel().getLightIntensity(this);
         if (light != -1) {
             if (damaged) {
                 ScreenImpl.getScreen().render(
@@ -219,12 +228,12 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     @Override
     public void renderHeads() {
-        Sprite animationSprite = getAnimationSprite();
+        final Sprite animationSprite = getAnimationSprite();
         setSprite(SpriteImpl.spriteFromSprite(
                 new Dimension((int) animationSprite.getDimension().getWidth(),
                         (int) animationSprite.getDimension().getHeight() / 2),
                 new Vector2Impl<Integer>(0, 0), animationSprite));
-        double light = getLevel().getLightIntensity(this);
+        final double light = getLevel().getLightIntensity(this);
         if (light != -1) {
             if (damaged) {
                 ScreenImpl.getScreen()
@@ -251,7 +260,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
             }
         }
     }
-    
+
     @Override
     public abstract Sprite getAnimationSprite();
 
@@ -293,9 +302,9 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      */
     protected boolean attack() {
         final int cost20 = 20;
-        List<Mob> mobs = getLevel().getMobs(this, cost20);
+        final List<Mob> mobs = getLevel().getMobs(this, cost20);
         if (this instanceof Player) {
-            for (Mob e : mobs) {
+            for (final Mob e : mobs) {
                 if (hit(e)) {
                     return true;
                 }
@@ -328,7 +337,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      *            proiettile che spara
      */
     protected void shoot(final Projectile projectile) {
-        Projectile p = projectile;
+        final Projectile p = projectile;
         getLevel().add(p);
     }
 
@@ -356,7 +365,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      */
 
     public int getDamage() {
-        return damage;
+        return damagemelee;
     }
 
     @Override
@@ -371,7 +380,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     @Override
     public void setDamage(final int danno) {
-        damage = danno;
+        damagemelee = danno;
     }
 
     @Override
@@ -618,13 +627,16 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     private boolean isCrossable(final Vector2<Integer> movement) {
         return !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSolid()
                 && !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSwimmable()
-                && ! controllImpact(tileCoordinate(getPosition(), movement));
+                && !controllImpact(tileCoordinate(getPosition(), movement));
     }
-    
+    /**
+     * 
+     * @param vect
+     * @return
+     */
     protected boolean controllImpact(final Vector2<Integer> vect) {
-        return Game.getGame().getLevel().getCoordinateMobs().contains(vect)
-                || Game.getGame().getLevel().getSolidTiles()[vect.getX() + vect.getY() * 
-                   (int) Game.getGame().getLevel().getDimension().getWidth()];
+        return Game.getGame().getLevel().getCoordinateMobs().contains(vect) || Game.getGame().getLevel()
+                .getSolidTiles()[vect.getX() + vect.getY() * (int) Game.getGame().getLevel().getDimension().getWidth()];
     }
 
 }

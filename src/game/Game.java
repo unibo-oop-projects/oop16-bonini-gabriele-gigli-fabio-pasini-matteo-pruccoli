@@ -55,44 +55,60 @@ public final class Game extends Canvas implements Runnable {
      * 
      */
     public static final int SCALE = 3;
-    private static final Game GAME = new Game();
+    private static final Game GAMEE = new Game();
 
     private Thread thread;
-    private boolean running = false;
+    private boolean running;
 
-    private JFrame frame = new JFrame();
-    private JPanel panelMain = new JPanel();
+   private final JFrame frame;
+    private final  JPanel panelMain;
 
     // immagine finale da mostrare
-    private BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
-    private int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
+     private final  BufferedImage image;
+    private int[] pixels;
     private Level level;
     private Player player;
-    private KeyBoardInputImpl keyboard;
-    private ModelInput modelInput;
-    private MenuImpl menuavvio = new MenuBuilderImpl().startMenu();
-    private MenuImpl menugioco = new MenuBuilderImpl().settingsMenu();
-    private MouseInputImpl mouse;
+    private final ModelInput modelInput;
+    private final MenuImpl menuavvio;
+    private final MenuImpl menugioco;
     private Vector2<Integer> lastPosition;
     private int lastBrightness;
     private boolean lastDay;
-    private Vector2<Integer> lastMovement = new Vector2Impl<Integer>(0, 0);
-    private List<List<Mob>> oldMobs = new ArrayList<>();
-    private List<List<Items>> oldItems = new ArrayList<>();
+    private final Vector2<Integer> lastMovement;
+    private final List<List<Mob>> oldMobs;
+    private final List<List<Items>> oldItems;
     private LevelImpl.Level namelevel;
-    private Editor ed = EditorImpl.EDITOR;
+    private final Editor ed;
     private boolean editor;
-    private Cursor cursor = CursorImpl.getCursorSpinner();
-    private boolean gameOver = false;
-    private boolean gameWin = false;
-    private boolean gameEnabled = false;
+    private boolean gameOver;
+    private boolean gameWin;
+    private boolean gameEnabled;
 
     private Game() {
 
-        Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
+        this.running = false;
+        this.frame = new JFrame();
+        this.panelMain = new JPanel();
+
+        this.menuavvio = new MenuBuilderImpl().startMenu();
+        this.menugioco = new MenuBuilderImpl().settingsMenu();
+
+        this.image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
+        this.lastMovement = new Vector2Impl<Integer>(0, 0);
+        this.oldMobs = new ArrayList<>();
+        this.oldItems = new ArrayList<>();
+        this.ed = EditorImpl.EDITOR;
+        final Cursor cursor = CursorImpl.getCursorSpinner();
+        this.gameOver = false;
+        this.gameWin = false;
+        this.gameEnabled = false;
+        pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
+
+        final Dimension size = new Dimension(WIDTH * SCALE, HEIGHT * SCALE);
         setPreferredSize(size);
         modelInput = new ModelInputImpl();
-        keyboard = new KeyBoardInputImpl(modelInput);
+
+        final KeyBoardInputImpl keyboard = new KeyBoardInputImpl(modelInput);
         addKeyListener(keyboard);
         for (int i = 0; i < LevelImpl.Level.values().length; i++) {
             oldMobs.add(null);
@@ -100,7 +116,7 @@ public final class Game extends Canvas implements Runnable {
         }
         setLevel(LevelImpl.Level.MAIN, false);
 
-        mouse = new MouseInputImpl(modelInput);
+        final MouseInputImpl mouse = new MouseInputImpl(modelInput);
         addMouseListener(mouse);
         addMouseMotionListener(mouse);
         menuavvio.enableCommand(true);
@@ -138,6 +154,7 @@ public final class Game extends Canvas implements Runnable {
         }
     }
 
+ 
     @Override
     public void run() {
         openmenu();
@@ -146,7 +163,7 @@ public final class Game extends Canvas implements Runnable {
         setVisible(true);
         menuavvio.enableCommand(false);
         menugioco.enableCommand(false);
-
+        
         long lastTime = System.nanoTime();
         long timer = System.currentTimeMillis();
         final double ns = 1000000000.0 / 60.0;
@@ -154,10 +171,10 @@ public final class Game extends Canvas implements Runnable {
         int updates = 0;
         int frames = 0;
         int timeToSave = 0;
+        final int cost60 = 60;
         if (!editor) {
             SoundImpl.BACKGROUND.play(true);
         }
-
         boolean limitFps;
         long now;
         int updateStat = 0;
@@ -184,7 +201,6 @@ public final class Game extends Canvas implements Runnable {
                 modelInput.resetKeyBoard();
                 requestFocus();
             }
-
             if (modelInput.isPressedEsc()) {
                 panelMain.setPreferredSize(menugioco.getPreferredSize());
                 menugioco.setVisible(true);
@@ -199,7 +215,6 @@ public final class Game extends Canvas implements Runnable {
                 modelInput.resetKeyBoard();
                 requestFocus();
             }
-
             if (gameEnabled) {
                 gameEnabled = false;
                 gameReset();
@@ -216,7 +231,6 @@ public final class Game extends Canvas implements Runnable {
                 modelInput.resetKeyBoard();
                 requestFocus();
             }
-
             while (delta >= 1) {
                 if (editor) {
                     ed.update();
@@ -228,8 +242,7 @@ public final class Game extends Canvas implements Runnable {
                 delta--;
                 limitFps = false;
             }
-
-            if (updateStat >= 60) {
+            if (updateStat >= cost60) {
                 updateStat = 0;
                 StatisticsImpl.getStatistics().incrementTime(1);
             }
@@ -241,15 +254,13 @@ public final class Game extends Canvas implements Runnable {
                 }
                 frames++;
             }
-
-            if (Game.GAME.getPlayer().getHealth() <= 0) {
+            if (Game.GAMEE.getPlayer().getHealth() <= 0) {
 
                 SoundImpl.HEART.stop();
                 if (SoundImpl.GAMEOVER.isStopped()) {
                     SoundImpl.GAMEOVER.play(false);
                 }
                 gameOver = true;
-
             }
             if (System.currentTimeMillis() - timer > 1000) {
                 timer = timer + 1000;
@@ -295,14 +306,14 @@ public final class Game extends Canvas implements Runnable {
      */
     public void render() {
 
-        BufferStrategy bs = getBufferStrategy();
+        final BufferStrategy bs = getBufferStrategy();
         if (bs == null) {
             requestFocus();
             createBufferStrategy(3);
             return;
         }
 
-        Vector2<Integer> scroll = new Vector2Impl<>(
+        final Vector2<Integer> scroll = new Vector2Impl<>(
                 player.getPosition().getX() - (int) ScreenImpl.getScreen().getDimension().getWidth() / 2,
                 player.getPosition().getY() - (int) ScreenImpl.getScreen().getDimension().getHeight() / 2);
 
@@ -313,7 +324,7 @@ public final class Game extends Canvas implements Runnable {
         }
 
         // creo link tra graphics e buffer
-        Graphics g = bs.getDrawGraphics();
+        final Graphics g = bs.getDrawGraphics();
 
         g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
 
@@ -346,24 +357,24 @@ public final class Game extends Canvas implements Runnable {
      * sveglia il game dal wait.
      */
     public void wakeUp() {
-        synchronized (GAME) {
+        synchronized (GAMEE) {
             try {
-                GAME.notifyAll();
+                GAMEE.notifyAll();
             } catch (Exception e) {
-
+                System.err.println("Caught IOException: " + e.getMessage());
             }
             panelMain.setPreferredSize(getPreferredSize());
-            GAME.frame.pack();
-            GAME.frame.setLocationRelativeTo(null);
+            GAMEE.frame.pack();
+            GAMEE.frame.setLocationRelativeTo(null);
         }
     }
 
     private void openmenu() {
 
-        synchronized (GAME) {
+        synchronized (GAMEE) {
             try {
 
-                GAME.wait();
+                GAMEE.wait();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -377,7 +388,7 @@ public final class Game extends Canvas implements Runnable {
      * @return il game statico
      */
     public static Game getGame() {
-        return GAME;
+        return GAMEE;
     }
 
     /**
@@ -502,16 +513,16 @@ public final class Game extends Canvas implements Runnable {
      */
     public static void main(final String[] args) {
         // non ridimensionabile dall'utente
-        GAME.frame.setResizable(false);
-        GAME.frame.setTitle("Jgame");
+        GAMEE.frame.setResizable(false);
+        GAMEE.frame.setTitle("Jgame");
         // schermata impostata a valori preferiti
 
-        GAME.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        GAMEE.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         // centro la schermata
-        GAME.frame.setLocationRelativeTo(null);
-        GAME.frame.setVisible(true);
+        GAMEE.frame.setLocationRelativeTo(null);
+        GAMEE.frame.setVisible(true);
 
-        GAME.start();
+        GAMEE.start();
     }
 
     /**
@@ -532,14 +543,14 @@ public final class Game extends Canvas implements Runnable {
     /**
      * @return se � game over
      */
-    public boolean getGameOver() {
+    public boolean isGameOver() {
         return gameOver;
     }
 
     /**
      * @return se game win
      */
-    public boolean getGamewin() {
+    public boolean isGamewin() {
         return gameWin;
     }
 
