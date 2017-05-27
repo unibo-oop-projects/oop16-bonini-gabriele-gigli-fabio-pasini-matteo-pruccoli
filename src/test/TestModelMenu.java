@@ -29,16 +29,8 @@ public class TestModelMenu {
         model.addOption(Option.DIFF);
         // Verifica che l'indice sia inizializzato a 0
         assertEquals(model.getIndex(), 0);
-        model.setIndex(-1);
-        // Verifica che dopo aver passato un indice negativo, il vecchio indice
-        // rimanga immutato
-        assertEquals(model.getIndex(), 0);
         model.setIndex(3);
         // Verifica che l'indice del model sia giuto
-        assertEquals(model.getIndex(), 3);
-        model.setIndex(model.getNumOption() + 1);
-        // Verifica che dopo aver passato un indice maggiore al num di comandi,
-        // l'indice rimanga invariato
         assertEquals(model.getIndex(), 3);
         assertEquals(model.getOption(2), Option.STATS);
         assertEquals(model.getOption(0), Option.EDITOR);
@@ -75,5 +67,13 @@ public class TestModelMenu {
         model.setShowStats(true);
         // Verifico che lo stato di visualizzazione comandi sia true
         assertTrue(model.isShowStats());
+    }
+
+    /**
+     * Test per eccezione.
+     */
+    @Test(expected = IllegalArgumentException.class)
+    public void testException() {
+        model.getOption(-1);
     }
 }

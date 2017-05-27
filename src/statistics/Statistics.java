@@ -58,4 +58,8 @@ public interface Statistics {
      */
     int getMaxScore();
 
+    /**
+     * Resetta il file delle statistiche.
+     */
+    void resetStats();
 }

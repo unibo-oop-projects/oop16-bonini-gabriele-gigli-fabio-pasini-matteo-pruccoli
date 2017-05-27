@@ -106,6 +106,8 @@ public final class StatisticsImpl implements Statistics {
     public void incrementKill(final int nKill) {
         if (nKill > 0) {
             this.kill += nKill;
+        } else {
+            throw new IllegalArgumentException();
         }
     }
 
@@ -113,6 +115,8 @@ public final class StatisticsImpl implements Statistics {
     public void incrementSteps(final int nSteps) {
         if (nSteps > 0) {
             this.steps += nSteps;
+        } else {
+            throw new IllegalArgumentException();
         }
     }
 
@@ -136,6 +140,8 @@ public final class StatisticsImpl implements Statistics {
                 this.hour++;
             }
             this.hour += hours;
+        } else {
+            throw new IllegalArgumentException();
         }
     }
 
@@ -143,6 +149,8 @@ public final class StatisticsImpl implements Statistics {
     public void incrementProjectile(final int projectile) {
         if (projectile > 0) {
             this.projectile += projectile;
+        } else {
+            throw new IllegalArgumentException();
         }
     }
 
@@ -150,6 +158,8 @@ public final class StatisticsImpl implements Statistics {
     public void updateMaxScore(final int score) {
         if (score > this.maxScore) {
             this.maxScore = score;
+        } else {
+            throw new IllegalArgumentException();
         }
     }
 
@@ -182,5 +192,17 @@ public final class StatisticsImpl implements Statistics {
     @Override
     public void save() {
         writeFileStats(new File(System.getProperty(HOME_FOLDER) + NEW_DIR + FILE_STATS));
+    }
+
+    @Override
+    public void resetStats() {
+        this.kill = 0;
+        this.maxScore = 0;
+        this.second = 0;
+        this.minute = 0;
+        this.hour = 0;
+        this.projectile = 0;
+        this.steps = 0;
+        this.save();
     }
 }
