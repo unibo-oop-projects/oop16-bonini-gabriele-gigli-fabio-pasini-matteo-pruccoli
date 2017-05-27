@@ -13,7 +13,6 @@ import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
-import level.tile.Tile;
 import level.tile.TileImpl;
 import sound.SoundImpl;
 import statistics.StatisticsImpl;
@@ -264,7 +263,7 @@ public class MobImpl extends EntityImpl implements Mob {
 
     @Override
     public Sprite getAnimationSprite() {
-            return getAnimation().getSprite();
+        return getAnimation().getSprite();
     }
 
     private boolean hit(final Mob m) {
@@ -657,8 +656,9 @@ public class MobImpl extends EntityImpl implements Mob {
      * Controlla se alla posizione passata come parametro c'e un mob o un
      * oggetto solido.
      * 
-     * @param vect
-     *            Posizione di cui controllare la presenza di collisione.
+     * @param movement
+     *            Movimento del mob di cui controllare la presenza di
+     *            collisione.
      * @return True se sulla tile specificata è presente un oggetto solid o un
      *         mob.
      */
@@ -666,6 +666,16 @@ public class MobImpl extends EntityImpl implements Mob {
         return mobCollision(movement, false) != null || solidTileCollision(movement);
     }
 
+    /**
+     * Controlla se alla posizione passata come parametro c'e un mob o un
+     * oggetto solido.
+     * 
+     * @param position
+     *            Posizione del mob di cui controllare la presenza di
+     *            collisione.
+     * @return True se sulla tile specificata è presente un oggetto solid o un
+     *         mob.
+     */
     protected boolean controllImpact(final Vector2<Integer> position) {
         return Game.getGame().getLevel().getCoordinateMobs(this).contains(position) || getLevel()
                 .getSolidTiles()[position.getX() + position.getY() * (int) getLevel().getDimension().getWidth()];

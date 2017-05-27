@@ -15,7 +15,7 @@ public final class SoundImpl implements Sound {
     /**
      * . suono di morte
      */
-    public static final Sound DEAD = new SoundImpl("/sound/mortezombi.wav");
+    public static final Sound DEAD = new SoundImpl("/sound/mortezombie.wav");
     /**
      * . souno di danno agli zombi
      */

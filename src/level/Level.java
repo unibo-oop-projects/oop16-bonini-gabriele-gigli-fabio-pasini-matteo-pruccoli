@@ -2,6 +2,7 @@ package level;
 
 import java.awt.Dimension;
 import java.util.List;
+
 import entity.Entity;
 import entity.Player;
 import entity.items.Items;
@@ -10,7 +11,6 @@ import entity.projectile.Projectile;
 import level.tile.Tile;
 import menu.menu.Difficulty;
 import util.Vector2;
-import util.Vector2Impl;
 
 /** Interfaccia Level. */
 
@@ -291,15 +291,33 @@ public interface Level {
      */
     void setItems(List<Items> items);
 
-
     /**
      * Ritorna una lista di posizioni dei mobs nel livello.
      * 
+     * @param mob
+     *            da escludere dalla lista.
      * @return Lista coordinate mobs.
      */
     List<Vector2<Integer>> getCoordinateMobs(Mob mob);
-    
-    boolean isSolidTileItem(Vector2<Integer> position,Vector2<Integer> movement);
-    
-    boolean [] getSolidTiles();
+
+    /**
+     * Verifica se sulla tile verso cui ci si sta muovendo è presente un oggetto
+     * solido.
+     * 
+     * @param position
+     *            Posizione di cui verificare collisione.
+     * @param movement
+     *            Movimento.
+     * 
+     * @return True se sulla tile è presente un oggetto solido,false altrimenti.
+     */
+    boolean isSolidTileItem(Vector2<Integer> position, Vector2<Integer> movement);
+
+    /**
+     * Ritorna un array di boolean che indica le tile su cui è presente un
+     * oggetto solido.
+     * 
+     * @return Lista di tiles con oggetti solidi.
+     */
+    boolean[] getSolidTiles();
 }

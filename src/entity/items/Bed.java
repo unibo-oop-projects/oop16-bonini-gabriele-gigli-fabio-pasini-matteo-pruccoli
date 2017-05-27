@@ -22,7 +22,7 @@ public class Bed extends ItemImpl {
         setSprite(SpriteImpl.BED);
         getDimension().setSize(2, 3);
         getOffset().set(new Vector2Impl<Integer>(0, 2));
-        setHitbox(new Rectangle(position.getX(), position.getY() -TileImpl.TILE_SIZE, 16, 16));
+        setHitbox(new Rectangle(position.getX(), position.getY() - TileImpl.TILE_SIZE, 16, 16));
     }
 
     /**

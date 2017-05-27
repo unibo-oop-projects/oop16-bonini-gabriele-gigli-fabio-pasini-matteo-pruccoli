@@ -580,6 +580,12 @@ public final class Game extends Canvas implements Runnable {
         SoundImpl.RAIN.stop();
         SoundImpl.NIGHT.stop();
         SoundImpl.BACKGROUND.stop();
+        oldMobs.clear();
+        oldItems.clear();
+        for (int i = 0; i < LevelImpl.Level.values().length; i++) {
+            oldMobs.add(null);
+            oldItems.add(null);
+        }
         setLevel(LevelImpl.Level.MAIN, true);
     }
 

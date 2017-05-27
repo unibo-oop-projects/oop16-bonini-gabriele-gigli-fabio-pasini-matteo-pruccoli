@@ -2,7 +2,6 @@ package level;
 
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -186,24 +185,6 @@ public final class LevelImpl implements Level {
         solidTiles = new boolean[(int) (dimension.getWidth() * dimension.getHeight())];
         Arrays.fill(solidTiles, false);
         findSolidTiles();
-        BufferedImage image2 = new BufferedImage((int) dimension.getWidth(), (int) dimension.getHeight(),
-                BufferedImage.TYPE_INT_ARGB);
-        for (int y = 0; y < (int) dimension.getHeight(); y++) {
-            for (int x = 0; x < (int) dimension.getWidth(); x++) {
-                int argb;
-                if (solidTiles[x + y * (int) dimension.getWidth()]) {
-                    argb = 0xFF000000;
-                } else {
-                    argb = 0xFFFFFFFF;
-                }
-                image2.setRGB(x, y, argb);
-            }
-        }
-        try {
-            ImageIO.write(image2, "png", new File(System.getProperty("user.dir") + "/res/levels/mobs-items/ciao.png"));
-        } catch (IOException e1) {
-            e1.printStackTrace();
-        }
     }
 
     /**
@@ -817,19 +798,20 @@ public final class LevelImpl implements Level {
             add(i);
         }
     }
-    
-    public boolean [] getSolidTiles(){
+
+    @Override
+    public boolean[] getSolidTiles() {
         return solidTiles.clone();
     }
 
     @Override
-    public boolean isSolidTileItem(Vector2<Integer> position, Vector2<Integer> movement) {
+    public boolean isSolidTileItem(final Vector2<Integer> position, final Vector2<Integer> movement) {
         return solidTiles[(Math.floorDiv(position.getX() + movement.getX(), TileImpl.TILE_SIZE))
                 + (Math.floorDiv(position.getY() + movement.getY(), TileImpl.TILE_SIZE)) * (int) dimension.getWidth()];
     }
 
     @Override
-    public List<Vector2<Integer>> getCoordinateMobs(Mob mob) {
+    public List<Vector2<Integer>> getCoordinateMobs(final Mob mob) {
         final List<Vector2<Integer>> result = new ArrayList<>();
         for (final Mob m : mobs) {
             if (!(m instanceof Player) && !m.equals(mob)) {
