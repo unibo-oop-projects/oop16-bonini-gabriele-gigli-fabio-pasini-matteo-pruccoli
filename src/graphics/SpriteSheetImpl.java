@@ -34,7 +34,7 @@ public class SpriteSheetImpl implements SpriteSheet {
             new Dimension(2, 1), new Dimension(300, 168));
     /** SpriteSheet contenente tutti i proiettili. */
     public static final SpriteSheetImpl PROJECTILES = new SpriteSheetImpl("/spritesheets/projectiles.png",
-            new Dimension(48, 48));
+            new Dimension(48, 32));
     /** SpriteSheet per sprite animate contenente il super-proiettile. */
     public static final SpriteSheet SUPERPROJECTILE = new SpriteSheetImpl(PROJECTILES, new Vector2Impl<Integer>(1, 0),
             new Dimension(2, 1), new Dimension(16, 16));
@@ -252,8 +252,9 @@ public class SpriteSheetImpl implements SpriteSheet {
     }
 
     @Override
-    public int[] getPixels() {
-      return pixels;
+    public int[] getPixels() { // Non ritorno un nuovo array perchè l'eccessiva
+                               // dimensione causa errore.
+        return pixels;
     }
 
     private void load(final String path) {
@@ -268,7 +269,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     @Override
     public Sprite[] getSprites() {
-        return sprites;
+        return sprites.clone();
     }
 
     @Override

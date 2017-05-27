@@ -575,7 +575,7 @@ public class SpriteImpl implements Sprite {
             throw new IllegalArgumentException(
                     "Il nuovo sprite ha dimensione maggiore dello spritesheet da cui viene creato.");
         }
-       final SpriteImpl s = new SpriteImpl(dimension);
+        final SpriteImpl s = new SpriteImpl(dimension);
         s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         s.sheet = sheet;
         s.loadFromSheet(new Vector2Impl<Integer>((int) (position.getX() * dimension.getWidth()),
@@ -594,7 +594,7 @@ public class SpriteImpl implements Sprite {
      */
     public static Sprite spriteFromColor(final Dimension dimension, final int color) {
 
-       final SpriteImpl s = new SpriteImpl(dimension);
+        final SpriteImpl s = new SpriteImpl(dimension);
         s.pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         for (int i = 0; i < dimension.getWidth() * dimension.getHeight(); i++) {
             s.pixels[i] = color;
@@ -662,13 +662,14 @@ public class SpriteImpl implements Sprite {
     }
 
     @Override
-    public int[] getPixels() {
+    public int[] getPixels() { // Non ritorno un nuovo array perchè l'eccessiva
+                               // dimensione causa errore.
         return pixels;
     }
 
     @Override
-    public void setPixels(final int[] pixels) {
-        this.pixels = pixels.clone();
+    public void setPixels(final int... pixels) {
+        this.pixels = pixels;
     }
 
     @Override

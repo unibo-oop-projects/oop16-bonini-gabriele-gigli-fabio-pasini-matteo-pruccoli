@@ -132,15 +132,15 @@ public class Player extends MobImpl {
         final int cost40 = 40;
         if (!Game.getGame().isGameOver() && !Game.getGame().isGamewin()) {
             if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+                //Dopo che i cuori si sono ripristinati, riavvio la pioggia nel caso piova.
                 if (ScreenImpl.getScreen().isRain() && SoundImpl.RAIN.isStopped()) {
                     SoundImpl.RAIN.play(true);
-
                 }
+                //Riavvio il giorno nel caso sia giorno, o vicerversa la notte.
                 if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
                     SoundImpl.BACKGROUND.play(true);
                 } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
                         && LevelImpl.getTime() > cost40) {
-
                     SoundImpl.NIGHT.play(true);
                 }
 
@@ -430,7 +430,7 @@ public class Player extends MobImpl {
     private void levelup() {
         if (exp >= nextLevel) {
             levelPlayer = levelPlayer + 1;
-            nextLevel = nextLevel + ((levelPlayer + 1) * 100);
+            nextLevel = nextLevel + ((levelPlayer) * nextLevel);
             SoundImpl.LEVELUP.play(false);
             setLevelUpAnimation(true);
             this.setDamage(this.getDamage() + dannolevelup);

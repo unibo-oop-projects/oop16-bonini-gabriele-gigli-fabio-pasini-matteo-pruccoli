@@ -59,6 +59,7 @@ public final class ScreenImpl implements Screen {
     private int oldTime3;
     private int oldTimeNotKey;
     private int oldTimeExp;
+    private int expToDraw;
 
     private boolean expAnim;
 
@@ -298,7 +299,7 @@ public final class ScreenImpl implements Screen {
 
         // controllo se il tempo attuale è maggiore del tempo in cui deve
         // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
-        if (LevelImpl.getTime() >= randomRain && !isRain()) {
+        if (LevelImpl.getTime() >= randomRain && !isRain() && Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
             rainStart();
         }
 
@@ -363,7 +364,8 @@ public final class ScreenImpl implements Screen {
             oldTimeExp = LevelImpl.getTime();
         }
         if (expAnim) {
-            g.drawString("+100 exp", level.getPlayerOffset().getX() - XOFFSETEXP,
+
+            g.drawString("+" + expToDraw + " exp", level.getPlayerOffset().getX() - XOFFSETEXP,
                     level.getPlayerOffset().getY() - YOFFSETEXP);
 
             if ((LevelImpl.getTime() - oldTimeExp) >= TIME60) {
@@ -454,7 +456,8 @@ public final class ScreenImpl implements Screen {
     }
 
     @Override
-    public int[] getPixels() {
+    public int[] getPixels() { // Non ritorno un nuovo array perchè l'eccessiva
+                               // dimensione causa errore.
         return pixels;
     }
 
@@ -494,8 +497,9 @@ public final class ScreenImpl implements Screen {
     }
 
     @Override
-    public void setExpAnim(final boolean b) {
+    public void setExpAnim(final boolean b, final int exp) {
         expAnim = b;
+        expToDraw = exp;
     }
 
 }

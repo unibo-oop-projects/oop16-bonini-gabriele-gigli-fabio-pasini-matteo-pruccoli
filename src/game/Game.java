@@ -19,6 +19,7 @@ import editor.EditorImpl;
 import entity.Player;
 import entity.items.Items;
 import entity.mob.Mob;
+import entity.mob.enemy.Enemy;
 import graphics.ScreenImpl;
 import input.ModelInput;
 import input.ModelInputImpl;
