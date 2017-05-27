@@ -23,7 +23,7 @@ import util.Vector2Impl;
 /**
  * Implementazione di mob.
  */
-public abstract class MobImpl extends EntityImpl implements Mob {
+public class MobImpl extends EntityImpl implements Mob {
 
     private boolean walking;
     private boolean swimming;
@@ -263,7 +263,9 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     }
 
     @Override
-    public abstract Sprite getAnimationSprite();
+    public Sprite getAnimationSprite() {
+            return getAnimation().getSprite();
+    }
 
     private boolean hit(final Mob m) {
         final int cost3 = 3;

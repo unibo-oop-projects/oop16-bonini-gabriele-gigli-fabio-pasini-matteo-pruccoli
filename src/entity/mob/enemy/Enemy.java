@@ -10,7 +10,6 @@ import java.util.List;
 import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
-import graphics.Sprite;
 import graphics.SpriteSheetImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
@@ -82,11 +81,6 @@ public class Enemy extends MobImpl {
      */
     public Enemy(final int levelColor, final String name) {
         super(levelColor, name);
-    }
-
-    @Override
-    public Sprite getAnimationSprite() {
-        return this.getAnimation().getSprite();
     }
 
     @Override
