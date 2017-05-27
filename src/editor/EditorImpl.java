@@ -406,4 +406,24 @@ public class EditorImpl implements Editor {
             model.setModifiedAfterSave(false);
         }
     }
+
+    @Override
+    public int[] getTiles() {
+        return tiles.clone();
+    }
+
+    @Override
+    public int[] getMobsItems() {
+        return mobsItems.clone();
+    }
+
+    @Override
+    public List<int[]> getTilesHistory() {
+        return new ArrayList<>(tilesHistory);
+    }
+
+    @Override
+    public List<int[]> getMobsItemsHistory() {
+        return new ArrayList<>(mobsItemsHistory);
+    }
 }

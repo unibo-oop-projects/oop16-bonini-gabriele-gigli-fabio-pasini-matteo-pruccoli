@@ -74,6 +74,7 @@ public final class LevelImpl implements Level {
     private final Vector2<Integer> playerScreenPosition = new Vector2Impl<Integer>(0, 0);
     private Vector2<Integer> playerPos;
     private int luminosity;
+    private Difficulty difficulty;
     // private boolean waterfall;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
     public static final List<Mob> MOBS = Collections.unmodifiableList(Arrays.asList(new Player(0xFF00FF7B, "Player"),
@@ -283,19 +284,22 @@ public final class LevelImpl implements Level {
                         for (int i2 = -t.getLightRadius(); i2 <= t.getLightRadius(); i2++) {
                             distance = Math.abs(i) + Math.abs(i2);
                             tileIndex = (x + i2) + (y + i) * (int) dimension.getWidth();
-                            if (distance == 0) {
-                                tilesIntensity[tileIndex] = 0;
-                            } else {
-                                if (distance <= maxDistance) {
-                                    if (tilesIntensity[tileIndex] == 1) {
-                                        tilesIntensity[tileIndex] = (distance / maxDistance) * LUMINOSITY_MULTIPLICATOR;
-                                    } else {
-                                        final double intensity = (1 - tilesIntensity[tileIndex])
-                                                + (1 - ((distance / maxDistance) * LUMINOSITY_MULTIPLICATOR));
-                                        tilesIntensity[tileIndex] = 1 - (intensity > 1 ? 1 : intensity);
-                                    }
+                            if (tileIndex >= 0 && tileIndex < tilesIntensity.length) {
+                                if (distance == 0) {
+                                    tilesIntensity[tileIndex] = 0;
                                 } else {
-                                    tilesIntensity[tileIndex] = 1;
+                                    if (distance <= maxDistance) {
+                                        if (tilesIntensity[tileIndex] == 1) {
+                                            tilesIntensity[tileIndex] = (distance / maxDistance)
+                                                    * LUMINOSITY_MULTIPLICATOR;
+                                        } else {
+                                            final double intensity = (1 - tilesIntensity[tileIndex])
+                                                    + (1 - ((distance / maxDistance) * LUMINOSITY_MULTIPLICATOR));
+                                            tilesIntensity[tileIndex] = 1 - (intensity > 1 ? 1 : intensity);
+                                        }
+                                    } else {
+                                        tilesIntensity[tileIndex] = 1;
+                                    }
                                 }
                             }
                         }
@@ -317,7 +321,10 @@ public final class LevelImpl implements Level {
                                 + it.getDimension().getHeight(); y1++) {
                             for (int x1 = x - it.getOffset().getX(); x1 < x - it.getOffset().getX()
                                     + it.getDimension().getWidth(); x1++) {
-                                solidTiles[x1 + y1 * (int) dimension.getWidth()] = true;
+                                final int index = x1 + y1 * (int) dimension.getWidth();
+                                if (index >= 0 && index < solidTiles.length) {
+                                    solidTiles[index] = true;
+                                }
                             }
                         }
                         break;
@@ -654,16 +661,10 @@ public final class LevelImpl implements Level {
 
     @Override
     public void setDamage(final Difficulty diff) {
-        int damage;
-        final int cost30 = 30;
-        if (diff == Difficulty.EASY) {
-            damage = 10;
-        } else {
-            damage = cost30; // Danno triplicato.
-        }
+        difficulty = diff;
         for (final Mob m : mobs) {
             if (!(m instanceof Player)) {
-                m.setDamage(damage);
+                m.setDamage(diff.getDamage());
             }
         }
     }
@@ -820,6 +821,11 @@ public final class LevelImpl implements Level {
             }
         }
         return result;
+    }
+
+    @Override
+    public Difficulty getDifficulty() {
+        return difficulty;
     }
 
 }

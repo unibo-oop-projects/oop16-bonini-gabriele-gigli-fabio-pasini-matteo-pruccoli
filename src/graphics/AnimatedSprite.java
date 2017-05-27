@@ -80,7 +80,7 @@ public class AnimatedSprite extends SpriteImpl {
         return animation;
     }
 
-    private static int getAnimationIndex(final int index, final Dimension... dimensions) {
+    private static int getAnimationIndex(final int index, final Dimension[] dimensions) {
         int ind = 0;
         for (int i = 0; i < index; i++) {
             ind += dimensions[i].getHeight();

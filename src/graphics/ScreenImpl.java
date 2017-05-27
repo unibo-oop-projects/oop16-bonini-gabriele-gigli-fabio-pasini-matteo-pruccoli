@@ -88,6 +88,7 @@ public final class ScreenImpl implements Screen {
 
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
+    private static final int NIGHT_LUMINOSITY = 150;
     private static final int COST5 = 5;
     private static final Vector2<Integer> POS_KEY = new Vector2Impl<Integer>(4, 40);
     private static final Vector2<Integer> POS_PROJ = new Vector2Impl<Integer>(5, 19);
@@ -169,8 +170,8 @@ public final class ScreenImpl implements Screen {
             // musica
             // corretta.
             if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && player.getHealth() > 0
-                    && !Game.getGame().isGamewin() && !thunder) {
-                if (!level.isDay()) {
+                    && !Game.getGame().isGamewin() && !thunder && !rain) {
+                if (level.getBrightness() > NIGHT_LUMINOSITY) {
                     if (!SoundImpl.BACKGROUND.isStopped()) {
                         SoundImpl.BACKGROUND.stop();
                     }
@@ -484,6 +485,11 @@ public final class ScreenImpl implements Screen {
     @Override
     public boolean isRain() {
         return rain;
+    }
+
+    @Override
+    public boolean isThunder() {
+        return thunder;
     }
 
     @Override

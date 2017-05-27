@@ -82,7 +82,7 @@ public final class SoundImpl implements Sound {
     /**
      * . suono per la notte
      */
-    public static final Sound NIGHT = new SoundImpl("/sound/night.wav");
+    public static final Sound NIGHT = new SoundImpl("/sound/notte.wav");
 
     /**
      * . suono per game over

@@ -414,6 +414,7 @@ public final class Game extends Canvas implements Runnable {
             oldMobs.set(namelevel.ordinal(), this.level.getMobs());
             oldItems.set(namelevel.ordinal(), this.level.getItems());
         }
+
         setNamelevel(level);
         if (level != LevelImpl.Level.MAIN) {
             lastPosition = this.level.getPlayer().getPosition();
@@ -466,6 +467,15 @@ public final class Game extends Canvas implements Runnable {
                         lastPosition.getY() - lastMovement.getY() * 10));
                 this.level.setBrightness(lastBrightness);
                 this.level.setDay(lastDay);
+            }
+        }
+
+        if (level == LevelImpl.Level.PIT) {
+            for (final Mob m : this.level.getMobs()) {
+                if (m instanceof Enemy) {
+                    m.setSkin(1);
+                    m.setDamage(((Enemy) m).getDamage() + 10);
+                }
             }
         }
         this.level.add(player);
@@ -567,7 +577,9 @@ public final class Game extends Canvas implements Runnable {
         // Dopo aver controllato che tutti i suoni in loop sono stati stoppati,
         // avvio il sound GAMEWIN.
         SoundImpl.GAMEWIN.play(false);
-        StatisticsImpl.getStatistics().updateMaxScore(player.getExp());
+        if (player.getExp() > StatisticsImpl.getStatistics().getMaxScore()) {
+            StatisticsImpl.getStatistics().updateMaxScore(player.getExp());
+        }
         StatisticsImpl.getStatistics().save();
         gameWin = win;
     }

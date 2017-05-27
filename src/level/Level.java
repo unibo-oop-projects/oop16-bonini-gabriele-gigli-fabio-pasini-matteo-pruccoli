@@ -320,4 +320,11 @@ public interface Level {
      * @return Lista di tiles con oggetti solidi.
      */
     boolean[] getSolidTiles();
+
+    /**
+     * Ritorna la difficoltà impostata.
+     * 
+     * @return difficoltà.
+     */
+    Difficulty getDifficulty();
 }

@@ -47,6 +47,7 @@ public class Player extends MobImpl {
     private int dannolevelup;
     private boolean shooting;
     private int stepCount = TileImpl.TILE_SIZE;
+    private static final int NIGHT_LUMINOSITY = 150;
 
     private enum Animation {
         DOWN, UP, LEFT, RIGHT, SWIMMING_DOWN, SWIMMING_UP, SWIMMING_LEFT, SWIMMING_RIGHT, ATTACK_DOWN, ATTACK_UP, ATTACK_LEFT, ATTACK_RIGHT, ATTACK_MOVING_DOWN, ATTACK_MOVING_UP, ATTACK_MOVING_LEFT, ATTACK_MOVING_RIGHT;
@@ -129,19 +130,23 @@ public class Player extends MobImpl {
     }
 
     private void changeSound() {
-        final int cost40 = 40;
         if (!Game.getGame().isGameOver() && !Game.getGame().isGamewin()) {
             if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-                //Dopo che i cuori si sono ripristinati, riavvio la pioggia nel caso piova.
+                // Dopo che i cuori si sono ripristinati, riavvio la pioggia nel
+                // caso piova.
                 if (ScreenImpl.getScreen().isRain() && SoundImpl.RAIN.isStopped()) {
                     SoundImpl.RAIN.play(true);
                 }
-                //Riavvio il giorno nel caso sia giorno, o vicerversa la notte.
-                if (SoundImpl.BACKGROUND.isStopped() && Game.getGame().getLevel().isDay()) {
-                    SoundImpl.BACKGROUND.play(true);
-                } else if (SoundImpl.NIGHT.isStopped() && !Game.getGame().getLevel().isDay()
-                        && LevelImpl.getTime() > cost40) {
-                    SoundImpl.NIGHT.play(true);
+                // Riavvio il giorno nel caso sia giorno, o vicerversa la notte.
+                if (!ScreenImpl.getScreen().isThunder() && !ScreenImpl.getScreen().isRain()) {
+                    if (SoundImpl.BACKGROUND.isStopped()
+                            && Game.getGame().getLevel().getBrightness() <= NIGHT_LUMINOSITY) {
+                        SoundImpl.BACKGROUND.play(true);
+                    } else if (SoundImpl.NIGHT.isStopped()
+                            && Game.getGame().getLevel().getBrightness() > NIGHT_LUMINOSITY
+                            && !ScreenImpl.getScreen().isThunder()) {
+                        SoundImpl.NIGHT.play(true);
+                    }
                 }
 
             }

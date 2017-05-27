@@ -21,14 +21,14 @@ public interface Mob extends Entity {
     /**
      * . chiama la sprite del corpo del mob in base alla luce e se è colpito
      * 
-     *            variabile per l'editor
+     * variabile per l'editor
      */
     void renderBodies();
 
     /**
      * . chiama la sprite della testa del mob in base alla luce e se è colpito
      * 
-     *            variabile per l'editor
+     * variabile per l'editor
      */
     void renderHeads();
 
@@ -129,7 +129,14 @@ public interface Mob extends Entity {
      * 
      */
     void setLastMovement(Vector2<Integer> movement);
-    
+
+    /**
+     * Verifica la collisione con u oggetto solido.
+     * 
+     * @param movement
+     *            Movimento.
+     * @return True se sulla tile c'e un oggetto solido.
+     */
     boolean solidTileCollision(final Vector2<Integer> movement);
 
 }

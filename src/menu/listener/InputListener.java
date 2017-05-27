@@ -59,6 +59,7 @@ public class InputListener extends KeyAdapter {
             break;
         case START:
             this.myStart();
+            this.setDiff();
             break;
         case COMMAND:
             model.setShowCommand(true);

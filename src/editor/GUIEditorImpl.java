@@ -270,6 +270,9 @@ public class GUIEditorImpl implements GUIEditor {
         for (final String s : options) {
             cmbMob.addItem(s);
         }
+        getModelEditor().setUsingTool(Tool.CLEAR);
+        setCmbIndex(CMB.MOB, -1);
+        selectRDBTool(Tool.CLEAR, true);
     }
 
     @Override

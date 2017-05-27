@@ -7,6 +7,7 @@ import java.util.Random;
 
 import entity.EntityImpl;
 import entity.Player;
+import entity.mob.enemy.Enemy;
 import entity.projectile.Projectile;
 import game.Game;
 import graphics.AnimatedSprite;
@@ -130,7 +131,9 @@ public class MobImpl extends EntityImpl implements Mob {
         mob.setHealth(mob.getHealth() - damagemelee);
         mob.setDamaged(true);
         mob.setDamagedTimer(10);
-        SoundImpl.DAMAGEZOMBI.play(false);
+        if (mob instanceof Enemy || mob instanceof Player) {
+            SoundImpl.DAMAGEZOMBI.play(false);
+        }
     }
 
     @Override
@@ -601,7 +604,6 @@ public class MobImpl extends EntityImpl implements Mob {
                     movementY += getTime() % 2;
                 } else {
                     collision = true;
-                    System.out.println("S");
                 }
             }
             if (n == 1) {
@@ -610,7 +612,6 @@ public class MobImpl extends EntityImpl implements Mob {
                     movementY -= getTime() % 2;
                 } else {
                     collision = true;
-                    System.out.println("S");
                 }
             }
             if (n == 2) {
@@ -619,7 +620,6 @@ public class MobImpl extends EntityImpl implements Mob {
                     movementX += getTime() % 2;
                 } else {
                     collision = true;
-                    System.out.println("S");
                 }
             }
             if (n == 3) {
@@ -628,7 +628,6 @@ public class MobImpl extends EntityImpl implements Mob {
                     movementX -= getTime() % 2;
                 } else {
                     collision = true;
-                    System.out.println("S");
                 }
             }
             getMovement().setX(getMovement().getX() + movementX);

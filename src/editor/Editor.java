@@ -2,10 +2,12 @@ package editor;
 
 import java.awt.Dimension;
 import java.io.File;
-import level.Level;
-import util.Vector2;
+import java.util.List;
+
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
+import level.Level;
+import util.Vector2;
 
 /** Interfaccia editor. */
 public interface Editor {
@@ -82,8 +84,7 @@ public interface Editor {
      *            Indica se si sta spostando il mouse tenendo permuto un tasto.
      */
 
-    void toolsActions(Tool tool, Vector2<Integer> mousePosition, CMB type, int index,
-            boolean dragging);
+    void toolsActions(Tool tool, Vector2<Integer> mousePosition, CMB type, int index, boolean dragging);
 
     /**
      * Gestisce lo scorrimento del livello quando si trascina il mouse.
@@ -119,7 +120,36 @@ public interface Editor {
 
     /** Effettua il reset dell'editor. */
     void reset();
-    /**Da verificare.*/
+
+    /** Conferma il salvataggio del livello . */
     void confirmSave();
+
+    /**
+     * Ritorna le tiles del livello.
+     * 
+     * @return Tiles.
+     */
+    int[] getTiles();
+
+    /**
+     * Ritorna i mob/items del livello.
+     * 
+     * @return Mobs/items del livello.
+     */
+    int[] getMobsItems();
+
+    /**
+     * Ritorna la cronologia di modifca delle tiles.
+     * 
+     * @return Cronologia tiles.
+     */
+    List<int[]> getTilesHistory();
+
+    /**
+     * Ritorna la cronologia di modifca di mobs ed items.
+     * 
+     * @return Cronologia mobs e items.
+     */
+    List<int[]> getMobsItemsHistory();
 
 }

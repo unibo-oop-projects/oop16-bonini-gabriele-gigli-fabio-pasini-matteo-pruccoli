@@ -54,7 +54,6 @@ public final class StatisticsImpl implements Statistics {
     private void writeFileStats(final File file) {
         try {
             final BufferedWriter write = new BufferedWriter(new FileWriter(file));
-            System.out.println(second);
             write.write(STRKILL + SEPARATOR + kill + SEPARATOR);
             write.write(STRSTEPS + SEPARATOR + steps + SEPARATOR);
             write.write(STRPROJECTILE + SEPARATOR + projectile + SEPARATOR);
@@ -130,9 +129,6 @@ public final class StatisticsImpl implements Statistics {
             if (this.second >= SEC60) {
                 this.second -= SEC60;
                 this.minute++;
-            }
-            if (this.second > SEC60) {
-                System.out.println("dd");
             }
             this.minute += min;
             if (this.minute >= SEC60) {

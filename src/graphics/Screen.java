@@ -101,6 +101,13 @@ public interface Screen {
     boolean isRain();
 
     /**
+     * Ritorna true se tuona.
+     * 
+     * @return booleano tuono attivo.
+     */
+    boolean isThunder();
+
+    /**
      * Setta pioggia.
      * 
      * @param rain
