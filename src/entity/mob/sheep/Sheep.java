@@ -24,7 +24,7 @@ public class Sheep extends MobImpl {
     private static final int DISTANCE_TO_BE = 100;
     private static final int FREQUENCY_BE = 15;
     private static final int MIN_TIME_TO_NEXT_BE = 520;
-    private static final int TYPE_OF_ANIM = 1;
+    private static final int NUM_OF_ANIM = 1;
     private static final Dimension DIM_ANIM = new Dimension(1, 3);
     private static final int TIME_TO_REFRESH_ANIM = 5;
 
@@ -34,10 +34,10 @@ public class Sheep extends MobImpl {
      */
     public Sheep(final Vector2<Integer> position) {
         super(position, false);
-        // 1 tipo di animazione es(moving)
+        // 1 possibili tipi di animazione es(moving)
         // dimensione tipi di animazione
         // 5 ogni quanto modifico la sprita in movimento
-        getAnimations().add(AnimatedSprite.createAnimation(TYPE_OF_ANIM, new Dimension[] { DIM_ANIM }, new int[] { TIME_TO_REFRESH_ANIM },
+        getAnimations().add(AnimatedSprite.createAnimation(NUM_OF_ANIM, new Dimension[] { DIM_ANIM }, new int[] { TIME_TO_REFRESH_ANIM },
                 SpriteSheetImpl.SHEEP));
         setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
         setAnimation(getAnimations().get(getSkin()).get(Animation.DOWN.ordinal()));
@@ -72,7 +72,7 @@ public class Sheep extends MobImpl {
                 move(getMovement(), false);
                 getMovement().set(0, 0);
                 setWalking(true);
-            } else if ((getTime() & 1) == 0) {
+            } else if ((getTime() % 2) == 0) {
                 setWalking(false);
             }
             distance = Vector2Impl.getDistance(getPosition(), getLevel().getPlayer().getPosition());

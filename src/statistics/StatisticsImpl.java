@@ -32,41 +32,35 @@ public final class StatisticsImpl implements Statistics {
     private static final int SEC60 = 60;
     private static final String NEW_DIR = "/jGame";
     private static final String FILE_STATS = "/stats.txt";
-    private static final String COMPLETE_DIR = System.getProperty("user.home") + NEW_DIR + FILE_STATS;
-    private static final String SEPARATOR = "line.separator";
+    private static final String SEPARATOR = System.getProperty("line.separator");
+    private static final String HOME_FOLDER = "user.home";
     /**
      * @return singleton di StatisticImpl
      */
     public static Statistics getStatistics() {
         return STATISTIC;
     }
+
     private StatisticsImpl() {
         try {
-            final File file = new File(COMPLETE_DIR);
+            final File file = new File(System.getProperty(HOME_FOLDER) + NEW_DIR + FILE_STATS);
             readStats(file);
         } catch (Exception e) {
-            final boolean success = (new File(System.getProperty("user.home") + NEW_DIR)).mkdir();
-            if (success) {
-                writeFileStats(new File(COMPLETE_DIR));
-            } 
+            new File(System.getProperty(HOME_FOLDER) + NEW_DIR).mkdir();
+            writeFileStats(new File(System.getProperty(HOME_FOLDER) + NEW_DIR + FILE_STATS));
         }
     }
 
     private void writeFileStats(final File file) {
         try {
             final BufferedWriter write = new BufferedWriter(new FileWriter(file));
-            write.write(STRKILL + System.getProperty(SEPARATOR) + kill
-                    + System.getProperty(SEPARATOR));
-            write.write(STRSTEPS + System.getProperty(SEPARATOR) + steps
-                    + System.getProperty(SEPARATOR));
-            write.write(STRPROJECTILE + System.getProperty(SEPARATOR) + projectile
-                    + System.getProperty(SEPARATOR));
-            write.write(STRTIME + System.getProperty(SEPARATOR) + hour
-                    + System.getProperty(SEPARATOR) + minute
-                    + System.getProperty(SEPARATOR) + second
-                    + System.getProperty(SEPARATOR));
-            write.write(STRMAXSCORE + System.getProperty(SEPARATOR) + maxScore
-                    + System.getProperty(SEPARATOR));
+            System.out.println(second);
+            write.write(STRKILL + SEPARATOR + kill + SEPARATOR);
+            write.write(STRSTEPS + SEPARATOR + steps + SEPARATOR);
+            write.write(STRPROJECTILE + SEPARATOR + projectile + SEPARATOR);
+            write.write(STRTIME + SEPARATOR + hour + SEPARATOR + minute
+                    + SEPARATOR + second + SEPARATOR);
+            write.write(STRMAXSCORE + SEPARATOR + maxScore + SEPARATOR);
             write.close();
         } catch (IOException e) {
             e.printStackTrace();
@@ -102,6 +96,7 @@ public final class StatisticsImpl implements Statistics {
                 leggi = read.readLine();
             }
         } catch (final Exception e) {
+            read.close();
             writeFileStats(file);
         }
         read.close();
@@ -186,6 +181,6 @@ public final class StatisticsImpl implements Statistics {
 
     @Override
     public void save() {
-        writeFileStats(new File(System.getProperty("user.home") + NEW_DIR + FILE_STATS));
+        writeFileStats(new File(System.getProperty(HOME_FOLDER) + NEW_DIR + FILE_STATS));
     }
 }

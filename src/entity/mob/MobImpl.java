@@ -8,6 +8,7 @@ import java.util.Random;
 import entity.EntityImpl;
 import entity.Player;
 import entity.projectile.Projectile;
+import game.Game;
 import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import graphics.Sprite;
@@ -616,7 +617,14 @@ public abstract class MobImpl extends EntityImpl implements Mob {
 
     private boolean isCrossable(final Vector2<Integer> movement) {
         return !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSolid()
-                && !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSwimmable();
+                && !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSwimmable()
+                && ! controllImpact(tileCoordinate(getPosition(), movement));
+    }
+    
+    protected boolean controllImpact(final Vector2<Integer> vect) {
+        return Game.getGame().getLevel().getCoordinateMobs().contains(vect)
+                || Game.getGame().getLevel().getSolidTiles()[vect.getX() + vect.getY() * 
+                   (int) Game.getGame().getLevel().getDimension().getWidth()];
     }
 
 }
