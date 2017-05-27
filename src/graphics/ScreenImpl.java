@@ -454,7 +454,8 @@ public final class ScreenImpl implements Screen {
     }
 
     @Override
-    public int[] getPixels() {
+    public int[] getPixels() { // Non ritorno un nuovo array perchè l'eccessiva
+                               // dimensione causa errore.
         return pixels;
     }
 

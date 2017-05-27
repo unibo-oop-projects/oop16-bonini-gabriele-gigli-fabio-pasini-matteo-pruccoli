@@ -252,8 +252,9 @@ public class SpriteSheetImpl implements SpriteSheet {
     }
 
     @Override
-    public int[] getPixels() {
-      return pixels;
+    public int[] getPixels() { // Non ritorno un nuovo array perchè l'eccessiva
+                               // dimensione causa errore.
+        return pixels;
     }
 
     private void load(final String path) {
@@ -268,7 +269,7 @@ public class SpriteSheetImpl implements SpriteSheet {
 
     @Override
     public Sprite[] getSprites() {
-        return sprites;
+        return sprites.clone();
     }
 
     @Override

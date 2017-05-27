@@ -19,7 +19,7 @@ public interface Sprite {
      * @param pixels
      *            vettore che contiene i valori dei pixels.
      */
-    void setPixels(int[] pixels);
+    void setPixels(int... pixels);
 
     /**
      * Ritorna la dimensione della sprite.
