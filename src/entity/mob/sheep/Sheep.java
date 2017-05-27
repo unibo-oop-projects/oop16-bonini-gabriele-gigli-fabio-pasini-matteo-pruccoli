@@ -3,11 +3,9 @@ package entity.mob.sheep;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.util.Random;
-
 import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
-import graphics.Sprite;
 import graphics.SpriteSheetImpl;
 import sound.SoundImpl;
 import util.Vector2;
@@ -84,11 +82,6 @@ public class Sheep extends MobImpl {
                 beUpdate--;
             }
         }
-    }
-
-    @Override
-    public Sprite getAnimationSprite() {
-        return getAnimation().getSprite();
     }
 
 }
