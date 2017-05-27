@@ -121,7 +121,9 @@ public interface Screen {
      * 
      * @param b
      *            true o false per sapere se deve avviare l'animazione
+     * @param exp
+     *            exp ricevuta
      */
-    void setExpAnim(final boolean b);
+    void setExpAnim(final boolean b, final int exp);
 
 }

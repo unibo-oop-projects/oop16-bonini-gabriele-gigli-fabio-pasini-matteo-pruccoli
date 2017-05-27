@@ -10,9 +10,11 @@ import java.util.List;
 import entity.mob.MobImpl;
 import game.Game;
 import graphics.AnimatedSprite;
+import graphics.ScreenImpl;
 import graphics.SpriteSheetImpl;
 import level.tile.Tile;
 import level.tile.TileImpl;
+import sound.SoundImpl;
 import util.Node;
 import util.Vector2;
 import util.Vector2Impl;
@@ -47,6 +49,8 @@ public class Enemy extends MobImpl {
     private static final Dimension DIM_ANIM_TYPE1_ENEMY2 = new Dimension(1, 4);
     private static final Dimension DIM_ANIM_TYPE2_ENEMY2 = new Dimension(1, 3);
     private static final int TIME_TO_REFRESH_ANIM = 5;
+
+    private static final int EXP = 100;
 
     /**
      * Crea un nuovo enemy nel punto position.
@@ -137,6 +141,14 @@ public class Enemy extends MobImpl {
                 nextStep(playerPosition, stuck);
             }
             super.update();
+            if (getHealth() <= 0) {
+                SoundImpl.DEAD.play(false);
+                if (getLevel().getPlayer().getHealth() > 0) {
+                    getLevel().getPlayer().setExp(EXP);
+                    ScreenImpl.getScreen().setExpAnim(true, EXP);
+                }
+            }
+
             this.updatStuckTimer();
             this.setWalking();
         }

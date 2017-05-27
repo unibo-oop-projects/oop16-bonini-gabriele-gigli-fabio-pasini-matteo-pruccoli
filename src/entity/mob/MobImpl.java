@@ -178,11 +178,8 @@ public class MobImpl extends EntityImpl implements Mob {
             damaged = false;
         }
         if (health <= 0) {
-            SoundImpl.DEAD.play(false);
             setRemove();
             if (getLevel().getPlayer().getHealth() > 0) {
-                getLevel().getPlayer().setExp(100);
-                ScreenImpl.getScreen().setExpAnim(true);
                 StatisticsImpl.getStatistics().incrementKill(1);
             }
         }
