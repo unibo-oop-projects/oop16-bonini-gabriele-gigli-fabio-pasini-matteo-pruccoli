@@ -42,9 +42,7 @@ public abstract class EntityImpl implements Entity {
     }
 
     @Override
-    public void update() {
-        hitbox.setLocation(position.getX(), position.getY());
-    }
+    public abstract void update();
 
     @Override
     public void setRemove() {
@@ -83,7 +81,7 @@ public abstract class EntityImpl implements Entity {
         if (movement.getX() < 0) {
             for (int y = (int) hitbox.getMinY(); y < (int) hitbox.getMaxY(); y++) {
                 if (isSolidTile(new Vector2Impl<Integer>((int) hitbox.getMinX(), y), movement)) {
-                    return isSolidTile(new Vector2Impl<Integer>((int) hitbox.getMinX(), y), movement);
+                    return true;
                 }
             }
         } else if (movement.getX() > 0) {

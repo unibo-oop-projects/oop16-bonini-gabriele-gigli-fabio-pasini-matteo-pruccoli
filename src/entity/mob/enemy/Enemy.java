@@ -25,7 +25,7 @@ public class Enemy extends MobImpl {
     private static final int DISTANCE_TO_ATTACK = 30;
     private static final int STUCK_TIMER = 30;
     private static final int TIMER_TO_ATTACK = 30;
-    private static final int DISTANCE_TO_FIND_PATH = 200;
+    private static final int DISTANCE_TO_FIND_PATH = 100;
     private static final int ATTACK_RANGE = 4;
     private static final int TILE_LIMITI_TO_EVALUATE = 500;
     private final List<Integer> indices = Arrays.asList(1, 5, 7, 3, 2, 8, 6, 0);
@@ -33,7 +33,7 @@ public class Enemy extends MobImpl {
     private static final int INDEX2 = 5;
     private static final int INDEX3 = 7;
     private static final int INDEX4 = 3;
-    private List<Node> path;
+    private List<Node> path = Collections.emptyList();
     private int stuckTimerCount;
     private boolean stuck;
     private Vector2<Integer> lastPosition;
@@ -58,10 +58,12 @@ public class Enemy extends MobImpl {
     public Enemy(final Vector2<Integer> position) {
         super(position, false);
         super.setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
-        getAnimations().add(AnimatedSprite.createAnimation(NUM_ANIM_ENEMY1, new Dimension[] { DIM_ANIM_TYPE1_ENEMY1, DIM_ANIM_TYPE2_ENEMY1 },
-                        new int[] { TIME_TO_REFRESH_ANIM, TIME_TO_REFRESH_ANIM }, SpriteSheetImpl.ENEMY));
-        getAnimations().add(AnimatedSprite.createAnimation(NUM_ANIM_ENEMY2, new Dimension[] { DIM_ANIM_TYPE1_ENEMY2, DIM_ANIM_TYPE2_ENEMY2 },
-                        new int[] { TIME_TO_REFRESH_ANIM, TIME_TO_REFRESH_ANIM }, SpriteSheetImpl.ENEMY2));
+        getAnimations().add(AnimatedSprite.createAnimation(NUM_ANIM_ENEMY1,
+                new Dimension[] { DIM_ANIM_TYPE1_ENEMY1, DIM_ANIM_TYPE2_ENEMY1 },
+                new int[] { TIME_TO_REFRESH_ANIM, TIME_TO_REFRESH_ANIM }, SpriteSheetImpl.ENEMY));
+        getAnimations().add(AnimatedSprite.createAnimation(NUM_ANIM_ENEMY2,
+                new Dimension[] { DIM_ANIM_TYPE1_ENEMY2, DIM_ANIM_TYPE2_ENEMY2 },
+                new int[] { TIME_TO_REFRESH_ANIM, TIME_TO_REFRESH_ANIM }, SpriteSheetImpl.ENEMY2));
         super.setMyAnimation(Animation.DOWN);
 
         setSprite((getAnimation().getSprite()));
@@ -106,7 +108,8 @@ public class Enemy extends MobImpl {
             final Vector2<Integer> destination = tileCoordinate(playerPosition, new Vector2Impl<Integer>(0, 0));
             final double distance = Vector2Impl.getDistance(getPosition(), playerPosition);
 
-            if (distance <= DISTANCE_TO_FIND_PATH && distance >= DISTANCE_TO_ATTACK && !getLevel().getPlayer().isSwimming()) {
+            if (distance <= DISTANCE_TO_FIND_PATH && distance >= DISTANCE_TO_ATTACK
+                    && !getLevel().getPlayer().isSwimming()) {
                 if (getTime() % 4 == 0 && !pathNotFound) {
                     path = findPath(start, destination);
                 }
@@ -115,12 +118,12 @@ public class Enemy extends MobImpl {
                 pathNotFound = false;
             }
 
-            if (!path.isEmpty() && path.size() > 0) {
+            if (!path.isEmpty()) {
                 final Node step = path.get(path.size() - 1);
                 final Vector2<Integer> nextStep = new Vector2Impl<>(step.getPosition().getX() * TileImpl.TILE_SIZE,
                         step.getPosition().getY() * TileImpl.TILE_SIZE);
                 nextStep(nextStep, stuck);
-            } else if (getLevel().getPlayer().isSwimming() || distance > 100 || pathNotFound) {
+            } else if (getLevel().getPlayer().isSwimming() || distance > DISTANCE_TO_FIND_PATH || pathNotFound) {
                 super.randomMove();
             } else if (!stuck) {
                 if (getTimerAttack() <= 0 && mobCollision(getLastMovement(), false) == getLevel().getPlayer()) {
@@ -258,14 +261,15 @@ public class Enemy extends MobImpl {
 
     private List<Node> findPath(final Vector2<Integer> start, final Vector2<Integer> goal) {
         // fonte https://en.wikipedia.org/wiki/A*_search_algorithm
-        final List<Node> openList = new ArrayList<>(); // contiene i nodi che sto
-                                                 // valutando
+        final List<Node> openList = new ArrayList<>(); // contiene i nodi che
+                                                       // sto
+        // valutando
         final List<Node> closedList = new ArrayList<>(); // contiene i nodi gia
-                                                   // valutati
+        // valutati
         /*
          * nodo attuale che sto valutando, start:tile partenza, poi nodo da
-         * quale arrivo, costo dall'inizio del percorso in tile, costo da adesso a fine(distanza
-         * euclidea)
+         * quale arrivo, costo dall'inizio del percorso in tile, costo da adesso
+         * a fine(distanza euclidea)
          */
         Node current = new Node(start, null, 0, Vector2Impl.getDistance(start, goal));
         openList.add(current);
@@ -298,15 +302,15 @@ public class Enemy extends MobImpl {
             while (it.hasNext()) {
                 /*
                  * verfico prima le tile adiaceti non oblique, perchè in caso
-                 * fossero solide, le tile oblique confinanti alla tile solida non le devo prendere in
-                 * considerazione
+                 * fossero solide, le tile oblique confinanti alla tile solida
+                 * non le devo prendere in considerazione
                  */
                 final int i = it.next();
                 final int xi = (i % 3) - 1;
                 final int yi = (i / 3) - 1;
 
                 final Vector2<Integer> vect = new Vector2Impl<>(current.getPosition().getX() + xi,
-                                                          current.getPosition().getY() + yi);
+                        current.getPosition().getY() + yi);
                 // prendo la tile adiacente
                 final Tile at = Game.getGame().getLevel().getTile(vect);
 
@@ -320,7 +324,7 @@ public class Enemy extends MobImpl {
                         break;
                     case INDEX2:
                         solid[1] = true;
-                         break;
+                        break;
                     case INDEX3:
                         solid[2] = true;
                         break;
@@ -336,7 +340,7 @@ public class Enemy extends MobImpl {
                 // guardo se la tile obliqua è adiacente a una tile solida, in
                 // tal caso non la considero
                 if ((i == 2 && (solid[0] || solid[1])) || (i == 8 && (solid[1] || solid[2]))
-                    || (i == 6 && (solid[2] || solid[3])) || (i == 0 && (solid[3] || solid[0]))) {
+                        || (i == 6 && (solid[2] || solid[3])) || (i == 0 && (solid[3] || solid[0]))) {
                     continue;
                 }
 

@@ -13,6 +13,7 @@ import graphics.AnimatedSprite;
 import graphics.ScreenImpl;
 import graphics.Sprite;
 import graphics.SpriteImpl;
+import level.tile.Tile;
 import level.tile.TileImpl;
 import sound.SoundImpl;
 import statistics.StatisticsImpl;
@@ -170,7 +171,7 @@ public abstract class MobImpl extends EntityImpl implements Mob {
      */
 
     public void update() {
-        super.update();
+        getHitbox().setLocation(getPosition().getX(), getPosition().getY());
         time++;
         timer--;
         damagedTimer--;
@@ -590,25 +591,47 @@ public abstract class MobImpl extends EntityImpl implements Mob {
         int movementY = 0;
         final int cost30 = 30;
         final int cost7 = 7;
-        if (getTime() % cost30 == 0) {
+        boolean collision = false;
+        if (getTime() % cost30 == 0 || collision) {
             n = random.nextInt(cost7);
+            collision = false;
         }
         if (n <= 3) {
-            if (n == 0 && isCrossable(new Vector2Impl<Integer>(0, 1))) {
-                setMyAnimation(Animation.DOWN);
-                movementY += getTime() % 2;
+            if (n == 0) {
+                if (isCrossable(new Vector2Impl<Integer>(0, 1))) {
+                    setMyAnimation(Animation.DOWN);
+                    movementY += getTime() % 2;
+                } else {
+                    collision = true;
+                    System.out.println("S");
+                }
             }
-            if (n == 1 && isCrossable(new Vector2Impl<Integer>(0, -1))) {
-                setMyAnimation(Animation.UP);
-                movementY -= getTime() % 2;
+            if (n == 1) {
+                if (isCrossable(new Vector2Impl<Integer>(0, -1))) {
+                    setMyAnimation(Animation.UP);
+                    movementY -= getTime() % 2;
+                } else {
+                    collision = true;
+                    System.out.println("S");
+                }
             }
-            if (n == 2 && isCrossable(new Vector2Impl<Integer>(1, 0))) {
-                setMyAnimation(Animation.RIGHT);
-                movementX += getTime() % 2;
+            if (n == 2) {
+                if (isCrossable(new Vector2Impl<Integer>(1, 0))) {
+                    setMyAnimation(Animation.RIGHT);
+                    movementX += getTime() % 2;
+                } else {
+                    collision = true;
+                    System.out.println("S");
+                }
             }
-            if (n == 3 && isCrossable(new Vector2Impl<Integer>(-1, 0))) {
-                setMyAnimation(Animation.LEFT);
-                movementX -= getTime() % 2;
+            if (n == 3) {
+                if (isCrossable(new Vector2Impl<Integer>(-1, 0))) {
+                    setMyAnimation(Animation.LEFT);
+                    movementX -= getTime() % 2;
+                } else {
+                    collision = true;
+                    System.out.println("S");
+                }
             }
             getMovement().setX(getMovement().getX() + movementX);
             getMovement().setY(getMovement().getY() + movementY);
@@ -625,19 +648,55 @@ public abstract class MobImpl extends EntityImpl implements Mob {
     }
 
     private boolean isCrossable(final Vector2<Integer> movement) {
-        return !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSolid()
-                && !getLevel().getTile(tileCoordinate(getPosition(), movement)).isSwimmable()
-                && !controllImpact(tileCoordinate(getPosition(), movement));
+        return !tileCollision(movement) && !controllImpact(movement);
     }
 
     /**
+     * Controlla se alla posizione passata come parametro c'e un mob o un
+     * oggetto solido.
      * 
      * @param vect
-     * @return
+     *            Posizione di cui controllare la presenza di collisione.
+     * @return True se sulla tile specificata è presente un oggetto solid o un
+     *         mob.
      */
-    protected boolean controllImpact(final Vector2<Integer> vect) {
-        return Game.getGame().getLevel().getCoordinateMobs().contains(vect) || Game.getGame().getLevel()
-                .getSolidTiles()[vect.getX() + vect.getY() * (int) Game.getGame().getLevel().getDimension().getWidth()];
+    protected boolean controllImpact(final Vector2<Integer> movement) {
+        return Game.getGame().getLevel().getCoordinateMobs(this)
+                .contains(new Vector2Impl<Integer>((getPosition().getX() + movement.getX()) / TileImpl.TILE_SIZE,
+                        (getPosition().getY() + movement.getY()) / TileImpl.TILE_SIZE))
+                || solidTileCollision(movement);
     }
 
+    @Override
+    public boolean solidTileCollision(final Vector2<Integer> movement) {
+        /* se x < 0 direzione ovest */
+        if (movement.getX() < 0) {
+            for (int y = (int) getHitbox().getMinY(); y < (int) getHitbox().getMaxY(); y++) {
+                if (getLevel().isSolidTileItem(new Vector2Impl<Integer>((int) getHitbox().getMinX(), y), movement)) {
+                    return true;
+                }
+            }
+        } else if (movement.getX() > 0) {
+            for (int y = (int) getHitbox().getMinY(); y < (int) getHitbox().getMaxY(); y++) {
+                if (getLevel().isSolidTileItem(new Vector2Impl<Integer>((int) getHitbox().getMaxX(), y), movement)) {
+                    return true;
+                }
+            }
+        }
+        /* se y > 0 direzione nord */
+        if (movement.getY() > 0) {
+            for (int x = (int) getHitbox().getMinX(); x < (int) getHitbox().getMaxX(); x++) {
+                if (getLevel().isSolidTileItem(new Vector2Impl<Integer>(x, (int) getHitbox().getMaxY()), movement)) {
+                    return true;
+                }
+            }
+        } else if (movement.getY() < 0) {
+            for (int x = (int) getHitbox().getMinX(); x < (int) getHitbox().getMaxX(); x++) {
+                if (getLevel().isSolidTileItem(new Vector2Impl<Integer>(x, (int) getHitbox().getMinY()), movement)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

@@ -129,5 +129,7 @@ public interface Mob extends Entity {
      * 
      */
     void setLastMovement(Vector2<Integer> movement);
+    
+    boolean solidTileCollision(final Vector2<Integer> movement);
 
 }

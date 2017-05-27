@@ -10,6 +10,7 @@ import entity.projectile.Projectile;
 import level.tile.Tile;
 import menu.menu.Difficulty;
 import util.Vector2;
+import util.Vector2Impl;
 
 /** Interfaccia Level. */
 
@@ -290,18 +291,13 @@ public interface Level {
      */
     void setItems(List<Items> items);
 
-    /**
-     * Ritorna una lista di boolean che indicano le tile occupate da un oggetto
-     * solido.
-     * 
-     * @return Lista di tile occupate da oggetti solidi.
-     */
-    boolean[] getSolidTiles();
 
     /**
      * Ritorna una lista di posizioni dei mobs nel livello.
      * 
      * @return Lista coordinate mobs.
      */
-    List<Vector2<Integer>> getCoordinateMobs();
+    List<Vector2<Integer>> getCoordinateMobs(Mob mob);
+    
+    boolean isSolidTileItem(Vector2<Integer> position,Vector2<Integer> movement);
 }
