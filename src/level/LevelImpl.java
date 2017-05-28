@@ -42,6 +42,7 @@ import level.tile.TorchTile;
 import level.tile.TreeTile;
 import level.tile.WallTile;
 import menu.menu.Difficulty;
+import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -75,7 +76,7 @@ public final class LevelImpl implements Level {
     private Vector2<Integer> playerPos;
     private int luminosity;
     private Difficulty difficulty;
-    // private boolean waterfall;
+    private boolean waterfall;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
     public static final List<Mob> MOBS = Collections.unmodifiableList(Arrays.asList(new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy"), new Sheep(0xFFC86BFF, "Sheep")));
@@ -425,12 +426,14 @@ public final class LevelImpl implements Level {
                 sandStepsTimers.set(i, sandStepsTimers.get(i) - 1);
             }
         }
+        if (waterfall && !Game.getGame().isEditor() && !Game.getGame().getPlayer().isInjured()) {
+            if (SoundImpl.WATERFALL.isStopped()) {
+                SoundImpl.WATERFALL.play(true);
+            }
+        } else {
+            SoundImpl.WATERFALL.stop();
+        }
 
-        /*
-         * if (waterfall && !Game.getGame().isEditor()) { waterfall = false; if
-         * (SoundImpl.WATERFALL.isStopped()) { SoundImpl.WATERFALL.play(true); }
-         * } else { SoundImpl.WATERFALL.stop(); }
-         */
     }
 
     private void updateTime(final int fixedLuminosity) {
@@ -582,16 +585,21 @@ public final class LevelImpl implements Level {
         }
 
         Tile t;
+        boolean b = false;
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
                 t = getTile(new Vector2Impl<Integer>(x, y));
-                /*
-                 * if (t.getName().equals("Waterfall")) { waterfall = true; }
-                 */
+                if (t.getName().equals("Waterfall")) {
+                    b = true;
+                }
                 t.render(new Vector2Impl<Integer>(x, y), tilesIntensity[x + y * (int) dimension.getWidth()]);
             }
         }
-
+        if (b) {
+            waterfall = true;
+        } else {
+            waterfall = false;
+        }
         for (int i = 0; i < particles.size(); i++) {
             particles.get(i).render();
         }
