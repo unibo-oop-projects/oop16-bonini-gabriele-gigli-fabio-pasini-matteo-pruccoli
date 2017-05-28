@@ -169,8 +169,15 @@ public final class ScreenImpl implements Screen {
             // Controllo che il passaggio notte-giorno nel level.MAIN dia la
             // musica
             // corretta.
+            /*
+             * PRUCCO: if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN
+             * && player.getHealth() > 0 && !Game.getGame().isGamewin() &&
+             * !thunder && !rain) {
+             */
+
             if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && player.getHealth() > 0
-                    && !Game.getGame().isGamewin() && !thunder && !rain) {
+                    && !Game.getGame().isGamewin() && !thunder) {
+
                 if (level.getBrightness() > NIGHT_LUMINOSITY) {
                     if (!SoundImpl.BACKGROUND.isStopped()) {
                         SoundImpl.BACKGROUND.stop();
