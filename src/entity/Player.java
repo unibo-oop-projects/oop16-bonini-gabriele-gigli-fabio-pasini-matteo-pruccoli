@@ -124,7 +124,7 @@ public class Player extends MobImpl {
             SoundImpl.BACKGROUND.stop();
         }
 
-        if (SoundImpl.HEART.isStopped()) {
+        if (SoundImpl.HEART.isStopped() && !Game.getGame().isGamewin()) {
             SoundImpl.HEART.play(true);
         }
     }

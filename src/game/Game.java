@@ -267,7 +267,7 @@ public final class Game extends Canvas implements Runnable {
                 }
                 frames++;
             }
-            if (Game.GAMEE.getPlayer().getHealth() <= 0) {
+            if (Game.GAMEE.getPlayer().getHealth() <= 0 && !isGamewin()) {
 
                 SoundImpl.HEART.stop();
                 if (SoundImpl.GAMEOVER.isStopped()) {
@@ -583,7 +583,6 @@ public final class Game extends Canvas implements Runnable {
      *            setter se game è win
      */
     public void setGameWin(final boolean win) {
-        player.setInjured(false);
         SoundImpl.HEART.stop();
         SoundImpl.RAIN.stop();
         SoundImpl.NIGHT.stop();
