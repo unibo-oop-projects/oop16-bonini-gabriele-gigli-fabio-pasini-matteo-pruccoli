@@ -54,12 +54,4 @@ public class TreeTile extends TileImpl {
                         1.0, false, false);
     }
 
-    /**
-     * Ritorna la sprite superiore.
-     * 
-     * @return Sprite superiore.
-     */
-    public Sprite getTopSprite() {
-        return topSprite;
-    }
 }

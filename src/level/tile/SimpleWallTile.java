@@ -3,6 +3,7 @@ package level.tile;
 import game.Game;
 import graphics.ScreenImpl;
 import graphics.Sprite;
+import level.Level;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -46,6 +47,46 @@ public class SimpleWallTile extends WallTile {
                         position.getY() * TileImpl.TILE_SIZE
                                 - (int) getTopSprites()[s.ordinal()].getDimension().getHeight()),
                 getTopSprites()[s.ordinal()], 1.0, false, false);
+    }
+
+    private SpriteType getSprite(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
+        final boolean down = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+        final boolean right = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
+        final boolean left = level.getTile2(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
+        if (up && down) {
+            return SpriteType.VERTICAL;
+        }
+        if (up && right) {
+            return SpriteType.ANGLE_DOWN_LEFT;
+        }
+        if (up && left) {
+            return SpriteType.ANGLE_DOWN_RIGHT;
+        }
+        if (right && left) {
+            return SpriteType.HORIZONTAL;
+        }
+        if (down && right) {
+            return SpriteType.ANGLE_UP_LEFT;
+        }
+        if (down && left) {
+            return SpriteType.ANGLE_UP_RIGHT;
+        }
+        if ((!right || !left) && !up && !down) {
+            return SpriteType.HORIZONTAL;
+        }
+        if (!up) {
+            return SpriteType.VERTICAL;
+        }
+        if (!down) {
+            return SpriteType.HORIZONTAL;
+        }
+        return null;
     }
 
 }

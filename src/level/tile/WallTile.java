@@ -61,117 +61,6 @@ public abstract class WallTile extends TileImpl {
     public abstract void renderTopSprite(Vector2<Integer> position);
 
     /**
-     * Ritorna una sprite dinamicamente in base alla posizione della tile.
-     * 
-     * @param position
-     *            Posizione della tile.
-     * @return Sprite in base a posizione della tile nel livello.
-     */
-    public SpriteType getSprite(final Vector2<Integer> position) {
-        final Level level = Game.getGame().getLevel();
-        final boolean up = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
-        final boolean down = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
-        final boolean right = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
-        final boolean left = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
-        if (up && down) {
-            return SpriteType.VERTICAL;
-        }
-        if (up && right) {
-            return SpriteType.ANGLE_DOWN_LEFT;
-        }
-        if (up && left) {
-            return SpriteType.ANGLE_DOWN_RIGHT;
-        }
-        if (right && left) {
-            return SpriteType.HORIZONTAL;
-        }
-        if (down && right) {
-            return SpriteType.ANGLE_UP_LEFT;
-        }
-        if (down && left) {
-            return SpriteType.ANGLE_UP_RIGHT;
-        }
-        if ((!right || !left) && !up && !down) {
-            return SpriteType.HORIZONTAL;
-        }
-        if (!up) {
-            return SpriteType.VERTICAL;
-        }
-        if (!down) {
-            return SpriteType.HORIZONTAL;
-        }
-        return null;
-
-    }
-
-    /**
-     * Ritorna una sprite dinamicamente in base alla posizione della tile.
-     * 
-     * @param position
-     *            Posizione della tile.
-     * @return Sprite in base a posizione della tile nel livello.
-     */
-    public SpriteType getSpriteComplex(final Vector2<Integer> position) {
-        final Level level = Game.getGame().getLevel();
-        final boolean up = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
-        final boolean down = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
-        final boolean left = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
-        final boolean right = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
-        final boolean down1 = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == TileImpl.VOID.getLevelColor();
-        final boolean left1 = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == TileImpl.VOID.getLevelColor();
-        final boolean right1 = level.getTile2(position,
-                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == TileImpl.VOID.getLevelColor();
-        if (up && down) {
-            return SpriteType.VERTICAL;
-        }
-        if (down1 && left1) {
-            return SpriteType.ANGLE_DOWN_LEFT1;
-        }
-        if (up && right) {
-            return SpriteType.ANGLE_DOWN_LEFT;
-        }
-        if (down1 && right1) {
-            return SpriteType.ANGLE_DOWN_RIGHT1;
-        }
-        if (up && left) {
-            return SpriteType.ANGLE_DOWN_RIGHT;
-        }
-        if (down1) {
-            return SpriteType.HORIZONTAL1;
-        }
-        if (right && left) {
-            return SpriteType.HORIZONTAL;
-        }
-        if (down && right) {
-            return SpriteType.ANGLE_UP_LEFT;
-        }
-        if (down && left) {
-            return SpriteType.ANGLE_UP_RIGHT;
-        }
-        if ((!right || !left) && !up && !down) {
-            return SpriteType.HORIZONTAL;
-        }
-        if (!up) {
-            return SpriteType.VERTICAL;
-        }
-        if (!down) {
-            return SpriteType.HORIZONTAL;
-        }
-        return null;
-
-    }
-
-    /**
      * Ritorna una sprite superiore dinamicamente in base alla posizione della
      * tile.
      * 
@@ -179,7 +68,7 @@ public abstract class WallTile extends TileImpl {
      *            Posizione della tile.
      * @return Sprite in base a posizione della tile nel livello.
      */
-    public SpriteType getTopSprite(final Vector2<Integer> position) {
+    protected SpriteType getTopSprite(final Vector2<Integer> position) {
         final Level level = Game.getGame().getLevel();
         final boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();

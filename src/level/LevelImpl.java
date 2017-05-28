@@ -184,8 +184,6 @@ public final class LevelImpl implements Level {
         }
         addMobs();
         findLightIntensity();
-        solidTiles = new boolean[(int) (dimension.getWidth() * dimension.getHeight())];
-        Arrays.fill(solidTiles, false);
         findSolidTiles();
     }
 
@@ -235,8 +233,7 @@ public final class LevelImpl implements Level {
         findSolidTiles();
     }
 
-    @Override
-    public void addMobs() {
+    private void addMobs() {
         for (int i = 0; i < mobsItems.length; i++) {
             for (int i2 = 0; i2 < MOBS.size(); i2++) {
                 if (mobsItems[i] == MOBS.get(i2).getLevelColor()) {
@@ -272,8 +269,7 @@ public final class LevelImpl implements Level {
         }
     }
 
-    @Override
-    public void findLightIntensity() {
+    private void findLightIntensity() {
         double maxDistance, distance;
         int tileIndex;
         for (int y = 0; y < dimension.getHeight(); y++) {
@@ -310,7 +306,10 @@ public final class LevelImpl implements Level {
         }
     }
 
-    private void findSolidTiles() {
+    @Override
+    public void findSolidTiles() {
+        solidTiles = new boolean[(int) (dimension.getWidth() * dimension.getHeight())];
+        Arrays.fill(solidTiles, false);
         final List<Items> items = getSolidItems();
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {

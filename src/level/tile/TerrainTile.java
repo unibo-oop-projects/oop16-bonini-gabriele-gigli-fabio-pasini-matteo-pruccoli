@@ -72,15 +72,7 @@ public class TerrainTile extends TileImpl {
         this.transitionTiles = transitionTiles.clone();
     }
 
-    /**
-     * Ritorna una sprite dinamicamente in base alla posizione della tile nel
-     * livello.
-     * 
-     * @param position
-     *            Posizione della tile.
-     * @return Sprite basata sulla posizione della tile.
-     */
-    public Sprite getSprite(final Vector2<Integer> position) {
+    private Sprite getSprite(final Vector2<Integer> position) {
         for (int i = 0; i < transitionSprites.length; i++) {
             setSprite(getSpriteFromPosition(position, transitionTiles[i], transitionSprites[i]));
             if (getSprite() != null) {
@@ -109,18 +101,7 @@ public class TerrainTile extends TileImpl {
         return getSprite();
     }
 
-    /**
-     * Ritorna una sprite dinamicamente in base alle tiles confinanti.
-     * 
-     * @param position
-     *            Posizione della tile.
-     * @param tile
-     *            Tile di transizione.
-     * @param sprites
-     *            Sprites di transizione.
-     * @return Sprite basata a tile confinanti con la tile corrente.
-     */
-    public Sprite getSpriteFromPosition(final Vector2<Integer> position, final Tile tile, final Sprite[] sprites) {
+    private Sprite getSpriteFromPosition(final Vector2<Integer> position, final Tile tile, final Sprite[] sprites) {
         final Level level = Game.getGame().getLevel();
         if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()
                 || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()

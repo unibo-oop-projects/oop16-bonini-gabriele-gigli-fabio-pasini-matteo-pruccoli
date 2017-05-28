@@ -34,14 +34,8 @@ public class BlockTile extends TileImpl {
         this.sprites = sprites.clone();
     }
 
-    /**
-     * Ritorna una sprite dinamicamente in base alla posizione della tile.
-     * 
-     * @param position
-     *            Posizione della tile.
-     * @return Sprite in base a posizione della tile nel livello.
-     */
-    public Sprite getSprite(final Vector2<Integer> position) {
+
+    private Sprite getSprite(final Vector2<Integer> position) {
         final Level level = Game.getGame().getLevel();
         final boolean up = level.getTile2(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) != getLevelColor();

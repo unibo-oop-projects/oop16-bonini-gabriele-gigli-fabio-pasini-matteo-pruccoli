@@ -56,6 +56,7 @@ public class KeyDoor extends Door {
                 if (getSprite().getCount() == 1) {
                     opened = true;
                     setSolid(false);
+                    getLevel().findSolidTiles();
                     getSprite().setFrame(LASTFRAME);
                     getLevel().getPlayer().setGotKey(false);
                 }

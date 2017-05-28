@@ -16,11 +16,8 @@ import util.Vector2;
 
 public interface Level {
 
-    /** Aggiunge mob ed oggetti nel livello a partire da un file png. */
-    void addMobs();
-
-    /** Aggiunge tiles illuminate all'array lightTiles. */
-    void findLightIntensity();
+    /**Trova le tile occupate da un oggetto solido.*/
+    void findSolidTiles();
 
     /**
      * Ritorna la tile presente nel livello alla data posizione.

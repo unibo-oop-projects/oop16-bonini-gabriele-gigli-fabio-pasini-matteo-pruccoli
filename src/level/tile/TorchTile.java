@@ -65,14 +65,4 @@ public class TorchTile extends TileImpl {
                         topSprite.getSprite(), 0.0, false, false);
     }
 
-    /**
-     * Ritorna la sprite superiore.
-     * 
-     * @return Sprite superiore.
-     */
-
-    public AnimatedSprite getTopSprite() {
-        return topSprite;
-    }
-
 }
