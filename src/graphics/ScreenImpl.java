@@ -64,7 +64,8 @@ public final class ScreenImpl implements Screen {
     private boolean expAnim;
 
     private static final int MAX_BRIGHTNESS = 210;
-    private static final int RAIN_BRIGHTNESS = 40;
+    /** Indica il calo di luminosità qunado piove. */
+    public static final int RAIN_BRIGHTNESS = 40;
     private int randomThunder;
     private boolean thunder;
     private int timeStartedRain;
@@ -165,26 +166,23 @@ public final class ScreenImpl implements Screen {
         if (player.isInjured()) {
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.BLOOD.getSprite(), 1.0, false, true);
         } else {
-
             // Controllo che il passaggio notte-giorno nel level.MAIN dia la
             // musica
             // corretta.
-            if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && player.getHealth() > 0
-                    && !Game.getGame().isGamewin() && !thunder && !rain) {
-                if (level.getBrightness() > NIGHT_LUMINOSITY) {
-                    if (!SoundImpl.BACKGROUND.isStopped()) {
-                        SoundImpl.BACKGROUND.stop();
+            if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && !Game.getGame().isGamewin() && !thunder) {
+                if ((rain ? level.getBrightness() - RAIN_BRIGHTNESS : level.getBrightness()) > NIGHT_LUMINOSITY) {
+                    if (SoundImpl.BACKGROUND.isStopped()) {
+                        SoundImpl.BACKGROUND.play(true);
                     }
                     if (SoundImpl.NIGHT.isStopped()) {
                         SoundImpl.NIGHT.play(true);
                     }
                 } else {
-
-                    if (!SoundImpl.NIGHT.isStopped()) {
-                        SoundImpl.NIGHT.stop();
-                    }
                     if (SoundImpl.BACKGROUND.isStopped()) {
                         SoundImpl.BACKGROUND.play(true);
+                    }
+                    if (!SoundImpl.NIGHT.isStopped()) {
+                        SoundImpl.NIGHT.stop();
                     }
                 }
             }
@@ -506,6 +504,18 @@ public final class ScreenImpl implements Screen {
     public void setExpAnim(final boolean b, final int exp) {
         expAnim = b;
         expToDraw = exp;
+    }
+
+    @Override
+    public void reset() {
+        randomThunder = 0;
+        thunder = false;
+        timeStartedRain = 0;
+        timeStartedThunder = 0;
+        randomRain = random.nextInt(SEC60) + SEC60;
+        timeRain = 0;
+        rain = false;
+        lastBrigh = 0;
     }
 
 }

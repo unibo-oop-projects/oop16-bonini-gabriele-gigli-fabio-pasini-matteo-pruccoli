@@ -85,6 +85,7 @@ public final class Game extends Canvas implements Runnable {
     private boolean gameOver;
     private boolean gameWin;
     private boolean gameEnabled;
+    private static final int NIGHT_LUMINOSITY = 150;
 
     private Game() {
 
@@ -116,8 +117,7 @@ public final class Game extends Canvas implements Runnable {
             oldMobs.add(null);
             oldItems.add(null);
         }
-        setLevel(LevelImpl.Level.MAIN, false);
-
+        setLevel(LevelImpl.Level.MAIN, false, true);
         final MouseInputImpl mouse = new MouseInputImpl(modelInput);
         addMouseListener(mouse);
         addMouseMotionListener(mouse);
@@ -164,7 +164,9 @@ public final class Game extends Canvas implements Runnable {
         setVisible(true);
         menuavvio.enableCommand(false);
         menugioco.enableCommand(false);
-
+        if (!editor) {
+            SoundImpl.BACKGROUND.play(true);
+        }
         long lastTime = System.nanoTime();
         long timer = System.currentTimeMillis();
         final double ns = 1000000000.0 / 60.0;
@@ -173,9 +175,6 @@ public final class Game extends Canvas implements Runnable {
         int frames = 0;
         int timeToSave = 0;
         final int cost60 = 60;
-        if (!editor) {
-            SoundImpl.BACKGROUND.play(true);
-        }
         boolean limitFps;
         long now;
         int updateStat = 0;
@@ -194,6 +193,7 @@ public final class Game extends Canvas implements Runnable {
                 setVisible(false);
                 menuavvio.enableCommand(true);
                 openmenu();
+                SoundImpl.BACKGROUND.play(true);
                 now = System.nanoTime();
                 lastTime = now;
                 menuavvio.setVisible(false);
@@ -207,7 +207,18 @@ public final class Game extends Canvas implements Runnable {
                 menugioco.setVisible(true);
                 setVisible(false);
                 menugioco.enableCommand(true);
+                SoundImpl.BACKGROUND.stop();
+                SoundImpl.RAIN.stop();
+                SoundImpl.HEART.stop();
+                SoundImpl.CAVE.stop();
+                SoundImpl.HOUSE.stop();
+                SoundImpl.NIGHT.stop();
                 openmenu();
+                if ((ScreenImpl.getScreen().isRain() ? level.getBrightness() - ScreenImpl.RAIN_BRIGHTNESS
+                        : level.getBrightness()) > NIGHT_LUMINOSITY) {
+                    SoundImpl.NIGHT.play(true);
+                }
+                SoundImpl.BACKGROUND.play(true);
                 now = System.nanoTime();
                 lastTime = now;
                 menugioco.setVisible(false);
@@ -224,6 +235,7 @@ public final class Game extends Canvas implements Runnable {
                 setVisible(false);
                 menuavvio.enableCommand(true);
                 openmenu();
+                SoundImpl.BACKGROUND.play(true);
                 now = System.nanoTime();
                 lastTime = now;
                 menuavvio.setVisible(false);
@@ -408,8 +420,10 @@ public final class Game extends Canvas implements Runnable {
      * 
      * @param reset
      *            resetta il lever iniziale
+     * @param init
+     *            Indica l'inizializzazione del livello.
      */
-    public void setLevel(final LevelImpl.Level level, final boolean reset) {
+    public void setLevel(final LevelImpl.Level level, final boolean reset, final boolean init) {
 
         if (this.level != null) {
             oldMobs.set(namelevel.ordinal(), this.level.getMobs());
@@ -424,32 +438,27 @@ public final class Game extends Canvas implements Runnable {
             lastMovement.set(player.getLastMovement());
         }
 
-        if (level == LevelImpl.Level.MAIN && this.level != null) {
-            SoundImpl.HOUSE.stop();
-            SoundImpl.CAVE.stop();
-            if (!ScreenImpl.getScreen().isRain()) {
-                if (SoundImpl.BACKGROUND.isStopped() && getLevel().isDay()) {
-                    SoundImpl.BACKGROUND.play(true);
-                } else if (SoundImpl.NIGHT.isStopped() && !getLevel().isDay()) {
-                    SoundImpl.NIGHT.play(true);
-                }
-            } else {
-                SoundImpl.RAIN.play(true);
-            }
-        }
-
-        if (level == LevelImpl.Level.PIT) {
+        if (level == LevelImpl.Level.PIT && !player.isInjured()) {
             SoundImpl.RAIN.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.BACKGROUND.stop();
             SoundImpl.CAVE.play(true);
-        } else if (level == LevelImpl.Level.HOUSE) {
+        } else if (level == LevelImpl.Level.HOUSE && !player.isInjured()) {
             SoundImpl.RAIN.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.BACKGROUND.stop();
             SoundImpl.HOUSE.play(true);
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
+        if (level == LevelImpl.Level.MAIN && !init) {
+            SoundImpl.HOUSE.stop();
+            SoundImpl.CAVE.stop();
+            SoundImpl.BACKGROUND.play(true);
+            if ((ScreenImpl.getScreen().isRain() ? getLevel().getBrightness() - ScreenImpl.RAIN_BRIGHTNESS
+                    : getLevel().getBrightness()) > NIGHT_LUMINOSITY) {
+                SoundImpl.NIGHT.play(true);
+            }
+        }
         if (!reset) {
             if (oldMobs.get(namelevel.ordinal()) != null) {
                 this.level.setMobs(oldMobs.get(namelevel.ordinal()));
@@ -604,7 +613,9 @@ public final class Game extends Canvas implements Runnable {
             oldMobs.add(null);
             oldItems.add(null);
         }
-        setLevel(LevelImpl.Level.MAIN, true);
+        ScreenImpl.getScreen().reset();
+        LevelImpl.setTime(0);
+        setLevel(LevelImpl.Level.MAIN, true, true);
     }
 
 }

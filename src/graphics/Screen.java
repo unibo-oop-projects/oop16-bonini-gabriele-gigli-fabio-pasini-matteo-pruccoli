@@ -133,4 +133,7 @@ public interface Screen {
      */
     void setExpAnim(final boolean b, final int exp);
 
+    /** Fa un reset dello screen. */
+    void reset();
+
 }

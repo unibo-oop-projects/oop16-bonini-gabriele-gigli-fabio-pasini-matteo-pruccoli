@@ -48,7 +48,7 @@ public class HouseDoor extends Door {
                     getSprite().resetCount();
                     setAnimationStarted(false);
                     setSoundStarted(false);
-                    Game.getGame().setLevel(LevelImpl.Level.MAIN, false);
+                    Game.getGame().setLevel(LevelImpl.Level.MAIN, false, false);
                 }
             }
         }
