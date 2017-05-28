@@ -27,6 +27,7 @@ import input.keyboardinput.KeyBoardInputImpl;
 import input.mouseinput.MouseInputImpl;
 import level.Level;
 import level.LevelImpl;
+import menu.menu.Difficulty;
 import menu.menu.MenuBuilderImpl;
 import menu.menu.MenuImpl;
 import sound.SoundImpl;
@@ -474,7 +475,11 @@ public final class Game extends Canvas implements Runnable {
             for (final Mob m : this.level.getMobs()) {
                 if (m instanceof Enemy) {
                     m.setSkin(1);
-                    m.setDamage(((Enemy) m).getDamage() + 10);
+                    if (this.level.getDifficulty() == null || this.level.getDifficulty() == Difficulty.EASY) {
+                        m.setDamage(Difficulty.EASY.getDamage() + 10);
+                    } else {
+                        m.setDamage(Difficulty.HARD.getDamage() + 10);
+                    }
                 }
             }
         }
