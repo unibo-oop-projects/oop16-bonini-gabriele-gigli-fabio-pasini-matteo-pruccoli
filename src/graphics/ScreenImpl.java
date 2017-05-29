@@ -4,8 +4,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
 import java.awt.Graphics;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Random;
 
@@ -100,14 +98,9 @@ public final class ScreenImpl implements Screen {
         pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         originalPixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         try {
-<<<<<<< HEAD
-            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD, FONT_SIZE);
-            font2 = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
-=======
             font = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
                     FONT_SIZE);
             font2 = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
->>>>>>> 6b76a4493c97e6fb51862e0f26d36e3ef1f36c80
                     FONT_SIZE2);
             font3 = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
                     FONT_SIZE3);
@@ -316,7 +309,7 @@ public final class ScreenImpl implements Screen {
                 rainStop();
             }
         }
-        
+
         if (!(Game.getGame().isGameOver()) && !(Game.getGame().isGamewin())) {
             g.drawString(": " + player.getAmmo()[0], XHUD, YHUD);
             g.drawString(": " + player.getAmmo()[1], XHUD, YHUD2);
