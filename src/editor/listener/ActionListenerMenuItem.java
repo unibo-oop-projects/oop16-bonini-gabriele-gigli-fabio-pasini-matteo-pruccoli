@@ -104,7 +104,7 @@ public class ActionListenerMenuItem implements ActionListener {
         j.setFileFilter(new FileNameExtensionFilter("Image files", "png"));
         final int input = j.showOpenDialog(null);
         if (input == JFileChooser.APPROVE_OPTION) {
-            editor.loadLevel(j.getSelectedFile().getName());
+            editor.loadLevel(j.getSelectedFile());
             enableComponents();
         }
         model.setModifiedAfterSave(false);
