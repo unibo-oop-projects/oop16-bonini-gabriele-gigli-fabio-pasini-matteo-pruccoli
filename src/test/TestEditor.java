@@ -11,7 +11,7 @@ import editor.Editor;
 import editor.EditorImpl;
 import editor.GUIEditorImpl;
 import editor.model.ModelEditorImpl;
-import game.Game;
+import maingame.game.Game;
 import util.Vector2Impl;
 
 /**
@@ -24,7 +24,7 @@ public class TestEditor {
      */
     @Test
     public void testEditorHistory() {
-        final Editor editor = new EditorImpl();
+        final Editor editor = EditorImpl.getEditor();
         int[] tiles;
         int[] mobsItems;
         Game.getGame().setEditor(true);

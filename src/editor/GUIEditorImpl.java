@@ -33,12 +33,12 @@ import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
-import entity.items.Items;
-import entity.mob.Mob;
-import game.Game;
-import level.LevelImpl;
-import level.tile.Tile;
-import level.tile.TileImpl;
+import maingame.entity.item.Item;
+import maingame.entity.mob.Mob;
+import maingame.game.Game;
+import maingame.level.LevelImpl;
+import maingame.level.tile.Tile;
+import maingame.level.tile.TileImpl;
 /**
  * Classe GUIEditor, crea editor di livelli.
  *
@@ -374,9 +374,9 @@ public class GUIEditorImpl implements GUIEditor {
         option.add(factory.createPanel(new FlowLayout(), new JLabel("Mobs:"), cmbMob));
         cmbMob.setEnabled(false);
         name.clear();
-        LevelImpl.ITEMS.forEach(new Consumer<Items>() {
+        LevelImpl.ITEMS.forEach(new Consumer<Item>() {
             @Override
-            public void accept(final Items t) {
+            public void accept(final Item t) {
                 name.add(t.getName());
             }
         });

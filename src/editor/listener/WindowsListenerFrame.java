@@ -21,11 +21,11 @@ public class WindowsListenerFrame extends WindowAdapter {
 
     @Override
     public void windowClosing(final WindowEvent e) {
-        if (EditorImpl.EDITOR.getLevel() != null) {
+        if (EditorImpl.getEditor().getLevel() != null) {
             final int input = JOptionPane.showConfirmDialog(null, "Salvare le modifiche apportate?", "Salvataggio modifiche",
                     JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
             if (input == JOptionPane.OK_OPTION) {
-                EditorImpl.EDITOR.confirmSave();
+                EditorImpl.getEditor().confirmSave();
             } else if (input == JOptionPane.NO_OPTION) {
                 model.setExit(true);
             }

@@ -8,10 +8,10 @@ import java.util.Arrays;
 
 import org.junit.Test;
 
-import entity.mob.enemy.Enemy;
-import level.Level;
-import level.LevelImpl;
-import level.tile.TileImpl;
+import maingame.entity.mob.enemy.Enemy;
+import maingame.level.Level;
+import maingame.level.LevelImpl;
+import maingame.level.tile.TileImpl;
 import util.Vector2Impl;
 
 /**

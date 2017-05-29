@@ -4,8 +4,8 @@ import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
 
-import statistics.Statistics;
-import statistics.StatisticsImpl;
+import maingame.statistics.Statistics;
+import maingame.statistics.StatisticsImpl;
 
 /**
  * Classe per il test della classe Statistic.

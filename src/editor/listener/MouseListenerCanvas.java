@@ -3,6 +3,8 @@ package editor.listener;
 import static editor.GUIEditorImpl.getGUIEditor;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import editor.Editor;
 import editor.EditorImpl;
 import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
@@ -15,7 +17,7 @@ import util.Vector2Impl;
  *
  */
 public class MouseListenerCanvas extends MouseAdapter {
-    private final EditorImpl editor = EditorImpl.EDITOR;
+    private final Editor editor = EditorImpl.getEditor();
     private final ModelEditor model;
     private boolean dragging;
 

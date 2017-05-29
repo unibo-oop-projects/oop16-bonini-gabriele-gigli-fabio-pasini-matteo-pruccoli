@@ -1,6 +1,5 @@
 package editor.listener;
 
-import static editor.GUIEditorImpl.getGUIEditor;
 import static editor.GUIEditorImpl.MENU_COMMAND_LOAD;
 import static editor.GUIEditorImpl.MENU_COMMAND_NEW;
 import static editor.GUIEditorImpl.MENU_COMMAND_REDO;
@@ -9,6 +8,8 @@ import static editor.GUIEditorImpl.MENU_COMMAND_SELECT_ALL;
 import static editor.GUIEditorImpl.MENU_COMMAND_UNDO;
 import static editor.GUIEditorImpl.RDB_COMMAND_CLEAR;
 import static editor.GUIEditorImpl.RDB_COMMAND_DRAW;
+import static editor.GUIEditorImpl.getGUIEditor;
+
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,6 +20,7 @@ import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import editor.Editor;
 import editor.EditorImpl;
 import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
@@ -31,7 +33,7 @@ import editor.model.ModelEditorImpl.Tool;
  */
 public class ActionListenerMenuItem implements ActionListener {
 
-    private final EditorImpl editor = EditorImpl.EDITOR;
+    private final Editor editor = EditorImpl.getEditor();
     private final ModelEditor model;
     /**
      * Costruttore che inzializza il model.
@@ -100,7 +102,7 @@ public class ActionListenerMenuItem implements ActionListener {
         j.setFileFilter(new FileNameExtensionFilter("Image files", "png"));
         final int input = j.showOpenDialog(null);
         if (input == JFileChooser.APPROVE_OPTION) {
-            editor.loadLevel(j.getSelectedFile().getName());
+            editor.loadLevel(j.getSelectedFile());
             enableComponents();
         }
         model.setModifiedAfterSave(false);

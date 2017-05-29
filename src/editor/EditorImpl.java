@@ -1,6 +1,7 @@
 package editor;
 
 import static editor.GUIEditorImpl.getGUIEditor;
+
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
@@ -15,19 +16,21 @@ import java.util.List;
 import javax.imageio.ImageIO;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-import entity.Player;
-import game.Game;
-import graphics.ScreenImpl;
-import level.Level;
-import level.LevelImpl;
-import level.tile.TileImpl;
-import util.Color;
-import util.Vector2;
-import util.Vector2Impl;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
 import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
+import maingame.entity.mob.player.Player;
+import maingame.game.Game;
+import maingame.graphics.ScreenImpl;
+import maingame.level.Level;
+import maingame.level.LevelImpl;
+import maingame.level.tile.TileImpl;
+import util.Color;
+import util.Vector2;
+import util.Vector2Impl;
 
 /** Classe Editor. */
 public class EditorImpl implements Editor {
@@ -48,13 +51,16 @@ public class EditorImpl implements Editor {
     private int undoIndex;
     private boolean undoed;
     private int playerRemoved;
-    /** Editor statico. */
-    public static final EditorImpl EDITOR = new EditorImpl();
+    private static final EditorImpl EDITOR = new EditorImpl();
     private static final int VOID_COLOR = 0xFF000000;
     private static final int BLUE_COLOR = 0x0000FF;
     private static final int ALPHA = 150;
     private static final int MAX_LUMINOSITY_VALUE = 21;
     private final ModelEditor model = ModelEditorImpl.getModelEditor();
+
+    private EditorImpl() {
+
+    }
 
     @Override
     public void newLevel(final Dimension dimension) {
@@ -72,18 +78,20 @@ public class EditorImpl implements Editor {
     }
 
     @Override
-    public void loadLevel(final String fileName) {
+    public void loadLevel(final File file) {
         BufferedImage image;
         BufferedImage image1;
         try {
-            image = ImageIO.read(EditorImpl.class.getResource("/levels/" + fileName));
+            image = ImageIO.read(file);
             dimension.setSize(image.getWidth(), image.getHeight());
             tiles = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
                     (int) dimension.getWidth());
-            if ((new File(System.getProperty("user.dir") + "/res/levels/mobs-items/" + fileName)).exists()) {
-                image1 = ImageIO.read(EditorImpl.class.getResource("/levels/mobs-items/" + fileName));
+            if ((new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                    + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length()))).exists()) {
+                image1 = ImageIO.read(new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                        + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())));
                 image1.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), mobsItems, 0,
                         (int) dimension.getWidth());
             } else {
@@ -95,7 +103,6 @@ public class EditorImpl implements Editor {
         createLevel();
         updateHistory();
         if (level.getPlayer() != null) {
-            player.set(level.getPlayerPos());
             if (playerRemoved == 0) {
                 getGUIEditor().removePlayer();
                 playerRemoved = 1;
@@ -250,8 +257,8 @@ public class EditorImpl implements Editor {
         }
         try {
             ImageIO.write(image, "png", file);
-            ImageIO.write(image1, "png",
-                    new File(System.getProperty("user.dir") + "/res/levels/mobs-items/" + file.getName()));
+            ImageIO.write(image1, "png", new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                    + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())));
         } catch (IOException e1) {
             e1.printStackTrace();
         }
@@ -382,7 +389,7 @@ public class EditorImpl implements Editor {
         tiles = null;
         mobsItems = null;
         level = null;
-        player = new Vector2Impl<Integer>(0, 0);
+        player = new Vector2Impl<Integer>(DIMENSION.width / 2, DIMENSION.height / 2);
         dimension = new Dimension();
         tilesHistory = new ArrayList<>();
         mobsItemsHistory = new ArrayList<>();
@@ -398,10 +405,15 @@ public class EditorImpl implements Editor {
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
             model.setExit(false);
         } else {
-            final JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
+            final JFileChooser j = new JFileChooser();
+            j.setFileFilter(new FileNameExtensionFilter("Image files", "png"));
             final int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {
-                EditorImpl.EDITOR.save(j.getSelectedFile());
+                String s = j.getSelectedFile().getPath();
+                if (!s.endsWith(".png")) {
+                    s += ".png";
+                }
+                EditorImpl.EDITOR.save(new File(s));
             }
             model.setModifiedAfterSave(false);
         }
@@ -425,5 +437,10 @@ public class EditorImpl implements Editor {
     @Override
     public List<int[]> getMobsItemsHistory() {
         return new ArrayList<>(mobsItemsHistory);
+    }
+
+    /** Ritorna l'editor statico. */
+    public static Editor getEditor() {
+        return EDITOR;
     }
 }

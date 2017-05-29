@@ -6,7 +6,7 @@ import java.util.List;
 
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
-import level.Level;
+import maingame.level.Level;
 import util.Vector2;
 
 /** Interfaccia editor. */
@@ -23,10 +23,10 @@ public interface Editor {
     /**
      * Carica un livello da file.
      * 
-     * @param fileName
-     *            Nome del file png in cui è codificato il livello.
+     * @param file
+     *          File png in cui è codificato il livello.
      */
-    void loadLevel(String fileName);
+    void loadLevel(File file);
 
     /**
      * Annulla l'ultima operazione eseguita.
@@ -100,8 +100,8 @@ public interface Editor {
      * @param scrollVelocity
      *            /** Velocità di scorrimento del livello.
      */
-    void mapMovement(Vector2<Integer> mousePosition, Vector2<Integer> mouseStartPosition,
-            Vector2<Integer> playerStartPosition, int scrollVelocity);
+    void mapMovement(Vector2<Integer> mousePosition, Vector2<Integer> mouseStartPosition, Vector2<Integer> playerStartPosition,
+            int scrollVelocity);
 
     /**
      * Ritorna il livello corrente.
