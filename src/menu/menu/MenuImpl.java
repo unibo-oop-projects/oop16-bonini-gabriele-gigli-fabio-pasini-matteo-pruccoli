@@ -76,7 +76,6 @@ public class MenuImpl extends JPanel implements Menu {
     @Override
     public void enableCommand(final boolean enable) {
         if (enable) {
-
             this.setFocusable(true);
             this.requestFocusInWindow();
             this.addKeyListener(listener);
