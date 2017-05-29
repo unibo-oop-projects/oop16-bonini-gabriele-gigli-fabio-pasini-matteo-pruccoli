@@ -41,7 +41,6 @@ import level.tile.TileImpl;
 import level.tile.TorchTile;
 import level.tile.TreeTile;
 import level.tile.WallTile;
-import menu.menu.Difficulty;
 import sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -75,7 +74,7 @@ public final class LevelImpl implements Level {
     private final Vector2<Integer> playerScreenPosition = new Vector2Impl<Integer>(0, 0);
     private Vector2<Integer> playerPos;
     private int luminosity;
-    private Difficulty difficulty;
+    private static Difficulty difficulty = Difficulty.EASY;
     private boolean waterfall;
     /** Array contenente tutti i possibili Mobs aggiungibili al livello. */
     public static final List<Mob> MOBS = Collections.unmodifiableList(Arrays.asList(new Player(0xFF00FF7B, "Player"),
@@ -834,5 +833,4 @@ public final class LevelImpl implements Level {
     public Difficulty getDifficulty() {
         return difficulty;
     }
-
 }

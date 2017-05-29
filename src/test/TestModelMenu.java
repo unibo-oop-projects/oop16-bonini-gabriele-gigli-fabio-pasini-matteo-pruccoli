@@ -6,7 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import menu.menu.Difficulty;
+import level.Difficulty;
 import menu.menu.Option;
 import menu.model.ModelMenu;
 import menu.model.ModelMenuImpl;

@@ -9,7 +9,6 @@ import entity.items.Items;
 import entity.mob.Mob;
 import entity.projectile.Projectile;
 import level.tile.Tile;
-import menu.menu.Difficulty;
 import util.Vector2;
 
 /** Interfaccia Level. */
