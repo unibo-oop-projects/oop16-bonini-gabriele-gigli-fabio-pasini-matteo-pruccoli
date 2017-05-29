@@ -110,7 +110,7 @@ public final class SoundImpl implements Sound {
         try {
             sound = Applet.newAudioClip(SoundImpl.class.getResource(name));
         } catch (Exception e) {
-            System.out.println("file audio mancante");
+            System.err.println("file audio mancante");
         }
     }
 
@@ -124,7 +124,7 @@ public final class SoundImpl implements Sound {
                 sound.play();
             }
         } catch (Exception e) {
-            System.out.println("file audio mancante");
+            System.err.println("file audio mancante");
         }
     }
 
@@ -134,7 +134,7 @@ public final class SoundImpl implements Sound {
             stopped = true;
             sound.stop();
         } catch (Exception e) {
-            System.out.println("file audio mancante");
+            System.err.println("file audio mancante");
         }
     }
 
