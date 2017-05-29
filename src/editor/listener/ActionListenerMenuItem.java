@@ -22,6 +22,7 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
+import editor.Editor;
 import editor.EditorImpl;
 import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
@@ -34,7 +35,7 @@ import editor.model.ModelEditorImpl.Tool;
  */
 public class ActionListenerMenuItem implements ActionListener {
 
-    private final EditorImpl editor = EditorImpl.EDITOR;
+    private final Editor editor = EditorImpl.getEditor();
     private final ModelEditor model;
     /**
      * Costruttore che inzializza il model.

@@ -101,7 +101,7 @@ public final class Game extends Canvas implements Runnable {
         this.lastMovement = new Vector2Impl<Integer>(0, 0);
         this.oldMobs = new ArrayList<>();
         this.oldItems = new ArrayList<>();
-        this.ed = EditorImpl.EDITOR;
+        this.ed = EditorImpl.getEditor();
         final Cursor cursor = CursorImpl.getCursorSpinner();
         this.gameOver = false;
         this.gameWin = false;
@@ -517,7 +517,7 @@ public final class Game extends Canvas implements Runnable {
         this.editor = editor;
         if (!editor) {
             gameEnabled = true;
-            EditorImpl.EDITOR.reset();
+            EditorImpl.getEditor().reset();
         }
     }
 

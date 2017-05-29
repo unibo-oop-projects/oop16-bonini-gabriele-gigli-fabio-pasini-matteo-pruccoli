@@ -24,7 +24,7 @@ public class TestEditor {
      */
     @Test
     public void testEditorHistory() {
-        final Editor editor = new EditorImpl();
+        final Editor editor = EditorImpl.getEditor();
         int[] tiles;
         int[] mobsItems;
         Game.getGame().setEditor(true);

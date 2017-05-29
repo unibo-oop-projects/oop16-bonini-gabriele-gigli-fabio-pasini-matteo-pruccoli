@@ -22,7 +22,7 @@ public class MouseListenerFrame extends MouseAdapter {
     }
     @Override
     public void mouseClicked(final MouseEvent e) {
-          if (EditorImpl.EDITOR.getLevel() != null) {
+          if (EditorImpl.getEditor().getLevel() != null) {
               getGUIEditor().enableCmb(CMB.MOB, true);
               getGUIEditor().enableCmb(CMB.ITEM, true);
               getGUIEditor().enableCmb(CMB.TILE, true);

@@ -32,8 +32,6 @@ import util.Color;
 import util.Vector2;
 import util.Vector2Impl;
 
-
-
 /** Classe Editor. */
 public class EditorImpl implements Editor {
 
@@ -53,13 +51,16 @@ public class EditorImpl implements Editor {
     private int undoIndex;
     private boolean undoed;
     private int playerRemoved;
-    /** Editor statico. */
-    public static final EditorImpl EDITOR = new EditorImpl();
+    private static final EditorImpl EDITOR = new EditorImpl();
     private static final int VOID_COLOR = 0xFF000000;
     private static final int BLUE_COLOR = 0x0000FF;
     private static final int ALPHA = 150;
     private static final int MAX_LUMINOSITY_VALUE = 21;
     private final ModelEditor model = ModelEditorImpl.getModelEditor();
+
+    private EditorImpl() {
+
+    }
 
     @Override
     public void newLevel(final Dimension dimension) {
@@ -436,5 +437,10 @@ public class EditorImpl implements Editor {
     @Override
     public List<int[]> getMobsItemsHistory() {
         return new ArrayList<>(mobsItemsHistory);
+    }
+
+    /** Ritorna l'editor statico. */
+    public static Editor getEditor() {
+        return EDITOR;
     }
 }
