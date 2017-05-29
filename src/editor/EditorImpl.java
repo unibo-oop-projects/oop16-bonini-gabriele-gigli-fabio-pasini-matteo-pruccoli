@@ -15,6 +15,8 @@ import java.util.List;
 import javax.imageio.ImageIO;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
 import entity.Player;
 import game.Game;
 import graphics.ScreenImpl;
@@ -83,8 +85,7 @@ public class EditorImpl implements Editor {
             image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
                     (int) dimension.getWidth());
             if ((new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
-                    + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())))
-                            .exists()) {
+                    + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length()))).exists()) {
                 image1 = ImageIO.read(new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
                         + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())));
                 image1.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), mobsItems, 0,
@@ -253,9 +254,8 @@ public class EditorImpl implements Editor {
         }
         try {
             ImageIO.write(image, "png", file);
-            ImageIO.write(image1, "png",
-                    new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
-                            + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())));
+            ImageIO.write(image1, "png", new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                    + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())));
         } catch (IOException e1) {
             e1.printStackTrace();
         }
@@ -403,9 +403,14 @@ public class EditorImpl implements Editor {
             model.setExit(false);
         } else {
             final JFileChooser j = new JFileChooser();
+            j.setFileFilter(new FileNameExtensionFilter("Image files", "png"));
             final int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {
-                EditorImpl.EDITOR.save(j.getSelectedFile());
+                String s = j.getSelectedFile().getPath();
+                if (!s.endsWith(".png")) {
+                    s += ".png";
+                }
+                EditorImpl.EDITOR.save(new File(s));
             }
             model.setModifiedAfterSave(false);
         }

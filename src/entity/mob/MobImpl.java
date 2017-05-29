@@ -23,7 +23,7 @@ import util.Vector2Impl;
 /**
  * Implementazione di mob.
  */
-public class MobImpl extends EntityImpl implements Mob {
+public abstract class MobImpl extends EntityImpl implements Mob {
 
     private boolean walking;
     private boolean swimming;
