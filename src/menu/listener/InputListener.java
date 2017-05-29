@@ -46,37 +46,40 @@ public class InputListener extends KeyAdapter {
     }
 
     private void myChangeSelected(final boolean up) {
-        if (!(up && model.getIndex() <= 0) && !(!up && model.getIndex() >= model.getNumOption() - 1)) {
-            myMenu.changeSelected(up);
-            model.setIndex(model.getIndex() + (up ? -1 : 1));
+        if (!model.isShowCommand() && !model.isShowStats()) {
+            if (!(up && model.getIndex() <= 0) && !(!up && model.getIndex() >= model.getNumOption() - 1)) {
+                myMenu.changeSelected(up);
+                model.setIndex(model.getIndex() + (up ? -1 : 1));
+            }
         }
     }
 
     private void enter() {
-        switch (model.getOption(model.getIndex())) {
-        case DIFF:
-            this.setDiff();
-            break;
-        case START:
-            this.myStart();
-            this.setDiff();
-            break;
-        case COMMAND:
-            model.setShowCommand(true);
-            myMenu.showCommand();
-            break;
-        case STATS:
-            model.setShowStats(true);
-            myMenu.showStats();
-            break;
-        case EDITOR:
-            this.myStart();
-            Game.getGame().setEditor(true);
-            GUIEditorImpl.getGUIEditor().open();
-            break;
-        default:
-            break;
-
+        if (!model.isShowCommand() && !model.isShowStats()) {
+            switch (model.getOption(model.getIndex())) {
+            case DIFF:
+                this.setDiff();
+                break;
+            case START:
+                this.myStart();
+                this.setDiff();
+                break;
+            case COMMAND:
+                model.setShowCommand(true);
+                myMenu.showCommand();
+                break;
+            case STATS:
+                model.setShowStats(true);
+                myMenu.showStats();
+                break;
+            case EDITOR:
+                this.myStart();
+                Game.getGame().setEditor(true);
+                GUIEditorImpl.getGUIEditor().open();
+                break;
+            default:
+                break;
+            }
         }
     }
 

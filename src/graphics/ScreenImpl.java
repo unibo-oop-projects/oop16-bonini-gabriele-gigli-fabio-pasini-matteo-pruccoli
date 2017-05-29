@@ -47,7 +47,7 @@ public final class ScreenImpl implements Screen {
     private static final int YHEART = 15;
 
     private static final int LUMGAMEOVER = 210;
-    private static final String FONT_PATH = "res/font/myFont.ttf";
+    private static final String FONT_PATH = "/font/myFont.ttf";
     private static final int FONT_SIZE = 25;
     private static final int FONT_SIZE2 = 60;
     private static final int FONT_SIZE3 = 15;
@@ -100,11 +100,11 @@ public final class ScreenImpl implements Screen {
         pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         originalPixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         try {
-            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+            font = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
                     FONT_SIZE);
-            font2 = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+            font2 = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
                     FONT_SIZE2);
-            font3 = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
+            font3 = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
                     FONT_SIZE3);
         } catch (FontFormatException | IOException e) {
             e.printStackTrace();
