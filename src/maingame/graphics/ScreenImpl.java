@@ -245,7 +245,7 @@ public final class ScreenImpl implements Screen {
         level.setLuminosity(level.getBrightness() + RAIN_BRIGHTNESS > MAX_BRIGHTNESS ? MAX_BRIGHTNESS
                 : level.getBrightness() + RAIN_BRIGHTNESS);
 
-        if (SoundImpl.RAIN.isStopped()) {
+        if (SoundImpl.RAIN.isStopped() && SoundImpl.HEART.isStopped()) {
             SoundImpl.RAIN.play(true);
         }
     }
