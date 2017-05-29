@@ -1,4 +1,4 @@
-package entity.items;
+package entity.item;
 
 import sound.SoundImpl;
 import util.Vector2;

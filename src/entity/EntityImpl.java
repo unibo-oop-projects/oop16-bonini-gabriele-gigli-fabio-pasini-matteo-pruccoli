@@ -3,9 +3,10 @@ package entity;
 import java.awt.Rectangle;
 import java.util.List;
 
-import entity.items.Items;
+import entity.item.Item;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
+import entity.mob.player.Player;
 import graphics.Sprite;
 import level.Level;
 import level.tile.Tile;
@@ -127,12 +128,12 @@ public abstract class EntityImpl implements Entity {
     }
 
     @Override
-    public Items itemCollision(final Vector2<Integer> movement) {
+    public Item itemCollision(final Vector2<Integer> movement) {
         final int cost60 = 60;
 
-        final List<Items> items = getLevel().getItems(this, cost60);
+        final List<Item> items = getLevel().getItems(this, cost60);
 
-        for (final Items e : items) {
+        for (final Item e : items) {
             if (intersectLine(e, movement)) {
                 return e;
             }

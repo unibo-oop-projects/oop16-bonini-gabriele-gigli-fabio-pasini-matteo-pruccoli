@@ -4,9 +4,9 @@ import java.awt.Dimension;
 import java.util.List;
 
 import entity.Entity;
-import entity.Player;
-import entity.items.Items;
+import entity.item.Item;
 import entity.mob.Mob;
+import entity.mob.player.Player;
 import entity.projectile.Projectile;
 import level.tile.Tile;
 import util.Vector2;
@@ -90,7 +90,7 @@ public interface Level {
      * @return Lista di Items ad un certo raggio dal Mob.
      */
 
-    List<Items> getItems(Entity e, int radius);
+    List<Item> getItems(Entity e, int radius);
 
     /**
      * Renderizza il livello in base ad un'offset passato come parametro.
@@ -247,7 +247,7 @@ public interface Level {
      * @return Lista di oggetti solidi nel livello.
      */
 
-    List<Items> getSolidItems();
+    List<Item> getSolidItems();
 
     /**
      * Ritorna una lista contenete l'intensità luminosa delle tiles basata sulla
@@ -277,7 +277,7 @@ public interface Level {
      * 
      * @return lista di items.
      */
-    List<Items> getItems();
+    List<Item> getItems();
 
     /**
      * Setta lista di items.
@@ -285,7 +285,7 @@ public interface Level {
      * @param items
      *            lista di items
      */
-    void setItems(List<Items> items);
+    void setItems(List<Item> items);
 
     /**
      * Ritorna una lista di posizioni dei mobs nel livello.

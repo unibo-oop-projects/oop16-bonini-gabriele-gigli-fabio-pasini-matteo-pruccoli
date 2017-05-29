@@ -1,4 +1,4 @@
-package entity.items;
+package entity.item;
 
 import java.awt.Dimension;
 
@@ -10,7 +10,7 @@ import util.Vector2Impl;
 /**
  * implementazione di un item generico.
  */
-public abstract class ItemImpl extends EntityImpl implements Items {
+public abstract class ItemImpl extends EntityImpl implements Item {
     private final String name;
     private final int levelColor;
     private boolean solid;

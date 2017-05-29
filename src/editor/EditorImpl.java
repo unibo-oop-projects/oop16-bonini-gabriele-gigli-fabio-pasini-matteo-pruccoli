@@ -1,6 +1,7 @@
 package editor;
 
 import static editor.GUIEditorImpl.getGUIEditor;
+
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
@@ -17,7 +18,11 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import entity.Player;
+import editor.model.ModelEditor;
+import editor.model.ModelEditorImpl;
+import editor.model.ModelEditorImpl.CMB;
+import editor.model.ModelEditorImpl.Tool;
+import entity.mob.player.Player;
 import game.Game;
 import graphics.ScreenImpl;
 import level.Level;
@@ -26,10 +31,8 @@ import level.tile.TileImpl;
 import util.Color;
 import util.Vector2;
 import util.Vector2Impl;
-import editor.model.ModelEditor;
-import editor.model.ModelEditorImpl;
-import editor.model.ModelEditorImpl.CMB;
-import editor.model.ModelEditorImpl.Tool;
+
+
 
 /** Classe Editor. */
 public class EditorImpl implements Editor {

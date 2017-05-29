@@ -1,4 +1,4 @@
-package entity.items;
+package entity.item;
 
 import java.awt.Rectangle;
 
@@ -8,19 +8,19 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /**
- * Implementazione elmo.
+ * Implementazione pozione grande.
  */
-public class Helm extends ItemImpl {
+public class BigPotion extends ItemImpl {
     /**
      * costruttore per gioco.
      * 
      * @param position
      *            posizione di spawn
      */
-    public Helm(final Vector2<Integer> position) {
+    public BigPotion(final Vector2<Integer> position) {
         super(position, false);
-        setSprite(SpriteImpl.HELM);
-        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
+        setSprite(SpriteImpl.BIGPOTION);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
     }
 
     /**
@@ -31,7 +31,7 @@ public class Helm extends ItemImpl {
      * @param name
      *            nome dell'oggetto
      */
-    public Helm(final int levelColor, final String name) {
+    public BigPotion(final int levelColor, final String name) {
         super(levelColor, name);
     }
 
@@ -39,14 +39,11 @@ public class Helm extends ItemImpl {
     public void update() {
         if (getLevel().getPlayer() != null
                 && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-            final int cost20 = 20;
-            getLevel().getPlayer().setSkin(1);
-            getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + cost20);
             getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
             setRemove();
-            SoundImpl.HELM.play(false);
+            SoundImpl.POTION.play(false);
             getLevel().getPlayer().setDrinkPotion(true);
         }
-
     }
+
 }

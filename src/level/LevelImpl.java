@@ -13,24 +13,24 @@ import java.util.function.Consumer;
 import javax.imageio.ImageIO;
 
 import entity.Entity;
-import entity.Player;
-import entity.items.Bed;
-import entity.items.BigPotion;
-import entity.items.GoldChest;
-import entity.items.Helm;
-import entity.items.House;
-import entity.items.HouseDoor;
-import entity.items.ItemImpl;
-import entity.items.Items;
-import entity.items.Key;
-import entity.items.KeyDoor;
-import entity.items.Ladder;
-import entity.items.NormalChest;
-import entity.items.Potion;
-import entity.items.Well;
+import entity.item.Bed;
+import entity.item.BigPotion;
+import entity.item.GoldChest;
+import entity.item.Helm;
+import entity.item.House;
+import entity.item.HouseDoor;
+import entity.item.Item;
+import entity.item.ItemImpl;
+import entity.item.Key;
+import entity.item.KeyDoor;
+import entity.item.Ladder;
+import entity.item.NormalChest;
+import entity.item.Potion;
+import entity.item.Well;
 import entity.mob.Mob;
 import entity.mob.MobImpl;
 import entity.mob.enemy.Enemy;
+import entity.mob.player.Player;
 import entity.mob.sheep.Sheep;
 import entity.particle.Particle;
 import entity.projectile.Projectile;
@@ -62,7 +62,7 @@ public final class LevelImpl implements Level {
     private boolean day;
     private Player player;
     private final List<Mob> mobs = new ArrayList<>();
-    private final List<Items> items = new ArrayList<>();
+    private final List<Item> items = new ArrayList<>();
     private final List<Vector2<Integer>> treeCoordinates = new ArrayList<>();
     private final List<Vector2<Integer>> torchCoordinates = new ArrayList<>();
     private double[] tilesIntensity;
@@ -80,7 +80,7 @@ public final class LevelImpl implements Level {
     public static final List<Mob> MOBS = Collections.unmodifiableList(Arrays.asList(new Player(0xFF00FF7B, "Player"),
             new Enemy(0xFFFF0000, "Enemy"), new Sheep(0xFFC86BFF, "Sheep")));
     /** Array contenente tutti i possibili Oggetti aggiungibili al livello. */
-    public static final List<Items> ITEMS = Collections
+    public static final List<Item> ITEMS = Collections
             .unmodifiableList(Arrays.asList(new Potion(0xFF7FEEFF, "Potion"), new BigPotion(0xFF60ECFF, "BigPotion"),
                     new Helm(0xFFC0C0C0, "Helm"), new NormalChest(0xFFDAD45E, "NormalChest"),
                     new GoldChest(0xFFFFFF23, "GoldChest"), new KeyDoor(0xFF854C30, "Key Door"),
@@ -309,10 +309,10 @@ public final class LevelImpl implements Level {
     public void findSolidTiles() {
         solidTiles = new boolean[(int) (dimension.getWidth() * dimension.getHeight())];
         Arrays.fill(solidTiles, false);
-        final List<Items> items = getSolidItems();
+        final List<Item> items = getSolidItems();
         for (int y = 0; y < dimension.getHeight(); y++) {
             for (int x = 0; x < dimension.getWidth(); x++) {
-                for (final Items it : items) {
+                for (final Item it : items) {
                     final Vector2<Integer> position = new Vector2Impl<Integer>(
                             it.getPosition().getX() / TileImpl.TILE_SIZE, it.getPosition().getY() / TileImpl.TILE_SIZE);
                     if (position.equals(new Vector2Impl<Integer>(x, y))) {
@@ -513,10 +513,10 @@ public final class LevelImpl implements Level {
     }
 
     @Override
-    public List<Items> getItems(final Entity e, final int radius) {
-        final List<Items> result = new ArrayList<>();
+    public List<Item> getItems(final Entity e, final int radius) {
+        final List<Item> result = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
-            final Items m = items.get(i);
+            final Item m = items.get(i);
             if (m.equals(e)) {
                 continue;
             }
@@ -756,11 +756,11 @@ public final class LevelImpl implements Level {
     }
 
     @Override
-    public List<Items> getSolidItems() {
-        final List<Items> list = new ArrayList<>();
-        this.items.forEach(new Consumer<Items>() {
+    public List<Item> getSolidItems() {
+        final List<Item> list = new ArrayList<>();
+        this.items.forEach(new Consumer<Item>() {
             @Override
-            public void accept(final Items t) {
+            public void accept(final Item t) {
                 if (t.isSolid()) {
                     list.add(t);
                 }
@@ -794,14 +794,14 @@ public final class LevelImpl implements Level {
     }
 
     @Override
-    public List<Items> getItems() {
+    public List<Item> getItems() {
         return new ArrayList<>(items);
     }
 
     @Override
-    public void setItems(final List<Items> items) {
+    public void setItems(final List<Item> items) {
         this.items.clear();
-        for (final Items i : items) {
+        for (final Item i : items) {
             add(i);
         }
     }

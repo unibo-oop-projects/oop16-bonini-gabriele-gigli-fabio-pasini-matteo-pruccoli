@@ -1,4 +1,4 @@
-package entity.items;
+package entity.item;
 
 import java.awt.Rectangle;
 
@@ -8,21 +8,19 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /**
- * Implementazione pozione normale.
+ * Implementazione elmo.
  */
-public class Potion extends ItemImpl {
-    private static final int COST10 = 10;
-
+public class Helm extends ItemImpl {
     /**
      * costruttore per gioco.
      * 
      * @param position
      *            posizione di spawn
      */
-    public Potion(final Vector2<Integer> position) {
+    public Helm(final Vector2<Integer> position) {
         super(position, false);
-        setSprite(SpriteImpl.POTION);
-        setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
+        setSprite(SpriteImpl.HELM);
+        setHitbox(new Rectangle(position.getX(), position.getY(), 16, 8));
     }
 
     /**
@@ -33,7 +31,7 @@ public class Potion extends ItemImpl {
      * @param name
      *            nome dell'oggetto
      */
-    public Potion(final int levelColor, final String name) {
+    public Helm(final int levelColor, final String name) {
         super(levelColor, name);
     }
 
@@ -41,14 +39,12 @@ public class Potion extends ItemImpl {
     public void update() {
         if (getLevel().getPlayer() != null
                 && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-
-            if (getLevel().getPlayer().getHealth() + COST10 >= getLevel().getPlayer().getMaxHealth()) {
-                getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
-            } else {
-                getLevel().getPlayer().setHealth(getLevel().getPlayer().getHealth() + COST10);
-            }
+            final int cost20 = 20;
+            getLevel().getPlayer().setSkin(1);
+            getLevel().getPlayer().setDamage(getLevel().getPlayer().getDamage() + cost20);
+            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
             setRemove();
-            SoundImpl.POTION.play(false);
+            SoundImpl.HELM.play(false);
             getLevel().getPlayer().setDrinkPotion(true);
         }
 

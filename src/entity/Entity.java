@@ -2,7 +2,7 @@ package entity;
 
 import java.awt.Rectangle;
 
-import entity.items.Items;
+import entity.item.Item;
 import entity.mob.Mob;
 import graphics.Sprite;
 import level.Level;
@@ -87,7 +87,7 @@ public interface Entity {
      *            posizione entità
      * @return l'oggetto con quale collido
      */
-    Items itemCollision(Vector2<Integer> position);
+    Item itemCollision(Vector2<Integer> position);
 
     /**
      * @return l'hitbox dell'entità

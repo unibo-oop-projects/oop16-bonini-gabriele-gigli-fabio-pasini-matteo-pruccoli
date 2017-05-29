@@ -33,7 +33,7 @@ import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
-import entity.items.Items;
+import entity.item.Item;
 import entity.mob.Mob;
 import game.Game;
 import level.LevelImpl;
@@ -374,9 +374,9 @@ public class GUIEditorImpl implements GUIEditor {
         option.add(factory.createPanel(new FlowLayout(), new JLabel("Mobs:"), cmbMob));
         cmbMob.setEnabled(false);
         name.clear();
-        LevelImpl.ITEMS.forEach(new Consumer<Items>() {
+        LevelImpl.ITEMS.forEach(new Consumer<Item>() {
             @Override
-            public void accept(final Items t) {
+            public void accept(final Item t) {
                 name.add(t.getName());
             }
         });

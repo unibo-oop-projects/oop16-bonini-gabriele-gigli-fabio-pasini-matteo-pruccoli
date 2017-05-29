@@ -1,9 +1,9 @@
-package entity;
+package entity.mob.player;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;
 
-import entity.items.Items;
+import entity.item.Item;
 import entity.mob.MobImpl;
 import entity.projectile.NormalProjectile;
 import entity.projectile.Projectile;
@@ -383,7 +383,7 @@ public class Player extends MobImpl {
      *            oggetto con cui pu� collidere
      * @return se collide
      */
-    public boolean checkItemCollision(final Items item) {
+    public boolean checkItemCollision(final Item item) {
 
         return itemCollision(getLastMovement()) == item;
     }

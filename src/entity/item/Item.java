@@ -1,4 +1,4 @@
-package entity.items;
+package entity.item;
 
 import java.awt.Dimension;
 
@@ -8,7 +8,7 @@ import util.Vector2;
 /**
  * Interfaccia di items.
  */
-public interface Items extends Entity {
+public interface Item extends Entity {
 
     /**
      * update del item.

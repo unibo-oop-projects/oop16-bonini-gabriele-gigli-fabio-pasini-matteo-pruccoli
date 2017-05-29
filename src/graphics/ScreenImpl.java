@@ -7,8 +7,8 @@ import java.awt.Graphics;
 import java.io.IOException;
 import java.util.Random;
 
-import entity.Player;
-import entity.items.NormalChest;
+import entity.item.NormalChest;
+import entity.mob.player.Player;
 import game.Game;
 import level.Level;
 import level.LevelImpl;

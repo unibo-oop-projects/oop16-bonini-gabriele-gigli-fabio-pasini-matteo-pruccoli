@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Random;
 
 import entity.EntityImpl;
-import entity.Player;
 import entity.mob.enemy.Enemy;
+import entity.mob.player.Player;
 import entity.projectile.Projectile;
 import game.Game;
 import graphics.AnimatedSprite;

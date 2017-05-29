@@ -1,4 +1,4 @@
-package entity.items;
+package entity.item;
 
 import java.awt.Rectangle;
 

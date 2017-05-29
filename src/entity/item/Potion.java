@@ -1,4 +1,4 @@
-package entity.items;
+package entity.item;
 
 import java.awt.Rectangle;
 
@@ -8,18 +8,20 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /**
- * Implementazione pozione grande.
+ * Implementazione pozione normale.
  */
-public class BigPotion extends ItemImpl {
+public class Potion extends ItemImpl {
+    private static final int COST10 = 10;
+
     /**
      * costruttore per gioco.
      * 
      * @param position
      *            posizione di spawn
      */
-    public BigPotion(final Vector2<Integer> position) {
+    public Potion(final Vector2<Integer> position) {
         super(position, false);
-        setSprite(SpriteImpl.BIGPOTION);
+        setSprite(SpriteImpl.POTION);
         setHitbox(new Rectangle(position.getX(), position.getY(), 8, 8));
     }
 
@@ -31,7 +33,7 @@ public class BigPotion extends ItemImpl {
      * @param name
      *            nome dell'oggetto
      */
-    public BigPotion(final int levelColor, final String name) {
+    public Potion(final int levelColor, final String name) {
         super(levelColor, name);
     }
 
@@ -39,11 +41,16 @@ public class BigPotion extends ItemImpl {
     public void update() {
         if (getLevel().getPlayer() != null
                 && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+
+            if (getLevel().getPlayer().getHealth() + COST10 >= getLevel().getPlayer().getMaxHealth()) {
+                getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+            } else {
+                getLevel().getPlayer().setHealth(getLevel().getPlayer().getHealth() + COST10);
+            }
             setRemove();
             SoundImpl.POTION.play(false);
             getLevel().getPlayer().setDrinkPotion(true);
         }
-    }
 
+    }
 }

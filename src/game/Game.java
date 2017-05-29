@@ -16,10 +16,10 @@ import javax.swing.JPanel;
 import cursor.CursorImpl;
 import editor.Editor;
 import editor.EditorImpl;
-import entity.Player;
-import entity.items.Items;
+import entity.item.Item;
 import entity.mob.Mob;
 import entity.mob.enemy.Enemy;
+import entity.mob.player.Player;
 import graphics.ScreenImpl;
 import input.ModelInput;
 import input.ModelInputImpl;
@@ -78,7 +78,7 @@ public final class Game extends Canvas implements Runnable {
     private boolean lastDay;
     private final Vector2<Integer> lastMovement;
     private final List<List<Mob>> oldMobs;
-    private final List<List<Items>> oldItems;
+    private final List<List<Item>> oldItems;
     private LevelImpl.Level namelevel;
     private final Editor ed;
     private boolean editor;
@@ -386,7 +386,6 @@ public final class Game extends Canvas implements Runnable {
 
         synchronized (GAMEE) {
             try {
-
                 GAMEE.wait();
             } catch (InterruptedException e) {
                 e.printStackTrace();

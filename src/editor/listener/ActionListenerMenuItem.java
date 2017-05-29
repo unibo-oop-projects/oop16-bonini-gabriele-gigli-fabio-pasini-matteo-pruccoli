@@ -1,6 +1,5 @@
 package editor.listener;
 
-import static editor.GUIEditorImpl.getGUIEditor;
 import static editor.GUIEditorImpl.MENU_COMMAND_LOAD;
 import static editor.GUIEditorImpl.MENU_COMMAND_NEW;
 import static editor.GUIEditorImpl.MENU_COMMAND_REDO;
@@ -9,10 +8,11 @@ import static editor.GUIEditorImpl.MENU_COMMAND_SELECT_ALL;
 import static editor.GUIEditorImpl.MENU_COMMAND_UNDO;
 import static editor.GUIEditorImpl.RDB_COMMAND_CLEAR;
 import static editor.GUIEditorImpl.RDB_COMMAND_DRAW;
+import static editor.GUIEditorImpl.getGUIEditor;
+
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.File;
 
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
@@ -20,7 +20,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
-import javax.swing.filechooser.FileFilter;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 import editor.EditorImpl;
