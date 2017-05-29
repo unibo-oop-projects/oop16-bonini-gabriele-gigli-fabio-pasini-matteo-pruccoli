@@ -72,18 +72,21 @@ public class EditorImpl implements Editor {
     }
 
     @Override
-    public void loadLevel(final String fileName) {
+    public void loadLevel(final File file) {
         BufferedImage image;
         BufferedImage image1;
         try {
-            image = ImageIO.read(EditorImpl.class.getResource("/levels/" + fileName));
+            image = ImageIO.read(file);
             dimension.setSize(image.getWidth(), image.getHeight());
             tiles = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
                     (int) dimension.getWidth());
-            if ((new File(System.getProperty("user.dir") + "/res/levels/mobs-items/" + fileName)).exists()) {
-                image1 = ImageIO.read(EditorImpl.class.getResource("/levels/mobs-items/" + fileName));
+            if ((new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                    + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())))
+                            .exists()) {
+                image1 = ImageIO.read(new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                        + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())));
                 image1.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), mobsItems, 0,
                         (int) dimension.getWidth());
             } else {
@@ -251,7 +254,8 @@ public class EditorImpl implements Editor {
         try {
             ImageIO.write(image, "png", file);
             ImageIO.write(image1, "png",
-                    new File(System.getProperty("user.dir") + "/res/levels/mobs-items/" + file.getName()));
+                    new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                            + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())));
         } catch (IOException e1) {
             e1.printStackTrace();
         }
@@ -398,7 +402,7 @@ public class EditorImpl implements Editor {
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
             model.setExit(false);
         } else {
-            final JFileChooser j = new JFileChooser(System.getProperty("user.dir") + "/res/levels");
+            final JFileChooser j = new JFileChooser();
             final int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {
                 EditorImpl.EDITOR.save(j.getSelectedFile());

@@ -26,7 +26,7 @@ public interface Editor {
      * @param fileName
      *            Nome del file png in cui è codificato il livello.
      */
-    void loadLevel(String fileName);
+    void loadLevel(File file);
 
     /**
      * Annulla l'ultima operazione eseguita.
