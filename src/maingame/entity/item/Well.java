@@ -5,7 +5,7 @@ import java.awt.Rectangle;
 import maingame.game.Game;
 import maingame.graphics.ScreenImpl;
 import maingame.graphics.SpriteImpl;
-import maingame.level.LevelImpl;
+import maingame.level.LevelEnum;
 import util.Vector2;
 import util.Vector2Impl;
 
@@ -46,7 +46,7 @@ public class Well extends ItemImpl {
     @Override
     public void update() {
         if (getLevel().getPlayer() != null && getLevel().getPlayer().checkItemCollision(this)) {
-            Game.getGame().setLevel(LevelImpl.Level.PIT, false, false);
+            Game.getGame().setLevel(LevelEnum.PIT, false, false);
         }
 
     }

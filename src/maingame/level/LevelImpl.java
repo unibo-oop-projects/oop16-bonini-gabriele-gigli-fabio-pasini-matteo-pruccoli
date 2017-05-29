@@ -91,57 +91,6 @@ public final class LevelImpl implements Level {
     private static final String ERROR_MESSAGE = "La luminosità fissata deve essere compresa tra -1 e 255";
 
     /**
-     * Enum in cui sono definiti tutti i livelli selezionabili.
-     */
-    public enum Level {
-        /** Livello principale. */
-        MAIN("/levels/level.png", "/levels/level_MI.png", -1),
-        /** Livello pozzo. */
-        PIT("/levels/pitLevel.png", "/levels/pitLevel_MI.png", 150),
-        /** Livello casa. */
-        HOUSE("/levels/house.png", "/levels/house_MI.png", 0);
-
-        private String levelPath;
-        private String mobsItemsPath;
-        private int luminosity;
-
-        Level(final String levelPath, final String mobsItemsPath, final int luminosity) {
-            this.levelPath = levelPath;
-            this.mobsItemsPath = mobsItemsPath;
-            this.luminosity = luminosity;
-        }
-
-        /**
-         * Ritorna il percorso del file in cui è definito il livello.
-         * 
-         * @return Percorso file mobs/items.
-         */
-        public String getlevelPath() {
-            return levelPath;
-        }
-
-        /**
-         * Ritorna il percorso del file in cui sono definiti i mobs/items
-         * presenti nel livello.
-         * 
-         * @return Percorso file livello.
-         */
-        public String getmobsItemsPath() {
-            return mobsItemsPath;
-        }
-
-        /**
-         * Ritorna la luminosità del livello.
-         * 
-         * @return la luminosità fissata del livello o -1 se la luminosità è
-         *         variabile
-         */
-        public int getLuminosity() {
-            return luminosity;
-        }
-    }
-
-    /**
      * Costruttore utilizzto per creare un livello a partire da due file png,
      * uno per le tiles e l'altro per gli items/mobs.
      * 
@@ -351,7 +300,7 @@ public final class LevelImpl implements Level {
     }
 
     @Override
-    public int getTile2(final Vector2<Integer> position, final Vector2<Integer> offset) {
+    public int getTileColor(final Vector2<Integer> position, final Vector2<Integer> offset) {
         final int x = position.getX() + offset.getX();
         final int y = position.getY() + offset.getY();
         if (x < 0 || y < 0 || x >= dimension.getWidth() || y >= dimension.getHeight()) {
@@ -362,23 +311,26 @@ public final class LevelImpl implements Level {
 
     @Override
     public double getLightIntensity(final Mob m) {
-        double radius, distance;
         final List<Double> lights = new ArrayList<>();
 
-        for (int i = 0; i < torchCoordinates.size(); i++) {
-            final Vector2<Integer> l = torchCoordinates.get(i);
-            distance = Vector2Impl.getDistance(
-                    new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
-                            l.getY() * TileImpl.TILE_SIZE),
-                    new Vector2Impl<Integer>(
-                            m.getPosition().getX()
-                                    + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
-                            m.getPosition().getY()));
-            radius = getTile(l).getLightRadius();
-            if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
-                lights.add(distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)));
+        torchCoordinates.forEach(new Consumer<Vector2<Integer>>() {
+            @Override
+            public void accept(final Vector2<Integer> l) {
+                double radius, distance;
+                distance = Vector2Impl.getDistance(
+                        new Vector2Impl<Integer>(l.getX() * TileImpl.TILE_SIZE + TileImpl.TILE_SIZE / 2,
+                                l.getY() * TileImpl.TILE_SIZE),
+                        new Vector2Impl<Integer>(
+                                m.getPosition().getX()
+                                        + ((int) m.getSprite().getDimension().getWidth() / 2 - m.getRenderXOffset()),
+                                m.getPosition().getY()));
+                radius = getTile(l).getLightRadius();
+                if (distance <= (radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)) {
+                    lights.add(distance / ((radius * TileImpl.TILE_SIZE) + (TileImpl.TILE_SIZE / 2)));
+                }
             }
-        }
+        });
+
         if (lights.isEmpty()) {
             return -1;
         }
@@ -398,23 +350,41 @@ public final class LevelImpl implements Level {
         if (time % DAY_DURATION == 0) {
             updateTime(fixedLuminosity);
         }
-        for (int i = 0; i < mobs.size(); i++) {
-            mobs.get(i).update();
-        }
-        for (int i = 0; i < items.size(); i++) {
-            items.get(i).update();
-        }
-        for (int i = 0; i < projectiles.size(); i++) {
-            projectiles.get(i).update();
-        }
-        for (int i = 0; i < particles.size(); i++) {
-            particles.get(i).update();
-        }
 
-        for (final Tile t : TileImpl.getTiles()) {
-            t.update();
-        }
+        mobs.forEach(new Consumer<Mob>() {
+            @Override
+            public void accept(final Mob mob) {
+                mob.update();
+            }
+        });
+        items.forEach(new Consumer<Item>() {
+            @Override
+            public void accept(final Item item) {
+                item.update();
+            }
+        });
+        projectiles.forEach(new Consumer<Projectile>() {
+            @Override
+            public void accept(final Projectile projectile) {
+                projectile.update();
+            }
+        });
+        particles.forEach(new Consumer<Particle>() {
+            @Override
+            public void accept(final Particle particle) {
+                particle.update();
+            }
+        });
+
+        TileImpl.getTiles().forEach(new Consumer<Tile>() {
+            @Override
+            public void accept(final Tile tile) {
+                tile.update();
+            }
+        });
+
         remove();
+
         for (int i = 0; i < sandStepsTimers.size(); i++) {
             if (sandStepsTimers.get(i) == 0) {
                 sandStepsTimers.remove(i);
@@ -499,32 +469,32 @@ public final class LevelImpl implements Level {
     @Override
     public List<Mob> getMobs(final Entity e, final int radius) {
         final List<Mob> result = new ArrayList<>();
-        for (int i = 0; i < mobs.size(); i++) {
-            final Mob m = mobs.get(i);
-            if (m.equals(e)) {
-                continue;
+        mobs.forEach(new Consumer<Mob>() {
+
+            @Override
+            public void accept(final Mob mob) {
+                final double distance = Vector2Impl.getDistance(mob.getPosition(), e.getPosition());
+                if (!mob.equals(e) && distance <= radius) {
+                    result.add(mob);
+                }
             }
-            final double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
-            if (distance <= radius) {
-                result.add(m);
-            }
-        }
+        });
         return result;
     }
 
     @Override
     public List<Item> getItems(final Entity e, final int radius) {
         final List<Item> result = new ArrayList<>();
-        for (int i = 0; i < items.size(); i++) {
-            final Item m = items.get(i);
-            if (m.equals(e)) {
-                continue;
+        items.forEach(new Consumer<Item>() {
+
+            @Override
+            public void accept(final Item item) {
+                final double distance = Vector2Impl.getDistance(item.getPosition(), e.getPosition());
+                if (!item.equals(e) && distance <= radius && item.isSolid()) {
+                    result.add(item);
+                }
             }
-            final double distance = Vector2Impl.getDistance(m.getPosition(), e.getPosition());
-            if (distance <= radius && m.isSolid()) {
-                result.add(m);
-            }
-        }
+        });
         return result;
     }
 
@@ -598,39 +568,68 @@ public final class LevelImpl implements Level {
         } else {
             waterfall = false;
         }
-        for (int i = 0; i < particles.size(); i++) {
-            particles.get(i).render();
-        }
-        for (int i = 0; i < mobs.size(); i++) {
-            mobs.get(i).renderBodies();
-        }
-        for (int i = 0; i < items.size(); i++) {
-            items.get(i).render();
-        }
-        for (int i = 0; i < mobs.size(); i++) {
-            mobs.get(i).renderHeads();
-        }
-        for (int i = 0; i < projectiles.size(); i++) {
-            projectiles.get(i).render();
-        }
+        particles.forEach(new Consumer<Particle>() {
 
-        for (final Vector2<Integer> c : wallCoordinates) {
-            if (getTile(c) instanceof WallTile) {
-                ((WallTile) getTile(c)).renderTopSprite(c);
+            @Override
+            public void accept(final Particle particle) {
+                particle.render();
             }
-        }
+        });
+        mobs.forEach(new Consumer<Mob>() {
 
-        for (final Vector2<Integer> c : treeCoordinates) {
-            if (getTile(c) instanceof TreeTile) {
-                ((TreeTile) getTile(c)).renderTopSprite(c);
+            @Override
+            public void accept(final Mob mob) {
+                mob.renderBodies();
             }
-        }
+        });
+        items.forEach(new Consumer<Item>() {
 
-        for (final Vector2<Integer> c : torchCoordinates) {
-            if (getTile(c) instanceof TorchTile) {
-                ((TorchTile) getTile(c)).renderTopSprite(c);
+            @Override
+            public void accept(final Item item) {
+                item.render();
             }
-        }
+        });
+        mobs.forEach(new Consumer<Mob>() {
+
+            @Override
+            public void accept(final Mob mob) {
+                mob.renderHeads();
+            }
+        });
+        projectiles.forEach(new Consumer<Projectile>() {
+
+            @Override
+            public void accept(final Projectile projectile) {
+                projectile.render();
+            }
+        });
+        wallCoordinates.forEach(new Consumer<Vector2<Integer>>() {
+
+            @Override
+            public void accept(final Vector2<Integer> position) {
+                if (getTile(position) instanceof WallTile) {
+                    ((WallTile) getTile(position)).renderTopSprite(position);
+                }
+            }
+        });
+        treeCoordinates.forEach(new Consumer<Vector2<Integer>>() {
+
+            @Override
+            public void accept(final Vector2<Integer> position) {
+                if (getTile(position) instanceof TreeTile) {
+                    ((TreeTile) getTile(position)).renderTopSprite(position);
+                }
+            }
+        });
+        torchCoordinates.forEach(new Consumer<Vector2<Integer>>() {
+
+            @Override
+            public void accept(final Vector2<Integer> position) {
+                if (getTile(position) instanceof TorchTile) {
+                    ((TorchTile) getTile(position)).renderTopSprite(position);
+                }
+            }
+        });
         if (!Game.getGame().isEditor()) {
             ScreenImpl.getScreen().renderHud(player.getHealth(), player.getMaxHealth());
         }
@@ -650,7 +649,7 @@ public final class LevelImpl implements Level {
     }
 
     @Override
-    public Vector2<Integer> getPlayerOffset() {
+    public Vector2<Integer> getPlayerScreenPosition() {
         return playerScreenPosition;
     }
 
@@ -663,16 +662,6 @@ public final class LevelImpl implements Level {
     @Override
     public List<Vector2<Integer>> getSandSteps() {
         return new ArrayList<Vector2<Integer>>(sandSteps);
-    }
-
-    @Override
-    public void setDamage(final Difficulty diff) {
-        difficulty = diff;
-        for (final Mob m : mobs) {
-            if (!(m instanceof Player)) {
-                m.setDamage(diff.getDamage());
-            }
-        }
     }
 
     @Override
@@ -755,8 +744,7 @@ public final class LevelImpl implements Level {
         LevelImpl.time = time;
     }
 
-    @Override
-    public List<Item> getSolidItems() {
+    private List<Item> getSolidItems() {
         final List<Item> list = new ArrayList<>();
         this.items.forEach(new Consumer<Item>() {
             @Override
@@ -770,18 +758,17 @@ public final class LevelImpl implements Level {
     }
 
     @Override
-    public double[] getTilesIntensity() {
-        return tilesIntensity.clone();
-    }
-
-    @Override
     public List<Mob> getMobs() {
         final List<Mob> result = new ArrayList<>();
-        for (final Mob m : mobs) {
-            if (!(m instanceof Player)) {
-                result.add(m);
+        mobs.forEach(new Consumer<Mob>() {
+
+            @Override
+            public void accept(final Mob mob) {
+                if (!(mob instanceof Player)) {
+                    result.add(mob);
+                }
             }
-        }
+        });
         return result;
     }
 
@@ -789,7 +776,7 @@ public final class LevelImpl implements Level {
     public void setMobs(final List<Mob> mobs) {
         this.mobs.clear();
         for (final Mob m : mobs) {
-            add(m);
+            this.mobs.add(m);
         }
     }
 
@@ -802,7 +789,7 @@ public final class LevelImpl implements Level {
     public void setItems(final List<Item> items) {
         this.items.clear();
         for (final Item i : items) {
-            add(i);
+            this.items.add(i);
         }
     }
 
@@ -820,17 +807,37 @@ public final class LevelImpl implements Level {
     @Override
     public List<Vector2<Integer>> getCoordinateMobs(final Mob mob) {
         final List<Vector2<Integer>> result = new ArrayList<>();
-        for (final Mob m : mobs) {
-            if (!(m instanceof Player) && !m.equals(mob)) {
-                result.add(new Vector2Impl<>(m.getPosition().getX() / TileImpl.TILE_SIZE,
-                        m.getPosition().getY() / TileImpl.TILE_SIZE));
+        mobs.forEach(new Consumer<Mob>() {
+
+            @Override
+            public void accept(final Mob m) {
+                if (!(m instanceof Player) && !m.equals(mob)) {
+                    result.add(new Vector2Impl<>(m.getPosition().getX() / TileImpl.TILE_SIZE,
+                            m.getPosition().getY() / TileImpl.TILE_SIZE));
+                }
             }
-        }
+        });
+
         return result;
     }
 
-    @Override
-    public Difficulty getDifficulty() {
+    /**
+     * Ritorna la difficoltà impostata.
+     * 
+     * @return difficoltà.
+     */
+    public static Difficulty getDifficulty() {
         return difficulty;
+    }
+
+    /**
+     * Setta la difficoltà.
+     * 
+     * @param difficulty
+     *            Difficoltà.
+     */
+    public static void setDifficulty(final Difficulty difficulty) {
+        LevelImpl.difficulty = difficulty;
+        Game.getGame().setDamage(difficulty.getDamage());
     }
 }

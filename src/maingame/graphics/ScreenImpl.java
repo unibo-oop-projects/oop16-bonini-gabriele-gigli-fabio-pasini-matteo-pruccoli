@@ -11,6 +11,7 @@ import maingame.entity.item.NormalChest;
 import maingame.entity.mob.player.Player;
 import maingame.game.Game;
 import maingame.level.Level;
+import maingame.level.LevelEnum;
 import maingame.level.LevelImpl;
 import maingame.sound.SoundImpl;
 import util.Color;
@@ -167,7 +168,7 @@ public final class ScreenImpl implements Screen {
             // Controllo che il passaggio notte-giorno nel level.MAIN dia la
             // musica
             // corretta.
-            if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN && !Game.getGame().isGamewin() && !thunder) {
+            if (Game.getGame().getNamelevel() == LevelEnum.MAIN && !Game.getGame().isGamewin() && !thunder) {
                 if ((rain ? level.getBrightness() - RAIN_BRIGHTNESS : level.getBrightness()) > NIGHT_LUMINOSITY) {
                     if (SoundImpl.BACKGROUND.isStopped()) {
                         SoundImpl.BACKGROUND.play(true);
@@ -187,7 +188,7 @@ public final class ScreenImpl implements Screen {
 
         }
 
-        if (rain && Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+        if (rain && Game.getGame().getNamelevel() == LevelEnum.MAIN) {
             render(new Vector2Impl<Integer>(0, 0), SpriteImpl.RAIN.getSprite(), 0.0, false, true);
             if (!thunder && !player.isInjured() && LevelImpl.getTime() >= randomThunder) {
                 lum = level.getBrightness();
@@ -295,7 +296,7 @@ public final class ScreenImpl implements Screen {
             System.out.println(e);
         }
 
-        if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+        if (Game.getGame().getNamelevel() == LevelEnum.MAIN) {
             // controllo se il tempo attuale è maggiore del tempo in cui deve
             // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
             if (LevelImpl.getTime() >= randomRain && !isRain()) {
@@ -320,8 +321,8 @@ public final class ScreenImpl implements Screen {
             oldTimeLevelUp = LevelImpl.getTime();
         }
         if (player.isLevelUpAnimation()) {
-            g.drawString("LEVEL UP!", level.getPlayerOffset().getX() - XOFFSETLEVELUP,
-                    level.getPlayerOffset().getY() - YOFFSETLEVELUP);
+            g.drawString("LEVEL UP!", level.getPlayerScreenPosition().getX() - XOFFSETLEVELUP,
+                    level.getPlayerScreenPosition().getY() - YOFFSETLEVELUP);
 
             if ((LevelImpl.getTime() - oldTimeLevelUp) >= TIME80) {
                 player.setLevelUpAnimation(false);
@@ -333,8 +334,8 @@ public final class ScreenImpl implements Screen {
             oldTimeNotKey = LevelImpl.getTime();
         }
         if (player.isHasnotKey()) {
-            g.drawString("YOU NEED A KEY!", level.getPlayerOffset().getX() - XOFFSETNOTKEY,
-                    level.getPlayerOffset().getY() - YOFFSETPLAYER);
+            g.drawString("YOU NEED A KEY!", level.getPlayerScreenPosition().getX() - XOFFSETNOTKEY,
+                    level.getPlayerScreenPosition().getY() - YOFFSETPLAYER);
 
             if ((LevelImpl.getTime() - oldTimeNotKey) >= TIME60) {
                 player.setHasnotKey(false);
@@ -354,7 +355,7 @@ public final class ScreenImpl implements Screen {
         }
         if (player.isGatherAmmo()) {
             g.drawString("+" + NormalChest.getNormalammo() + " +" + NormalChest.getSuperammo(),
-                    level.getPlayerOffset().getX() - XOFFSETGATHER, level.getPlayerOffset().getY() - YOFFSETPLAYER);
+                    level.getPlayerScreenPosition().getX() - XOFFSETGATHER, level.getPlayerScreenPosition().getY() - YOFFSETPLAYER);
             if ((LevelImpl.getTime() - oldTimeGather) >= TIME60) {
                 player.setGatherAmmo(false);
             }
@@ -365,8 +366,8 @@ public final class ScreenImpl implements Screen {
         }
         if (expAnim) {
 
-            g.drawString("+" + expToDraw + " exp", level.getPlayerOffset().getX() - XOFFSETEXP,
-                    level.getPlayerOffset().getY() - YOFFSETEXP);
+            g.drawString("+" + expToDraw + " exp", level.getPlayerScreenPosition().getX() - XOFFSETEXP,
+                    level.getPlayerScreenPosition().getY() - YOFFSETEXP);
 
             if ((LevelImpl.getTime() - oldTimeExp) >= TIME60) {
                 expAnim = false;

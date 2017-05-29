@@ -3,6 +3,7 @@ package maingame.menu.listener.controller;
 import editor.GUIEditorImpl;
 import maingame.game.Game;
 import maingame.level.Difficulty;
+import maingame.level.LevelImpl;
 import maingame.menu.menu.Menu;
 import maingame.menu.model.ModelMenu;
 
@@ -40,15 +41,15 @@ public class ControllerMenuImpl implements ControllerMenu {
         switch (model.getDifficulty()) {
         case EASY:
             model.setDifficulty(Difficulty.HARD);
-            Game.getGame().getLevel().setDamage(Difficulty.HARD);
+            LevelImpl.setDifficulty(Difficulty.HARD);
             break;
         case HARD:
             model.setDifficulty(Difficulty.EASY);
-            Game.getGame().getLevel().setDamage(Difficulty.EASY);
+            LevelImpl.setDifficulty(Difficulty.EASY);
             break;
         default:
             model.setDifficulty(Difficulty.HARD);
-            Game.getGame().getLevel().setDamage(Difficulty.HARD);
+            LevelImpl.setDifficulty(Difficulty.HARD);
             break;
         }
         menu.setDiff();
@@ -73,7 +74,6 @@ public class ControllerMenuImpl implements ControllerMenu {
                 break;
             case START:
                 this.myStart();
-                this.setDiff();
                 break;
             case COMMAND:
                 model.setShowCommand(true);

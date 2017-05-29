@@ -5,7 +5,7 @@ import java.awt.Rectangle;
 import maingame.game.Game;
 import maingame.graphics.ScreenImpl;
 import maingame.graphics.SpriteImpl;
-import maingame.level.LevelImpl;
+import maingame.level.LevelEnum;
 import maingame.sound.SoundImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -53,7 +53,7 @@ public class House extends ItemImpl {
         if (getLevel().getPlayer() != null && getLevel().getPlayer().getHitbox().intersects(doorHitbox)
                 && getLevel().getPlayer().getLastMovement().getY() < 0) {
             SoundImpl.DOOR_OPEN.play(false);
-            Game.getGame().setLevel(LevelImpl.Level.HOUSE, false, false);
+            Game.getGame().setLevel(LevelEnum.HOUSE, false, false);
         }
 
     }

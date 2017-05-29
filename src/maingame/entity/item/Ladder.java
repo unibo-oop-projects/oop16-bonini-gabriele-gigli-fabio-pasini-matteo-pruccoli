@@ -5,7 +5,7 @@ import java.awt.Rectangle;
 import maingame.game.Game;
 import maingame.graphics.ScreenImpl;
 import maingame.graphics.SpriteImpl;
-import maingame.level.LevelImpl;
+import maingame.level.LevelEnum;
 import maingame.level.tile.TileImpl;
 import util.Vector2;
 import util.Vector2Impl;
@@ -42,7 +42,7 @@ public class Ladder extends ItemImpl {
     public void update() {
         if (getLevel().getPlayer() != null
                 && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
-            Game.getGame().setLevel(LevelImpl.Level.MAIN, false, false);
+            Game.getGame().setLevel(LevelEnum.MAIN, false, false);
         }
 
     }

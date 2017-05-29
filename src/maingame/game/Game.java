@@ -9,6 +9,7 @@ import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -25,8 +26,8 @@ import maingame.input.ModelInput;
 import maingame.input.ModelInputImpl;
 import maingame.input.keyboardinput.KeyBoardInputImpl;
 import maingame.input.mouseinput.MouseInputImpl;
-import maingame.level.Difficulty;
 import maingame.level.Level;
+import maingame.level.LevelEnum;
 import maingame.level.LevelImpl;
 import maingame.menu.menu.MenuBuilderImpl;
 import maingame.menu.menu.MenuImpl;
@@ -79,7 +80,7 @@ public final class Game extends Canvas implements Runnable {
     private final Vector2<Integer> lastMovement;
     private final List<List<Mob>> oldMobs;
     private final List<List<Item>> oldItems;
-    private LevelImpl.Level namelevel;
+    private LevelEnum namelevel;
     private final Editor ed;
     private boolean editor;
     private boolean gameOver;
@@ -113,11 +114,11 @@ public final class Game extends Canvas implements Runnable {
 
         final KeyBoardInputImpl keyboard = new KeyBoardInputImpl(modelInput);
         addKeyListener(keyboard);
-        for (int i = 0; i < LevelImpl.Level.values().length; i++) {
+        for (int i = 0; i < LevelEnum.values().length; i++) {
             oldMobs.add(null);
             oldItems.add(null);
         }
-        setLevel(LevelImpl.Level.MAIN, false, true);
+        setLevel(LevelEnum.MAIN, false, true);
         final MouseInputImpl mouse = new MouseInputImpl(modelInput);
         addMouseListener(mouse);
         addMouseMotionListener(mouse);
@@ -277,8 +278,11 @@ public final class Game extends Canvas implements Runnable {
             }
             if (System.currentTimeMillis() - timer > 1000) {
                 timer = timer + 1000;
-                // System.out.println(updates + " ups, " + frames + " fps");
-                frame.setTitle("Jgame ups " + updates + "| frame " + frames);
+                if (editor) {
+                    frame.setTitle("");
+                } else {
+                    frame.setTitle("Jgame ups " + updates + "| frame " + frames);
+                }
                 updates = 0;
                 frames = 0;
                 timeToSave++;
@@ -422,7 +426,7 @@ public final class Game extends Canvas implements Runnable {
      * @param init
      *            Indica l'inizializzazione del livello.
      */
-    public void setLevel(final LevelImpl.Level level, final boolean reset, final boolean init) {
+    public void setLevel(final LevelEnum level, final boolean reset, final boolean init) {
 
         if (this.level != null) {
             oldMobs.set(namelevel.ordinal(), this.level.getMobs());
@@ -430,26 +434,26 @@ public final class Game extends Canvas implements Runnable {
         }
 
         setNamelevel(level);
-        if (level != LevelImpl.Level.MAIN) {
+        if (level != LevelEnum.MAIN) {
             lastPosition = this.level.getPlayer().getPosition();
             lastBrightness = this.level.getBrightness();
             lastDay = this.level.isDay();
             lastMovement.set(player.getLastMovement());
         }
 
-        if (level == LevelImpl.Level.PIT && !player.isInjured()) {
+        if (level == LevelEnum.PIT && !player.isInjured()) {
             SoundImpl.RAIN.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.BACKGROUND.stop();
             SoundImpl.CAVE.play(true);
-        } else if (level == LevelImpl.Level.HOUSE && !player.isInjured()) {
+        } else if (level == LevelEnum.HOUSE && !player.isInjured()) {
             SoundImpl.RAIN.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.BACKGROUND.stop();
             SoundImpl.HOUSE.play(true);
         }
         this.level = new LevelImpl(level.getlevelPath(), level.getmobsItemsPath(), level.getLuminosity());
-        if (level == LevelImpl.Level.MAIN && !init) {
+        if (level == LevelEnum.MAIN && !init) {
             SoundImpl.HOUSE.stop();
             SoundImpl.CAVE.stop();
             SoundImpl.BACKGROUND.play(true);
@@ -466,7 +470,7 @@ public final class Game extends Canvas implements Runnable {
                 this.level.setItems(oldItems.get(namelevel.ordinal()));
             }
         }
-        if (level != LevelImpl.Level.MAIN) {
+        if (level != LevelEnum.MAIN) {
             player.setPosition(this.level.getPlayerPos());
         } else {
             if (player == null) {
@@ -479,15 +483,11 @@ public final class Game extends Canvas implements Runnable {
             }
         }
 
-        if (level == LevelImpl.Level.PIT) {
+        if (level == LevelEnum.PIT) {
             for (final Mob m : this.level.getMobs()) {
                 if (m instanceof Enemy) {
                     m.setSkin(1);
-                    if (this.level.getDifficulty() == null || this.level.getDifficulty() == Difficulty.EASY) {
-                        m.setDamage(Difficulty.EASY.getDamage() + 10);
-                    } else {
-                        m.setDamage(Difficulty.HARD.getDamage() + 10);
-                    }
+                    m.setDamage(LevelImpl.getDifficulty().getDamage() + 10);
                 }
             }
         }
@@ -551,7 +551,7 @@ public final class Game extends Canvas implements Runnable {
     /**
      * @return il nome del liverllo
      */
-    public LevelImpl.Level getNamelevel() {
+    public LevelEnum getNamelevel() {
         return namelevel;
     }
 
@@ -559,7 +559,7 @@ public final class Game extends Canvas implements Runnable {
      * @param namelevel
      *            setta il nome del level
      */
-    public void setNamelevel(final LevelImpl.Level namelevel) {
+    public void setNamelevel(final LevelEnum namelevel) {
         this.namelevel = namelevel;
     }
 
@@ -607,13 +607,29 @@ public final class Game extends Canvas implements Runnable {
         SoundImpl.BACKGROUND.stop();
         oldMobs.clear();
         oldItems.clear();
-        for (int i = 0; i < LevelImpl.Level.values().length; i++) {
+        for (int i = 0; i < LevelEnum.values().length; i++) {
             oldMobs.add(null);
             oldItems.add(null);
         }
         ScreenImpl.getScreen().reset();
         LevelImpl.setTime(0);
-        setLevel(LevelImpl.Level.MAIN, true, true);
+        setLevel(LevelEnum.MAIN, true, true);
+    }
+
+    /**
+     * Setta il danno dei nemici.
+     * 
+     * @param damage
+     *            dannoda assegnare.
+     */
+    public void setDamage(final int damage) {
+        level.getMobs().forEach(new Consumer<Mob>() {
+
+            @Override
+            public void accept(final Mob mob) {
+                mob.setDamage(damage);
+            }
+        });
     }
 
 }

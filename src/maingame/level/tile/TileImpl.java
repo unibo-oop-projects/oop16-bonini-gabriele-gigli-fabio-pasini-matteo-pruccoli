@@ -2,6 +2,7 @@ package maingame.level.tile;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import maingame.graphics.AnimatedSprite;
 import maingame.graphics.ScreenImpl;
@@ -37,7 +38,8 @@ public class TileImpl implements Tile {
     /** Tile Nulla. */
     public static final Tile VOID = new TileImpl("Void", COLORVOID, SpriteImpl.VOID).makeSolid();
     /** Tile Acqua. */
-    public static final Tile WATER = new AnimatedTile("Water", COLORWATER, AnimatedSprite.WATER_ANIMATION).makeSwimmable();
+    public static final Tile WATER = new AnimatedTile("Water", COLORWATER, AnimatedSprite.WATER_ANIMATION)
+            .makeSwimmable();
     /** Tile Sand. */
     public static final Tile SAND = new TerrainTile("Sand", 0xFFF4DD89, SpriteImpl.SAND_SPRITES,
             SpriteImpl.SAND_TRANSITION_SPRITES, new Tile[] { WATER });
@@ -77,8 +79,8 @@ public class TileImpl implements Tile {
     public static final Tile HOUSE_WALL = new ComplexWallTile("House Wall", 0xFFB88528, SpriteImpl.HOUSE_WALL_SPRITES,
             SpriteImpl.HOUSE_WALL_TOP_SPRITES);
     /** Tile Ponte. */
-    public static final Tile VERTICAL_BRIDGE = new BlockTile("Vertical Bridge", 0xFF464646, SpriteImpl.VERTICAL_BRIDGE_SPRITES,
-            SpriteImpl.VERTICAL_BRIDGE);
+    public static final Tile VERTICAL_BRIDGE = new BlockTile("Vertical Bridge", 0xFF464646,
+            SpriteImpl.VERTICAL_BRIDGE_SPRITES, SpriteImpl.VERTICAL_BRIDGE);
     /** Tile Ponte. */
     public static final Tile HORIZONTAL_BRIDGE = new BlockTile("Horizontal Bridge", 0xFF461586,
             SpriteImpl.HORIZONTAL_BRIDGE_SPRITES, SpriteImpl.HORIZONTAL_BRIDGE);
@@ -88,11 +90,11 @@ public class TileImpl implements Tile {
     public static final Tile WOOD_FLOOR = new TerrainTile("Wood Floor", 0xFFD8A068, SpriteImpl.WOOD_FLOOR_SPRITES,
             new Sprite[][] {}, new Tile[] {});
     /** Tile pavimento mattone. */
-    public static final Tile BRICK_FLOOR = new TerrainTile("Brick Floor", 0xFF854C30, SpriteImpl.BRICK_SPRITES, new Sprite[][] {},
-            new Tile[] {});
-    /** Tile pavimento mattone vecchio. */
-    public static final Tile OLD_BRICK_FLOOR = new TerrainTile("Old Brick Floor", 0xFF757161, SpriteImpl.OLD_BRICK_SPRITES,
+    public static final Tile BRICK_FLOOR = new TerrainTile("Brick Floor", 0xFF854C30, SpriteImpl.BRICK_SPRITES,
             new Sprite[][] {}, new Tile[] {});
+    /** Tile pavimento mattone vecchio. */
+    public static final Tile OLD_BRICK_FLOOR = new TerrainTile("Old Brick Floor", 0xFF757161,
+            SpriteImpl.OLD_BRICK_SPRITES, new Sprite[][] {}, new Tile[] {});
 
     /** Tile Palo. */
     public static final Tile SHAFT = new TileImpl("Shaft", COLORSHAFT, SpriteImpl.SHAFT).makeSolid();
@@ -107,8 +109,8 @@ public class TileImpl implements Tile {
     /** Tile Fiore. */
     public static final Tile FLOWER3 = new TileImpl("Flower3", 0xFFFFFF88, SpriteImpl.FLOWER3);
     /** Tile acqua scura. */
-    public static final Tile DARK_WATER = new AnimatedTile("Dark Water", COLORDARKWATER, AnimatedSprite.DARK_WATER_ANIMATION)
-            .makeSwimmable();
+    public static final Tile DARK_WATER = new AnimatedTile("Dark Water", COLORDARKWATER,
+            AnimatedSprite.DARK_WATER_ANIMATION).makeSwimmable();
     /** Tile cascata. */
     public static final Tile WATERFALL = new AnimatedTile("Waterfall", COLORWATERFALL, SpriteImpl.WATERFALL_ANIMATION)
             .makeSolid();
@@ -133,14 +135,16 @@ public class TileImpl implements Tile {
      *            Immagine da visualizzare quando la tile viene renderizzata.
      */
     public TileImpl(final String name, final int levelColor, final Sprite sprite) {
-        for (final Tile t : tiles) {
-            if (t.getName().equals(name)) {
-                throw new IllegalArgumentException("Tile con lo stesso nome gia aggiunta");
+        tiles.forEach(new Consumer<Tile>() {
+            public void accept(final Tile t) {
+                if (t.getName().equals(name)) {
+                    throw new IllegalArgumentException("Tile con lo stesso nome gia aggiunta");
+                }
+                if (t.getLevelColor() == levelColor) {
+                    throw new IllegalArgumentException("Tile con lo colore associato gia aggiunta");
+                }
             }
-            if (t.getLevelColor() == levelColor) {
-                throw new IllegalArgumentException("Tile con lo colore associato gia aggiunta");
-            }
-        }
+        });
         this.name = name;
         this.levelColor = levelColor;
         this.sprite = sprite;
@@ -160,8 +164,8 @@ public class TileImpl implements Tile {
             throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
         }
         ScreenImpl.getScreen().render(
-                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE), getSprite(),
-                luminosity, false, false);
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(), luminosity, false, false);
     }
 
     @Override

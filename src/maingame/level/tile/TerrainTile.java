@@ -103,52 +103,52 @@ public class TerrainTile extends TileImpl {
 
     private Sprite getSpriteFromPosition(final Vector2<Integer> position, final Tile tile, final Sprite[] sprites) {
         final Level level = Game.getGame().getLevel();
-        if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()
-                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()
-                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()
-                || level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
-            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
-                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+        if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()
+                || level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()
+                || level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()
+                || level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+            if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+                if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
                     setSprite(sprites[Cardinal.NE.ordinal()]);
                     return getSprite();
                 }
-                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+                if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
                     setSprite(sprites[Cardinal.SE.ordinal()]);
                     return getSprite();
                 }
                 setSprite(sprites[Cardinal.E.ordinal()]);
                 return getSprite();
             }
-            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
-                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+            if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
+                if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
                     setSprite(sprites[Cardinal.NW.ordinal()]);
                     return getSprite();
                 }
-                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+                if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
                     setSprite(sprites[Cardinal.SW.ordinal()]);
                     return getSprite();
                 }
                 setSprite(sprites[Cardinal.W.ordinal()]);
                 return getSprite();
             }
-            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
-                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
+            if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.S.ordinal())) == tile.getLevelColor()) {
+                if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
                     setSprite(sprites[Cardinal.SW.ordinal()]);
                     return getSprite();
                 }
-                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+                if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
                     setSprite(sprites[Cardinal.SE.ordinal()]);
                     return getSprite();
                 }
                 setSprite(sprites[Cardinal.S.ordinal()]);
                 return getSprite();
             }
-            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
-                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
+            if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.N.ordinal())) == tile.getLevelColor()) {
+                if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.W.ordinal())) == tile.getLevelColor()) {
                     setSprite(sprites[Cardinal.NW.ordinal()]);
                     return getSprite();
                 }
-                if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
+                if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.E.ordinal())) == tile.getLevelColor()) {
                     setSprite(sprites[Cardinal.NE.ordinal()]);
                     return getSprite();
                 }
@@ -156,19 +156,19 @@ public class TerrainTile extends TileImpl {
                 return getSprite();
             }
         } else {
-            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.SE.ordinal())) == tile.getLevelColor()) {
+            if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.SE.ordinal())) == tile.getLevelColor()) {
                 setSprite(sprites[Cardinal.SE1.ordinal()]);
                 return getSprite();
             }
-            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.NE.ordinal())) == tile.getLevelColor()) {
+            if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.NE.ordinal())) == tile.getLevelColor()) {
                 setSprite(sprites[Cardinal.NE1.ordinal()]);
                 return getSprite();
             }
-            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.SW.ordinal())) == tile.getLevelColor()) {
+            if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.SW.ordinal())) == tile.getLevelColor()) {
                 setSprite(sprites[Cardinal.SW1.ordinal()]);
                 return getSprite();
             }
-            if (level.getTile2(position, CARDINAL_VECTORS.get(Cardinal.NW.ordinal())) == tile.getLevelColor()) {
+            if (level.getTileColor(position, CARDINAL_VECTORS.get(Cardinal.NW.ordinal())) == tile.getLevelColor()) {
                 setSprite(sprites[Cardinal.NW1.ordinal()]);
                 return getSprite();
             }

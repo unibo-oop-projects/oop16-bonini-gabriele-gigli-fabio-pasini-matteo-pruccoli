@@ -51,19 +51,19 @@ public class ComplexWallTile extends WallTile {
 
     private SpriteType getSprite(final Vector2<Integer> position) {
         final Level level = Game.getGame().getLevel();
-        final boolean up = level.getTile2(position,
+        final boolean up = level.getTileColor(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
-        final boolean down = level.getTile2(position,
+        final boolean down = level.getTileColor(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
-        final boolean left = level.getTile2(position,
+        final boolean left = level.getTileColor(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
-        final boolean right = level.getTile2(position,
+        final boolean right = level.getTileColor(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
-        final boolean down1 = level.getTile2(position,
+        final boolean down1 = level.getTileColor(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == TileImpl.VOID.getLevelColor();
-        final boolean left1 = level.getTile2(position,
+        final boolean left1 = level.getTileColor(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == TileImpl.VOID.getLevelColor();
-        final boolean right1 = level.getTile2(position,
+        final boolean right1 = level.getTileColor(position,
                 TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == TileImpl.VOID.getLevelColor();
         if (up && down) {
             return SpriteType.VERTICAL;

@@ -15,7 +15,7 @@ import util.Vector2;
 
 public interface Level {
 
-    /**Trova le tile occupate da un oggetto solido.*/
+    /** Trova le tile occupate da un oggetto solido. */
     void findSolidTiles();
 
     /**
@@ -37,7 +37,7 @@ public interface Level {
      *            offset a partire dalla posizione data.
      * @return Colore assegnato alla Tile alla data posizione.
      */
-    int getTile2(Vector2<Integer> position, Vector2<Integer> offset);
+    int getTileColor(Vector2<Integer> position, Vector2<Integer> offset);
 
     /**
      * Ritorna l'illuminazione di un mob in base a distanza da fonte luminosa.
@@ -123,15 +123,7 @@ public interface Level {
      * @return Posizione del Player sullo schermo.
      */
 
-    Vector2<Integer> getPlayerOffset();
-
-    /**
-     * Setta il danno di tutti i nemici presenti nel livello.
-     * 
-     * @param diff
-     *            Valore di danno da assegnare ai nemici.
-     */
-    void setDamage(Difficulty diff);
+    Vector2<Integer> getPlayerScreenPosition();
 
     /**
      * Ritorna il numero di Tile presenti nel livello.
@@ -242,22 +234,6 @@ public interface Level {
     void setDay(boolean day);
 
     /**
-     * Ritorna la lista di tutti gli oggetti solidi presenti nel livello.
-     * 
-     * @return Lista di oggetti solidi nel livello.
-     */
-
-    List<Item> getSolidItems();
-
-    /**
-     * Ritorna una lista contenete l'intensità luminosa delle tiles basata sulla
-     * distanza da una fonte luminosa.
-     * 
-     * @return Lista di intensità luminose.
-     */
-    double[] getTilesIntensity();
-
-    /**
      * Ritorna la lista di mobs.
      * 
      * @return Lista di Mobs.
@@ -316,11 +292,4 @@ public interface Level {
      * @return Lista di tiles con oggetti solidi.
      */
     boolean[] getSolidTiles();
-
-    /**
-     * Ritorna la difficoltà impostata.
-     * 
-     * @return difficoltà.
-     */
-    Difficulty getDifficulty();
 }

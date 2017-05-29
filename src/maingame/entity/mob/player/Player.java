@@ -16,7 +16,7 @@ import maingame.graphics.Sprite;
 import maingame.graphics.SpriteImpl;
 import maingame.graphics.SpriteSheetImpl;
 import maingame.input.ModelInput;
-import maingame.level.LevelImpl;
+import maingame.level.LevelEnum;
 import maingame.level.tile.TileImpl;
 import maingame.sound.SoundImpl;
 import maingame.statistics.StatisticsImpl;
@@ -131,7 +131,7 @@ public class Player extends MobImpl {
 
     private void changeSound() {
         if (!Game.getGame().isGameOver() && !Game.getGame().isGamewin()) {
-            if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+            if (Game.getGame().getNamelevel() == LevelEnum.MAIN) {
                 // Dopo che i cuori si sono ripristinati, riavvio la pioggia nel
                 // caso piova.
                 if (ScreenImpl.getScreen().isRain() && SoundImpl.RAIN.isStopped()) {
@@ -150,11 +150,11 @@ public class Player extends MobImpl {
                 }
 
             }
-            if (Game.getGame().getNamelevel() == LevelImpl.Level.PIT && SoundImpl.CAVE.isStopped()) {
+            if (Game.getGame().getNamelevel() == LevelEnum.PIT && SoundImpl.CAVE.isStopped()) {
 
                 SoundImpl.CAVE.play(true);
             }
-            if (Game.getGame().getNamelevel() == LevelImpl.Level.HOUSE && SoundImpl.HOUSE.isStopped()) {
+            if (Game.getGame().getNamelevel() == LevelEnum.HOUSE && SoundImpl.HOUSE.isStopped()) {
 
                 SoundImpl.HOUSE.play(true);
             }
@@ -339,8 +339,8 @@ public class Player extends MobImpl {
         if ((modelInput.getButton() == 1 || modelInput.getButton() == 3)) {
             shooting = true;
             if (fireRate <= 0 && !getSwimming()) {
-                final double dx = modelInput.getMouseCoordinate().getX() - getLevel().getPlayerOffset().getX();
-                final double dy = modelInput.getMouseCoordinate().getY() - getLevel().getPlayerOffset().getY();
+                final double dx = modelInput.getMouseCoordinate().getX() - getLevel().getPlayerScreenPosition().getX();
+                final double dy = modelInput.getMouseCoordinate().getY() - getLevel().getPlayerScreenPosition().getY();
                 final double dir = Math.atan2(dy, dx);
                 shooting = true;
                 // SE PREMO MOUSE SX NORMALPROJECTILE

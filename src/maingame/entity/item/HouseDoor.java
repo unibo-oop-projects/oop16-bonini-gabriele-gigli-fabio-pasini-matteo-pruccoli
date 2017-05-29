@@ -1,7 +1,7 @@
 package maingame.entity.item;
 
 import maingame.game.Game;
-import maingame.level.LevelImpl;
+import maingame.level.LevelEnum;
 import maingame.sound.SoundImpl;
 import util.Vector2;
 
@@ -48,7 +48,7 @@ public class HouseDoor extends Door {
                     getSprite().resetCount();
                     setAnimationStarted(false);
                     setSoundStarted(false);
-                    Game.getGame().setLevel(LevelImpl.Level.MAIN, false, false);
+                    Game.getGame().setLevel(LevelEnum.MAIN, false, false);
                 }
             }
         }
