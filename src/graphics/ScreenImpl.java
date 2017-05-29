@@ -100,8 +100,7 @@ public final class ScreenImpl implements Screen {
         pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         originalPixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         try {
-            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
-                    FONT_SIZE);
+            font = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD, FONT_SIZE);
             font2 = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
                     FONT_SIZE2);
             font3 = Font.createFont(Font.TRUETYPE_FONT, new FileInputStream(new File(FONT_PATH))).deriveFont(Font.BOLD,
@@ -121,8 +120,8 @@ public final class ScreenImpl implements Screen {
     }
 
     @Override
-    public void render(final Vector2<Integer> position, final Sprite sprite, final double intensity,
-            final boolean damaged, final boolean fixed) {
+    public void render(final Vector2<Integer> position, final Sprite sprite, final double intensity, final boolean damaged,
+            final boolean fixed) {
         final Vector2<Integer> pos = new Vector2Impl<>(position);
         if (!fixed) {
             pos.set(position.getX() - offset.getX(), position.getY() - offset.getY());
@@ -209,9 +208,8 @@ public final class ScreenImpl implements Screen {
         // Se il gioco è terminato non renderizzo l'Hud
         if (!Game.getGame().isGamewin() && !Game.getGame().isGameOver()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
-                render(new Vector2Impl<Integer>(
-                        i * (int) (SpriteImpl.HEART.getSprite().getDimension().getWidth() - COST5), COST5),
-                        SpriteImpl.HEART.getSprite(), 0.0, false, true);
+                render(new Vector2Impl<Integer>(i * (int) (SpriteImpl.HEART.getSprite().getDimension().getWidth() - COST5),
+                        COST5), SpriteImpl.HEART.getSprite(), 0.0, false, true);
             }
 
             // Render Hud della chiave se raccolta
@@ -298,19 +296,21 @@ public final class ScreenImpl implements Screen {
             System.out.println(e);
         }
 
-        // controllo se il tempo attuale è maggiore del tempo in cui deve
-        // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
-        if (LevelImpl.getTime() >= randomRain && !isRain() && Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
-            rainStart();
-        }
+        if (Game.getGame().getNamelevel() == LevelImpl.Level.MAIN) {
+            // controllo se il tempo attuale è maggiore del tempo in cui deve
+            // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
+            if (LevelImpl.getTime() >= randomRain && !isRain()) {
+                rainStart();
+            }
 
-        // controllo se il tempo attuale è maggiore del tempo in cui finirà
-        // una
-        // pioggia.
-        if (LevelImpl.getTime() >= timeStartedRain + timeRain && isRain()) {
-            rainStop();
+            // controllo se il tempo attuale è maggiore del tempo in cui finirà
+            // una
+            // pioggia.
+            if (LevelImpl.getTime() >= timeStartedRain + timeRain && isRain()) {
+                rainStop();
+            }
         }
-
+        
         if (!(Game.getGame().isGameOver()) && !(Game.getGame().isGamewin())) {
             g.drawString(": " + player.getAmmo()[0], XHUD, YHUD);
             g.drawString(": " + player.getAmmo()[1], XHUD, YHUD2);
