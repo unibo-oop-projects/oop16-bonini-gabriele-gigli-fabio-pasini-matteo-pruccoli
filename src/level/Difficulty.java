@@ -11,7 +11,7 @@ public enum Difficulty {
     /**
      * Difficile.
      */
-    HARD("Hard", 10);
+    HARD("Hard", 30); //DA SISTAMARE
 
     private final String diff;
     private final int damage;

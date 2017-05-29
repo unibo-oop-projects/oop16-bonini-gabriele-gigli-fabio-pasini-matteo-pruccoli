@@ -15,7 +15,7 @@ public class TileImpl implements Tile {
 
     private Sprite sprite;
     private final int levelColor;
-    private final  String name;
+    private final String name;
     private boolean solid;
     private boolean swimmable;
     private boolean emitter;
@@ -52,11 +52,13 @@ public class TileImpl implements Tile {
     public static final Tile PATH_ROCK = new TerrainTile("Rock path", 0xFF9D8672, SpriteImpl.PATH_ROCK_SPRITES,
             SpriteImpl.PATH_ROCK_TRANSITION_SPRITES, new Tile[] { GRASS, SAND, WATER });
     /** Tile Albero. */
-    public static final Tile TREE = new TreeTile("Tree", 0xFF00CC00, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP4);
+    public static final Tile TREE = new TreeTile("Tree", 0xFF22B14C, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP);
     /** Tile Albero. */
-    public static final Tile TREE1 = new TreeTile("Tree1", 0xFF22B14C, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP3);
+    public static final Tile TREE2 = new TreeTile("Tree2", 0xFF45A049, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP2);
     /** Tile Albero. */
-    public static final Tile TREE2 = new TreeTile("Tree2", 0xFF45A045, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP3);
+    public static final Tile TREE3 = new TreeTile("Tree3", 0xFF45A045, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP3);
+    /** Tile Albero. */
+    public static final Tile TREE4 = new TreeTile("Tree4", 0xFF00CC00, SpriteImpl.TREETRUNK, SpriteImpl.TREETOP4);
     /** Tile Roccia. */
     public static final Tile ROCK = new TileImpl("Rock", COLORROCK, SpriteImpl.ROCK).makeSolid();
     /** Tile plateau. */
@@ -75,8 +77,8 @@ public class TileImpl implements Tile {
     public static final Tile HOUSE_WALL = new ComplexWallTile("House Wall", 0xFFB88528, SpriteImpl.HOUSE_WALL_SPRITES,
             SpriteImpl.HOUSE_WALL_TOP_SPRITES);
     /** Tile Ponte. */
-    public static final Tile VERTICAL_BRIDGE = new BlockTile("Vertical Bridge", 0xFF464646,
-            SpriteImpl.VERTICAL_BRIDGE_SPRITES, SpriteImpl.VERTICAL_BRIDGE);
+    public static final Tile VERTICAL_BRIDGE = new BlockTile("Vertical Bridge", 0xFF464646, SpriteImpl.VERTICAL_BRIDGE_SPRITES,
+            SpriteImpl.VERTICAL_BRIDGE);
     /** Tile Ponte. */
     public static final Tile HORIZONTAL_BRIDGE = new BlockTile("Horizontal Bridge", 0xFF461586,
             SpriteImpl.HORIZONTAL_BRIDGE_SPRITES, SpriteImpl.HORIZONTAL_BRIDGE);
@@ -86,11 +88,11 @@ public class TileImpl implements Tile {
     public static final Tile WOOD_FLOOR = new TerrainTile("Wood Floor", 0xFFD8A068, SpriteImpl.WOOD_FLOOR_SPRITES,
             new Sprite[][] {}, new Tile[] {});
     /** Tile pavimento mattone. */
-    public static final Tile BRICK_FLOOR = new TerrainTile("Brick Floor", 0xFF854C30, SpriteImpl.BRICK_SPRITES,
-            new Sprite[][] {}, new Tile[] {});
+    public static final Tile BRICK_FLOOR = new TerrainTile("Brick Floor", 0xFF854C30, SpriteImpl.BRICK_SPRITES, new Sprite[][] {},
+            new Tile[] {});
     /** Tile pavimento mattone vecchio. */
-    public static final Tile OLD_BRICK_FLOOR = new TerrainTile("Old Brick Floor", 0xFF757161,
-            SpriteImpl.OLD_BRICK_SPRITES, new Sprite[][] {}, new Tile[] {});
+    public static final Tile OLD_BRICK_FLOOR = new TerrainTile("Old Brick Floor", 0xFF757161, SpriteImpl.OLD_BRICK_SPRITES,
+            new Sprite[][] {}, new Tile[] {});
 
     /** Tile Palo. */
     public static final Tile SHAFT = new TileImpl("Shaft", COLORSHAFT, SpriteImpl.SHAFT).makeSolid();
@@ -105,8 +107,8 @@ public class TileImpl implements Tile {
     /** Tile Fiore. */
     public static final Tile FLOWER3 = new TileImpl("Flower3", 0xFFFFFF88, SpriteImpl.FLOWER3);
     /** Tile acqua scura. */
-    public static final Tile DARK_WATER = new AnimatedTile("Dark Water", COLORDARKWATER,
-            AnimatedSprite.DARK_WATER_ANIMATION).makeSwimmable();
+    public static final Tile DARK_WATER = new AnimatedTile("Dark Water", COLORDARKWATER, AnimatedSprite.DARK_WATER_ANIMATION)
+            .makeSwimmable();
     /** Tile cascata. */
     public static final Tile WATERFALL = new AnimatedTile("Waterfall", COLORWATERFALL, SpriteImpl.WATERFALL_ANIMATION)
             .makeSolid();
@@ -158,8 +160,8 @@ public class TileImpl implements Tile {
             throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
         }
         ScreenImpl.getScreen().render(
-                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
-                getSprite(), luminosity, false, false);
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE), getSprite(),
+                luminosity, false, false);
     }
 
     @Override
