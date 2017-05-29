@@ -1,4 +1,4 @@
-package menu.listener.controller;
+package menu.controller;
 
 /**
  * Interfaccia di un controller per il menu.

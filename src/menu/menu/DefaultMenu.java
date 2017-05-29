@@ -1,9 +1,9 @@
 package menu.menu;
 
 /**
- * Interfaccia per la creazione di diversi menu.
+ * Interfaccia per la creazione di diversi tipi predefiniti menu.
  */
-public interface MenuBuilder {
+public interface DefaultMenu {
 
     /**
      * Crea il menu da visualizzare all'avvio dell'applicazione.

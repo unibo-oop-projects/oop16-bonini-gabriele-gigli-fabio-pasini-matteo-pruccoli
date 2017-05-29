@@ -1,11 +1,9 @@
 package menu.menu;
 
 /**
- * Implementazione interfaccia MenuBuilder.
- *
+ * Implementazione interfaccia DefaulMenu.
  */
-public class MenuBuilderImpl implements MenuBuilder {
-
+public class DefaultMenuImpl implements DefaultMenu {
     @Override
     public MenuImpl startMenu() {
         return new MenuImpl(Option.START, Option.COMMAND,
@@ -16,5 +14,4 @@ public class MenuBuilderImpl implements MenuBuilder {
     public MenuImpl settingsMenu() {
         return new MenuImpl(Option.START, Option.COMMAND, Option.STATS);
     }
-
 }

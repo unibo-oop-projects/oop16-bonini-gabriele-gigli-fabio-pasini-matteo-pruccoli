@@ -3,8 +3,8 @@ package menu.listener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import level.Difficulty;
-import menu.listener.controller.ControllerMenu;
-import menu.listener.controller.ControllerMenuImpl;
+import menu.controller.ControllerMenu;
+import menu.controller.ControllerMenuImpl;
 import menu.menu.Menu;
 import menu.model.ModelMenu;
 

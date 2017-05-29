@@ -1,4 +1,4 @@
-package menu.listener.controller;
+package menu.controller;
 
 import editor.GUIEditorImpl;
 import game.Game;
