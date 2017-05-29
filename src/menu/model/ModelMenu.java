@@ -1,6 +1,6 @@
 package menu.model;
 
-import menu.menu.Difficulty;
+import level.Difficulty;
 import menu.menu.Option;
 
 /**

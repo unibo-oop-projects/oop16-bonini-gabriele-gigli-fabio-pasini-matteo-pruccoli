@@ -8,6 +8,7 @@ import javax.swing.JPanel;
 
 import editor.guieditor.GUIFactoryEditor;
 import editor.guieditor.GUIFactoryEditorImpl;
+import level.Difficulty;
 import menu.guifactory.GUIFactoryMenu;
 import menu.guifactory.GUIFactoryMenuImpl;
 import menu.listener.InputListener;
@@ -33,7 +34,7 @@ public class MenuImpl extends JPanel implements Menu {
     private boolean canSetDiff;
     private final GUIFactoryMenu menuFactory = new GUIFactoryMenuImpl();
     private final ModelMenu model = new ModelMenuImpl();
-    private final JLabel lblbDiff = menuFactory.createLabel(model.getDifficulty().toString());
+    private final JLabel lblbDiff = menuFactory.createLabel(Difficulty.EASY.name());
     private static final String SELECTED = ">";
     /**
      * @param arg
@@ -129,11 +130,12 @@ public class MenuImpl extends JPanel implements Menu {
 
     }
     private JPanel setMenuCommands() {
-        final int nRows = 3;
+        final int nRows = 4;
         final int nColumns = 1;
         final GUIFactoryEditor factory = new GUIFactoryEditorImpl();
-        return factory.createPanel(new GridLayout(nRows, nColumns), menuFactory.createLabel("WASD or ARROWS to move"),
-                menuFactory.createLabel("SPACE to attack"), menuFactory.createLabel("MOUSE SX or MOUSE DX to shoot"));
+        return factory.createPanel(new GridLayout(nRows, nColumns), menuFactory.createLabel("WASD to move"),
+                menuFactory.createLabel("MOUSE SX projectile"), menuFactory.createLabel("MOUSE DX super projectile"),
+                menuFactory.createLabel("SPACE to attack"));
     }
 
     private JPanel setMenuStats() {

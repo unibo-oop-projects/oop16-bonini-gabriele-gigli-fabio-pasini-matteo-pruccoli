@@ -1,4 +1,4 @@
-package menu.menu;
+package level;
 
 /**
  * Contiene gli enum per identificare il livello di difficoltà.
