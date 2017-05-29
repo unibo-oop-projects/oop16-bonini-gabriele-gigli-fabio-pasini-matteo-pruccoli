@@ -22,12 +22,12 @@ import editor.model.ModelEditor;
 import editor.model.ModelEditorImpl;
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
-import entity.mob.player.Player;
-import game.Game;
-import graphics.ScreenImpl;
-import level.Level;
-import level.LevelImpl;
-import level.tile.TileImpl;
+import maingame.entity.mob.player.Player;
+import maingame.game.Game;
+import maingame.graphics.ScreenImpl;
+import maingame.level.Level;
+import maingame.level.LevelImpl;
+import maingame.level.tile.TileImpl;
 import util.Color;
 import util.Vector2;
 import util.Vector2Impl;
@@ -102,7 +102,6 @@ public class EditorImpl implements Editor {
         createLevel();
         updateHistory();
         if (level.getPlayer() != null) {
-            player.set(level.getPlayerPos());
             if (playerRemoved == 0) {
                 getGUIEditor().removePlayer();
                 playerRemoved = 1;
@@ -389,7 +388,7 @@ public class EditorImpl implements Editor {
         tiles = null;
         mobsItems = null;
         level = null;
-        player = new Vector2Impl<Integer>(0, 0);
+        player = new Vector2Impl<Integer>(DIMENSION.width / 2, DIMENSION.height / 2);
         dimension = new Dimension();
         tilesHistory = new ArrayList<>();
         mobsItemsHistory = new ArrayList<>();

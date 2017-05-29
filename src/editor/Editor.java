@@ -6,7 +6,7 @@ import java.util.List;
 
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
-import level.Level;
+import maingame.level.Level;
 import util.Vector2;
 
 /** Interfaccia editor. */

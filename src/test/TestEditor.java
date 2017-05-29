@@ -11,7 +11,7 @@ import editor.Editor;
 import editor.EditorImpl;
 import editor.GUIEditorImpl;
 import editor.model.ModelEditorImpl;
-import game.Game;
+import maingame.game.Game;
 import util.Vector2Impl;
 
 /**

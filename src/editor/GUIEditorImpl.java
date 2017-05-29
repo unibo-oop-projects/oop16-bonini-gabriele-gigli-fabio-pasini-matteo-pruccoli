@@ -33,12 +33,12 @@ import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
-import entity.item.Item;
-import entity.mob.Mob;
-import game.Game;
-import level.LevelImpl;
-import level.tile.Tile;
-import level.tile.TileImpl;
+import maingame.entity.item.Item;
+import maingame.entity.mob.Mob;
+import maingame.game.Game;
+import maingame.level.LevelImpl;
+import maingame.level.tile.Tile;
+import maingame.level.tile.TileImpl;
 /**
  * Classe GUIEditor, crea editor di livelli.
  *

@@ -6,10 +6,10 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
-import level.Difficulty;
-import menu.menu.Option;
-import menu.model.ModelMenu;
-import menu.model.ModelMenuImpl;
+import maingame.level.Difficulty;
+import maingame.menu.menu.Option;
+import maingame.menu.model.ModelMenu;
+import maingame.menu.model.ModelMenuImpl;
 
 /**
  *Classe test per il menu.

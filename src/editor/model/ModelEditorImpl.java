@@ -115,7 +115,7 @@ public final class ModelEditorImpl implements ModelEditor {
 
     @Override
     public void setLumos(final int lumos) {
-        if (lumos > 1) {
+        if (lumos > 0) {
             this.lumos = lumos;
         } else {
             throw new IllegalArgumentException();
