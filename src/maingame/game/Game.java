@@ -120,6 +120,7 @@ public final class Game extends Canvas implements Runnable {
         final MouseInputImpl mouse = new MouseInputImpl(modelInput);
         addMouseListener(mouse);
         addMouseMotionListener(mouse);
+        menuavvio.enableCommand(true);
         panelMain.add(this);
         panelMain.add(menuavvio);
         panelMain.add(menugioco);
@@ -160,6 +161,7 @@ public final class Game extends Canvas implements Runnable {
         menugioco.setVisible(false);
         menuavvio.setVisible(false);
         setVisible(true);
+        menuavvio.enableCommand(false);
         if (!editor) {
             SoundImpl.BACKGROUND.play(true);
         }
@@ -187,12 +189,14 @@ public final class Game extends Canvas implements Runnable {
                 panelMain.setPreferredSize(menuavvio.getPreferredSize());
                 menuavvio.setVisible(true);
                 setVisible(false);
+                menuavvio.enableCommand(true);
                 openmenu();
                 SoundImpl.BACKGROUND.play(true);
                 now = System.nanoTime();
                 lastTime = now;
                 menuavvio.setVisible(false);
                 setVisible(true);
+                menuavvio.enableCommand(false);
                 modelInput.resetKeyBoard();
                 requestFocus();
             }
@@ -200,6 +204,7 @@ public final class Game extends Canvas implements Runnable {
                 panelMain.setPreferredSize(menugioco.getPreferredSize());
                 menugioco.setVisible(true);
                 setVisible(false);
+                menugioco.enableCommand(true);
                 SoundImpl.BACKGROUND.stop();
                 SoundImpl.RAIN.stop();
                 SoundImpl.HEART.stop();
@@ -216,6 +221,7 @@ public final class Game extends Canvas implements Runnable {
                 lastTime = now;
                 menugioco.setVisible(false);
                 setVisible(true);
+                menugioco.enableCommand(false);
                 modelInput.resetKeyBoard();
                 requestFocus();
             }
@@ -225,11 +231,13 @@ public final class Game extends Canvas implements Runnable {
                 panelMain.setPreferredSize(menuavvio.getPreferredSize());
                 menuavvio.setVisible(true);
                 setVisible(false);
+                menuavvio.enableCommand(true);
                 openmenu();
                 now = System.nanoTime();
                 lastTime = now;
                 menuavvio.setVisible(false);
                 setVisible(true);
+                menuavvio.enableCommand(false);
                 modelInput.resetKeyBoard();
                 requestFocus();
             }
