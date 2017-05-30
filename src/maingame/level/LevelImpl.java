@@ -778,9 +778,12 @@ public final class LevelImpl implements Level {
     @Override
     public void setMobs(final List<Mob> mobs) {
         this.mobs.clear();
-        for (final Mob m : mobs) {
-            this.mobs.add(m);
-        }
+        mobs.forEach(new Consumer<Mob>() {
+            @Override
+            public void accept(final Mob mob) {
+                add(mob);
+            }
+        });
     }
 
     @Override
@@ -791,9 +794,12 @@ public final class LevelImpl implements Level {
     @Override
     public void setItems(final List<Item> items) {
         this.items.clear();
-        for (final Item i : items) {
-            this.items.add(i);
-        }
+        items.forEach(new Consumer<Item>() {
+            @Override
+            public void accept(final Item item) {
+                add(item);
+            }
+        });
     }
 
     @Override

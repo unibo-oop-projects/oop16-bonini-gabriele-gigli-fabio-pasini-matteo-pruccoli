@@ -78,7 +78,7 @@ public final class Game extends Canvas implements Runnable {
     private final Vector2<Integer> lastMovement;
     private final List<List<Mob>> oldMobs;
     private final List<List<Item>> oldItems;
-    private LevelEnum namelevel;
+    private LevelEnum nameLevel;
     private final Editor ed;
     private boolean editor;
     private boolean gameOver;
@@ -191,7 +191,6 @@ public final class Game extends Canvas implements Runnable {
                 setVisible(false);
                 menuavvio.enableCommand(true);
                 openmenu();
-                SoundImpl.BACKGROUND.play(true);
                 now = System.nanoTime();
                 lastTime = now;
                 menuavvio.setVisible(false);
@@ -211,12 +210,19 @@ public final class Game extends Canvas implements Runnable {
                 SoundImpl.CAVE.stop();
                 SoundImpl.HOUSE.stop();
                 SoundImpl.NIGHT.stop();
+                SoundImpl.WATERFALL.stop();
                 openmenu();
                 if ((ScreenImpl.getScreen().isRain() ? level.getBrightness() - ScreenImpl.RAIN_BRIGHTNESS
-                        : level.getBrightness()) > NIGHT_LUMINOSITY) {
+                        : level.getBrightness()) > NIGHT_LUMINOSITY && nameLevel == LevelEnum.MAIN) {
                     SoundImpl.NIGHT.play(true);
                 }
-                SoundImpl.BACKGROUND.play(true);
+                if (nameLevel == LevelEnum.MAIN) {
+                    SoundImpl.BACKGROUND.play(true);
+                } else if (nameLevel == LevelEnum.PIT) {
+                    SoundImpl.CAVE.play(true);
+                } else if (nameLevel == LevelEnum.HOUSE) {
+                    SoundImpl.HOUSE.play(true);
+                }
                 now = System.nanoTime();
                 lastTime = now;
                 menugioco.setVisible(false);
@@ -428,8 +434,8 @@ public final class Game extends Canvas implements Runnable {
     public void setLevel(final LevelEnum level, final boolean reset, final boolean init) {
 
         if (this.level != null) {
-            oldMobs.set(namelevel.ordinal(), this.level.getMobs());
-            oldItems.set(namelevel.ordinal(), this.level.getItems());
+            oldMobs.set(nameLevel.ordinal(), this.level.getMobs());
+            oldItems.set(nameLevel.ordinal(), this.level.getItems());
         }
 
         setNamelevel(level);
@@ -462,11 +468,11 @@ public final class Game extends Canvas implements Runnable {
             }
         }
         if (!reset) {
-            if (oldMobs.get(namelevel.ordinal()) != null) {
-                this.level.setMobs(oldMobs.get(namelevel.ordinal()));
+            if (oldMobs.get(nameLevel.ordinal()) != null) {
+                this.level.setMobs(oldMobs.get(nameLevel.ordinal()));
             }
-            if (oldItems.get(namelevel.ordinal()) != null) {
-                this.level.setItems(oldItems.get(namelevel.ordinal()));
+            if (oldItems.get(nameLevel.ordinal()) != null) {
+                this.level.setItems(oldItems.get(nameLevel.ordinal()));
             }
         }
         if (level != LevelEnum.MAIN) {
@@ -551,7 +557,7 @@ public final class Game extends Canvas implements Runnable {
      * @return il nome del liverllo
      */
     public LevelEnum getNamelevel() {
-        return namelevel;
+        return nameLevel;
     }
 
     /**
@@ -559,7 +565,7 @@ public final class Game extends Canvas implements Runnable {
      *            setta il nome del level
      */
     public void setNamelevel(final LevelEnum namelevel) {
-        this.namelevel = namelevel;
+        this.nameLevel = namelevel;
     }
 
     /**
