@@ -57,11 +57,10 @@ public class ControllerMenuImpl implements ControllerMenu {
 
     @Override
     public void myChangeSelected(final boolean up) {
-        if (!model.isShowCommand() && !model.isShowStats()) {
-            if (!(up && model.getIndex() <= 0) && !(!up && model.getIndex() >= model.getNumOption() - 1)) {
-                menu.changeSelected(up);
-                model.setIndex(model.getIndex() + (up ? -1 : 1));
-            }
+        if (!model.isShowCommand() && !model.isShowStats()
+                && (!(up && model.getIndex() <= 0) && !(!up && model.getIndex() >= model.getNumOption() - 1))) {
+            menu.changeSelected(up);
+            model.setIndex(model.getIndex() + (up ? -1 : 1));
         }
     }
 

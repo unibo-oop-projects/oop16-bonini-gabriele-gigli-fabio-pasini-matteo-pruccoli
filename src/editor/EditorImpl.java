@@ -33,7 +33,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /** Classe Editor. */
-public class EditorImpl implements Editor {
+public final class EditorImpl implements Editor {
 
     private static final Dimension DIMENSION = new Dimension(Game.WIDTH, Game.HEIGHT);
     private static final int SCALE = Game.SCALE;
@@ -439,7 +439,9 @@ public class EditorImpl implements Editor {
         return new ArrayList<>(mobsItemsHistory);
     }
 
-    /** Ritorna l'editor statico. */
+    /**
+     * @return singleton dell'editor
+     */
     public static Editor getEditor() {
         return EDITOR;
     }

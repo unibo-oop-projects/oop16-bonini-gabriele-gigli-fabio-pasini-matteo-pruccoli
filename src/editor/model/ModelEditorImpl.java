@@ -24,18 +24,6 @@ public final class ModelEditorImpl implements ModelEditor {
     private static ModelEditor modelEditor = new ModelEditorImpl();
 
     /**
-     * Costruttore per ModelEditor, inizializza i campi.
-     */
-    public ModelEditorImpl() {
-        this.allSelected = false;
-        this.exit = false;
-        this.tool = null;
-        modifiedAfterSave = false;
-        showGrid = false;
-        deselectCMB = false;
-        selectedCMB = null;
-    }
-    /**
      * Definisce i possibili tool.
      */
     public enum Tool {
@@ -66,6 +54,20 @@ public final class ModelEditorImpl implements ModelEditor {
          */
         ITEM;
     }
+
+    /**
+     * Costruttore per ModelEditor, inizializza i campi.
+     */
+    public ModelEditorImpl() {
+        this.allSelected = false;
+        this.exit = false;
+        this.tool = null;
+        modifiedAfterSave = false;
+        showGrid = false;
+        deselectCMB = false;
+        selectedCMB = null;
+    }
+
     /**
      * @return Model statica per GUIEditor.
      */
@@ -115,7 +117,7 @@ public final class ModelEditorImpl implements ModelEditor {
 
     @Override
     public void setLumos(final int lumos) {
-        if (lumos > 0) {
+        if (lumos >= 0) {
             this.lumos = lumos;
         } else {
             throw new IllegalArgumentException();

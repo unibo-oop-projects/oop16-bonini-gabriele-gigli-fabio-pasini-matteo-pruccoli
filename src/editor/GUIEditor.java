@@ -10,12 +10,12 @@ import editor.model.ModelEditorImpl.Tool;
 public interface GUIEditor {
 
     /**
-     * Aggiungie il player al livello creato.
+     * Aggiungie il player alla combo box dei mob.
      */
     void addPlayer();
 
     /**
-     * Rimuove il player al livello creato.
+     * Rimuove il player dalla combo box dei mob.
      */
     void removePlayer();
 
