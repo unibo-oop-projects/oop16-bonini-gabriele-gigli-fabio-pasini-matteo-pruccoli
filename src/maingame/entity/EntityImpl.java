@@ -128,7 +128,7 @@ public abstract class EntityImpl implements Entity {
 
     @Override
     public Item itemCollision(final Vector2<Integer> movement) {
-        final int range = 20;
+        final int range = 60;
         final List<Item> items = getLevel().getItems(this, range);
 
         for (final Item e : items) {
