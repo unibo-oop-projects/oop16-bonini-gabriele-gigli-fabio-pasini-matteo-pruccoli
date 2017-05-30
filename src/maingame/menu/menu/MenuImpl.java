@@ -36,6 +36,7 @@ public class MenuImpl extends JPanel implements Menu {
     private final ModelMenu model = new ModelMenuImpl();
     private final JLabel lblbDiff = menuFactory.createLabel(Difficulty.EASY.name());
     private static final String SELECTED = ">";
+    private boolean isEnableList;
 
     /**
      * @param arg
@@ -63,9 +64,6 @@ public class MenuImpl extends JPanel implements Menu {
         commandPanel = this.setMenuCommands();
         this.add(commandPanel);
         commandPanel.setVisible(false);
-        this.setFocusable(true);
-        this.requestFocusInWindow();
-        this.addKeyListener(listener);
     }
 
     @Override
@@ -112,6 +110,20 @@ public class MenuImpl extends JPanel implements Menu {
         }
 
     }
+
+    @Override
+    public void enableCommand(final boolean enable) {
+        if (enable && !isEnableList) {
+            this.setFocusable(true);
+            this.requestFocusInWindow();
+            this.addKeyListener(listener);
+            isEnableList = true;
+        } else {
+            this.removeKeyListener(listener);
+            isEnableList = false;
+        }
+    }
+
     private JPanel setMenuCommands() {
         final int nRows = 4;
         final int nColumns = 1;

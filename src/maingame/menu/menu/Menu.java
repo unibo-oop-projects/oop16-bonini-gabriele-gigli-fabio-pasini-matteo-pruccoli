@@ -27,4 +27,12 @@ public interface Menu {
      *            true se voglio selezionare la voce sopra
      */
     void changeSelected(boolean up);
+
+    /**
+     * Abilita il listener per i comandi del menù.
+     * 
+     * @param enable
+     *            Add a comment to this line true se li abilito
+     */
+    void enableCommand(boolean enable);
 }
