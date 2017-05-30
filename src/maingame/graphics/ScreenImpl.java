@@ -296,7 +296,7 @@ public final class ScreenImpl implements Screen {
 
         if (Game.getGame().getNamelevel() == LevelEnum.MAIN) {
             // controllo se il tempo attuale è maggiore del tempo in cui deve
-            // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
+            // iniziare una pioggia. Si aggiorna ogni pioggia che finisce.
             if (LevelImpl.getTime() >= randomRain && !isRain()) {
                 rainStart();
             }
@@ -411,7 +411,6 @@ public final class ScreenImpl implements Screen {
         }
     }
 
-    // Grafica per la fine gioco.
     private void drawGameOver(final Graphics g) {
         final Level level = Game.getGame().getLevel();
         final Player player = level.getPlayer();
@@ -430,7 +429,6 @@ public final class ScreenImpl implements Screen {
                 dimension.height / 2 * SCALE + YOFFSETPLAYER);
     }
 
-    // Grafica per la vittoria gioco.
     private void drawGameWin(final Graphics g) {
         final Level level = Game.getGame().getLevel();
         final Player player = level.getPlayer();

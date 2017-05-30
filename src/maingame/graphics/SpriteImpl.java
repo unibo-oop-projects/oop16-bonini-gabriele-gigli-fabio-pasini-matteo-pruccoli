@@ -584,7 +584,7 @@ public class SpriteImpl implements Sprite {
     }
 
     /**
-     * Costruttore da un colore.
+     * Costruttore per sprite da un colore.
      * 
      * @param dimension
      *            dimensione sprite.
@@ -603,7 +603,7 @@ public class SpriteImpl implements Sprite {
     }
 
     /**
-     * Costruttore sprite da pixels.
+     * Costruttore per sprite da pixels.
      * 
      * @param dimension
      *            dimensione.
@@ -618,7 +618,7 @@ public class SpriteImpl implements Sprite {
     }
 
     /**
-     * Costruttore sprite da un altro sprite.
+     * Costruttore per sprite da un altro sprite.
      * 
      * @param dimension
      *            dimensione sprite.
