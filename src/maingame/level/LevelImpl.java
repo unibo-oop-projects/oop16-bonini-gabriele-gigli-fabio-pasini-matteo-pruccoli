@@ -243,7 +243,10 @@ public final class LevelImpl implements Level {
                                             tilesIntensity[tileIndex] = 1 - (intensity > 1 ? 1 : intensity);
                                         }
                                     } else {
-                                        tilesIntensity[tileIndex] = 1;
+                                        if (tilesIntensity[tileIndex] != 1) {
+                                            final double intensity = (1 - tilesIntensity[tileIndex]);
+                                            tilesIntensity[tileIndex] = 1 - (intensity > 1 ? 1 : intensity);
+                                        }
                                     }
                                 }
                             }

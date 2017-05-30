@@ -56,7 +56,7 @@ public interface Editor {
     void createLevel();
 
     /**
-     * Aggiorna la cronologia .
+     * Aggiorna la cronologia.
      */
     void updateHistory();
 

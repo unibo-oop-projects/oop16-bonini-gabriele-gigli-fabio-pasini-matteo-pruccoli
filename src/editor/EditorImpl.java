@@ -57,6 +57,7 @@ public final class EditorImpl implements Editor {
     private static final int ALPHA = 80;
     private static final int MAX_LUMINOSITY_VALUE = 21;
     private final ModelEditor model = ModelEditorImpl.getModelEditor();
+    private String lastPath;
 
     private EditorImpl() {
 
@@ -81,6 +82,7 @@ public final class EditorImpl implements Editor {
     public void loadLevel(final File file) {
         BufferedImage image;
         BufferedImage image1;
+        lastPath = file.getPath();
         try {
             image = ImageIO.read(file);
             dimension.setSize(image.getWidth(), image.getHeight());
@@ -406,7 +408,7 @@ public final class EditorImpl implements Editor {
                     "Errore di salvataggio", JOptionPane.WARNING_MESSAGE);
             model.setExit(false);
         } else {
-            final JFileChooser j = new JFileChooser();
+            final JFileChooser j = new JFileChooser(lastPath);
             j.setFileFilter(new FileNameExtensionFilter("Image files", "png"));
             final int input = j.showSaveDialog(null);
             if (input == JFileChooser.APPROVE_OPTION) {

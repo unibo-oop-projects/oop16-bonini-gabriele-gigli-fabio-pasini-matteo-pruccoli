@@ -39,7 +39,7 @@ public final class Color {
         final int a = (int) (alpha * intensity);
 
         if (a == 0) {
-            createColor(rgb);
+           return createColor(rgb);
         }
 
         return changeColor(rgb, a, new int[] { 0, 0, 0 });
@@ -68,7 +68,7 @@ public final class Color {
         final int[] rgbLight = extractRGB(lightColor);
 
         if (alpha == 0) {
-            createColor(rgb);
+            return createColor(rgb);
         }
 
         return changeColor(rgb, alpha, rgbLight);
