@@ -38,7 +38,7 @@ public class AnimatedSprite extends SpriteImpl {
     }
 
     /**
-     * Aggiornamento dell' animazione dello sprite animato.
+     * Aggiornamento dell' animazione della sprite animata.
      * 
      */
     public void update() {

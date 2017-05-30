@@ -15,7 +15,7 @@ public class NormalProjectile extends Projectile {
     private static final int SPEED = 4;
     private static final int DAMAGE = 30;
     private static final int HITBOX = 2;
-    private static final int COST5 = 5;
+    private static final int RECTANGLEDIM = 5;
 
     /**
      * Costruttore di normal projectile.
@@ -34,7 +34,7 @@ public class NormalProjectile extends Projectile {
         getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
         getHitboxOffset().set(-HITBOX, -HITBOX);
         setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
-                COST5, COST5));
+                RECTANGLEDIM, RECTANGLEDIM));
     }
 
 

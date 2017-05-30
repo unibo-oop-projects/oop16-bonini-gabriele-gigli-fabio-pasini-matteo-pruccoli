@@ -22,7 +22,7 @@ public abstract class Projectile extends EntityImpl {
     private Sprite particleSprite;
     private static final int PARTICLELIFE = 30;
     private static final int PARTICLEN = 50;
-    private static final int COST3 = 3;
+    private static final int OFFSETMOVE = 3;
 
     /**
      * Costruttore di proiettile.
@@ -65,8 +65,8 @@ public abstract class Projectile extends EntityImpl {
             mob.setHealth(mob.getHealth() - damage);
             mob.setDamaged(true);
             mob.setDamagedTimer(10);
-            mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? COST3 : -COST3,
-                    movement.getY() > 0 ? COST3 : -COST3), true);
+            mob.move(new Vector2Impl<Integer>(movement.getX() > 0 ? OFFSETMOVE : -OFFSETMOVE,
+                    movement.getY() > 0 ? OFFSETMOVE : -OFFSETMOVE), true);
             setRemove();
         }
         move();
