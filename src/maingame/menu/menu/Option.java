@@ -24,8 +24,11 @@ public enum Option {
     /**
      * Avvia editor.
      */
-    EDITOR("Editor");
-
+    EDITOR("Editor"),
+    /**
+     * Ricomincia il gioco.
+     */
+    RESTART("Restart");
     private final String opzione;
 
     /**

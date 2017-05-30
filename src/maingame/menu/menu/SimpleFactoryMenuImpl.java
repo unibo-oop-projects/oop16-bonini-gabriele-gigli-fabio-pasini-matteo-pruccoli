@@ -14,7 +14,7 @@ public class SimpleFactoryMenuImpl implements SimpleFactoryMenu {
 
     @Override
     public MenuImpl settingsMenu() {
-        return new MenuImpl(Option.START, Option.COMMAND, Option.STATS);
+        return new MenuImpl(Option.START, Option.COMMAND, Option.STATS, Option.RESTART);
     }
 
 }

@@ -627,4 +627,12 @@ public final class Game extends Canvas implements Runnable {
         });
     }
 
+    /**
+     * Setta la fine del gioco.
+     * @param end true se finito
+     */
+    public void setEnd(final boolean end) {
+        this.gameOver = end;
+    }
+
 }

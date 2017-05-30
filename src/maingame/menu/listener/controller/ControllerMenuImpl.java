@@ -87,6 +87,10 @@ public class ControllerMenuImpl implements ControllerMenu {
                 Game.getGame().setEditor(true);
                 GUIEditorImpl.getGUIEditor().open();
                 break;
+            case RESTART:
+                Game.getGame().setEnd(true);
+                System.out.println(model.getIndex());
+                this.myStart();
             default:
                 break;
             }
