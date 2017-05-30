@@ -1,7 +1,7 @@
 package maingame.menu.menu;
 
 /**
- * Interfaccia per la creazione di diversi menu.
+ * Interfaccia che specifica i diversi menu.
  */
 public interface SimpleFactoryMenu {
 

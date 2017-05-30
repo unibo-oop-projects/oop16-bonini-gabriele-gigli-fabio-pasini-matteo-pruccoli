@@ -8,17 +8,17 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
 /**
- * Classe MyCurson.
+ * Classe MyCursor, crea un cursore personalizzato.
  */
 public final class CursorImpl {
 
     private Cursor c;
+    private final int defaultCursor = 1;
     private final Toolkit toolkit = Toolkit.getDefaultToolkit();
     private static Cursor spinner = new CursorImpl(CURSOR.CURSORS_SNIPER).createCursor();
 
     /**
-     * Costruttore.
-     * 
+     * Costruttore carica l'immagine passata come parametro.
      * @param path
      *            percorso relativo dell'immagine da caricare
      */
@@ -27,7 +27,7 @@ public final class CursorImpl {
             final BufferedImage image = ImageIO.read(CursorImpl.class.getResource(cursor.getPath()));
             c = toolkit.createCustomCursor(image, new Point(image.getWidth() / 2, image.getHeight() / 2), "cursor");
         } catch (Exception e) {
-            c = Cursor.getPredefinedCursor(1);
+            c = Cursor.getPredefinedCursor(this.defaultCursor);
         }
     }
     /**

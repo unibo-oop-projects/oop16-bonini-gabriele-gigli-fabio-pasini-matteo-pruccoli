@@ -5,7 +5,7 @@ package maingame.menu.listener.controller;
  */
 public interface ControllerMenu {
     /**
-     * Chiamato quando viene premuto esc all'interno del menu.
+     * Gestisce l'evento escapr all'interno del menù.
      */
     void escape();
 
@@ -24,7 +24,7 @@ public interface ControllerMenu {
     void myChangeSelected(boolean up);
 
     /**
-     * Chiamato se viene premuto enter all'interno del menù.
+     * Gestisce l'evento enter all'interno del menù.
      */
     void enter();
 }

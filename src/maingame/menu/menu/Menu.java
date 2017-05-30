@@ -1,20 +1,9 @@
 package maingame.menu.menu;
 
-import javax.swing.JLabel;
-
 /**
  * Interfaccia di un menu generico.
  */
 public interface Menu {
-
-    /**
-     * Ritorna la JLabel del menu specificata dal parametro.
-     * 
-     * @param n
-     *            numero JLabel
-     * @return JLabel specificata
-     */
-    JLabel getLabel(int n);
 
     /**
      * Mostra il menù dei comandi di gioco.
@@ -27,15 +16,7 @@ public interface Menu {
     void showStats();
 
     /**
-     * Abilita il listener per i comandi del menù.
-     * 
-     * @param enable
-     *            true se li abilito
-     */
-    void enableCommand(boolean enable);
-
-    /**
-     * Aggiorna livello difficoltà.
+     * Aggiorna livello difficoltà mostrato nel menù.
      */
     void setDiff();
 

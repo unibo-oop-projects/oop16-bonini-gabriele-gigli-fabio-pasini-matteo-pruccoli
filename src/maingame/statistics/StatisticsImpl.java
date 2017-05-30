@@ -46,8 +46,12 @@ public final class StatisticsImpl implements Statistics {
             final File file = new File(System.getProperty(HOME_FOLDER) + NEW_DIR + FILE_STATS);
             readStats(file);
         } catch (Exception e) {
-            new File(System.getProperty(HOME_FOLDER) + NEW_DIR).mkdir();
-            writeFileStats(new File(System.getProperty(HOME_FOLDER) + NEW_DIR + FILE_STATS));
+            try {
+                new File(System.getProperty(HOME_FOLDER) + NEW_DIR).mkdir();
+                writeFileStats(new File(System.getProperty(HOME_FOLDER) + NEW_DIR + FILE_STATS));
+            } catch (final Exception e1) {
+                this.resetStats();
+            }
         }
     }
 

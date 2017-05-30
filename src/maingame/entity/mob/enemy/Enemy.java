@@ -268,6 +268,10 @@ public class Enemy extends MobImpl {
     }
 
     private List<Node> findPath(final Vector2<Integer> start, final Vector2<Integer> goal) {
+        final int evaluate1 = 2;
+        final int evaluate2 = 8;
+        final int evaluate3 = 6;
+        final int evaluate4 = 0;
         // fonte https://en.wikipedia.org/wiki/A*_search_algorithm
         //contiene nodi che sto valutando
         final List<Node> openList = new ArrayList<>();
@@ -345,10 +349,12 @@ public class Enemy extends MobImpl {
                     continue;
                 }
 
-                // guardo se la tile obliqua è adiacente a una tile solida, in
-                // tal caso non la considero
-                if ((i == 2 && (solid[0] || solid[1])) || (i == 8 && (solid[1] || solid[2]))
-                        || (i == 6 && (solid[2] || solid[3])) || (i == 0 && (solid[3] || solid[0]))) {
+                /*
+                 * guardo se la tile obliqua è adiacente a una tile solida, in
+                 * tal caso non la considero
+                 */
+                if ((i == evaluate1 && (solid[0] || solid[1])) || (i == evaluate2 && (solid[1] || solid[2]))
+                        || (i == evaluate3 && (solid[2] || solid[3])) || (i == evaluate4 && (solid[3] || solid[0]))) {
                     continue;
                 }
 

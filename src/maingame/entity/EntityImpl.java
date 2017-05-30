@@ -111,7 +111,6 @@ public abstract class EntityImpl implements Entity {
 
     @Override
     public Mob mobCollision(final Vector2<Integer> movement, final boolean projectile) {
-
         final int range = 20;
         final List<Mob> mobs = level.getMobs(this, range);
 
@@ -129,9 +128,8 @@ public abstract class EntityImpl implements Entity {
 
     @Override
     public Item itemCollision(final Vector2<Integer> movement) {
-        final int cost60 = 60;
-
-        final List<Item> items = getLevel().getItems(this, cost60);
+        final int range = 20;
+        final List<Item> items = getLevel().getItems(this, range);
 
         for (final Item e : items) {
             if (intersectLine(e, movement)) {

@@ -13,7 +13,8 @@ public class KeyBoardInputImpl implements KeyListener {
     private final ModelInput modeInput;
 
     /**
-     * @param model model al quale fa riferimento l'input di gioco.
+     * @param model
+     *            model al quale fa riferimento l'input di gioco.
      */
     public KeyBoardInputImpl(final ModelInput model) {
         this.modeInput = model;

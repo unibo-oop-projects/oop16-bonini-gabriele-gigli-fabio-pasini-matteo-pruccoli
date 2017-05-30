@@ -81,16 +81,16 @@ public interface Entity {
     Mob mobCollision(Vector2<Integer> position, boolean projectile);
 
     /**
-     * ritorna il mob con il quale collido.
+     * ritorna l'oggetto con il quale collido.
      * 
      * @param position
      *            posizione entità
-     * @return l'oggetto con quale collido
+     * @return oggetto con quale collido
      */
     Item itemCollision(Vector2<Integer> position);
 
     /**
-     * @return l'hitbox dell'entità
+     * @return hitbox dell'entità
      */
     Rectangle getHitbox();
 }

@@ -14,7 +14,7 @@ import util.Vector2;
 import util.Vector2Impl;
 
 /**
- * Classe Sheep.
+ * Classe sheep, implementazione di un mob neutro.
  */
 public class Sheep extends MobImpl {
     private int beUpdate;

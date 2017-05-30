@@ -1,7 +1,6 @@
 package maingame.input;
 
 import util.Vector2;
-import util.Vector2Impl;
 
 /**
  * Model per input di gioco.
@@ -18,13 +17,6 @@ public class ModelInputImpl implements ModelInput {
     private Vector2<Integer> mouseCoordinate;
     private int mouseButton;
 
-    /**
-     * Costruttore.
-     */
-    public ModelInputImpl() {
-        mouseCoordinate = new Vector2Impl<>(0, 0);
-        mouseButton = -1;
-    }
     @Override
     public boolean isPressedUp() {
         return this.up;

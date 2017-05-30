@@ -114,9 +114,6 @@ public class GUIEditorImpl implements GUIEditor {
         frame.setResizable(false);
         frame.setVisible(true);
         this.addComponentsToFrame();
-        final MouseListenerCanvas list = new MouseListenerCanvas();
-        mappa.addMouseListener(list);
-        mappa.addMouseMotionListener(list);
         getModelEditor().setUsingTool(Tool.DRAW);
         frame.add(main);
         frame.pack();
@@ -415,6 +412,9 @@ public class GUIEditorImpl implements GUIEditor {
     }
 
     private void setMyListener() {
+        final MouseListenerCanvas list = new MouseListenerCanvas();
+        mappa.addMouseListener(list);
+        mappa.addMouseMotionListener(list);
         frame.addWindowListener(new WindowsListenerFrame());
         frame.addMouseListener(new MouseListenerFrame());
         menuItemUndo.addActionListener(actionListener);

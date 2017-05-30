@@ -14,11 +14,13 @@ public class MouseInputImpl extends MouseAdapter {
     private final ModelInput model;
 
     /**
-     * @param modelInput model input del game a quale fa riferimento.
+     * @param modelInput
+     *            model input del game a quale fa riferimento.
      */
     public MouseInputImpl(final ModelInput modelInput) {
         this.model = modelInput;
     }
+
     @Override
     public void mouseDragged(final MouseEvent e) {
         model.setMouseCoordinate(new Vector2Impl<>(e.getX(), e.getY()));

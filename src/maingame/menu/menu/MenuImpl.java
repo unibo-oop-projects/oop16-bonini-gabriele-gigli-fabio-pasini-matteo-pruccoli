@@ -36,6 +36,7 @@ public class MenuImpl extends JPanel implements Menu {
     private final ModelMenu model = new ModelMenuImpl();
     private final JLabel lblbDiff = menuFactory.createLabel(Difficulty.EASY.name());
     private static final String SELECTED = ">";
+
     /**
      * @param arg
      *            comandi da assegnare allo specifico menu
@@ -62,22 +63,9 @@ public class MenuImpl extends JPanel implements Menu {
         commandPanel = this.setMenuCommands();
         this.add(commandPanel);
         commandPanel.setVisible(false);
-    }
-
-    @Override
-    public JLabel getLabel(final int n) {
-        return this.optionLabel.get(n);
-    }
-
-    @Override
-    public void enableCommand(final boolean enable) {
-        if (enable) {
-            this.setFocusable(true);
-            this.requestFocusInWindow();
-            this.addKeyListener(listener);
-        } else {
-            this.removeKeyListener(listener);
-        }
+        this.setFocusable(true);
+        this.requestFocusInWindow();
+        this.addKeyListener(listener);
     }
 
     @Override
@@ -116,11 +104,11 @@ public class MenuImpl extends JPanel implements Menu {
         final int currentIndex = model.getIndex();
         final int go = up ? -1 : +1;
         String newString;
-        final String oldString = getLabel(currentIndex).getText().substring(SELECTED.length());
+        final String oldString = optionLabel.get(currentIndex).getText().substring(SELECTED.length());
         if (!(up && currentIndex <= 0) && !(!up && currentIndex >= model.getNumOption() - 1)) {
-            newString = SELECTED + getLabel(currentIndex + go).getText();
-            getLabel(currentIndex).setText(oldString);
-            getLabel(currentIndex + go).setText(newString);
+            newString = SELECTED + optionLabel.get(currentIndex + go).getText();
+            optionLabel.get(currentIndex).setText(oldString);
+            optionLabel.get(currentIndex + go).setText(newString);
         }
 
     }

@@ -14,7 +14,7 @@ public interface ModelMenu {
     int getIndex();
 
     /**
-     * setta il valore dellindice.
+     * setta il valore dell'indice.
      * 
      * @param value
      *            valore indice
@@ -28,7 +28,9 @@ public interface ModelMenu {
 
     /**
      * setta lo stato del menu su mostra comandi.
-     * @param show mostra
+     * 
+     * @param show
+     *            mostra
      */
     void setShowCommand(boolean show);
 
@@ -47,6 +49,7 @@ public interface ModelMenu {
 
     /**
      * Ritorna la difficoltà.
+     * 
      * @return difficoltà
      */
     Difficulty getDifficulty();
@@ -61,7 +64,9 @@ public interface ModelMenu {
 
     /**
      * Ritorna il comando del menù alla posizione index.
-     * @param index poszione comando
+     * 
+     * @param index
+     *            poszione comando
      * @return comando richiesto
      */
     Option getOption(int index);

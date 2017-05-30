@@ -1,7 +1,7 @@
 package maingame.menu.menu;
 
 /**
- * Implementazione interfaccia MenuBuilder.
+ * Implementazione interfaccia SimpleFactoryMenu.
  *
  */
 public class SimpleFactoryMenuImpl implements SimpleFactoryMenu {
