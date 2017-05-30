@@ -46,6 +46,7 @@ public final class ScreenImpl implements Screen {
     private static final int YHEART = 15;
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
+    private static final int BLACKCOLOR = 0x000000;
     private static final int NIGHT_LUMINOSITY = 150;
     private static final int OFFSETHEART = 5;
     private static final Vector2<Integer> POS_KEY = new Vector2Impl<Integer>(4, 40);
@@ -140,7 +141,8 @@ public final class ScreenImpl implements Screen {
                 if (col != BACKCOLOR) {
                     originalPixels[p.getX() + p.getY() * (int) dimension.getWidth()] = col;
                     if (!damaged) {
-                        col = Color.alphaBlending(col, Game.getGame().getLevel().getBrightness(), intensity);
+                        col = Color.alphaBlending(col, (int) (Game.getGame().getLevel().getBrightness() * intensity),
+                                BLACKCOLOR);
                     } else {
                         col = WHITECOLOR;
                     }
