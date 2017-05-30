@@ -56,7 +56,7 @@ public final class Game extends Canvas implements Runnable {
      * 
      */
     public static final int SCALE = 3;
-    private static final Game GAMEE = new Game();
+    private static final Game SINGLETON_GAME = new Game();
 
     private Thread thread;
     private boolean running;
@@ -265,7 +265,7 @@ public final class Game extends Canvas implements Runnable {
                 }
                 frames++;
             }
-            if (Game.GAMEE.getPlayer().getHealth() <= 0 && !isGamewin()) {
+            if (Game.SINGLETON_GAME.getPlayer().getHealth() <= 0 && !isGamewin()) {
 
                 SoundImpl.HEART.stop();
                 if (SoundImpl.GAMEOVER.isStopped()) {
@@ -371,23 +371,23 @@ public final class Game extends Canvas implements Runnable {
      * sveglia il game dal wait.
      */
     public void wakeUp() {
-        synchronized (GAMEE) {
+        synchronized (SINGLETON_GAME) {
             try {
-                GAMEE.notifyAll();
+                SINGLETON_GAME.notifyAll();
             } catch (Exception e) {
                 System.err.println("Caught IOException: " + e.getMessage());
             }
             panelMain.setPreferredSize(getPreferredSize());
-            GAMEE.frame.pack();
-            GAMEE.frame.setLocationRelativeTo(null);
+            SINGLETON_GAME.frame.pack();
+            SINGLETON_GAME.frame.setLocationRelativeTo(null);
         }
     }
 
     private void openmenu() {
 
-        synchronized (GAMEE) {
+        synchronized (SINGLETON_GAME) {
             try {
-                GAMEE.wait();
+                SINGLETON_GAME.wait();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -401,7 +401,7 @@ public final class Game extends Canvas implements Runnable {
      * @return il game statico
      */
     public static Game getGame() {
-        return GAMEE;
+        return SINGLETON_GAME;
     }
 
     /**
@@ -533,16 +533,16 @@ public final class Game extends Canvas implements Runnable {
      */
     public static void main(final String[] args) {
         // non ridimensionabile dall'utente
-        GAMEE.frame.setResizable(false);
-        GAMEE.frame.setTitle("Jgame");
+        SINGLETON_GAME.frame.setResizable(false);
+        SINGLETON_GAME.frame.setTitle("Jgame");
         // schermata impostata a valori preferiti
 
-        GAMEE.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        SINGLETON_GAME.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         // centro la schermata
-        GAMEE.frame.setLocationRelativeTo(null);
-        GAMEE.frame.setVisible(true);
+        SINGLETON_GAME.frame.setLocationRelativeTo(null);
+        SINGLETON_GAME.frame.setVisible(true);
 
-        GAMEE.start();
+        SINGLETON_GAME.start();
     }
 
     /**
