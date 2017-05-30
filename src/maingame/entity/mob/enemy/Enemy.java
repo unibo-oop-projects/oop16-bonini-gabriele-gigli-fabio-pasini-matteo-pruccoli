@@ -269,7 +269,7 @@ public class Enemy extends MobImpl {
 
     private List<Node> findPath(final Vector2<Integer> start, final Vector2<Integer> goal) {
         // fonte https://en.wikipedia.org/wiki/A*_search_algorithm
-        //cntiene nodi che sto valutando
+        //contiene nodi che sto valutando
         final List<Node> openList = new ArrayList<>();
         //nodi gia valutati
         final List<Node> closedList = new ArrayList<>();

@@ -234,7 +234,6 @@ public final class Game extends Canvas implements Runnable {
                 setVisible(false);
                 menuavvio.enableCommand(true);
                 openmenu();
-                SoundImpl.BACKGROUND.play(true);
                 now = System.nanoTime();
                 lastTime = now;
                 menuavvio.setVisible(false);
