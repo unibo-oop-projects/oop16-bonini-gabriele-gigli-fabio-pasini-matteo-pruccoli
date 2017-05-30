@@ -1,14 +1,14 @@
 package maingame.input.keyboardinput;
 
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 
 import maingame.input.ModelInput;
 
 /**
  * Implementazione interfaccia KeyboardInput.
  */
-public class KeyBoardInputImpl implements KeyListener {
+public class KeyBoardInputImpl extends KeyAdapter {
 
     private final ModelInput modeInput;
 
@@ -26,13 +26,7 @@ public class KeyBoardInputImpl implements KeyListener {
 
     @Override
     public void keyReleased(final KeyEvent e) {
- 
         update(e, false);
-    }
-
-    @Override
-    public void keyTyped(final KeyEvent arg0) {
-
     }
 
     private void update(final KeyEvent e, final boolean isPressed) {
