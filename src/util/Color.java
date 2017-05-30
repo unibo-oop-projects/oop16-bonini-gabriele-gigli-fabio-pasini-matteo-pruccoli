@@ -35,21 +35,14 @@ public final class Color {
             throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
         }
 
-        final int rColor = (color & RED_MASK) >> 16;
-        final int gColor = (color & GREEN_MASK) >> 8;
-        final int bColor = (color & BLUE_MASK);
-
+        final int[] rgb = extractRGB(color);
         final int a = (int) (alpha * intensity);
 
         if (a == 0) {
-            return rColor << 16 | gColor << 8 | bColor;
+            createColor(rgb);
         }
 
-        final int r = ((rColor * (MAX_RGB - a))) >> 8;
-        final int g = ((gColor * (MAX_RGB - a))) >> 8;
-        final int b = ((bColor * (MAX_RGB - a))) >> 8;
-
-        return r << 16 | g << 8 | b;
+        return changeColor(rgb, a, new int[] { 0, 0, 0 });
     }
 
     /**
@@ -71,19 +64,30 @@ public final class Color {
             throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
         }
 
-        final int rColor = (color & RED_MASK) >> 16;
-        final int gColor = (color & GREEN_MASK) >> 8;
-        final int bColor = (color & BLUE_MASK);
+        final int[] rgb = extractRGB(color);
+        final int[] rgbLight = extractRGB(lightColor);
 
         if (alpha == 0) {
-            return rColor << 16 | gColor << 8 | bColor;
+            createColor(rgb);
         }
 
-        final int r = ((lightColor * alpha) + (rColor * (MAX_RGB - alpha))) >> 8;
-        final int g = ((lightColor * alpha) + (gColor * (MAX_RGB - alpha))) >> 8;
-        final int b = ((lightColor * alpha) + (bColor * (MAX_RGB - alpha))) >> 8;
+        return changeColor(rgb, alpha, rgbLight);
+    }
 
-        return r << 16 | g << 8 | b;
+    private static int[] extractRGB(final int color) {
+        return new int[] { (color & RED_MASK) >> 16, (color & GREEN_MASK) >> 8, (color & BLUE_MASK) };
+    }
+
+    private static int createColor(final int[] rgb) {
+        return rgb[0] << 16 | rgb[1] << 8 | rgb[2];
+    }
+
+    private static int changeColor(final int[] rgb, final int alpha, final int[] rgbLight) {
+        final int[] rgbColor = new int[] { ((rgbLight[0] * alpha) + (rgb[0] * (MAX_RGB - alpha))) >> 8,
+                ((rgbLight[1] * alpha) + (rgb[1] * (MAX_RGB - alpha))) >> 8,
+                ((rgbLight[2] * alpha) + (rgb[2] * (MAX_RGB - alpha))) >> 8 };
+
+        return createColor(rgbColor);
     }
 
 }

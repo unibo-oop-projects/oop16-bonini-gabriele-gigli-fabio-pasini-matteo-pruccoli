@@ -53,8 +53,8 @@ public final class EditorImpl implements Editor {
     private int playerRemoved;
     private static final EditorImpl EDITOR = new EditorImpl();
     private static final int VOID_COLOR = 0xFF000000;
-    private static final int BLUE_COLOR = 0x0000FF;
-    private static final int ALPHA = 150;
+    private static final int LIGHT_BLUE_COLOR = 0x0000AA;
+    private static final int ALPHA = 80;
     private static final int MAX_LUMINOSITY_VALUE = 21;
     private final ModelEditor model = ModelEditorImpl.getModelEditor();
 
@@ -143,6 +143,7 @@ public final class EditorImpl implements Editor {
     @Override
     public void update() {
         if (level != null) {
+            level.setBrightness((MAX_LUMINOSITY_VALUE - model.getLumos()) * 10);
             level.update((MAX_LUMINOSITY_VALUE - model.getLumos()) * 10);
         }
     }
@@ -164,7 +165,7 @@ public final class EditorImpl implements Editor {
             if (model.isSelected()) {
                 for (int i = 0; i < pixels.length; i++) {
                     pixels[i] = ScreenImpl.getScreen().getOriginalPixels()[i];
-                    pixels[i] = Color.alphaBlendingSelect(pixels[i], ALPHA, BLUE_COLOR);
+                    pixels[i] = Color.alphaBlendingSelect(pixels[i], ALPHA, LIGHT_BLUE_COLOR);
                 }
             } else {
                 for (int i = 0; i < pixels.length; i++) {
