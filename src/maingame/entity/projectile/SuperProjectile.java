@@ -17,7 +17,7 @@ public class SuperProjectile extends Projectile {
     private static final int SPEED = 3;
     private static final int DAMAGE = 55;
     private static final int HITBOX = 6;
-    private static final int COST12 = 12;
+    private static final int RECTANGLEDIM = 12;
 
     /**
      * Costruttore di super projectile.
@@ -36,7 +36,7 @@ public class SuperProjectile extends Projectile {
         getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
         getHitboxOffset().set(-HITBOX, -HITBOX);
         setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
-                COST12, COST12));
+                RECTANGLEDIM, RECTANGLEDIM));
     }
 
     @Override

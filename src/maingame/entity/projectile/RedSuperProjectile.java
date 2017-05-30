@@ -15,7 +15,7 @@ public class RedSuperProjectile extends Projectile {
     private static final int SPEED = 3;
     private static final int DAMAGE = 70;
     private static final int HITBOX = 6;
-    private static final int COST12 = 12;
+    private static final int RECTANGLEDIM = 12;
 
     /**
      * Costruttore del super proiettile rosso (per la skin 2).
@@ -34,7 +34,7 @@ public class RedSuperProjectile extends Projectile {
         getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
         getHitboxOffset().set(-HITBOX, -HITBOX);
         setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
-                COST12, COST12));
+                RECTANGLEDIM, RECTANGLEDIM));
     }
 
     @Override

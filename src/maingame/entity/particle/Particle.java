@@ -20,6 +20,7 @@ public class Particle extends EntityImpl {
     private final Vector2<Double> movement;
     private double zMovement;
     private final Random random = new Random();
+    // Costanti per random e calcoli Particle:
     private static final int COST20 = 20;
     private static final int COST10 = 10;
     private static final int PARTSIZE = 2;
@@ -28,7 +29,6 @@ public class Particle extends EntityImpl {
     private static final double COST05 = 0.5;
     private static final double COST02 = 0.2;
     private static final double COST01 = 0.1;
-
 
     /**
      * Costruttore di particle.

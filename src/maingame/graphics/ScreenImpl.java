@@ -27,6 +27,7 @@ public final class ScreenImpl implements Screen {
     private int[] originalPixels;
     private final Vector2<Integer> offset = new Vector2Impl<Integer>(0, 0);
     private static final Screen SINGLETON = new ScreenImpl(Game.getGame().getDimension());
+
     private static final int SCALE = 3;
     private static final int XHUD = 40;
     private static final int YHUD = 80;
@@ -38,13 +39,18 @@ public final class ScreenImpl implements Screen {
     private static final int XOFFSETNOTKEY = 150;
     private static final int XOFFSETEXP = 45;
     private static final int YOFFSETEXP = 30;
-
     private static final int TIME60 = 60;
     private static final int TIME80 = 80;
     private static final int TIME180 = 180;
     private static final int XHEART = 290;
     private static final int YHEART = 15;
-
+    private static final int BACKCOLOR = 0xFFFF00FF;
+    private static final int WHITECOLOR = 0xFFFFFF;
+    private static final int NIGHT_LUMINOSITY = 150;
+    private static final int OFFSETHEART = 5;
+    private static final Vector2<Integer> POS_KEY = new Vector2Impl<Integer>(4, 40);
+    private static final Vector2<Integer> POS_PROJ = new Vector2Impl<Integer>(5, 19);
+    private static final Vector2<Integer> POS_SUPPROJ = new Vector2Impl<Integer>(5, 29);
     private static final int LUMGAMEOVER = 210;
     private static final String FONT_PATH = "/font/myFont.ttf";
     private static final int FONT_SIZE = 25;
@@ -59,9 +65,7 @@ public final class ScreenImpl implements Screen {
     private int oldTimeNotKey;
     private int oldTimeExp;
     private int expToDraw;
-
     private boolean expAnim;
-
     private static final int MAX_BRIGHTNESS = 210;
     /** Indica il calo di luminosità qunado piove. */
     public static final int RAIN_BRIGHTNESS = 40;
@@ -77,7 +81,6 @@ public final class ScreenImpl implements Screen {
     private final Random random = new Random();
     private int randomRain = random.nextInt(SEC40) + SEC40; // 40-80 secondi
     private int timeRain;
-
     private Font font;
     private Font font2;
     private Font font3;
@@ -86,25 +89,17 @@ public final class ScreenImpl implements Screen {
     private int lum;
     private int lastBrigh;
 
-    private static final int BACKCOLOR = 0xFFFF00FF;
-    private static final int WHITECOLOR = 0xFFFFFF;
-    private static final int NIGHT_LUMINOSITY = 150;
-    private static final int COST5 = 5;
-    private static final Vector2<Integer> POS_KEY = new Vector2Impl<Integer>(4, 40);
-    private static final Vector2<Integer> POS_PROJ = new Vector2Impl<Integer>(5, 19);
-    private static final Vector2<Integer> POS_SUPPROJ = new Vector2Impl<Integer>(5, 29);
-
     private ScreenImpl(final Dimension dimension) {
         this.dimension = dimension;
         pixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         originalPixels = new int[(int) (dimension.getWidth() * dimension.getHeight())];
         try {
-            font = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
-                    FONT_SIZE);
-            font2 = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
-                    FONT_SIZE2);
-            font3 = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH)).deriveFont(Font.BOLD,
-                    FONT_SIZE3);
+            font = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH))
+                    .deriveFont(Font.BOLD, FONT_SIZE);
+            font2 = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH))
+                    .deriveFont(Font.BOLD, FONT_SIZE2);
+            font3 = Font.createFont(Font.TRUETYPE_FONT, ScreenImpl.class.getResourceAsStream(FONT_PATH))
+                    .deriveFont(Font.BOLD, FONT_SIZE3);
         } catch (FontFormatException | IOException e) {
             e.printStackTrace();
         }
@@ -120,8 +115,8 @@ public final class ScreenImpl implements Screen {
     }
 
     @Override
-    public void render(final Vector2<Integer> position, final Sprite sprite, final double intensity, final boolean damaged,
-            final boolean fixed) {
+    public void render(final Vector2<Integer> position, final Sprite sprite, final double intensity,
+            final boolean damaged, final boolean fixed) {
         final Vector2<Integer> pos = new Vector2Impl<>(position);
         if (!fixed) {
             pos.set(position.getX() - offset.getX(), position.getY() - offset.getY());
@@ -208,8 +203,9 @@ public final class ScreenImpl implements Screen {
         // Se il gioco è terminato non renderizzo l'Hud
         if (!Game.getGame().isGamewin() && !Game.getGame().isGameOver()) {
             for (int i = 0; i < Math.ceil(health / Math.ceil(maxHealth / 10.0)); i++) {
-                render(new Vector2Impl<Integer>(i * (int) (SpriteImpl.HEART.getSprite().getDimension().getWidth() - COST5),
-                        COST5), SpriteImpl.HEART.getSprite(), 0.0, false, true);
+                render(new Vector2Impl<Integer>(
+                        i * (int) (SpriteImpl.HEART.getSprite().getDimension().getWidth() - OFFSETHEART), OFFSETHEART),
+                        SpriteImpl.HEART.getSprite(), 0.0, false, true);
             }
 
             // Render Hud della chiave se raccolta
@@ -355,7 +351,8 @@ public final class ScreenImpl implements Screen {
         }
         if (player.isGatherAmmo()) {
             g.drawString("+" + NormalChest.getNormalammo() + " +" + NormalChest.getSuperammo(),
-                    level.getPlayerScreenPosition().getX() - XOFFSETGATHER, level.getPlayerScreenPosition().getY() - YOFFSETPLAYER);
+                    level.getPlayerScreenPosition().getX() - XOFFSETGATHER,
+                    level.getPlayerScreenPosition().getY() - YOFFSETPLAYER);
             if ((LevelImpl.getTime() - oldTimeGather) >= TIME60) {
                 player.setGatherAmmo(false);
             }
