@@ -56,17 +56,12 @@ public class MenuImpl extends JPanel implements Menu {
                 menuPanel.add(lblbDiff);
             }
         }
-
         optionLabel.get(0).setText(SELECTED + optionLabel.get(0).getText());
-
         this.listener = new InputListener(this, model);
         this.add(menuPanel);
         commandPanel = this.setMenuCommands();
         this.add(commandPanel);
         commandPanel.setVisible(false);
-        model.setIndex(0);
-        model.setShowCommand(false);
-        model.setShowStats(false);
     }
 
     @Override

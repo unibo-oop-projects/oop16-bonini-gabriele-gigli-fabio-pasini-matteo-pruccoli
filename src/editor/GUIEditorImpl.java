@@ -1,7 +1,6 @@
 package editor;
 
 import static editor.model.ModelEditorImpl.getModelEditor;
-
 import java.awt.BorderLayout;
 import java.awt.Canvas;
 import java.awt.Dimension;
@@ -11,7 +10,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
 import javax.swing.ButtonGroup;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -33,11 +31,8 @@ import editor.listener.MouseListenerFrame;
 import editor.listener.WindowsListenerFrame;
 import editor.model.ModelEditorImpl.CMB;
 import editor.model.ModelEditorImpl.Tool;
-import maingame.entity.item.Item;
-import maingame.entity.mob.Mob;
 import maingame.game.Game;
 import maingame.level.LevelImpl;
-import maingame.level.tile.Tile;
 import maingame.level.tile.TileImpl;
 /**
  * Classe GUIEditor, crea editor di livelli.
@@ -272,13 +267,13 @@ public class GUIEditorImpl implements GUIEditor {
         }
         getModelEditor().setUsingTool(Tool.CLEAR);
         setCmbIndex(CMB.MOB, -1);
-        selectRDBTool(Tool.CLEAR, true);
     }
 
     @Override
     public void removePlayer() {
         cmbMob.removeItemAt(0);
         setCmbIndex(CMB.MOB, -1);
+        setCmbIndex(CMB.TILE, 0);
     }
 
     @Override
@@ -354,32 +349,17 @@ public class GUIEditorImpl implements GUIEditor {
         chkBox = new JCheckBox("Grid", false);
         option.add(chkBox);
         final List<String> name = new ArrayList<>();
-        TileImpl.getTiles().forEach(new Consumer<Tile>() {
-            @Override
-            public void accept(final Tile t) {
-                name.add(t.getName());
-            }
-        });
+        TileImpl.getTiles().forEach(t -> name.add(t.getName()));
         cmbTile = factory.createComboBox(name);
         option.add(factory.createPanel(new FlowLayout(), new JLabel("Tiles:"), cmbTile));
         cmbTile.setEnabled(false);
         name.clear();
-        LevelImpl.MOBS.forEach(new Consumer<Mob>() {
-            @Override
-            public void accept(final Mob t) {
-                name.add(t.getName());
-            }
-        });
+        LevelImpl.MOBS.forEach(t -> name.add(t.getName()));
         cmbMob = factory.createComboBox(name);
         option.add(factory.createPanel(new FlowLayout(), new JLabel("Mobs:"), cmbMob));
         cmbMob.setEnabled(false);
         name.clear();
-        LevelImpl.ITEMS.forEach(new Consumer<Item>() {
-            @Override
-            public void accept(final Item t) {
-                name.add(t.getName());
-            }
-        });
+        LevelImpl.ITEMS.forEach(t -> name.add(t.getName()));
         cmbObject = factory.createComboBox(name);
         option.add(factory.createPanel(new FlowLayout(), new JLabel("Items:"), cmbObject));
         cmbObject.setEnabled(false);

@@ -4,7 +4,7 @@ package maingame.menu.menu;
  * Implementazione interfaccia MenuBuilder.
  *
  */
-public class MenuBuilderImpl implements MenuBuilder {
+public class SimpleFactoryMenuImpl implements SimpleFactoryMenu {
 
     @Override
     public MenuImpl startMenu() {

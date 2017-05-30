@@ -269,11 +269,10 @@ public class Enemy extends MobImpl {
 
     private List<Node> findPath(final Vector2<Integer> start, final Vector2<Integer> goal) {
         // fonte https://en.wikipedia.org/wiki/A*_search_algorithm
-        final List<Node> openList = new ArrayList<>(); // contiene i nodi che
-                                                       // sto
-        // valutando
-        final List<Node> closedList = new ArrayList<>(); // contiene i nodi gia
-        // valutati
+        //cntiene nodi che sto valutando
+        final List<Node> openList = new ArrayList<>();
+        //nodi gia valutati
+        final List<Node> closedList = new ArrayList<>();
         /*
          * nodo attuale che sto valutando, start:tile partenza, poi nodo da
          * quale arrivo, costo dall'inizio del percorso in tile, costo da adesso
@@ -311,7 +310,8 @@ public class Enemy extends MobImpl {
                 /*
                  * verfico prima le tile adiaceti non oblique, perchè in caso
                  * fossero solide, le tile oblique confinanti alla tile solida
-                 * non le devo prendere in considerazione
+                 * non le devo prendere in considerazione dato che per colpa dell'hitbox
+                 * risulterebbero non attraversabili
                  */
                 final int i = it.next();
                 final int xi = (i % 3) - 1;
@@ -356,21 +356,24 @@ public class Enemy extends MobImpl {
                 double gCost;
                 final double linearCost = 1.0;
                 final double obliqueCost = 1.01;
+                /*
+                 * costo da tile adiacente a current(quella che sto
+                 * considerando) alla fine
+                 */
                 if (xi != 0 && yi != 0) {
                     gCost = current.getGCost() + linearCost;
                 } else {
                     gCost = current.getGCost() + obliqueCost;
                 }
-
-                // costa da tile adiacente a current(quella che sto
-                // considerando) alla fine
+                 //hcost costo da vect a fine
                 final double hCost = Vector2Impl.getDistance(vect, goal);
-                // hcost costo da vect a fine, mentre gcost csto da current a
-                // vect, creo il nodo vect
+
                 final Node neighbour = new Node(vect, current, gCost, hCost);
-                // guardo se nella lista dei nodi valutati è gia presente un
-                // nodo con le stesse coordinate
-                // di neighbour ma costi differenti
+                /*
+                 * guardo se nella lista dei nodi valutati è gia presente un
+                 * nodo con le stesse coordinate
+                 * di neighbour ma con costi differenti
+                 */
                 final Node n = vecInList(closedList, vect);
                 final Node n1 = vecInList(openList, vect);
                 // se l'ho gia considerato continuo a controllare gli altri

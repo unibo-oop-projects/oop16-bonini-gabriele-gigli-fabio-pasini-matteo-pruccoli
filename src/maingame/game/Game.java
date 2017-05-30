@@ -27,7 +27,7 @@ import maingame.input.mouseinput.MouseInputImpl;
 import maingame.level.Level;
 import maingame.level.LevelEnum;
 import maingame.level.LevelImpl;
-import maingame.menu.menu.MenuBuilderImpl;
+import maingame.menu.menu.SimpleFactoryMenuImpl;
 import maingame.menu.menu.MenuImpl;
 import maingame.sound.SoundImpl;
 import maingame.statistics.StatisticsImpl;
@@ -92,8 +92,8 @@ public final class Game extends Canvas implements Runnable {
         this.frame = new JFrame();
         this.panelMain = new JPanel();
 
-        this.menuavvio = new MenuBuilderImpl().startMenu();
-        this.menugioco = new MenuBuilderImpl().settingsMenu();
+        this.menuavvio = new SimpleFactoryMenuImpl().startMenu();
+        this.menugioco = new SimpleFactoryMenuImpl().settingsMenu();
 
         this.image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
         this.lastMovement = new Vector2Impl<Integer>(0, 0);

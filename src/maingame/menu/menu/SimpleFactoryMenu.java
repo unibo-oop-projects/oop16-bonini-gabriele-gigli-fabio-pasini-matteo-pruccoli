@@ -3,7 +3,7 @@ package maingame.menu.menu;
 /**
  * Interfaccia per la creazione di diversi menu.
  */
-public interface MenuBuilder {
+public interface SimpleFactoryMenu {
 
     /**
      * Crea il menu da visualizzare all'avvio dell'applicazione.
