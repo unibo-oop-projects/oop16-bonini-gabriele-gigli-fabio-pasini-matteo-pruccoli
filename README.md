@@ -1,5 +1,3 @@
-# README #
-
 ### What is this repository for? ###
 
 JGame is a 2D game made in java that also includes a level editor.   
