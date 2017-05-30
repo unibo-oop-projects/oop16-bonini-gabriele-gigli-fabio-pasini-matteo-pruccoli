@@ -259,6 +259,10 @@ public final class Game extends Canvas implements Runnable {
             if (Game.SINGLETON_GAME.getPlayer().getHealth() <= 0 && !isGamewin()) {
 
                 SoundImpl.HEART.stop();
+                SoundImpl.RAIN.stop();
+                SoundImpl.NIGHT.stop();
+                SoundImpl.BACKGROUND.stop();
+                SoundImpl.CAVE.stop();
                 if (SoundImpl.GAMEOVER.isStopped()) {
                     SoundImpl.GAMEOVER.play(false);
                 }
