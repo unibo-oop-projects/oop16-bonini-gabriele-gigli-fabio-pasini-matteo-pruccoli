@@ -137,6 +137,6 @@ public interface Mob extends Entity {
      *            Movimento.
      * @return True se sulla tile c'e un oggetto solido.
      */
-    boolean solidTileCollision(final Vector2<Integer> movement);
+    boolean solidTileCollision(Vector2<Integer> movement);
 
 }

@@ -22,7 +22,7 @@ public interface ModelEditor {
      * Imposta il valore di uscita.
      * @param exit true se voglio uscire
      */
-    void setExit(final boolean exit);
+    void setExit(boolean exit);
 
     /**
      * @return true se voglio uscire

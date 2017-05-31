@@ -17,7 +17,8 @@ public interface Screen {
      * @param sprite
      *            sprite da cui prendere il colore dei pixel.
      * @param intensity
-     *            intensità del colore della sprite (normale corrisponde a 1.0).
+     *            intensità del colore della sprite (normale corrisponde a
+     *            1.0).
      * @param damaged
      *            booleano per colorare di bianco nel caso di mob colpito.
      * @param fixed
@@ -131,7 +132,7 @@ public interface Screen {
      * @param exp
      *            exp ricevuta
      */
-    void setExpAnim(final boolean b, final int exp);
+    void setExpAnim(boolean b, int exp);
 
     /** Fa un reset dello screen. */
     void reset();
