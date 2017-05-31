@@ -646,6 +646,7 @@ public final class Game extends Canvas implements Runnable {
      *            true se finito
      */
     public void setEnd(final boolean end) {
+        this.gameOver = end;
         if (end) {
             SoundImpl.HEART.stop();
             SoundImpl.BACKGROUND.stop();
@@ -653,9 +654,18 @@ public final class Game extends Canvas implements Runnable {
             SoundImpl.CAVE.stop();
             SoundImpl.NIGHT.stop();
             SoundImpl.HOUSE.stop();
+            SoundImpl.WATERFALL.stop();
             SoundImpl.GAMEOVER.play(false);
         }
-        this.gameOver = end;
+    }
+
+    /**
+     * Ritorna la fine del giocp.
+     * 
+     * @return end true se finito
+     */
+    public boolean isEnd() {
+        return gameOver;
     }
 
 }

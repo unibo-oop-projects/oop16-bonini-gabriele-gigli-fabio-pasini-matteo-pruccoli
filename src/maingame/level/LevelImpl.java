@@ -398,7 +398,7 @@ public final class LevelImpl implements Level {
             }
         }
         if (waterfall && !Game.getGame().isEditor() && !Game.getGame().getPlayer().isInjured()) {
-            if (SoundImpl.WATERFALL.isStopped()) {
+            if (SoundImpl.WATERFALL.isStopped() && !Game.getGame().isEnd()) {
                 SoundImpl.WATERFALL.play(true);
             }
         } else {
