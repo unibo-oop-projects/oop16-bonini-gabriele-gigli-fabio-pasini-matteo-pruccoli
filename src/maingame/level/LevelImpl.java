@@ -542,7 +542,7 @@ public final class LevelImpl implements Level {
         }
         ScreenImpl.getScreen().setOffset(scroll);
 
-        int x0 = scroll.getX() / TileImpl.TILE_SIZE;
+        final int x0 = scroll.getX() / TileImpl.TILE_SIZE;
         int x1 = (scroll.getX() + (int) ScreenImpl.getScreen().getDimension().getWidth() + TileImpl.TILE_SIZE)
                 / TileImpl.TILE_SIZE;
         if (x1 > dimension.getWidth()) {

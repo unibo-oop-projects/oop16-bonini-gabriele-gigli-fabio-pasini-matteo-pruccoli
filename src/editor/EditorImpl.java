@@ -83,6 +83,8 @@ public final class EditorImpl implements Editor {
         BufferedImage image;
         BufferedImage image1;
         lastPath = file.getPath();
+        final String path = file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length());
         try {
             image = ImageIO.read(file);
             dimension.setSize(image.getWidth(), image.getHeight());
@@ -90,10 +92,8 @@ public final class EditorImpl implements Editor {
             mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
             image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
                     (int) dimension.getWidth());
-            if ((new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
-                    + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length()))).exists()) {
-                image1 = ImageIO.read(new File(file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
-                        + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length())));
+            if (new File(path).exists()) {
+                image1 = ImageIO.read(new File(path));
                 image1.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), mobsItems, 0,
                         (int) dimension.getWidth());
             } else {
@@ -179,25 +179,16 @@ public final class EditorImpl implements Editor {
                     null);
             if (model.isShowGrid()) {
                 for (int i = 0; i < (int) DIMENSION.getWidth() / TileImpl.TILE_SIZE + 1; i++) {
-                    g.drawLine(
-                            i * TileImpl.TILE_SIZE * SCALE
-                                    - (Math.abs((int) DIMENSION.getWidth() * SCALE / 2 - player.getX() * SCALE)
-                                            % (TileImpl.TILE_SIZE * SCALE)),
-                            0,
-                            i * TileImpl.TILE_SIZE * SCALE
-                                    - (Math.abs((int) DIMENSION.getWidth() * SCALE / 2 - player.getX() * SCALE)
-                                            % (TileImpl.TILE_SIZE * SCALE)),
-                            (int) DIMENSION.getHeight() * SCALE);
+                    final int x = i * TileImpl.TILE_SIZE * SCALE
+                            - (Math.abs((int) DIMENSION.getWidth() * SCALE / 2 - player.getX() * SCALE)
+                                    % (TileImpl.TILE_SIZE * SCALE));
+                    g.drawLine(x, 0, x, (int) DIMENSION.getHeight() * SCALE);
                 }
                 for (int i = 0; i < (int) DIMENSION.getHeight() / TileImpl.TILE_SIZE + 1; i++) {
-                    g.drawLine(0,
-                            i * TileImpl.TILE_SIZE * SCALE
-                                    - (Math.abs((int) DIMENSION.getHeight() * SCALE / 2 - player.getY() * SCALE)
-                                            % (TileImpl.TILE_SIZE * SCALE)),
-                            (int) DIMENSION.getWidth() * SCALE,
-                            i * TileImpl.TILE_SIZE * SCALE
-                                    - (Math.abs((int) DIMENSION.getHeight() * SCALE / 2 - player.getY() * SCALE)
-                                            % (TileImpl.TILE_SIZE * SCALE)));
+                    final int y = i * TileImpl.TILE_SIZE * SCALE
+                            - (Math.abs((int) DIMENSION.getHeight() * SCALE / 2 - player.getY() * SCALE)
+                                    % (TileImpl.TILE_SIZE * SCALE));
+                    g.drawLine(0, y, (int) DIMENSION.getWidth() * SCALE, y);
                 }
             }
             g.dispose();
@@ -351,20 +342,10 @@ public final class EditorImpl implements Editor {
     @Override
     public void mapMovement(final Vector2<Integer> mousePosition, final Vector2<Integer> mouseStartPosition,
             final Vector2<Integer> playerStartPosition, final int scrollVelocity) {
-        if (mousePosition.getX() < mouseStartPosition.getX()) {
-            player.setX((int) (playerStartPosition.getX()
-                    + Math.abs(mouseStartPosition.getX() - mousePosition.getX()) * (scrollVelocity / 10.0)));
-        } else if (mousePosition.getX() > mouseStartPosition.getX()) {
-            player.setX((int) (playerStartPosition.getX()
-                    - Math.abs(mouseStartPosition.getX() - mousePosition.getX()) * (scrollVelocity / 10.0)));
-        }
-        if (mousePosition.getY() < mouseStartPosition.getY()) {
-            player.setY((int) (playerStartPosition.getY()
-                    + Math.abs(mouseStartPosition.getY() - mousePosition.getY()) * (scrollVelocity / 10.0)));
-        } else if (mousePosition.getY() > mouseStartPosition.getY()) {
-            player.setY((int) (playerStartPosition.getY()
-                    - Math.abs(mouseStartPosition.getY() - mousePosition.getY()) * (scrollVelocity / 10.0)));
-        }
+        player.setX((int) (playerStartPosition.getX()
+                + (mouseStartPosition.getX() - mousePosition.getX()) * (scrollVelocity / 10.0)));
+        player.setY((int) (playerStartPosition.getY()
+                + (mouseStartPosition.getY() - mousePosition.getY()) * (scrollVelocity / 10.0)));
         if (player.getX() < (int) DIMENSION.getWidth() / 2) {
             player.setX((int) DIMENSION.getWidth() / 2);
         } else if (player.getX() > (int) dimension.getWidth() * TileImpl.TILE_SIZE - (int) DIMENSION.getWidth() / 2) {
