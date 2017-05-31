@@ -213,15 +213,17 @@ public final class Game extends Canvas implements Runnable {
                 SoundImpl.WATERFALL.stop();
                 openmenu();
                 if ((ScreenImpl.getScreen().isRain() ? level.getBrightness() - ScreenImpl.RAIN_BRIGHTNESS
-                        : level.getBrightness()) > NIGHT_LUMINOSITY && nameLevel == LevelEnum.MAIN) {
+                        : level.getBrightness()) > NIGHT_LUMINOSITY && nameLevel == LevelEnum.MAIN && !gameOver) {
                     SoundImpl.NIGHT.play(true);
                 }
-                if (nameLevel == LevelEnum.MAIN) {
-                    SoundImpl.BACKGROUND.play(true);
-                } else if (nameLevel == LevelEnum.PIT) {
-                    SoundImpl.CAVE.play(true);
-                } else if (nameLevel == LevelEnum.HOUSE) {
-                    SoundImpl.HOUSE.play(true);
+                if (!gameOver) {
+                    if (nameLevel == LevelEnum.MAIN) {
+                        SoundImpl.BACKGROUND.play(true);
+                    } else if (nameLevel == LevelEnum.PIT) {
+                        SoundImpl.CAVE.play(true);
+                    } else if (nameLevel == LevelEnum.HOUSE) {
+                        SoundImpl.HOUSE.play(true);
+                    }
                 }
                 now = System.nanoTime();
                 lastTime = now;
@@ -270,16 +272,15 @@ public final class Game extends Canvas implements Runnable {
                 }
                 frames++;
             }
-            if (Game.SINGLETON_GAME.getPlayer().getHealth() <= 0 && !isGamewin()) {
+            if (Game.SINGLETON_GAME.getPlayer().getHealth() <= 0 && !isGamewin() && !gameOver) {
 
                 SoundImpl.HEART.stop();
                 SoundImpl.BACKGROUND.stop();
                 SoundImpl.RAIN.stop();
                 SoundImpl.CAVE.stop();
                 SoundImpl.NIGHT.stop();
-                if (SoundImpl.GAMEOVER.isStopped()) {
-                    SoundImpl.GAMEOVER.play(false);
-                }
+                SoundImpl.GAMEOVER.play(false);
+
                 gameOver = true;
             }
             if (System.currentTimeMillis() - timer > 1000) {
@@ -610,6 +611,7 @@ public final class Game extends Canvas implements Runnable {
         SoundImpl.RAIN.stop();
         SoundImpl.NIGHT.stop();
         SoundImpl.BACKGROUND.stop();
+
         oldMobs.clear();
         oldItems.clear();
         for (int i = 0; i < LevelEnum.values().length; i++) {
@@ -639,9 +641,20 @@ public final class Game extends Canvas implements Runnable {
 
     /**
      * Setta la fine del gioco.
-     * @param end true se finito
+     * 
+     * @param end
+     *            true se finito
      */
     public void setEnd(final boolean end) {
+        if (end) {
+            SoundImpl.HEART.stop();
+            SoundImpl.BACKGROUND.stop();
+            SoundImpl.RAIN.stop();
+            SoundImpl.CAVE.stop();
+            SoundImpl.NIGHT.stop();
+            SoundImpl.HOUSE.stop();
+            SoundImpl.GAMEOVER.play(false);
+        }
         this.gameOver = end;
     }
 
