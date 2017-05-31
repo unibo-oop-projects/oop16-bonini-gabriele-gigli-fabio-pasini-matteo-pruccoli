@@ -46,6 +46,7 @@ public final class ScreenImpl implements Screen {
     private static final int YHEART = 15;
     private static final int BACKCOLOR = 0xFFFF00FF;
     private static final int WHITECOLOR = 0xFFFFFF;
+    private static final int BLACKCOLOR = 0x000000;
     private static final int NIGHT_LUMINOSITY = 150;
     private static final int OFFSETHEART = 5;
     private static final Vector2<Integer> POS_KEY = new Vector2Impl<Integer>(4, 40);
@@ -140,7 +141,8 @@ public final class ScreenImpl implements Screen {
                 if (col != BACKCOLOR) {
                     originalPixels[p.getX() + p.getY() * (int) dimension.getWidth()] = col;
                     if (!damaged) {
-                        col = Color.alphaBlending(col, Game.getGame().getLevel().getBrightness(), intensity);
+                        col = Color.alphaBlending(col, (int) (Game.getGame().getLevel().getBrightness() * intensity),
+                                BLACKCOLOR);
                     } else {
                         col = WHITECOLOR;
                     }
@@ -294,7 +296,7 @@ public final class ScreenImpl implements Screen {
 
         if (Game.getGame().getNamelevel() == LevelEnum.MAIN) {
             // controllo se il tempo attuale è maggiore del tempo in cui deve
-            // iniziare una pioggia. Che si aggiorna ogni pioggia che finisce.
+            // iniziare una pioggia. Si aggiorna ogni pioggia che finisce.
             if (LevelImpl.getTime() >= randomRain && !isRain()) {
                 rainStart();
             }
@@ -409,7 +411,6 @@ public final class ScreenImpl implements Screen {
         }
     }
 
-    // Grafica per la fine gioco.
     private void drawGameOver(final Graphics g) {
         final Level level = Game.getGame().getLevel();
         final Player player = level.getPlayer();
@@ -428,7 +429,6 @@ public final class ScreenImpl implements Screen {
                 dimension.height / 2 * SCALE + YOFFSETPLAYER);
     }
 
-    // Grafica per la vittoria gioco.
     private void drawGameWin(final Graphics g) {
         final Level level = Game.getGame().getLevel();
         final Player player = level.getPlayer();

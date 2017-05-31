@@ -96,6 +96,7 @@ public class Player extends MobImpl {
         setSprite(getAnimation().getSprite());
         setRenderXOffset((int) getSprite().getDimension().getWidth() / 4);
         maxHealth = getHealth();
+        oneHeart = maxHealth / 10.0;
         setDamage(cost20);
         setAmmo(cost15, cost5);
     }
@@ -172,7 +173,6 @@ public class Player extends MobImpl {
     public void update() {
         if (!Game.getGame().isEditor()) {
             final int cost30 = 30;
-            oneHeart = maxHealth / 10.0;
 
             if (ScreenImpl.getScreen().isRain()) {
                 SpriteImpl.RAIN.update();

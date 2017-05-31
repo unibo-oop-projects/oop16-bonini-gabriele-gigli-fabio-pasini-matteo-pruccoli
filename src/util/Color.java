@@ -14,39 +14,6 @@ public final class Color {
 
     /**
      * Funzione utilizzate per effettuare aplha blending tra il colore passato
-     * come parametro ed il colore nero.
-     * 
-     * @param color
-     *            Colore a cui applicare alpha blending.
-     * @param alpha
-     *            Valore di trasparenza del colore.
-     * @param intensity
-     *            Moltiplicatore del valore di trasparenza.
-     * @return Colore a cui è stato applicato alpha blending con il colore nero
-     */
-
-    public static int alphaBlending(final int color, final int alpha, final double intensity) {
-
-        if (intensity > 1.0 || intensity < 0.0) {
-            throw new IllegalArgumentException("L'intensità deve essere compresa tra 0.0 e 1.0");
-        }
-
-        if (alpha > MAX_RGB || alpha < 0) {
-            throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");
-        }
-
-        final int[] rgb = extractRGB(color);
-        final int a = (int) (alpha * intensity);
-
-        if (a == 0) {
-           return createColor(rgb);
-        }
-
-        return changeColor(rgb, a, new int[] { 0, 0, 0 });
-    }
-
-    /**
-     * Funzione utilizzate per effettuare aplha blending tra il colore passato
      * come parametro ed un altro colore passato come parametro.
      * 
      * @param color
@@ -55,10 +22,10 @@ public final class Color {
      *            Valore di trasparenza del colore.
      * @param lightColor
      *            Colore base alphaBlending.
-     * @return Colore a cui è stato applicato alpha blending con il passato come
+     * @return Colore a cui è stato applicato alpha blending con il colore passato come
      *         parametro
      */
-    public static int alphaBlendingSelect(final int color, final int alpha, final int lightColor) {
+    public static int alphaBlending(final int color, final int alpha, final int lightColor) {
 
         if (alpha > MAX_RGB || alpha < 0) {
             throw new IllegalArgumentException("Il valore alpha deve essere compreso tra 0 e 255");

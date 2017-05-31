@@ -167,7 +167,7 @@ public final class EditorImpl implements Editor {
             if (model.isSelected()) {
                 for (int i = 0; i < pixels.length; i++) {
                     pixels[i] = ScreenImpl.getScreen().getOriginalPixels()[i];
-                    pixels[i] = Color.alphaBlendingSelect(pixels[i], ALPHA, LIGHT_BLUE_COLOR);
+                    pixels[i] = Color.alphaBlending(pixels[i], ALPHA, LIGHT_BLUE_COLOR);
                 }
             } else {
                 for (int i = 0; i < pixels.length; i++) {

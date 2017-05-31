@@ -542,14 +542,14 @@ public final class LevelImpl implements Level {
         }
         ScreenImpl.getScreen().setOffset(scroll);
 
-        final int x0 = scroll.getX() / TileImpl.TILE_SIZE;
+        int x0 = scroll.getX() / TileImpl.TILE_SIZE;
         int x1 = (scroll.getX() + (int) ScreenImpl.getScreen().getDimension().getWidth() + TileImpl.TILE_SIZE)
                 / TileImpl.TILE_SIZE;
         if (x1 > dimension.getWidth()) {
             x1 = (int) dimension.getWidth();
         }
         final int y0 = scroll.getY() / TileImpl.TILE_SIZE;
-        int y1 = (scroll.getY() + (int) ScreenImpl.getScreen().getDimension().getHeight() + (TileImpl.TILE_SIZE * 3))
+        int y1 = (scroll.getY() + (int) ScreenImpl.getScreen().getDimension().getHeight() + (TileImpl.TILE_SIZE * 4))
                 / TileImpl.TILE_SIZE;
         if (y1 > dimension.getHeight()) {
             y1 = (int) dimension.getHeight();
@@ -778,9 +778,12 @@ public final class LevelImpl implements Level {
     @Override
     public void setMobs(final List<Mob> mobs) {
         this.mobs.clear();
-        for (final Mob m : mobs) {
-            this.mobs.add(m);
-        }
+        mobs.forEach(new Consumer<Mob>() {
+            @Override
+            public void accept(final Mob mob) {
+                add(mob);
+            }
+        });
     }
 
     @Override
@@ -791,9 +794,12 @@ public final class LevelImpl implements Level {
     @Override
     public void setItems(final List<Item> items) {
         this.items.clear();
-        for (final Item i : items) {
-            this.items.add(i);
-        }
+        items.forEach(new Consumer<Item>() {
+            @Override
+            public void accept(final Item item) {
+                add(item);
+            }
+        });
     }
 
     @Override
