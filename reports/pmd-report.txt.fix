@@ -1,0 +1,80 @@
+Violated encapsulation: 0
+
+Poor design: 1
+src/maingame/cursor/CursorImpl.java:16:	This final field could be made static
+
+Very bad code practices and potential bugs: 0
+
+Bad exception handling: 0
+
+Portability issues: 0
+
+Bad naming: 0
+
+Bad code practices: 10
+src/maingame/level/tile/ComplexWallTile.java:58:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/maingame/level/tile/ComplexWallTile.java:60:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/maingame/level/tile/ComplexWallTile.java:62:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/maingame/level/tile/ComplexWallTile.java:64:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/maingame/level/tile/ComplexWallTile.java:66:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/maingame/level/tile/SimpleWallTile.java:58:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/maingame/level/tile/SimpleWallTile.java:60:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/maingame/level/tile/WallTile.java:77:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/maingame/level/tile/WallTile.java:79:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/util/Color.java:35:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+
+Magic numbers: 0
+
+Use modern Java: 0
+
+Performance and resource waste: 0
+
+Potentially dangerous side effects: 4
+src/maingame/graphics/ScreenImpl.java:457:	Returning 'pixels' may expose an internal array.
+src/maingame/graphics/ScreenImpl.java:462:	Returning 'originalPixels' may expose an internal array.
+src/maingame/graphics/SpriteImpl.java:667:	Returning 'pixels' may expose an internal array.
+src/maingame/graphics/SpriteSheetImpl.java:257:	Returning 'pixels' may expose an internal array.
+
+Use final: 0
+
+Complex code: 3
+src/maingame/entity/mob/player/Player.java:173:	The method update() has an NCSS line count of 107
+src/maingame/game/Game.java:159:	The method run() has an NCSS line count of 126
+src/maingame/level/LevelImpl.java:1:	This class has a bunch of public methods and attributes
+
+Concurrency issues: 0
+
+Testing issues: 0
+
+Android-specific issues: 0
+
+Javadoc issues: 0
+
+Bad indentation: 0
+
+Inconsistent spacing: 0
+
+Minor issues: 9
+src/maingame/graphics/AnimatedSprite.java:83:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/maingame/graphics/SpriteImpl.java:614:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/maingame/level/tile/ComplexWallTile.java:26:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/maingame/level/tile/SimpleWallTile.java:26:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/maingame/level/tile/TerrainTile.java:55:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/maingame/level/tile/TerrainTile.java:104:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/maingame/level/tile/WallTile.java:36:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/util/Color.java:48:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/util/Color.java:52:	Consider using varargs for methods or constructors which take an array the last parameter.
+
+Other errors: 11
+src/editor/EditorImpl.java:103:	Avoid printStackTrace(); use a logger call instead.
+src/editor/EditorImpl.java:257:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/game/Game.java:154:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/game/Game.java:402:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/graphics/ScreenImpl.java:105:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/graphics/SpriteSheetImpl.java:266:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/level/LevelImpl.java:131:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/level/LevelImpl.java:199:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/level/LevelImpl.java:213:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/menu/listener/controller/ControllerMenuImpl.java:105:	Avoid printStackTrace(); use a logger call instead.
+src/maingame/statistics/StatisticsImpl.java:69:	Avoid printStackTrace(); use a logger call instead.
+

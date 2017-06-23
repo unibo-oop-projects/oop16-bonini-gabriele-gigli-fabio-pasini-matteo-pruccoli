@@ -1,0 +1,493 @@
+Found a 33 line (330 tokens) duplication in the following files: 
+Starting at line 26 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/ComplexWallTile.java
+Starting at line 26 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/SimpleWallTile.java
+
+    public ComplexWallTile(final String name, final int levelColor, final Sprite[] sprites, final Sprite[] topSprites) {
+        super(name, levelColor, sprites, topSprites);
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+        final SpriteType s = getSprite(position);
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprites()[s.ordinal()], luminosity, false, false);
+        Game.getGame().getLevel().addWallCoordinate(position);
+    }
+
+    @Override
+    public void renderTopSprite(final Vector2<Integer> position) {
+        final SpriteType s = getTopSprite(position);
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE,
+                        position.getY() * TileImpl.TILE_SIZE
+                                - (int) getTopSprites()[s.ordinal()].getDimension().getHeight()),
+                getTopSprites()[s.ordinal()], 1.0, false, false);
+    }
+
+    private SpriteType getSprite(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
+        final boolean down = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+        final boolean left = level.getTileColor(position,
+=====================================================================
+Found a 10 line (146 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/ComplexWallTile.java
+Starting at line 71 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/WallTile.java
+
+    private SpriteType getSprite(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
+        final boolean down = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+        final boolean left = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.W.ordinal())) == getLevelColor();
+        final boolean right = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.E.ordinal())) == getLevelColor();
+=====================================================================
+Found a 15 line (100 tokens) duplication in the following files: 
+Starting at line 32 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/projectile/RedSuperProjectile.java
+Starting at line 34 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/projectile/SuperProjectile.java
+
+        setParticleSprite(SpriteImpl.REDSUPERPARTICLE);
+        setSprite(animProj);
+        getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
+        getHitboxOffset().set(-HITBOX, -HITBOX);
+        setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
+                RECTANGLEDIM, RECTANGLEDIM));
+    }
+
+    @Override
+    public void update() {
+        animProj.update();
+        super.update();
+    }
+
+}
+=====================================================================
+Found a 11 line (87 tokens) duplication in the following files: 
+Starting at line 193 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/LevelImpl.java
+Starting at line 207 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/LevelImpl.java
+
+                            this.add(MOBS.get(i2).getClass().getConstructor(Vector2.class)
+                                    .newInstance(new Vector2Impl<Integer>(
+                                            (i % (int) dimension.getWidth()) * TileImpl.TILE_SIZE,
+                                            (i / (int) dimension.getWidth()) * TileImpl.TILE_SIZE)));
+                        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
+                                | InvocationTargetException | NoSuchMethodException | SecurityException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+            }
+=====================================================================
+Found a 7 line (86 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/SimpleWallTile.java
+Starting at line 71 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/WallTile.java
+
+    private SpriteType getSprite(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) == getLevelColor();
+        final boolean down = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.S.ordinal())) == getLevelColor();
+        final boolean right = level.getTileColor(position,
+=====================================================================
+Found a 13 line (85 tokens) duplication in the following files: 
+Starting at line 69 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/BlockTile.java
+Starting at line 177 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/TerrainTile.java
+
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(position), luminosity, false, false);
+    }
+
+}
+=====================================================================
+Found a 23 line (85 tokens) duplication in the following files: 
+Starting at line 85 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/ComplexWallTile.java
+Starting at line 70 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/SimpleWallTile.java
+
+        }
+        if (right && left) {
+            return SpriteType.HORIZONTAL;
+        }
+        if (down && right) {
+            return SpriteType.ANGLE_UP_LEFT;
+        }
+        if (down && left) {
+            return SpriteType.ANGLE_UP_RIGHT;
+        }
+        if ((!right || !left) && !up && !down) {
+            return SpriteType.HORIZONTAL;
+        }
+        if (!up) {
+            return SpriteType.VERTICAL;
+        }
+        if (!down) {
+            return SpriteType.HORIZONTAL;
+        }
+        return null;
+    }
+
+}
+=====================================================================
+Found a 6 line (76 tokens) duplication in the following files: 
+Starting at line 33 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/projectile/NormalProjectile.java
+Starting at line 33 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/projectile/RedSuperProjectile.java
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/projectile/SuperProjectile.java
+
+        setSprite(SpriteImpl.PROJECTILE);
+        getMovement().set(SPEED * Math.cos(dir), SPEED * Math.sin(dir));
+        getHitboxOffset().set(-HITBOX, -HITBOX);
+        setHitbox(new Rectangle(position.getX() + getHitboxOffset().getX(), position.getY() + getHitboxOffset().getY(),
+                RECTANGLEDIM, RECTANGLEDIM));
+    }
+=====================================================================
+Found a 10 line (74 tokens) duplication in the following files: 
+Starting at line 69 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/BlockTile.java
+Starting at line 177 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/TerrainTile.java
+Starting at line 159 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/TileImpl.java
+
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+        ScreenImpl.getScreen().render(
+                new Vector2Impl<Integer>(position.getX() * TileImpl.TILE_SIZE, position.getY() * TileImpl.TILE_SIZE),
+                getSprite(position), luminosity, false, false);
+=====================================================================
+Found a 18 line (72 tokens) duplication in the following files: 
+Starting at line 88 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/ComplexWallTile.java
+Starting at line 73 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/SimpleWallTile.java
+Starting at line 92 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/WallTile.java
+
+        }
+        if (down && right) {
+            return SpriteType.ANGLE_UP_LEFT;
+        }
+        if (down && left) {
+            return SpriteType.ANGLE_UP_RIGHT;
+        }
+        if ((!right || !left) && !up && !down) {
+            return SpriteType.HORIZONTAL;
+        }
+        if (!up) {
+            return SpriteType.VERTICAL;
+        }
+        if (!down) {
+            return SpriteType.HORIZONTAL;
+        }
+        return null;
+    }
+=====================================================================
+Found a 15 line (69 tokens) duplication in the following files: 
+Starting at line 187 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/game/Game.java
+Starting at line 237 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/game/Game.java
+
+                gameWin = false;
+                gameReset();
+                panelMain.setPreferredSize(menuavvio.getPreferredSize());
+                menuavvio.setVisible(true);
+                setVisible(false);
+                menuavvio.enableCommand(true);
+                openmenu();
+                now = System.nanoTime();
+                lastTime = now;
+                menuavvio.setVisible(false);
+                setVisible(true);
+                menuavvio.enableCommand(false);
+                modelInput.resetKeyBoard();
+                requestFocus();
+            }
+=====================================================================
+Found a 4 line (68 tokens) duplication in the following files: 
+Starting at line 87 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/player/Player.java
+Starting at line 90 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/player/Player.java
+
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
+        getAnimations().add(AnimatedSprite.createAnimation(4,
+                new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER2));
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 85 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/player/Player.java
+Starting at line 88 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/player/Player.java
+Starting at line 91 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/player/Player.java
+
+        getAnimations().add(AnimatedSprite.createAnimation(4,
+                new Dimension[] { new Dimension(1, 4), new Dimension(1, 4), new Dimension(1, 3), new Dimension(1, 3) },
+                new int[] { cost5, cost15, cost6, cost6 }, SpriteSheetImpl.PLAYER));
+=====================================================================
+Found a 13 line (65 tokens) duplication in the following files: 
+Starting at line 36 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/Bed.java
+Starting at line 45 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/Door.java
+
+    public Bed(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+    }
+
+    @Override
+    public void render() {
+        ScreenImpl.getScreen()
+                .render(new Vector2Impl<Integer>(getPosition().getX(), getPosition().getY()
+                        - (int) getSprite().getDimension().getHeight() / 2 - TileImpl.TILE_SIZE / 2), this.getSprite(),
+=====================================================================
+Found a 8 line (62 tokens) duplication in the following files: 
+Starting at line 34 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/BigPotion.java
+Starting at line 34 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/Helm.java
+Starting at line 37 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/Ladder.java
+Starting at line 36 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/Potion.java
+
+    public BigPotion(final int levelColor, final String name) {
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+=====================================================================
+Found a 5 line (62 tokens) duplication in the following files: 
+Starting at line 242 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 254 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+                                light, true, false);
+            } else {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+=====================================================================
+Found a 3 line (61 tokens) duplication in the following files: 
+Starting at line 92 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/editor/EditorImpl.java
+Starting at line 125 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/LevelImpl.java
+
+            mobsItems = new int[(int) (dimension.getWidth() * dimension.getHeight())];
+            image.getRGB(0, 0, (int) dimension.getWidth(), (int) dimension.getHeight(), tiles, 0,
+                    (int) dimension.getWidth());
+=====================================================================
+Found a 6 line (61 tokens) duplication in the following files: 
+Starting at line 204 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 235 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+                new Vector2Impl<Integer>(0, 1), animationSprite));
+        final double light = getLevel().getLightIntensity(this);
+        if (light != -1) {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 5 line (60 tokens) duplication in the following files: 
+Starting at line 237 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 249 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+        if (light != -1) {
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+=====================================================================
+Found a 5 line (59 tokens) duplication in the following files: 
+Starting at line 271 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 278 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+        if (getLastMovement().getY() < 0 && m.getPosition().getY() < getPosition().getY()
+                && getPosition().getX() < m.getPosition().getX() + 4
+                && getPosition().getX() > m.getPosition().getX() - 4) {
+
+            damage(new Vector2Impl<Integer>(0, -cost3), m);
+=====================================================================
+Found a 5 line (57 tokens) duplication in the following files: 
+Starting at line 238 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 243 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                light, true, false);
+=====================================================================
+Found a 5 line (57 tokens) duplication in the following files: 
+Starting at line 250 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 255 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+                                1.0, true, false);
+=====================================================================
+Found a 4 line (57 tokens) duplication in the following files: 
+Starting at line 284 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 290 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+        if (getLastMovement().getX() < 0 && m.getPosition().getX() < getPosition().getX()
+                && getPosition().getY() < m.getPosition().getY() + 4
+                && getPosition().getY() > m.getPosition().getY() - 4) {
+            damage(new Vector2Impl<Integer>(-cost3, 0), m);
+=====================================================================
+Found a 3 line (57 tokens) duplication in the following files: 
+Starting at line 697 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 703 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+        if (movement.getY() > 0) {
+            for (int x = (int) getHitbox().getMinX(); x < (int) getHitbox().getMaxX(); x++) {
+                if (getLevel().isSolidTileItem(new Vector2Impl<Integer>(x, (int) getHitbox().getMaxY()), movement)) {
+=====================================================================
+Found a 10 line (57 tokens) duplication in the following files: 
+Starting at line 40 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/TorchTile.java
+Starting at line 30 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/TreeTile.java
+
+        topSprite.update();
+    }
+
+    @Override
+    public void render(final Vector2<Integer> position, final double luminosity) {
+        if (luminosity > 1.0 || luminosity < 0.0) {
+            throw new IllegalArgumentException("La luminosità deve essere compresa tra 0.0 e 1.0");
+        }
+        super.render(position, luminosity);
+        Game.getGame().getLevel().addTorchCoordinate(position);
+=====================================================================
+Found a 6 line (56 tokens) duplication in the following files: 
+Starting at line 199 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 230 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+    public void renderBodies() {
+        final Sprite animationSprite = getAnimationSprite();
+        setSprite(SpriteImpl.spriteFromSprite(
+                new Dimension((int) animationSprite.getDimension().getWidth(),
+                        (int) animationSprite.getDimension().getHeight() / 2),
+                new Vector2Impl<Integer>(0, 1), animationSprite));
+=====================================================================
+Found a 8 line (55 tokens) duplication in the following files: 
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/BigPotion.java
+Starting at line 44 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/Key.java
+
+        super(levelColor, name);
+    }
+
+    @Override
+    public void update() {
+        if (getLevel().getPlayer() != null
+                && mobCollision(new Vector2Impl<Integer>(0, 0), false) == getLevel().getPlayer()) {
+            getLevel().getPlayer().setHealth(getLevel().getPlayer().getMaxHealth());
+=====================================================================
+Found a 4 line (55 tokens) duplication in the following files: 
+Starting at line 238 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 255 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+            if (damaged) {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+=====================================================================
+Found a 4 line (55 tokens) duplication in the following files: 
+Starting at line 243 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 250 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+            } else {
+                ScreenImpl.getScreen()
+                        .render(new Vector2Impl<Integer>(getPosition().getX() - renderXOffset,
+                                getPosition().getY() - ((int) getSprite().getDimension().getHeight())), getSprite(),
+=====================================================================
+Found a 3 line (55 tokens) duplication in the following files: 
+Starting at line 683 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 689 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+        if (movement.getX() < 0) {
+            for (int y = (int) getHitbox().getMinY(); y < (int) getHitbox().getMaxY(); y++) {
+                if (getLevel().isSolidTileItem(new Vector2Impl<Integer>((int) getHitbox().getMinX(), y), movement)) {
+=====================================================================
+Found a 10 line (54 tokens) duplication in the following files: 
+Starting at line 37 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/HouseDoor.java
+Starting at line 46 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/item/KeyDoor.java
+
+            if (getLevel().getPlayer().checkItemCollision(this)) {
+                setAnimationStarted(true);
+            }
+            if (isAnimationStarted()) {
+                if (!isSoundStarted()) {
+                    setSoundStarted(true);
+                    SoundImpl.DOOR_OPEN.play(false);
+                }
+                getSprite().update();
+                if (getSprite().getCount() == 1) {
+=====================================================================
+Found a 5 line (54 tokens) duplication in the following files: 
+Starting at line 424 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/graphics/ScreenImpl.java
+Starting at line 443 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/graphics/ScreenImpl.java
+
+        g.drawString("GAME OVER", dimension.width / 2 + XOFFSETLEVELUP, dimension.height / 2 * SCALE);
+        g.setFont(font);
+        g.drawString("Punteggio: " + player.getExp(), dimension.width / 2 + XOFFSETLEVELUP,
+                dimension.height / 2 * SCALE + YOFFSETPLAYER);
+    }
+=====================================================================
+Found a 2 line (53 tokens) duplication in the following files: 
+Starting at line 86 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/editor/EditorImpl.java
+Starting at line 254 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/editor/EditorImpl.java
+
+        final String path = file.getPath().substring(0, file.getPath().lastIndexOf(".")) + "_MI"
+                + file.getName().substring(file.getName().lastIndexOf("."), file.getName().length());
+=====================================================================
+Found a 7 line (53 tokens) duplication in the following files: 
+Starting at line 213 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+Starting at line 246 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/entity/mob/MobImpl.java
+
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+                        getSprite(), light, false, false);
+            }
+        } else {
+            if (damaged) {
+                ScreenImpl.getScreen().render(
+                        new Vector2Impl<Integer>(getPosition().getX() - renderXOffset, getPosition().getY()),
+=====================================================================
+Found a 5 line (53 tokens) duplication in the following files: 
+Starting at line 37 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/test/TestEditor.java
+Starting at line 45 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/test/TestEditor.java
+
+        editor.undo();
+        assertArrayEquals(tiles, editor.getTiles());
+        assertArrayEquals(mobsItems, editor.getMobsItems());
+        editor.toolsActions(ModelEditorImpl.Tool.DRAW, new Vector2Impl<Integer>(100, 100), ModelEditorImpl.CMB.TILE, 0,
+                false);
+=====================================================================
+Found a 4 line (52 tokens) duplication in the following files: 
+Starting at line 646 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/graphics/SpriteImpl.java
+Starting at line 655 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/graphics/SpriteImpl.java
+
+    private void loadFromSheet(final Vector2<Integer> position) {
+        for (int y = 0; y < dimension.getHeight(); y++) {
+            for (int x = 0; x < dimension.getWidth(); x++) {
+                pixels[x + y * (int) dimension.getWidth()] = sheet.getPixels()[(x + position.getX())
+=====================================================================
+Found a 4 line (50 tokens) duplication in the following files: 
+Starting at line 38 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/BlockTile.java
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/ComplexWallTile.java
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonini-gabriele-gigli-fabio-pasini-matteo-pruccoli/src/maingame/level/tile/SimpleWallTile.java
+
+    private Sprite getSprite(final Vector2<Integer> position) {
+        final Level level = Game.getGame().getLevel();
+        final boolean up = level.getTileColor(position,
+                TerrainTile.CARDINAL_VECTORS.get(TerrainTile.Cardinal.N.ordinal())) != getLevelColor();
